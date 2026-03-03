@@ -27,6 +27,31 @@ export const Colors = {
   },
 };
 
+export const BrandColors = {
+  primary: '#7C3AED',
+  primaryDark: '#5B21B6',
+  secondary: '#F59E0B',
+  accent: '#14B8A6',
+  pink: '#EC4899',
+  blue: '#3B82F6',
+  text: {
+    light: '#ECEDEE',
+    dark: '#11181C',
+    muted: {
+      light: '#9BA1A6',
+      dark: '#687076',
+    },
+  },
+  card: {
+    light: 'rgba(255,255,255,0.07)',
+    dark: 'rgba(255,255,255,0.04)',
+  },
+  border: {
+    light: 'rgba(255,255,255,0.13)',
+    dark: 'rgba(0,0,0,0.08)',
+  },
+};
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
