@@ -1,15 +1,14 @@
 import { View, Text } from 'react-native';
 import Reanimated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import { cn } from '@/shared/lib/cn';
+import { ONBOARDING_TOTAL_STEPS } from '../constants';
 
 interface OnboardingProgressProps {
   currentStep: number;
 }
 
-const TOTAL_STEPS = 7;
-
 export function OnboardingProgress({ currentStep }: OnboardingProgressProps) {
-  const progress = (currentStep - 1) / (TOTAL_STEPS - 1);
+  const progress = (currentStep - 1) / (ONBOARDING_TOTAL_STEPS - 1);
 
   const animatedBarStyle = useAnimatedStyle(() => ({
     transform: [{ scaleX: withTiming(progress, { duration: 300 }) }],
@@ -17,11 +16,11 @@ export function OnboardingProgress({ currentStep }: OnboardingProgressProps) {
 
   return (
     <View
-      accessibilityLabel={`Крок ${currentStep} з ${TOTAL_STEPS}`}
+      accessibilityLabel={`Крок ${currentStep} з ${ONBOARDING_TOTAL_STEPS}`}
       accessibilityRole="progressbar"
     >
       <View className="flex-row items-center justify-between px-4 pb-3">
-        {Array.from({ length: TOTAL_STEPS }, (_, i) => {
+        {Array.from({ length: ONBOARDING_TOTAL_STEPS }, (_, i) => {
           const step = i + 1;
           const isCompleted = step < currentStep;
           const isActive = step === currentStep;

@@ -12,6 +12,7 @@ import { useOnboardingStore } from '@/features/onboarding/stores/useOnboardingSt
 import { useCompleteOnboarding } from '@/features/onboarding/queries/useCompleteOnboarding';
 import { OnboardingProgress } from '@/features/onboarding/components/OnboardingProgress';
 import { OnboardingNavButtons } from '@/features/onboarding/components/OnboardingNavButtons';
+import { ONBOARDING_TOTAL_STEPS } from '@/features/onboarding/constants';
 import { Step1BasicInfo } from '@/features/onboarding/components/steps/Step1BasicInfo';
 import { Step2Location } from '@/features/onboarding/components/steps/Step2Location';
 import { Step3BusinessDetails } from '@/features/onboarding/components/steps/Step3BusinessDetails';
@@ -29,7 +30,7 @@ import type {
   Step6Data,
 } from '@/features/onboarding/utils/validation';
 
-const TOTAL_STEPS = 7;
+
 
 export default function OnboardingWizard() {
   const router = useRouter();
@@ -92,7 +93,7 @@ export default function OnboardingWizard() {
 
   const advance = useCallback(
     (step: number) => {
-      if (step < TOTAL_STEPS) {
+      if (step < ONBOARDING_TOTAL_STEPS) {
         store.setCurrentStep(step + 1);
       }
     },
@@ -180,7 +181,7 @@ export default function OnboardingWizard() {
     }
   };
 
-  const isLastStep = currentStep === TOTAL_STEPS;
+  const isLastStep = currentStep === ONBOARDING_TOTAL_STEPS;
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['top', 'bottom']}>

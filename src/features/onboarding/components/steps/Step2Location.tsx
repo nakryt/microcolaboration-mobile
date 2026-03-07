@@ -138,7 +138,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
 
         <View className="overflow-hidden rounded-xl">
           <MapView
-            style={{ height: 180 }}
+            className="h-[180px]"
             region={{
               latitude: lat ?? DEFAULT_REGION.latitude,
               longitude: lng ?? DEFAULT_REGION.longitude,

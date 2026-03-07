@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query';
-import { onboardingService } from '../services/onboarding.service';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { apiCall } from '@/shared/api/client';
 import type { AuthUser } from '@/shared/types/auth';
@@ -24,50 +23,56 @@ interface CompleteOnboardingInput {
 }
 
 async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthUser> {
-  const businessPayload: Parameters<typeof onboardingService.updateBusiness>[0] = {};
+  const payload: Record<string, unknown> = {};
 
   if (input.step1) {
-    businessPayload.name = input.step1.name;
-    businessPayload.description = input.step1.description ?? undefined;
-    if (input.step1.categoryId !== undefined) businessPayload.categoryId = input.step1.categoryId;
+    payload.name = input.step1.name;
+    payload.description = input.step1.description ?? undefined;
+    if (input.step1.categoryId !== undefined) payload.categoryId = input.step1.categoryId;
   }
 
   if (input.step2) {
-    businessPayload.location = input.step2.location;
-    businessPayload.city = input.step2.city;
-    businessPayload.latitude = input.step2.latitude;
-    businessPayload.longitude = input.step2.longitude;
+    payload.location = input.step2.location;
+    payload.city = input.step2.city;
+    payload.latitude = input.step2.latitude;
+    payload.longitude = input.step2.longitude;
   }
 
   if (input.step3) {
-    if (input.step3.priceRange) businessPayload.priceRange = input.step3.priceRange;
+    if (input.step3.priceRange) payload.priceRange = input.step3.priceRange;
     if (input.step3.averageCheckCents !== undefined)
-      businessPayload.averageCheckCents = input.step3.averageCheckCents;
-    if (input.step3.audienceSize) businessPayload.audienceSize = input.step3.audienceSize;
+      payload.averageCheckCents = input.step3.averageCheckCents;
+    if (input.step3.audienceSize) payload.audienceSize = input.step3.audienceSize;
   }
 
   if (input.step4) {
-    businessPayload.instagramHandle = input.step4.instagramHandle ?? undefined;
+    payload.instagramHandle = input.step4.instagramHandle ?? undefined;
     if (input.step4.instagramFollowers !== undefined)
-      businessPayload.instagramFollowers = input.step4.instagramFollowers;
-    businessPayload.website = input.step4.website ?? undefined;
-    businessPayload.phone = input.step4.phone ?? undefined;
+      payload.instagramFollowers = input.step4.instagramFollowers;
+    payload.website = input.step4.website ?? undefined;
+    payload.phone = input.step4.phone ?? undefined;
   }
 
-  await onboardingService.updateBusiness(businessPayload);
-
   if (input.step5) {
-    await onboardingService.saveAudiences(input.step5.audienceTypeIds);
+    payload.audienceTypeIds = input.step5.audienceTypeIds;
   }
 
   if (input.step6) {
-    await onboardingService.saveResources(input.step6.resources);
+    payload.resources = input.step6.resources;
   }
 
   if (input.step7?.placeId) {
-    await onboardingService.verifyBusiness(input.step7.placeId);
+    payload.placeId = input.step7.placeId;
   }
 
+  // Single atomic endpoint — backend applies all data in one transaction
+  const result = await apiCall<void>('/businesses/me/onboarding', {
+    method: 'POST',
+    body: payload,
+  });
+  if (!result.ok) throw new Error(result.error);
+
+  // Refresh user profile to get updated businessId + hasCompletedOnboarding
   const profileResult = await apiCall<{ user: AuthUser }>('/users/profile');
   if (!profileResult.ok) throw new Error(profileResult.error);
 

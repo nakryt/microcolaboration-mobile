@@ -24,7 +24,7 @@ interface Step1BasicInfoProps {
 export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
     const [showCategories, setShowCategories] = useState(false);
-    const { data: categories, isLoading: categoriesLoading } = useCategories();
+    const { data: categories, isLoading: categoriesLoading, isError: categoriesError, refetch: refetchCategories } = useCategories();
 
     const {
       control,
@@ -177,6 +177,20 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                   {Array.from({ length: 6 }).map((_, i) => (
                     <Skeleton key={i} className="h-12 w-full" />
                   ))}
+                </View>
+              ) : categoriesError ? (
+                <View className="items-center gap-3 p-8">
+                  <Text className="text-center text-sm text-gray-500 dark:text-gray-400">
+                    Не вдалося завантажити категорії
+                  </Text>
+                  <Pressable
+                    onPress={() => void refetchCategories()}
+                    accessibilityRole="button"
+                    accessibilityLabel="Спробувати знову"
+                    className="rounded-lg bg-blue-500 px-4 py-2"
+                  >
+                    <Text className="text-sm font-semibold text-white">Спробувати знову</Text>
+                  </Pressable>
                 </View>
               ) : (
                 categories?.map((cat) => (

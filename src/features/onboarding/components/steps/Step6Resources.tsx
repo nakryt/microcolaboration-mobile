@@ -15,7 +15,7 @@ interface Step6ResourcesProps {
 
 export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
-    const { data: resourceTypes, isLoading } = useResourceTypes();
+    const { data: resourceTypes, isLoading, isError, refetch } = useResourceTypes();
     const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
     const {
@@ -92,6 +92,20 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
             {Array.from({ length: 6 }).map((_, i) => (
               <Skeleton key={i} className="h-10 w-28 rounded-full" />
             ))}
+          </View>
+        ) : isError ? (
+          <View className="items-center gap-3 py-6">
+            <Text className="text-center text-sm text-gray-500 dark:text-gray-400">
+              Не вдалося завантажити типи ресурсів
+            </Text>
+            <Pressable
+              onPress={() => void refetch()}
+              accessibilityRole="button"
+              accessibilityLabel="Спробувати знову"
+              className="rounded-lg bg-blue-500 px-4 py-2"
+            >
+              <Text className="text-sm font-semibold text-white">Спробувати знову</Text>
+            </Pressable>
           </View>
         ) : (
           <View className="flex-row flex-wrap gap-2">
