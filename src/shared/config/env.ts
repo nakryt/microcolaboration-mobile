@@ -6,6 +6,13 @@ const extra = Constants.expoConfig?.extra as
     }
   | undefined;
 
+const rawUrl = extra?.apiUrl ?? process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3001';
+
+// Only enforce HTTPS in production
+if (!__DEV__ && !rawUrl.startsWith('https://')) {
+  throw new Error(`[ENV] API_URL must use HTTPS in production. Got: ${rawUrl}`);
+}
+
 export const ENV = {
-  API_URL: extra?.apiUrl ?? process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3001',
+  API_URL: rawUrl,
 } as const;
