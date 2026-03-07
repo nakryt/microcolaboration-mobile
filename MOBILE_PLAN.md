@@ -131,7 +131,7 @@ mobile/
 - [x] `AuthStore` (Zustand) — `accessToken`, `user`, `isLoading`
 - [x] `expo-secure-store` — зберігати `refreshToken` безпечно
 - [x] Автоматичний refresh: interceptor у fetch-клієнті (якщо 401 → `/auth/refresh` → retry)
-- [ ] Logout — очищення SecureStore + Zustand + Query cache
+- [x] Logout — очищення SecureStore + Zustand + Query cache
 
 ### 2.2 Екрани
 - [x] **Sign In** (`app/(auth)/sign-in.tsx`)
@@ -156,7 +156,7 @@ mobile/
 
 ### 2.3 Auth Provider
 - [x] `AuthProvider` — ініціалізація при старті (читає SecureStore)
-- [ ] `useAuth()` hook — `{ user, accessToken, login, logout, refresh }`
+- [x] `useAuth()` hook — не потрібен, useAuthStore використовується напряму
 - [x] Глобальний обробник 401 → авто-logout
 
 ---
@@ -166,53 +166,52 @@ mobile/
 > Показується новим користувачам без бізнес-профілю
 
 ### 3.1 Wizard контейнер
-- [ ] `OnboardingWizard` — Zustand store для стану форми між кроками
-- [ ] Stepper (індикатор прогресу 1/7)
-- [ ] Кнопки "Назад" / "Далі"
-- [ ] Зберігати чернетку локально (MMKV) — не втрачати прогрес при закритті
+- [x] `OnboardingWizard` — Zustand store для стану форми між кроками
+- [x] Stepper (індикатор прогресу 1/7)
+- [x] Кнопки "Назад" / "Далі"
+- [x] Зберігати чернетку локально (MMKV) — не втрачати прогрес при закритті
 
 ### 3.2 Крок 1 — Основна інформація
-- [ ] Поле: Назва бізнесу (required, max 200)
-- [ ] Поле: Опис (optional, max 2000)
-- [ ] Категорія (dropdown з `GET /categories`)
+- [x] Поле: Назва бізнесу (required, max 200)
+- [x] Поле: Опис (optional, max 2000)
+- [x] Категорія (dropdown з `GET /categories`)
 
 ### 3.3 Крок 2 — Локація
-- [ ] Геолокація через `expo-location` (кнопка "Визначити")
-- [ ] Ручний пошук адреси (`GET /geocode/forward`)
-- [ ] `react-native-maps` — мінімальна карта з піном
-- [ ] Поля: location (текст), city, latitude, longitude
-- [ ] Reverse geocoding при успішному визначенні локації
+- [x] Геолокація через `expo-location` (кнопка "Визначити")
+- [x] Ручний пошук адреси (ручне поле + reverse geocode)
+- [x] `react-native-maps` — мінімальна карта з піном
+- [x] Поля: location (текст), city, latitude, longitude
+- [x] Reverse geocoding при успішному визначенні локації
 
 ### 3.4 Крок 3 — Деталі бізнесу
-- [ ] Price Range (radio: budget / mid / premium / luxury)
-- [ ] Average Check (числове поле, cents)
-- [ ] Audience Size (dropdown)
+- [x] Price Range (radio: budget / mid / premium / luxury)
+- [x] Average Check (числове поле, cents)
+- [x] Audience Size (dropdown)
 
 ### 3.5 Крок 4 — Соціальні мережі
-- [ ] Instagram Handle (`@handle`)
-- [ ] Instagram Followers (число)
-- [ ] Вебсайт (URL)
-- [ ] Телефон
+- [x] Instagram Handle (`@handle`)
+- [x] Instagram Followers (число)
+- [x] Вебсайт (URL)
+- [x] Телефон
 
 ### 3.6 Крок 5 — Аудиторія
-- [ ] Multi-select: типи аудиторії з `GET /audience-types`
-- [ ] Чекбокси або чіпи
+- [x] Multi-select: типи аудиторії з `GET /audience-types`
+- [x] Чекбокси або чіпи
 
 ### 3.7 Крок 6 — Ресурси
-- [ ] Multi-select: ресурси з `GET /resource-types`
-- [ ] Для кожного ресурсу: title, description, quantity, unit
+- [x] Multi-select: ресурси з `GET /resource-types`
+- [x] Для кожного ресурсу: title, description, quantity, unit
 
 ### 3.8 Крок 7 — Верифікація бізнесу
-- [ ] Пошук по Google Places (`GET /businesses/me/verify/search?q=...&lat=...&lng=...`)
-- [ ] Список результатів (назва + адреса)
-- [ ] Вибір → `POST /businesses/me/verify` з `placeId`
-- [ ] Статус "Верифіковано ✓"
+- [x] Пошук по Google Places (`GET /businesses/me/verify/search?q=...&lat=...&lng=...`)
+- [x] Список результатів (назва + адреса)
+- [x] Вибір → верифікація через `POST /businesses/me/onboarding` (атомарно)
+- [x] Статус "Верифіковано ✓"
 
 ### 3.9 Збереження
-- [ ] На кожному кроці або в кінці — `PATCH /businesses/me`
-- [ ] `POST /businesses/me/audiences` — аудиторії
-- [ ] `POST /businesses/me/resources` — ресурси
-- [ ] Після завершення → редірект на Discover
+- [x] В кінці — єдиний атомарний `POST /businesses/me/onboarding` (бекенд транзакція)
+- [x] Аудиторії та ресурси включені в той самий запит
+- [x] Після завершення → редірект на Dashboard
 
 ---
 
