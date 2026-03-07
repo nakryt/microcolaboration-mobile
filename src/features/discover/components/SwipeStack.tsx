@@ -1,0 +1,104 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Dimensions, View } from 'react-native';
+import { SwipeCard } from './SwipeCard';
+import type { DiscoverCandidate, SwipeDirection } from '../types/discover.types';
+
+const CARD_HEIGHT = Dimensions.get('window').height * 0.6;
+const STACK_VISIBLE = 3;
+const NEED_MORE_THRESHOLD = 5;
+
+interface SwipeStackProps {
+  candidates: DiscoverCandidate[];
+  onSwipe: (candidate: DiscoverCandidate, direction: SwipeDirection) => void;
+  onNeedMore: () => void;
+  onTopCandidateChange?: (candidate: DiscoverCandidate | null) => void;
+}
+
+const BEHIND_TRANSFORMS: Array<{ scale: number; offsetY: number }> = [
+  { scale: 1, offsetY: 0 },
+  { scale: 0.95, offsetY: 10 },
+  { scale: 0.9, offsetY: 20 },
+];
+
+export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChange }: SwipeStackProps) {
+  // Local display queue — we keep a slice of the first STACK_VISIBLE items
+  const [queue, setQueue] = useState<DiscoverCandidate[]>([]);
+
+  // Sync queue when candidates changes (new pages loaded)
+  useEffect(() => {
+    setQueue((prev) => {
+      // Only fill slots up to STACK_VISIBLE; avoid removing cards in progress
+      const existing = prev.map((c) => c.id);
+      const toAdd = candidates.filter((c) => !existing.includes(c.id));
+      const merged = [...prev, ...toAdd].slice(0, STACK_VISIBLE);
+      return merged;
+    });
+  }, [candidates]);
+
+  // Notify parent of the current top candidate whenever the queue changes
+  useEffect(() => {
+    onTopCandidateChange?.(queue[0] ?? null);
+  }, [queue, onTopCandidateChange]);
+
+  // Trigger fetch-more when the source list is running low
+  useEffect(() => {
+    if (candidates.length <= NEED_MORE_THRESHOLD) {
+      onNeedMore();
+    }
+  }, [candidates.length, onNeedMore]);
+
+  const handleSwipe = useCallback(
+    (direction: SwipeDirection) => {
+      const top = queue[0];
+      if (!top) return;
+      // Remove the swiped card and refill from remaining candidates
+      setQueue((prev) => {
+        const next = prev.slice(1);
+        // Pull the next candidate from global list that is not already in queue
+        const queueIds = new Set(next.map((c) => c.id));
+        const refill = candidates.find((c) => !queueIds.has(c.id) && c.id !== top.id);
+        if (refill) return [...next, refill];
+        return next;
+      });
+      onSwipe(top, direction);
+    },
+    [queue, candidates, onSwipe],
+  );
+
+  // Render at most STACK_VISIBLE cards, back-to-front so top card is last in DOM (highest z-index)
+  const visible = queue.slice(0, STACK_VISIBLE);
+
+  return (
+    <View style={{ height: CARD_HEIGHT, position: 'relative' }}>
+      {visible
+        .slice()
+        .reverse()
+        .map((candidate, reversedIdx) => {
+          // reversedIdx 0 = bottom of stack, reversedIdx (visible.length-1) = top
+          const stackIdx = visible.length - 1 - reversedIdx;
+          const isTop = stackIdx === 0;
+          const transform = BEHIND_TRANSFORMS[stackIdx] ?? BEHIND_TRANSFORMS[2];
+          return (
+            <View
+              key={candidate.id}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                transform: [{ scale: transform.scale }, { translateY: transform.offsetY }],
+                zIndex: visible.length - stackIdx,
+              }}
+            >
+              <SwipeCard
+                candidate={candidate}
+                onSwipe={handleSwipe}
+                isTop={isTop}
+              />
+            </View>
+          );
+        })}
+    </View>
+  );
+}

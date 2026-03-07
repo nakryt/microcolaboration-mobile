@@ -230,3 +230,60 @@
 - [ ] **[CR-D13]** `expo-image` source `undefined` fallback -- consider default avatar URI
 - [ ] **[CR-D14]** Loading skeleton missing `accessibilityLabel` (`StatsCard.tsx:28-35`)
 - [ ] **[CR-D15]** `ErrorState` could use an error icon for visibility
+
+---
+
+## Phase 5 -- Discover + Matches
+
+## P0 Critical
+- [ ] **[CR-DM01]** SwipeCard does not animate off-screen before removal -- card visually pops (`src/features/discover/components/SwipeCard.tsx:59-66`)
+  - Fix: animate translateX/Y to screen edge with `withTiming`, call `runOnJS(triggerSwipe)` in completion callback
+  - Assignee: --
+  - Due: before next deploy
+
+- [ ] **[CR-DM02]** `handleActionSwipe` uses stale `allCandidates[0]` instead of queue top card (`app/(tabs)/discover.tsx:57-65`)
+  - Risk: button swipe targets already-swiped candidate, sends duplicate API request
+  - Fix: expose SwipeStack top card via `useImperativeHandle` ref or lift queue state
+  - Assignee: --
+
+- [ ] **[CR-DM03]** `StartCollaborationModal` BottomSheet ref mismatch -- sheet never opens (`app/matches/[partnerId].tsx:47,56,257`)
+  - `bottomSheetRef` in parent is never connected to the BottomSheet inside `StartCollaborationModal` (which has its own `sheetRef`)
+  - Fix: accept ref via `forwardRef` or pass ref as prop
+  - Assignee: --
+
+## P1 Important
+- [ ] **[CR-DM04]** Swiped cards re-enter queue because `allCandidates` is never pruned (`src/features/discover/components/SwipeStack.tsx:49-56`, `app/(tabs)/discover.tsx:30-33`)
+  - Fix: track swiped IDs in a `Set<string>` and filter them out
+  - Assignee: --
+
+- [ ] **[CR-DM05]** BusinessCard bottom overlay (`h-24 bg-black/50`) obscures collab types content (`src/features/discover/components/BusinessCard.tsx:123`)
+  - Appears to be leftover from image-background design -- remove or reposition
+  - Assignee: --
+
+- [ ] **[CR-DM06]** FlatList used for matches list -- use FlashList for better scroll perf (`app/(tabs)/matches.tsx:68`)
+  - Assignee: --
+
+- [ ] **[CR-DM07]** No `onError` on swipe mutation -- card is lost from queue on API failure with no recovery (`app/(tabs)/discover.tsx:43-52`)
+  - Fix: re-insert card into queue on error or show retry toast
+  - Assignee: --
+
+- [ ] **[CR-DM08]** `instagramHandle` not validated before URL construction (`app/matches/[partnerId].tsx:126-128`)
+  - `../../admin` handle produces path traversal within instagram.com domain
+  - Fix: validate `^[a-zA-Z0-9_.]{1,30}$`
+  - Assignee: --
+
+- [ ] **[CR-DM09]** Missing test coverage for: SwipeStack, SwipeCard gestures, useSwipe, MatchModal, StartCollaborationModal, DiscoverScreen integration
+  - Only 2 test files per feature covering basic rendering
+  - Assignee: --
+
+- [ ] **[CR-DM10]** `Dimensions.get('window')` at module level is stale on rotation/split-screen (`src/features/discover/components/SwipeStack.tsx:6`)
+  - Fix: use `useWindowDimensions()` hook
+  - Assignee: --
+
+## P2 Suggestions
+- [ ] **[CR-DM11]** `getScoreClass` duplicated in BusinessCard.tsx:13 and MatchCard.tsx:17 -- extract to shared util
+- [ ] **[CR-DM12]** Unnecessary `pageParam as number` cast in useCandidates.ts:7
+- [ ] **[CR-DM13]** BusinessCard not wrapped in React.memo
+- [ ] **[CR-DM14]** Date input is plain text -- use `@react-native-community/datetimepicker`
+- [ ] **[CR-DM15]** SwipeActionButtons inconsistent button sizes (52 vs 60)
+- [ ] **[CR-DM16]** MatchCard handlePress not in useCallback, defeats React.memo

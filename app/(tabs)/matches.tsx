@@ -1,13 +1,84 @@
-import { View, Text } from 'react-native';
+import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { SkeletonList } from '@/components/ui/Skeleton';
+import { useMatches } from '@/features/matches/queries/useMatches';
+import { MatchCard } from '@/features/matches/components/MatchCard';
+import type { Match } from '@/features/matches/types/match.types';
+
+function EmptyState() {
+  return (
+    <View className="flex-1 items-center justify-center gap-3 px-8">
+      <Text className="text-5xl">🤝</Text>
+      <Text className="text-center text-xl font-semibold text-gray-800 dark:text-gray-200">
+        Ще немає матчів
+      </Text>
+      <Text className="text-center text-sm text-gray-500 dark:text-gray-400">
+        Почніть свайпати в Дискавері
+      </Text>
+    </View>
+  );
+}
 
 export default function MatchesScreen() {
+  const { data: matches, isLoading, isError, refetch, isRefetching } = useMatches();
+
+  if (isLoading) {
+    return (
+      <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
+        <View className="px-4 py-3">
+          <Text className="text-2xl font-bold text-gray-900 dark:text-white">Матчі</Text>
+        </View>
+        <View className="px-4">
+          <SkeletonList count={3} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (isError) {
+    return (
+      <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
+        <View className="px-4 py-3">
+          <Text className="text-2xl font-bold text-gray-900 dark:text-white">Матчі</Text>
+        </View>
+        <View className="flex-1 items-center justify-center gap-4">
+          <Text className="text-base text-gray-600 dark:text-gray-400">
+            Помилка завантаження
+          </Text>
+          <Pressable
+            onPress={() => void refetch()}
+            accessibilityRole="button"
+            accessibilityLabel="Повторити спробу"
+            className="rounded-xl bg-blue-500 px-6 py-3"
+            style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
+          >
+            <Text className="font-semibold text-white">Спробувати ще раз</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950">
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white">Matches</Text>
-        <Text className="mt-2 text-gray-500 dark:text-gray-400">Coming soon</Text>
+    <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
+      <View className="px-4 py-3">
+        <Text className="text-2xl font-bold text-gray-900 dark:text-white">Матчі</Text>
       </View>
+
+      <FlatList<Match>
+        data={matches ?? []}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <MatchCard match={item} />}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, gap: 10, flexGrow: 1 }}
+        ListEmptyComponent={<EmptyState />}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefetching}
+            onRefresh={() => void refetch()}
+            accessibilityLabel="Оновити список матчів"
+          />
+        }
+      />
     </SafeAreaView>
   );
 }

@@ -89,8 +89,29 @@
 | CR-D14  | P2 Suggestion | Loading skeleton missing a11y label              | Pending | --       | --     |
 | CR-D15  | P2 Suggestion | ErrorState needs visual icon                     | Pending | --       | --     |
 
-**Total (all phases)**: 71 open | 0 resolved | 0 in progress
+## Phase 5 -- Discover + Matches
 
-**Blocker count**: 15 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 -- must fix before merge)
+| ID       | Severity      | Description                                      | Status  | Assignee | Sentry |
+|----------|---------------|--------------------------------------------------|---------|----------|--------|
+| CR-DM01  | P0 Critical   | SwipeCard no exit animation before removal       | Pending | --       | --     |
+| CR-DM02  | P0 Critical   | Button swipe targets wrong/stale card            | Pending | --       | --     |
+| CR-DM03  | P0 Critical   | BottomSheet ref mismatch, never opens            | Pending | --       | --     |
+| CR-DM04  | P1 Important  | Swiped cards re-enter queue                      | Pending | --       | --     |
+| CR-DM05  | P1 Important  | Bottom overlay obscures card content             | Pending | --       | --     |
+| CR-DM06  | P1 Important  | FlatList -> FlashList for matches                | Pending | --       | --     |
+| CR-DM07  | P1 Important  | No onError on swipe mutation                     | Pending | --       | --     |
+| CR-DM08  | P1 Important  | instagramHandle not validated                    | Pending | --       | --     |
+| CR-DM09  | P1 Important  | Missing tests for critical paths                 | Pending | --       | --     |
+| CR-DM10  | P1 Important  | Stale Dimensions at module level                 | Pending | --       | --     |
+| CR-DM11  | P2 Suggestion | Duplicated getScoreClass                         | Pending | --       | --     |
+| CR-DM12  | P2 Suggestion | Unnecessary pageParam cast                       | Pending | --       | --     |
+| CR-DM13  | P2 Suggestion | BusinessCard missing React.memo                  | Pending | --       | --     |
+| CR-DM14  | P2 Suggestion | Text input for dates, no picker                  | Pending | --       | --     |
+| CR-DM15  | P2 Suggestion | Inconsistent button sizes                        | Pending | --       | --     |
+| CR-DM16  | P2 Suggestion | handlePress defeats React.memo                   | Pending | --       | --     |
+
+**Total (all phases)**: 87 open | 0 resolved | 0 in progress
+
+**Blocker count**: 18 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).
