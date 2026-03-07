@@ -154,6 +154,22 @@ export async function apiCall<T = unknown>(
   return { ok: true, data: data as T, status: res.status };
 }
 
+/**
+ * Like `apiCall`, but unwraps the `ApiResult<T>` envelope.
+ * Returns `T` directly on success; throws an `Error` with the error message on failure.
+ *
+ * Use this in domain API modules so consumers (TanStack Query hooks, services) get
+ * `Promise<T>` and can rely on the thrown-error contract instead of checking `.ok`.
+ */
+export async function apiCallUnwrap<T = unknown>(
+  path: string,
+  options: ApiCallOptions = {},
+): Promise<T> {
+  const result = await apiCall<T>(path, options);
+  if (!result.ok) throw new Error(result.error);
+  return result.data;
+}
+
 // NOTE: SSE connections require server-side stream ticket auth.
 // Do NOT pass Bearer tokens in query params — use POST /auth/stream-ticket first.
 export function buildStreamUrl(path: string): string {

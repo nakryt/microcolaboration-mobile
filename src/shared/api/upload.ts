@@ -1,0 +1,64 @@
+import { apiCallUnwrap } from './client';
+
+export interface PresignedUrlResponse {
+  uploadUrl: string;
+  publicUrl: string;
+  key: string;
+  expiresAt: string;
+}
+
+export interface UploadLogoPayload {
+  fileName: string;
+  contentType: string;
+  size: number;
+}
+
+/**
+ * Validates that a given URL is a legitimate AWS S3 HTTPS URL.
+ * Prevents SSRF by rejecting any URL that does not meet the expected S3 pattern.
+ */
+function validateS3Url(url: string): void {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error('Invalid upload URL: must be a valid S3 HTTPS URL');
+  }
+
+  if (parsed.protocol !== 'https:') {
+    throw new Error('Invalid upload URL: must be a valid S3 HTTPS URL');
+  }
+
+  const hostname = parsed.hostname.toLowerCase();
+  const isValidS3Host =
+    hostname.endsWith('.amazonaws.com') ||
+    hostname === 'amazonaws.com' ||
+    hostname.endsWith('.s3.amazonaws.com') ||
+    // Virtual-hosted-style: <bucket>.s3.<region>.amazonaws.com
+    /\.s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname) ||
+    // Path-style: s3.<region>.amazonaws.com
+    /^s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname);
+
+  if (!isValidS3Host) {
+    throw new Error('Invalid upload URL: must be a valid S3 HTTPS URL');
+  }
+}
+
+export const uploadApi = {
+  getPresignedUrl: (payload: UploadLogoPayload): Promise<PresignedUrlResponse> =>
+    apiCallUnwrap<PresignedUrlResponse>('/upload/presign', { method: 'POST', body: payload }),
+
+  uploadToS3: async (uploadUrl: string, file: Blob, contentType: string): Promise<void> => {
+    validateS3Url(uploadUrl);
+
+    const res = await fetch(uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': contentType },
+      body: file,
+    });
+    if (!res.ok) throw new Error(`S3 upload failed: ${res.status}`);
+  },
+
+  updateLogo: (publicUrl: string): Promise<void> =>
+    apiCallUnwrap<void>('/businesses/me/logo', { method: 'PATCH', body: { logoUrl: publicUrl } }),
+};

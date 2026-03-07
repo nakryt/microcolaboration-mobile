@@ -40,3 +40,36 @@ export interface BusinessBasicInfo {
   city: string | null;
   categoryId: string | null;
 }
+
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+export interface AudienceType {
+  id: string;
+  name: string;
+}
+
+export interface ResourceType {
+  id: string;
+  name: string;
+}
+
+export interface UpdateBusinessPayload {
+  name?: string;
+  description?: string;
+  categoryId?: string;
+  location?: string;
+  city?: string;
+  latitude?: number;
+  longitude?: number;
+  priceRange?: string;
+  averageCheckCents?: number;
+  audienceSize?: string;
+  instagramHandle?: string;
+  instagramFollowers?: number;
+  website?: string;
+  phone?: string;
+}

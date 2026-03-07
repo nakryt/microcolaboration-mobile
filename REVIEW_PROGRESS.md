@@ -131,8 +131,28 @@
 | CR-UI15  | P2 Suggestion | 5 components missing tests                       | Pending | --       | --     |
 | CR-UI16  | P2 Suggestion | Checkbox/Select tests missing disabled cases     | Pending | --       | --     |
 
-**Total (all phases)**: 103 open | 0 resolved | 0 in progress
+## Phase 7 -- API Layer & useSSE Hook
 
-**Blocker count**: 20 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 -- must fix before merge)
+| ID       | Severity      | Description                                          | Status  | Assignee | Sentry |
+|----------|---------------|------------------------------------------------------|---------|----------|--------|
+| CR-API01 | P0 Critical   | ApiResult vs throw inconsistency                     | Pending | --       | --     |
+| CR-API02 | P0 Critical   | useSSE no token refresh on 401                       | Pending | --       | --     |
+| CR-API03 | P0 Critical   | useSSE auth mechanism unclear (Bearer vs ticket)     | Pending | --       | --     |
+| CR-API04 | P1 Important  | queryKeys business.byId collision risk               | Pending | --       | --     |
+| CR-API05 | P1 Important  | collaborations/vouchers detail key collision          | Pending | --       | --     |
+| CR-API06 | P1 Important  | Duplicate categories/audienceTypes/resourceTypes keys | Pending | --       | --     |
+| CR-API07 | P1 Important  | useSSE enabled=false test is tautology               | Pending | --       | --     |
+| CR-API08 | P1 Important  | uploadToS3 no timeout/retry                          | Pending | --       | --     |
+| CR-API09 | P1 Important  | Unsafe `as` casts on query params                    | Pending | --       | --     |
+| CR-API10 | P2 Suggestion | Hardcoded Ukrainian error messages                   | Pending | --       | --     |
+| CR-API11 | P2 Suggestion | Inline types -- consolidate to shared/types          | Pending | --       | --     |
+| CR-API12 | P2 Suggestion | queryKeys snapshot test missing                      | Pending | --       | --     |
+| CR-API13 | P2 Suggestion | SSE ignores id:/retry: fields                        | Pending | --       | --     |
+| CR-API14 | P2 Suggestion | refetchOnWindowFocus no-op in RN                     | Pending | --       | --     |
+| CR-API15 | P2 Suggestion | useCandidates pageParam cast                         | Pending | --       | --     |
+
+**Total (all phases)**: 118 open | 0 resolved | 0 in progress
+
+**Blocker count**: 23 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).

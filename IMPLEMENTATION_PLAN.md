@@ -1,8 +1,8 @@
-# Implementation Plan: Загальні компоненти (UI Kit)
+# Implementation Plan: API шар (18)
 
-**Status:** Complete
+**Status:** In Progress
 **Started:** 2026-03-07
-**Task:** Реалізувати загальні компоненти зі списку 17. Загальні компоненти
+**Task:** Реалізувати 18. API шар — domain API modules, queryKeys, SSE hook
 **Branch:** main
 
 ---
@@ -10,42 +10,38 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [x]
-- Phase 2: Code Review + Security Audit (parallel) [x]
-- Phase 3: Fixes [x]
+- Phase 1: Implementation [ ]
+- Phase 2: Code Review + Security Audit (parallel) [ ]
+- Phase 3: Fixes [ ]
 
 ---
 
 ## Phase 1: Implementation Tasks
 
-### UI Primitives (src/components/ui/)
-- [ ] `TextArea.tsx` — multiline, label, error, char count (optional), NativeWind
-- [ ] `Select.tsx` — ActionSheet (iOS) / Modal list (Android), typed options, placeholder, error
-- [ ] `Checkbox.tsx` — pressable checkbox з анімацією, label, accessibilityRole="checkbox"
-- [ ] `Switch.tsx` — обгортка над RN Switch з label та dark mode
-- [ ] `EmptyState.tsx` — icon slot + title + subtitle + optional CTA button
-- [ ] `ErrorState.tsx` — icon + message + retry callback
-- [ ] `Tabs.tsx` — горизонтальний scrollable tab bar з active indicator
-- [ ] `Toast.tsx` + `useToast.ts` — глобальний Snackbar (Zustand store + компонент у root layout)
-- [ ] `Divider.tsx` — горизонтальна / вертикальна лінія з optional label
-- [ ] `StatusBadge.tsx` — статуси: active, pending, completed, cancelled, expired
-- [ ] `Modal.tsx` — fullscreen Modal wrapper з SafeArea, header, close button
-- [ ] `DatePicker.tsx` — нативний date picker
-- [ ] `MultiSelect.tsx` — chip-selector, onToggle, max selection
+### 18.1 Domain API modules (src/shared/api/)
+- [ ] `business.ts` — profile, categories, audience types, resource types
+- [ ] `chat.ts` — rooms list, room messages, send message, mark read
+- [ ] `collaborations.ts` — list, get detail, create, update status
+- [ ] `vouchers.ts` — list, get, create, redeem
+- [ ] `analytics.ts` — business stats, referral stats
+- [ ] `notifications.ts` — list, mark read, mark all read
+- [ ] `upload.ts` — presign S3, upload file
+- [ ] `geocode.ts` — search places, get place details
 
-### Barrel export
-- [ ] Оновити `src/components/ui/index.ts`
+### 18.2 Query Keys (src/shared/api/queryKeys.ts)
+- [ ] Centralised queryKeys object for all domains
+- [ ] Update existing feature hooks to use queryKeys
+
+### 18.3 SSE Hook (src/shared/hooks/useSSE.ts)
+- [ ] fetch + ReadableStream + TextDecoder
+- [ ] Auto Bearer token injection
+- [ ] Reconnect with exponential backoff (max 5 attempts)
+- [ ] Generic typed: useSSE<T>(url, onMessage, options)
+- [ ] Cleanup on unmount
 
 ### Testing
-- [ ] `TextArea.test.tsx`
-- [ ] `Select.test.tsx`
-- [ ] `Checkbox.test.tsx`
-- [ ] `EmptyState.test.tsx`
-- [ ] `ErrorState.test.tsx`
-- [ ] `Tabs.test.tsx`
-- [ ] `useToast.test.ts`
-- [ ] `StatusBadge.test.tsx`
-- [ ] `MultiSelect.test.tsx`
+- [ ] src/shared/api/__tests__/queryKeys.test.ts
+- [ ] src/shared/hooks/__tests__/useSSE.test.ts
 
 ---
 
@@ -53,26 +49,7 @@
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | CR-UI01: DatePicker hardcoded English error strings bypass i18n | DatePicker.tsx:72,74,87,141 | Fixed |
-| P0 | CR-UI02: DatePicker hardcoded English accessibilityLabels | DatePicker.tsx:165,178,191 | Fixed |
-| P1 | CR-UI03: Switch hardcoded hex colors ignore dark mode | Switch.tsx:30-32 | Fixed |
-| P1 | CR-UI04: Modal/Select close button touch target 32x32 (min 48) | Modal.tsx:43, Select.tsx:96 | Fixed |
-| P1 | CR-UI05: Tabs touch targets below 48px | Tabs.tsx:34 | Fixed |
-| P1 | CR-UI06: Toast not dismissible by user, no exit animation | Toast.tsx:66 | Fixed |
-| P1 | CR-UI07: MultiSelect missing accessibilityLabel prop | MultiSelect.tsx:9-18 | Fixed |
-| P1 | CR-UI08: DatePicker min/max comparison includes time — same-day rejected | DatePicker.tsx:82-88 | Fixed |
-| P1 | CR-UI09: Select uses invalid `menuitem` accessibilityRole (web-only) | Select.tsx:110 | Fixed |
-| P1 | CR-UI10: StatusBadge unsafe type assertion on i18n key | StatusBadge.tsx:48 | Fixed |
-| P1 | SEC-P1-01: Toast message not sanitized or length-limited | useToastStore.ts:20 | Fixed |
-| P1 | SEC-P1-02: setTimeout handle never stored — timer leak on dismiss | useToastStore.ts:25-29 | Fixed |
-| P1 | SEC-P1-03: DatePicker state initialized at render, not at open — stale state | DatePicker.tsx:45-51 | Fixed |
-| P1 | SEC-P1-04: ErrorState may expose raw API error details | ErrorState.tsx:21-22 | Fixed |
-| P1 | SEC-P1-05: StatusBadge crashes on unknown status at runtime | StatusBadge.tsx:37-38 | Fixed |
-| P2 | CR-UI11: Modal header pattern duplicated 3 times | Select/Modal/DatePicker | Accepted |
-| P2 | CR-UI12: Error text pattern repeated in 4 components | TextArea/Select/DatePicker/MultiSelect | Accepted |
-| P2 | SEC-P2-01: No cap on concurrent toasts | useToastStore.ts | Accepted |
-| P2 | SEC-P2-02: Select/DatePicker modals don't reset state on back button | Select.tsx:84, DatePicker.tsx:135 | Accepted |
-| P2 | CR-UI15: No tests for Toast renderer, Divider, Switch, Modal, DatePicker | __tests__/ | Accepted |
+| —        | —     | —         | —      |
 
 ---
 
@@ -86,9 +63,9 @@
 
 ## Completion Checklist
 
-- [ ] All components implemented
-- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
+- [ ] All API modules implemented
+- [ ] queryKeys centralized and used in feature hooks
+- [ ] useSSE hook implemented and tested
+- [ ] TypeScript compiles clean
 - [ ] No P0 issues
-- [ ] P1 issues resolved or accepted by user
-- [ ] Tests written and passing
-- [ ] Accessibility verified
+- [ ] Tests passing

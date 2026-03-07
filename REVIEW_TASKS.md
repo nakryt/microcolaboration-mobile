@@ -319,3 +319,59 @@
 - [ ] **[CR-UI14]** ToastStore setTimeout not cancelable on dismiss
 - [ ] **[CR-UI15]** Missing tests for Toast, Divider, Switch, Modal, DatePicker (5 components untested)
 - [ ] **[CR-UI16]** Checkbox/Select tests missing disabled-state assertions
+
+---
+
+## Phase 7 -- API Layer & useSSE Hook
+
+## P0 Critical
+- [ ] **[CR-API01]** New API modules return `ApiResult<T>` but existing services throw on `!ok` -- inconsistent error contract causes silent failures in hooks
+  - Files: `src/shared/api/business.ts`, `chat.ts`, `collaborations.ts`, `vouchers.ts`, `analytics.ts`, `notifications.ts`, `upload.ts`, `geocode.ts`
+  - Fix: add shared `unwrap<T>(result: ApiResult<T>): T` helper or make API modules throw
+  - Assignee: --
+  - Due: before merge
+
+- [ ] **[CR-API02]** `useSSE` does not refresh token on 401 -- burns through maxRetries with stale token, permanently disconnects
+  - File: `src/shared/hooks/useSSE.ts:82-85`
+  - Fix: detect 401, trigger token refresh, reconnect with new token
+  - Assignee: --
+  - Due: before merge
+
+- [ ] **[CR-API03]** `useSSE` auth mechanism contradicts `client.ts` stream-ticket comment -- unclear if Bearer or stream-ticket is required
+  - File: `src/shared/hooks/useSSE.ts:164-166`
+  - Fix: implement stream-ticket flow or remove misleading JSDoc
+  - Assignee: --
+  - Due: before merge
+
+## P1 Important
+- [ ] **[CR-API04]** `queryKeys.business.byId` can collide with `myProfile`/`categories`/`audienceTypes`/`resourceTypes` -- missing `'detail'` discriminator
+  - File: `src/shared/api/queryKeys.ts:9-12`
+  - Assignee: --
+
+- [ ] **[CR-API05]** `collaborations.detail` and `vouchers.detail` keys lack discriminator -- collision risk with `list` segment
+  - File: `src/shared/api/queryKeys.ts:36-37`
+  - Assignee: --
+
+- [ ] **[CR-API06]** Duplicate query key domains: `business.categories` vs `onboarding.categories` (same data, cached twice)
+  - File: `src/shared/api/queryKeys.ts:10-12` and `62-64`
+  - Assignee: --
+
+- [ ] **[CR-API07]** `useSSE` test for `enabled=false` is a tautology -- never renders hook or calls `createSSEConnection`
+  - File: `src/shared/hooks/__tests__/useSSE.test.ts:369-377`
+  - Assignee: --
+
+- [ ] **[CR-API08]** `uploadApi.uploadToS3` uses raw `fetch` with no timeout, no retry, exposes raw HTTP status
+  - File: `src/shared/api/upload.ts:20-27`
+  - Assignee: --
+
+- [ ] **[CR-API09]** Unsafe `as Record<...>` casts on query params suppress type checking in chat, collaborations, vouchers, notifications
+  - Files: `chat.ts:20-21`, `collaborations.ts:39`, `vouchers.ts:31`, `notifications.ts:22`
+  - Assignee: --
+
+## P2 Suggestions
+- [ ] **[CR-API10]** Hardcoded Ukrainian error messages in `client.ts:52-64` -- use i18n keys
+- [ ] **[CR-API11]** Inline type declarations in API modules -- consolidate to `src/shared/types/`
+- [ ] **[CR-API12]** queryKeys tests lack snapshot test to catch accidental key renames
+- [ ] **[CR-API13]** SSE ignores `id:`/`retry:` SSE fields -- no `Last-Event-ID` on reconnect
+- [ ] **[CR-API14]** `refetchOnWindowFocus: true` is no-op in React Native (`useDashboardSummary.ts:11`)
+- [ ] **[CR-API15]** `useCandidates` unnecessary `pageParam as number` cast

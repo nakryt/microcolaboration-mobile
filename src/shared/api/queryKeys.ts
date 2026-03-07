@@ -1,0 +1,66 @@
+export const queryKeys = {
+  auth: {
+    profile: () => ['auth', 'profile'] as const,
+  },
+
+  business: {
+    all: () => ['business'] as const,
+    myProfile: () => ['business', 'me'] as const,
+    byId: (id: string) => ['business', id] as const,
+    categories: () => ['business', 'categories'] as const,
+    audienceTypes: () => ['business', 'audienceTypes'] as const,
+    resourceTypes: () => ['business', 'resourceTypes'] as const,
+  },
+
+  discover: {
+    all: () => ['discover'] as const,
+    candidates: () => ['discover', 'candidates'] as const,
+  },
+
+  matches: {
+    all: () => ['matches'] as const,
+    list: () => ['matches', 'list'] as const,
+    detail: (partnerId: string) => ['matches', 'detail', partnerId] as const,
+    collabTemplates: () => ['matches', 'collabTemplates'] as const,
+  },
+
+  chat: {
+    all: () => ['chat'] as const,
+    rooms: () => ['chat', 'rooms'] as const,
+    messages: (roomId: string) => ['chat', 'messages', roomId] as const,
+  },
+
+  collaborations: {
+    all: () => ['collaborations'] as const,
+    list: (params?: { status?: string }) => ['collaborations', 'list', params] as const,
+    detail: (id: string) => ['collaborations', id] as const,
+  },
+
+  vouchers: {
+    all: () => ['vouchers'] as const,
+    list: (params?: { status?: string; collaborationId?: string }) =>
+      ['vouchers', 'list', params] as const,
+    detail: (id: string) => ['vouchers', id] as const,
+  },
+
+  analytics: {
+    all: () => ['analytics'] as const,
+    business: (period: string) => ['analytics', 'business', period] as const,
+    referrals: () => ['analytics', 'referrals'] as const,
+  },
+
+  notifications: {
+    all: () => ['notifications'] as const,
+    list: (params?: { unreadOnly?: boolean }) => ['notifications', 'list', params] as const,
+  },
+
+  dashboard: {
+    summary: () => ['dashboard', 'summary'] as const,
+  },
+
+  onboarding: {
+    categories: () => ['onboarding', 'categories'] as const,
+    audienceTypes: () => ['onboarding', 'audienceTypes'] as const,
+    resourceTypes: () => ['onboarding', 'resourceTypes'] as const,
+  },
+} as const;
