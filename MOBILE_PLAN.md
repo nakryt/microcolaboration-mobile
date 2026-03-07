@@ -1,0 +1,662 @@
+# MicroCollab Mobile App — Plan перенесення з Web
+
+> **Stack**: React Native + Expo (Expo Router), TypeScript strict, Nativewind, Zustand, TanStack Query, Expo SecureStore
+> **Backend**: Той самий NestJS API — без змін
+> **Статус**: `[ ]` не почато · `[~]` в процесі · `[x]` завершено
+
+---
+
+## Зміст
+
+1. [Архітектура та налаштування](#1-архітектура-та-налаштування)
+2. [Автентифікація](#2-автентифікація)
+3. [Онбордінг (7 кроків)](#3-онбордінг-7-кроків)
+4. [Дашборд](#4-дашборд)
+5. [Дискавері / Свайпи](#5-дискавері--свайпи)
+6. [Матчі](#6-матчі)
+7. [Чат (реальний час)](#7-чат-реальний-час)
+8. [Колаборації / Кампанії](#8-колаборації--кампанії)
+9. [QR-коди](#9-qr-коди)
+10. [Ваучери](#10-ваучери)
+11. [Аналітика](#11-аналітика)
+12. [Профіль бізнесу](#12-профіль-бізнесу)
+13. [Налаштування акаунту](#13-налаштування-акаунту)
+14. [Сповіщення](#14-сповіщення)
+15. [Публічні сторінки](#15-публічні-сторінки)
+16. [i18n — Локалізація](#16-i18n--локалізація)
+17. [Загальні компоненти](#17-загальні-компоненти)
+18. [API шар](#18-api-шар)
+19. [Тести та CI/CD](#19-тести-та-cicd)
+
+---
+
+## 1. Архітектура та налаштування
+
+### 1.1 Ініціалізація проекту
+- [ ] Створити Expo проект: `npx create-expo-app mobile --template expo-template-blank-typescript`
+- [ ] Налаштувати Expo Router (file-based routing)
+- [ ] Налаштувати TypeScript strict mode (`tsconfig.json`)
+- [ ] Налаштувати абсолютні імпорти (`@/`)
+- [ ] Додати Biome для лінтингу та форматування
+
+### 1.2 Залежності
+- [ ] `nativewind` + `tailwindcss` — стилізація
+- [ ] `zustand` — глобальний стан (сесія, профіль)
+- [ ] `@tanstack/react-query` — серверний стан, кешування
+- [ ] `expo-secure-store` — зберігання токенів
+- [ ] `expo-router` — навігація
+- [ ] `react-hook-form` + `zod` — форми та валідація
+- [ ] `expo-image` — оптимізовані зображення
+- [ ] `expo-camera` — сканування QR
+- [ ] `expo-location` — геолокація (онбордінг)
+- [ ] `expo-notifications` — push-сповіщення
+- [ ] `react-native-reanimated` — анімації
+- [ ] `react-native-gesture-handler` — свайпи
+- [ ] `victory-native` або `react-native-chart-kit` — графіки (аналітика)
+- [ ] `react-native-maps` — карта (онбордінг)
+- [ ] `expo-image-picker` — завантаження логотипу
+- [ ] `@gorhom/bottom-sheet` — bottom sheets
+- [ ] `react-native-mmkv` — швидкий локальний кеш
+
+### 1.3 Структура директорій
+```
+mobile/
+├── app/
+│   ├── (auth)/
+│   │   ├── sign-in.tsx
+│   │   ├── sign-up.tsx
+│   │   └── verify-email.tsx
+│   ├── (onboarding)/
+│   │   └── index.tsx          (wizard)
+│   ├── (tabs)/
+│   │   ├── _layout.tsx        (tab bar)
+│   │   ├── dashboard.tsx
+│   │   ├── discover.tsx
+│   │   ├── matches.tsx
+│   │   ├── chat.tsx
+│   │   └── more.tsx
+│   ├── chat/[roomId].tsx
+│   ├── matches/[partnerId].tsx
+│   ├── campaigns/
+│   │   ├── index.tsx
+│   │   └── [id].tsx
+│   ├── vouchers/
+│   │   ├── index.tsx
+│   │   └── redeem.tsx
+│   ├── analytics.tsx
+│   ├── profile.tsx
+│   ├── settings.tsx
+│   ├── business.tsx
+│   ├── r/[code].tsx           (публічна: QR landing)
+│   └── v/[claimToken].tsx     (публічна: voucher claim)
+├── components/
+│   ├── ui/                    (Button, Input, Card, Badge, Avatar, ...)
+│   ├── auth/
+│   ├── onboarding/
+│   ├── discover/
+│   ├── chat/
+│   ├── collaborations/
+│   ├── vouchers/
+│   ├── analytics/
+│   └── notifications/
+├── hooks/
+├── lib/
+│   ├── api/                   (всі fetch-клієнти)
+│   ├── auth.ts                (токени, refresh)
+│   ├── query-client.ts
+│   └── schemas/               (zod)
+├── store/
+│   ├── auth.store.ts
+│   └── notifications.store.ts
+└── constants/
+```
+
+### 1.4 Навігація
+- [ ] Root layout: перевіряє сесію → редірект на `(auth)` або `(tabs)`
+- [ ] Tab bar: Dashboard · Discover · Matches · Chat · More
+- [ ] Stack навігація всередині кожної таб
+- [ ] Deep linking для `r/[code]` та `v/[claimToken]`
+- [ ] Захищені роути (auth guard)
+
+### 1.5 Конфіг середовища
+- [ ] `app.config.ts` з env vars через `expo-constants`
+- [ ] `.env` файли для dev/prod (`EXPO_PUBLIC_API_URL`, ...)
+- [ ] EAS Build конфігурація (`eas.json`)
+
+---
+
+## 2. Автентифікація
+
+### 2.1 Зберігання токенів
+- [ ] `AuthStore` (Zustand) — `accessToken`, `user`, `isLoading`
+- [ ] `expo-secure-store` — зберігати `refreshToken` безпечно
+- [ ] Автоматичний refresh: interceptor у fetch-клієнті (якщо 401 → `/auth/refresh` → retry)
+- [ ] Logout — очищення SecureStore + Zustand + Query cache
+
+### 2.2 Екрани
+- [ ] **Sign In** (`app/(auth)/sign-in.tsx`)
+  - [ ] Поля: email, password
+  - [ ] Кнопка "Увійти" → `POST /auth/login`
+  - [ ] Кнопка "Продовжити з Google" → `expo-auth-session` + Google OAuth
+  - [ ] Посилання "Немає акаунту? → Sign Up"
+  - [ ] Валідація zod (`LoginSchema`)
+  - [ ] Помилки: невірні дані, мережа
+  - [ ] Loading state
+
+- [ ] **Sign Up** (`app/(auth)/sign-up.tsx`)
+  - [ ] Поля: name, email, password
+  - [ ] `POST /auth/register`
+  - [ ] Після реєстрації → екран підтвердження email
+  - [ ] Валідація zod
+
+- [ ] **Verify Email** (`app/(auth)/verify-email.tsx`)
+  - [ ] Показати повідомлення "перевірте пошту"
+  - [ ] Кнопка "Надіслати знову" → `POST /auth/resend-verification`
+  - [ ] Deep link для токена верифікації → `POST /auth/verify-email`
+
+### 2.3 Auth Provider
+- [ ] `AuthProvider` — ініціалізація при старті (читає SecureStore)
+- [ ] `useAuth()` hook — `{ user, accessToken, login, logout, refresh }`
+- [ ] Глобальний обробник 401 → авто-logout
+
+---
+
+## 3. Онбордінг (7 кроків)
+
+> Показується новим користувачам без бізнес-профілю
+
+### 3.1 Wizard контейнер
+- [ ] `OnboardingWizard` — Zustand store для стану форми між кроками
+- [ ] Stepper (індикатор прогресу 1/7)
+- [ ] Кнопки "Назад" / "Далі"
+- [ ] Зберігати чернетку локально (MMKV) — не втрачати прогрес при закритті
+
+### 3.2 Крок 1 — Основна інформація
+- [ ] Поле: Назва бізнесу (required, max 200)
+- [ ] Поле: Опис (optional, max 2000)
+- [ ] Категорія (dropdown з `GET /categories`)
+
+### 3.3 Крок 2 — Локація
+- [ ] Геолокація через `expo-location` (кнопка "Визначити")
+- [ ] Ручний пошук адреси (`GET /geocode/forward`)
+- [ ] `react-native-maps` — мінімальна карта з піном
+- [ ] Поля: location (текст), city, latitude, longitude
+- [ ] Reverse geocoding при успішному визначенні локації
+
+### 3.4 Крок 3 — Деталі бізнесу
+- [ ] Price Range (radio: budget / mid / premium / luxury)
+- [ ] Average Check (числове поле, cents)
+- [ ] Audience Size (dropdown)
+
+### 3.5 Крок 4 — Соціальні мережі
+- [ ] Instagram Handle (`@handle`)
+- [ ] Instagram Followers (число)
+- [ ] Вебсайт (URL)
+- [ ] Телефон
+
+### 3.6 Крок 5 — Аудиторія
+- [ ] Multi-select: типи аудиторії з `GET /audience-types`
+- [ ] Чекбокси або чіпи
+
+### 3.7 Крок 6 — Ресурси
+- [ ] Multi-select: ресурси з `GET /resource-types`
+- [ ] Для кожного ресурсу: title, description, quantity, unit
+
+### 3.8 Крок 7 — Верифікація бізнесу
+- [ ] Пошук по Google Places (`GET /businesses/me/verify/search?q=...&lat=...&lng=...`)
+- [ ] Список результатів (назва + адреса)
+- [ ] Вибір → `POST /businesses/me/verify` з `placeId`
+- [ ] Статус "Верифіковано ✓"
+
+### 3.9 Збереження
+- [ ] На кожному кроці або в кінці — `PATCH /businesses/me`
+- [ ] `POST /businesses/me/audiences` — аудиторії
+- [ ] `POST /businesses/me/resources` — ресурси
+- [ ] Після завершення → редірект на Discover
+
+---
+
+## 4. Дашборд
+
+- [ ] **Екран** `app/(tabs)/dashboard.tsx`
+- [ ] Заголовок з логотипом + NotificationBell
+- [ ] **Stats Cards** (горизонтальний scroll):
+  - [ ] Активні колаборації
+  - [ ] Партнери
+  - [ ] Вхідні реферали
+  - [ ] Конверсії
+- [ ] **Секція "Нещодавні матчі"** — горизонтальний список (3-5 карток)
+- [ ] **Секція "Активні колаборації"** — вертикальний список (3-5 карток)
+- [ ] **Швидкий доступ** — кнопки Discover, Chat, Campaigns
+- [ ] Pull-to-refresh
+- [ ] Дані: `GET /analytics/dashboard-summary`
+
+---
+
+## 5. Дискавері / Свайпи
+
+### 5.1 Екран дискавері
+- [ ] **Екран** `app/(tabs)/discover.tsx`
+- [ ] Завантаження кандидатів: `GET /businesses/discover` (20 за раз)
+- [ ] Infinite loading: коли залишилось ≤5 — підвантажити ще
+
+### 5.2 Swipe Stack
+- [ ] `SwipeStack` — стек карток (3 на екрані, решта поза видимістю)
+- [ ] `react-native-gesture-handler` + `react-native-reanimated` для жестів
+- [ ] Свайп вправо → RIGHT (match)
+- [ ] Свайп вліво → LEFT (skip)
+- [ ] Свайп вгору → SUPER (super like)
+- [ ] Кнопки під карткою: ✕ / ★ / ♥
+
+### 5.3 Картка бізнесу
+- [ ] Лого + назва + категорія
+- [ ] Місто + відстань
+- [ ] Match score (%)
+- [ ] Причини матчу (теги)
+- [ ] Колаб-типи (чіпи)
+
+### 5.4 Match Modal
+- [ ] Анімований модальний при mutual match (`react-native-reanimated`)
+- [ ] Логотипи обох бізнесів
+- [ ] Кнопки: "Написати" → чат | "Продовжити"
+
+### 5.5 Empty State
+- [ ] Повідомлення "Немає нових кандидатів"
+- [ ] Кнопка "Оновити"
+
+### 5.6 API
+- [ ] `POST /matches/swipe` — `{ targetBusinessId, direction: 'LEFT'|'RIGHT'|'SUPER' }`
+
+---
+
+## 6. Матчі
+
+### 6.1 Список матчів
+- [ ] **Екран** `app/(tabs)/matches.tsx`
+- [ ] `GET /matches` — завантаження списку
+- [ ] `MatchCard` — лого партнера, назва, score, дата
+- [ ] Перехід на деталі матчу
+
+### 6.2 Деталі матчу
+- [ ] **Екран** `app/matches/[partnerId].tsx`
+- [ ] `GET /matches/partner/{businessId}/detail`
+- [ ] Профіль партнера: лого, назва, опис, локація, соцмережі
+- [ ] Match score breakdown (причини)
+- [ ] Кнопка "Написати" → відкрити чат
+- [ ] Кнопка "Запропонувати колаборацію" → `StartCollaborationModal`
+
+### 6.3 StartCollaborationModal (Bottom Sheet)
+- [ ] Вибір шаблону колаборації (`GET /collab-templates`)
+- [ ] Title, тип, дати (start/end)
+- [ ] `POST /collaborations`
+
+---
+
+## 7. Чат (реальний час)
+
+### 7.1 Список кімнат
+- [ ] **Екран** `app/(tabs)/chat.tsx`
+- [ ] `GET /chat/rooms` — список
+- [ ] `ChatRoomItem` — аватар партнера, назва, останнє повідомлення, unread count
+- [ ] Unread badge
+- [ ] Перехід до кімнати
+
+### 7.2 Чат-кімната
+- [ ] **Екран** `app/chat/[roomId].tsx`
+- [ ] `GET /chat/rooms/{roomId}/messages` — початкові повідомлення (20)
+- [ ] Підвантаження старіших (scroll вгору)
+- [ ] **SSE стрімінг**: `EventSource` або `fetch` з `ReadableStream`
+  - [ ] Нові повідомлення додаються зверху
+  - [ ] Auto-scroll до нового повідомлення
+  - [ ] Reconnect з exponential backoff
+
+### 7.3 Компоненти чату
+- [ ] `MessageBubble` — своє (правий бік) / чуже (лівий бік)
+- [ ] Timestamp, прочитано/непрочитано
+- [ ] `ChatInput` — текстове поле + кнопка відправки
+  - [ ] `POST /chat/rooms/{roomId}/messages`
+  - [ ] Optimistic UI (повідомлення з'являється одразу)
+- [ ] `POST /chat/rooms/{roomId}/read` — при відкритті кімнати / при фокусі
+
+### 7.4 useRealtimeChat hook
+- [ ] SSE підключення на mount
+- [ ] Відключення на unmount
+- [ ] Exponential backoff при помилці (max 10 спроб, max 30 сек)
+- [ ] Кнопка "Перепідключитись" після вичерпання спроб
+- [ ] `isConnected` стан
+
+---
+
+## 8. Колаборації / Кампанії
+
+### 8.1 Список колаборацій
+- [ ] **Екран** `app/campaigns/index.tsx`
+- [ ] `GET /collaborations` — всі колаборації
+- [ ] Tabs: Proposed / Active / Completed / All
+- [ ] `CollabCard` — партнер, тип, статус, дати, discount%
+
+### 8.2 Деталі колаборації
+- [ ] **Екран** `app/campaigns/[id].tsx`
+- [ ] `GET /collaborations/{id}`
+- [ ] Інформація: партнер, тип, статус, умови (discount%, validDays, maxCoupons)
+- [ ] QR-коди секція:
+  - [ ] `GET /collaborations/{id}/qr-svg` — показати SVG QR
+  - [ ] Кнопка "Поділитись QR"
+  - [ ] Кнопка "Зберегти в галерею"
+- [ ] Voucher stats: `GET /vouchers/stats/{id}`
+- [ ] Кнопка "Видати ваучер" → Issue Voucher
+
+### 8.3 Управління статусом
+- [ ] `PATCH /collaborations/{id}` з новим статусом
+- [ ] Відповідно до прав:
+  - [ ] businessA (ініціатор): може Cancel (proposed), Pause/Complete (active)
+  - [ ] businessB (запрошений): може Accept/Reject (proposed)
+- [ ] Підтвердження дії (Alert)
+
+### 8.4 Редагування умов
+- [ ] Bottom Sheet / модальне вікно
+- [ ] Поля: discount%, validDays, maxCoupons, customTerms
+- [ ] `PATCH /collaborations/{id}`
+
+---
+
+## 9. QR-коди
+
+### 9.1 Відображення QR
+- [ ] Рендер SVG QR з API (`GET /collaborations/{id}/qr-svg`)
+- [ ] `react-native-svg` для відображення SVG
+- [ ] Кнопки: Share, Save to Gallery (`expo-media-library`)
+
+### 9.2 Сканування QR (Scan)
+- [ ] Кнопка сканування у "More" або у списку колаборацій
+- [ ] `expo-camera` — камера + QR декодер
+- [ ] При успішному скані:
+  - [ ] `POST /qr/{code}/scan` — записати скан
+  - [ ] Показати landing дані (`GET /qr/{code}`)
+- [ ] Кнопка "Конвертувати" → `POST /qr/{code}/conversion`
+
+### 9.3 Публічна QR Landing сторінка
+- [ ] **Екран** `app/r/[code].tsx`
+- [ ] `GET /qr/{code}` — дані про бізнес + знижку
+- [ ] Показати: лого, назва, знижка, кнопка "Отримати ваучер"
+- [ ] `POST /qr/{code}/scan` при відкритті (ScanRecorder)
+
+---
+
+## 10. Ваучери
+
+### 10.1 Список ваучерів
+- [ ] **Екран** `app/vouchers/index.tsx`
+- [ ] Tabs: "Видані мною" / "Доступні для погашення"
+- [ ] `GET /vouchers/issued` — видані (з пагінацією)
+- [ ] `GET /vouchers/redeemable` — для погашення
+- [ ] `VoucherCard` — код, знижка, статус, expires
+
+### 10.2 Видача ваучера
+- [ ] **Екран/модальне** `app/campaigns/[id]/issue.tsx`
+- [ ] Поля: issuanceType, maxRedemptions, expiresAt (date picker)
+- [ ] `POST /vouchers/issue`
+
+### 10.3 Погашення ваучера
+- [ ] **Екран** `app/vouchers/redeem.tsx`
+- [ ] Ввести код вручну або відсканувати
+- [ ] `GET /vouchers/validate/{code}` — попередній перегляд
+- [ ] Показати: знижка, власник, статус
+- [ ] Кнопка "Погасити" → `POST /vouchers/{code}/redeem`
+
+### 10.4 Клейм ваучера (публічний)
+- [ ] **Екран** `app/v/[claimToken].tsx`
+- [ ] `GET /vouchers/claim/{claimToken}` — деталі ваучера
+- [ ] Поля: email (optional), phone (optional)
+- [ ] `POST /vouchers/claim/{claimToken}` — клейм
+- [ ] Доступно без авторизації
+
+---
+
+## 11. Аналітика
+
+- [ ] **Екран** `app/analytics.tsx`
+- [ ] `GET /analytics?days=30` та `GET /analytics?days=90`
+- [ ] Period selector (30 / 90 днів)
+- [ ] **Stats Cards**:
+  - [ ] Всього колаборацій
+  - [ ] Активні
+  - [ ] Партнери
+  - [ ] Вхідні реферали
+  - [ ] Вихідні реферали
+  - [ ] Конверсії та конверсійна ставка
+  - [ ] Орієнтований дохід
+- [ ] **Daily Chart** — лінійний графік (incoming / outgoing по днях)
+  - [ ] `victory-native` або `react-native-chart-kit`
+- [ ] **Top Partners** — список з метриками (sent, received, conversion%)
+- [ ] Pull-to-refresh
+
+---
+
+## 12. Профіль бізнесу
+
+- [ ] **Екран** `app/business.tsx`
+- [ ] `GET /businesses/me` — поточні дані
+- [ ] **Форма редагування**:
+  - [ ] Назва (max 200)
+  - [ ] Опис (max 2000, multiline)
+  - [ ] Категорія (dropdown)
+  - [ ] Локація + місто (з геолокацією)
+  - [ ] Price Range
+  - [ ] Instagram Handle / Followers
+  - [ ] Вебсайт / Телефон
+  - [ ] Аудиторія (multi-select)
+  - [ ] Ресурси (multi-select)
+- [ ] **Логотип**:
+  - [ ] `expo-image-picker` — вибрати з галереї
+  - [ ] `POST /upload/presign` → upload на S3 → зберегти URL
+  - [ ] Preview поточного логотипу
+- [ ] **Верифікація бізнесу**:
+  - [ ] Якщо не верифікований — кнопка "Верифікувати"
+  - [ ] Пошук `GET /businesses/me/verify/search`
+  - [ ] `POST /businesses/me/verify`
+  - [ ] Бейдж "Верифіковано ✓"
+- [ ] `PATCH /businesses/me` — зберегти
+- [ ] `POST /businesses/me/audiences` — аудиторії
+- [ ] `POST /businesses/me/resources` — ресурси
+
+---
+
+## 13. Налаштування акаунту
+
+- [ ] **Екран** `app/settings.tsx`
+- [ ] **Профіль**:
+  - [ ] Поля: Display Name, Avatar URL
+  - [ ] `PATCH /settings/profile`
+- [ ] **Зміна пароля**:
+  - [ ] Поля: current password, new password, confirm password
+  - [ ] Zod валідація (min 8, match)
+  - [ ] `PATCH /settings/password`
+- [ ] **Вихід** — logout (очищення токенів)
+- [ ] **Небезпечна зона**:
+  - [ ] Видалити акаунт (за потреби)
+
+---
+
+## 14. Сповіщення
+
+### 14.1 In-app сповіщення (SSE)
+- [ ] `useNotifications()` hook (порт з web)
+  - [ ] SSE підключення до `GET /notifications/stream`
+  - [ ] Prepend нових сповіщень
+  - [ ] `markAsRead(ids)` → `POST /notifications/read`
+  - [ ] Exponential backoff reconnect (max 10, max 30 сек)
+  - [ ] `rollbackRef` для optimistic updates (concurrent-safe)
+- [ ] `NotificationBell` — іконка з unread badge в header
+- [ ] **Екран / Bottom Sheet** сповіщень:
+  - [ ] `GET /notifications?limit=20` — початкові
+  - [ ] Список з прочитаними/непрочитаними
+  - [ ] Swipe to mark as read
+  - [ ] "Mark all as read"
+
+### 14.2 Push-сповіщення (Expo)
+- [ ] `expo-notifications` — реєстрація пристрою
+- [ ] Отримати `ExpoPushToken` і зберегти на бекенді
+- [ ] Обробка сповіщень у foreground / background
+- [ ] Deep link при тапі на сповіщення (→ відповідний екран)
+- [ ] Налаштування дозволів (iOS + Android)
+- [ ] **Потребує змін у бекенді**: новий endpoint для збереження push token
+
+---
+
+## 15. Публічні сторінки
+
+### 15.1 QR Landing (`app/r/[code].tsx`)
+- [ ] Доступна без авторизації
+- [ ] `GET /qr/{code}` — дані
+- [ ] `POST /qr/{code}/scan` при відкритті
+- [ ] Відображення: лого бізнесу, назва, знижка, опис
+- [ ] Кнопка → переходить до voucher claim або до app store
+
+### 15.2 Voucher Claim (`app/v/[claimToken].tsx`)
+- [ ] Доступна без авторизації
+- [ ] `GET /vouchers/claim/{claimToken}` — preview
+- [ ] Поля: email, phone
+- [ ] `POST /vouchers/claim/{claimToken}` — підтвердити
+- [ ] Success state: код ваучера + деталі
+
+---
+
+## 16. i18n — Локалізація
+
+- [ ] `expo-localization` — визначити мову пристрою
+- [ ] `i18n-js` або `react-i18next` — переклади
+- [ ] Підтримка 6 мов: **en, uk, it, es, fr, bg**
+- [ ] Перенести всі ключі з `web/src/i18n/locales/*.json`
+- [ ] Перемикач мови в налаштуваннях
+- [ ] RTL-сумісність (за потреби)
+- [ ] Форматування дат/чисел згідно локалі
+
+---
+
+## 17. Загальні компоненти
+
+### UI Kit (базові)
+- [ ] `Button` — variants: primary, secondary, ghost, danger; sizes: sm, md, lg; loading state
+- [ ] `Input` — text, email, password, number; error state; label
+- [ ] `TextArea` — multiline input
+- [ ] `Select` / `Picker` — dropdown (iOS ActionSheet / Android Dialog)
+- [ ] `Checkbox` / `Switch`
+- [ ] `Badge` — status chip (color variants)
+- [ ] `Avatar` — з fallback ініціалами
+- [ ] `Card` — контейнер з тінню
+- [ ] `Skeleton` — loading placeholder (shimmer)
+- [ ] `EmptyState` — ілюстрація + текст + кнопка
+- [ ] `ErrorState` — помилка + retry
+- [ ] `Tabs` — горизонтальні вкладки
+- [ ] `BottomSheet` — `@gorhom/bottom-sheet`
+- [ ] `Modal` — повноекранне модальне
+- [ ] `Toast` / `Snackbar` — тимчасові сповіщення
+- [ ] `Divider`
+- [ ] `StatusBadge` — для статусів колаборацій / ваучерів
+
+### Функціональні
+- [ ] `NotificationBell` — іконка + unread count
+- [ ] `LogoUpload` — ImagePicker + presign upload + preview
+- [ ] `MapPreview` — `react-native-maps` мінімальна карта
+- [ ] `QRCodeDisplay` — SVG через `react-native-svg`
+- [ ] `QRCodeScanner` — `expo-camera`
+- [ ] `DatePicker` — нативний date picker
+- [ ] `MultiSelect` — чіп-селектор для аудиторій/ресурсів
+
+---
+
+## 18. API шар
+
+### 18.1 HTTP клієнт
+- [ ] Базова функція `apiClient(path, options)`:
+  - [ ] Авто-додавання `Authorization: Bearer {accessToken}`
+  - [ ] Перехоплення 401 → refresh → retry
+  - [ ] Стандартизований error type `{ message, status, code }`
+- [ ] Окремі модулі для кожного домену:
+  - [ ] `lib/api/auth.ts`
+  - [ ] `lib/api/business.ts`
+  - [ ] `lib/api/matches.ts`
+  - [ ] `lib/api/chat.ts`
+  - [ ] `lib/api/collaborations.ts`
+  - [ ] `lib/api/vouchers.ts`
+  - [ ] `lib/api/qr.ts`
+  - [ ] `lib/api/analytics.ts`
+  - [ ] `lib/api/notifications.ts`
+  - [ ] `lib/api/categories.ts`
+  - [ ] `lib/api/upload.ts`
+  - [ ] `lib/api/geocode.ts`
+
+### 18.2 Zod схеми
+- [ ] Перенести схеми з `web/src/lib/schemas/`
+- [ ] Адаптувати до мобільного контексту
+
+### 18.3 TanStack Query
+- [ ] `QueryClientProvider` у root layout
+- [ ] Query keys як константи (`queryKeys.ts`)
+- [ ] Інвалідація кешу після мутацій
+- [ ] `prefetchQuery` для критичних даних
+
+### 18.4 SSE (Server-Sent Events)
+- [ ] Власна реалізація через `fetch` + `ReadableStream` (EventSource не в React Native)
+- [ ] Або бібліотека `react-native-event-source`
+- [ ] `useSSE(url)` — загальний hook
+
+---
+
+## 19. Тести та CI/CD
+
+### 19.1 Тести
+- [ ] Jest + `@testing-library/react-native`
+- [ ] Unit тести для hooks (`useNotifications`, `useRealtimeChat`)
+- [ ] Unit тести для API клієнта (mock fetch)
+- [ ] Unit тести для zod схем
+- [ ] Snapshot тести для ключових компонентів
+- [ ] E2E тести: **Maestro** (основні flow: login, onboarding, swipe, chat)
+
+### 19.2 CI/CD
+- [ ] GitHub Actions:
+  - [ ] `pnpm lint` + `tsc --noEmit` на кожен PR
+  - [ ] Тести на кожен PR
+- [ ] **EAS Build** (Expo Application Services):
+  - [ ] Dev build — для тестування на реальних пристроях
+  - [ ] Preview build — для ревʼю
+  - [ ] Production build — iOS App Store + Google Play
+- [ ] **EAS Submit** — автоматична публікація
+- [ ] Sentry — crash reporting
+
+---
+
+## Контрольний список (фінальний)
+
+### Функціональність
+- [ ] Всі 7 кроків онбордінгу
+- [ ] Авторизація (credentials + Google OAuth)
+- [ ] Discovery зі свайпами та матч-модалом
+- [ ] Список матчів та деталі
+- [ ] Чат з реальним часом (SSE)
+- [ ] Список та деталі колаборацій
+- [ ] QR-коди: відображення, сканування, landing
+- [ ] Ваучери: видача, погашення, клейм
+- [ ] Аналітика з графіком
+- [ ] Профіль бізнесу (повне редагування)
+- [ ] Налаштування акаунту
+- [ ] In-app сповіщення (SSE)
+- [ ] Push сповіщення (Expo)
+- [ ] Публічні сторінки (r/[code], v/[claimToken])
+- [ ] Локалізація 6 мов
+
+### Якість
+- [ ] TypeScript strict — 0 помилок
+- [ ] Biome — 0 попереджень
+- [ ] Тести написані
+- [ ] E2E: login → onboarding → swipe → match → chat → collaboration
+- [ ] Offline handling (TanStack Query cache + помилки мережі)
+- [ ] Доступність (a11y): accessibilityLabel на всіх інтерактивних елементах
+- [ ] iOS + Android протестовано на реальних пристроях
+
+### Публікація
+- [ ] App Store metadata (опис, скриншоти, іконка)
+- [ ] Google Play metadata
+- [ ] Privacy Policy URL
+- [ ] EAS Submit налаштовано

@@ -1,50 +1,142 @@
-# Welcome to your Expo app 👋
+# MicroCollab Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native мобільний додаток для платформи MicroCollab, побудований на Expo.
 
-## Get started
+## 📋 Вимоги
 
-1. Install dependencies
+- Node.js >= 18
+- pnpm >= 9
+- Expo CLI (`npx expo` or `npm install -g expo-cli`)
+- iOS: Xcode (для iOS розробки)
+- Android: Android Studio (для Android розробки)
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 🚀 Установка
 
 ```bash
-npm run reset-project
+# 1. Встановити залежності
+pnpm install
+
+# 2. Налаштувати .env (скопіюй з .env.example)
+cp .env.example .env
+
+# 3. Запустити додаток
+pnpm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📱 Доступні команди
 
-## Learn more
+```bash
+# Запустити на Android
+pnpm android
 
-To learn more about developing your project with Expo, look at the following resources:
+# Запустити на iOS
+pnpm ios
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Запустити веб-версію (для тестування)
+pnpm web
 
-## Join the community
+# Запустити з Expo Go
+pnpm start
 
-Join our community of developers creating universal apps.
+# Лінтування (Biome)
+pnpm lint
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Форматування (Biome)
+pnpm format
+
+# Перевірка типів (TypeScript)
+pnpm type-check
+```
+
+## 📁 Структура проекту
+
+```
+src/
+├── components/          # Переісні компоненти (MapView, Card, etc)
+├── screens/            # Екрани додатку (Home, Matching, Chat, etc)
+├── services/           # API сервіси та бізнес-логіка
+├── hooks/              # Custom React hooks
+├── utils/              # Утилітарні функції
+├── types/              # TypeScript типи та інтерфейси
+├── i18n/               # Багатомовна підтримка (6 мов)
+└── db/                 # Локальне зберігання даних (SQLite)
+```
+
+## 🔧 Конфігурація
+
+### Мап-сервіси (Mapbox)
+
+1. Отримай токен з [Mapbox](https://account.mapbox.com/tokens)
+2. Додай до `.env`:
+   ```
+   EXPO_PUBLIC_MAPBOX_TOKEN=pk.eyJ...
+   ```
+
+### API підключення
+
+За замовчуванням підключається до:
+- Development: `http://localhost:3001`
+- Production: змінити в `.env`
+
+## 🌍 Дослідження
+
+### Отримання дозволу на геолокацію
+
+```typescript
+import * as Location from 'expo-location';
+
+const { status } = await Location.requestForegroundPermissionsAsync();
+if (status === 'granted') {
+  const location = await Location.getCurrentPositionAsync({});
+  console.log(location);
+}
+```
+
+### Карти (React Native Maps)
+
+```typescript
+import MapView, { Marker } from 'react-native-maps';
+
+<MapView style={{ flex: 1 }}>
+  <Marker
+    coordinate={{ latitude: 37.78825, longitude: -122.4324 }}
+    title="MicroCollab"
+  />
+</MapView>
+```
+
+## 📦 Залежності
+
+- **React Native**: Основна платформа
+- **Expo**: Рунтайм та сервіси
+- **React Navigation**: Навігація з вкладками
+- **Zustand**: Управління станом
+- **Zod + React Hook Form**: Валідація форм
+- **Axios**: HTTP клієнт
+- **TypeScript**: Типізація
+
+## 🚨 Поточний статус
+
+- ✅ Базова структура проекту
+- ✅ TypeScript налаштування
+- ✅ API сервіс (обрис)
+- ✅ Типи даних
+- ⏳ Імплементація екранів
+- ⏳ Навігація
+- ⏳ Геолокація
+- ⏳ Карти інтеграція
+
+## 📝 Наступні кроки
+
+1. Налаштувати React Navigation
+2. Створити базові екрани (Home, Matching, Chat, Profile)
+3. Реалізувати автентифікацію
+4. Інтегрувати з backend API
+5. Додати геолокацію та карти
+6. Локальне зберігання даних (SQLite)
+
+## 🆘 Потребу?
+
+- Документація Expo: https://docs.expo.dev
+- React Native: https://reactnative.dev
+- React Navigation: https://reactnavigation.org

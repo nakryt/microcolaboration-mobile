@@ -1,0 +1,82 @@
+import { Pressable, Text, ActivityIndicator } from 'react-native';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '@/shared/lib/cn';
+
+const buttonVariants = cva(
+  'flex-row items-center justify-center rounded-xl active:opacity-75',
+  {
+    variants: {
+      variant: {
+        primary: 'bg-indigo-500 dark:bg-indigo-600',
+        secondary: 'bg-gray-200 dark:bg-gray-700',
+        ghost: 'bg-transparent',
+        danger: 'bg-red-500',
+        outline: 'border border-indigo-500 bg-transparent',
+      },
+      size: {
+        sm: 'h-9 px-3',
+        md: 'h-11 px-5',
+        lg: 'h-14 px-7',
+      },
+    },
+    defaultVariants: { variant: 'primary', size: 'md' },
+  },
+);
+
+const textVariants = cva('font-semibold', {
+  variants: {
+    variant: {
+      primary: 'text-white',
+      secondary: 'text-gray-900 dark:text-white',
+      ghost: 'text-indigo-500',
+      danger: 'text-white',
+      outline: 'text-indigo-500',
+    },
+    size: {
+      sm: 'text-sm',
+      md: 'text-base',
+      lg: 'text-lg',
+    },
+  },
+  defaultVariants: { variant: 'primary', size: 'md' },
+});
+
+interface ButtonProps extends VariantProps<typeof buttonVariants> {
+  onPress?: () => void;
+  children: string;
+  loading?: boolean;
+  disabled?: boolean;
+  className?: string;
+  accessibilityLabel?: string;
+}
+
+export function Button({
+  onPress,
+  children,
+  variant,
+  size,
+  loading = false,
+  disabled = false,
+  className,
+  accessibilityLabel,
+}: ButtonProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled || loading}
+      className={cn(buttonVariants({ variant, size }), disabled && 'opacity-50', className)}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? children}
+      accessibilityState={{ disabled: disabled || loading }}
+    >
+      {loading ? (
+        <ActivityIndicator
+          color={variant === 'secondary' ? '#374151' : '#ffffff'}
+          size="small"
+        />
+      ) : (
+        <Text className={textVariants({ variant, size })}>{children}</Text>
+      )}
+    </Pressable>
+  );
+}
