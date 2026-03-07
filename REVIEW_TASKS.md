@@ -149,3 +149,53 @@
 
 - [ ] **[CR-M39]** No `onError` callback on login/register mutations for haptic/toast feedback
   - Assignee: --
+
+---
+
+## Phase 3 -- Onboarding Wizard
+
+## P0 Critical
+- [ ] **[CR-RN01]** Fix Reanimated `withTiming` receiving string percentage instead of number (`src/features/onboarding/components/OnboardingProgress.tsx:15`)
+  - Impact: Progress bar animation broken on all devices; unsafe `as unknown as number` cast
+  - Assignee: --
+  - Due: before next deploy
+
+- [ ] **[CR-RN02]** Add rollback/idempotency to `completeOnboarding` sequential API calls (`src/features/onboarding/queries/useCompleteOnboarding.ts:57-69`)
+  - Impact: Partial writes corrupt business data on network failure mid-submission
+  - Assignee: --
+  - Due: before next deploy
+
+- [ ] **[CR-RN03]** Replace truthy checks with direct assignment for optional fields in `completeOnboarding` (`src/features/onboarding/queries/useCompleteOnboarding.ts:30-55`)
+  - Impact: Users cannot clear previously-set optional fields (description, instagram, website, phone)
+  - Assignee: --
+  - Due: before next deploy
+
+## P1 Important
+- [ ] **[CR-RN04]** Replace inline `style={{ height: 180 }}` on MapView with NativeWind or add justification comment (`src/features/onboarding/components/steps/Step2Location.tsx:141`)
+
+- [ ] **[CR-RN05]** Replace `FlatList` with `.map()` in Step7 to avoid VirtualizedList-inside-ScrollView warning (`src/features/onboarding/components/steps/Step7Verification.tsx:97-123`)
+
+- [ ] **[CR-RN06]** Add `keyboardVerticalOffset` for Step2 map + input layout on short devices
+
+- [ ] **[CR-RN07]** Extract `TOTAL_STEPS` to shared constant -- duplicated in OnboardingProgress.tsx and index.tsx
+
+- [ ] **[CR-RN08]** Add dependency arrays to `useImperativeHandle` in all Step components
+
+- [ ] **[CR-RN09]** Save `placeId` to Zustand store in Step7 after verification so it persists across navigation (`src/features/onboarding/components/steps/Step7Verification.tsx`)
+
+- [ ] **[CR-RN12]** Replace hardcoded `placeholderTextColor="#9ca3af"` with themed color constant (6 occurrences across steps)
+
+- [ ] **[CR-RN13]** Add error states with retry buttons when category/audience/resource queries fail (Steps 1, 5, 6)
+
+## P2 Suggestions
+- [ ] **[CR-RN14]** Adopt query key factory pattern for onboarding queries
+
+- [ ] **[CR-RN15]** Add `SafeAreaView` inside Step1 category Modal for notch devices
+
+- [ ] **[CR-RN16]** Replace `LayoutAnimation` with Reanimated Layout animations in Step6 to avoid conflicts
+
+- [ ] **[CR-RN17]** Add `accessibilityState={{ selected }}` to category items in Step1 Modal
+
+- [ ] **[CR-RN19]** Add test coverage for Steps 2-7 components, Zustand store, and `useCompleteOnboarding` mutation
+
+- [ ] **[CR-RN20]** Remove unused `_isStep7Verified` state variable (`app/(onboarding)/index.tsx:41`)

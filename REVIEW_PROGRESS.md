@@ -47,8 +47,30 @@
 | CR-M38  | P2 Suggestion | Hardcoded logo color                              | Pending | --       | --     |
 | CR-M39  | P2 Suggestion | No onError callback on mutations                  | Pending | --       | --     |
 
-**Total (all phases)**: 39 open | 0 resolved | 0 in progress
+## Phase 3 -- Onboarding Wizard
 
-**Blocker count**: 9 total (5 Phase 1 + 4 Phase 2 -- must fix before merge)
+| ID       | Severity      | Description                                              | Status  | Assignee | Sentry |
+|----------|---------------|----------------------------------------------------------|---------|----------|--------|
+| CR-RN01  | P0 Critical   | Reanimated withTiming receives string, not number        | Pending | --       | --     |
+| CR-RN02  | P0 Critical   | No rollback on sequential completeOnboarding API calls   | Pending | --       | --     |
+| CR-RN03  | P0 Critical   | Truthy checks drop empty-string field clears             | Pending | --       | --     |
+| CR-RN04  | P1 Important  | Inline style on MapView                                  | Pending | --       | --     |
+| CR-RN05  | P1 Important  | FlatList inside ScrollView warning                       | Pending | --       | --     |
+| CR-RN06  | P1 Important  | Keyboard offset for Step2 map                            | Pending | --       | --     |
+| CR-RN07  | P1 Important  | TOTAL_STEPS duplicated                                   | Pending | --       | --     |
+| CR-RN08  | P1 Important  | Missing useImperativeHandle dep arrays                   | Pending | --       | --     |
+| CR-RN09  | P1 Important  | Step7 placeId not saved to store                         | Pending | --       | --     |
+| CR-RN12  | P1 Important  | Hardcoded placeholderTextColor                           | Pending | --       | --     |
+| CR-RN13  | P1 Important  | No error state for failed queries                        | Pending | --       | --     |
+| CR-RN14  | P2 Suggestion | Query key factory pattern                                | Pending | --       | --     |
+| CR-RN15  | P2 Suggestion | SafeAreaView inside Step1 Modal                          | Pending | --       | --     |
+| CR-RN16  | P2 Suggestion | LayoutAnimation vs Reanimated conflict                   | Pending | --       | --     |
+| CR-RN17  | P2 Suggestion | Missing accessibilityState on category items             | Pending | --       | --     |
+| CR-RN19  | P2 Suggestion | Test coverage for Steps 2-7, store, mutation             | Pending | --       | --     |
+| CR-RN20  | P2 Suggestion | Remove unused _isStep7Verified state                     | Pending | --       | --     |
+
+**Total (all phases)**: 56 open | 0 resolved | 0 in progress
+
+**Blocker count**: 12 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).

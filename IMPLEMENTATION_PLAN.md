@@ -1,8 +1,8 @@
-# Implementation Plan: Authentication Screens
+# Implementation Plan: Onboarding Wizard (7 Steps)
 
 **Status:** In Progress
 **Started:** 2026-03-07
-**Task:** Implement Phase 2 — Authentication (sign-in, sign-up, verify-email, Google OAuth, biometric)
+**Task:** Implement Phase 3 — Onboarding (7-step wizard for new users without a business profile)
 **Branch:** main
 
 ---
@@ -10,176 +10,160 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [x]
-- Phase 2: Code Review + Security Audit (parallel) [x]
-- Phase 3: Fixes [x] (P0 auto-fixed)
+- Phase 1: Implementation [ ]
+- Phase 2: Code Review + Security Audit (parallel) [ ]
+- Phase 3: Fixes [ ]
 
 ---
 
 ## Context
 
-Already done in Phase 1:
-- `useAuthStore` (Zustand + MMKV) — `user`, `isAuthenticated`, `isLoading`, `setUser`, `clearUser`, `logout`
-- `src/shared/api/client.ts` — `apiCall()` з авто-refresh queue
-- `src/shared/api/token.ts` — expo-secure-store backed token storage
-- `src/shared/types/auth.ts` — `AuthUser`, `LoginPayload`, `RegisterPayload`, `AuthResponse`
-- `src/shared/providers/AuthProvider.tsx` — bootstrap auth on startup
-- Auth screens: стаби (лише "Coming soon")
-- `src/features/auth/` — директорії створені, але порожні
+- Onboarding shows for authenticated users whose `user.businessId === null`
+- After completion → redirect to `(tabs)/discover`
+- Wizard draft saved locally in MMKV (survives app close)
+- Wizard state managed by Zustand store (`useOnboardingStore`)
+- 7 steps: BasicInfo → Location → BusinessDetails → Social → Audience → Resources → Verification
+- API endpoints used:
+  - `GET /categories` → categories list (Step 1)
+  - `GET /audience-types` → audience chips (Step 5)
+  - `GET /resource-types` → resource chips (Step 6)
+  - `GET /businesses/me/verify/search?q=&lat=&lng=` → Google Places search (Step 7)
+  - `PATCH /businesses/me` → save all fields
+  - `POST /businesses/me/audiences` → save selected audience types
+  - `POST /businesses/me/resources` → save selected resources
+  - `POST /businesses/me/verify` → verify with placeId (Step 7)
 
 ---
 
 ## Phase 1: Implementation Tasks
 
 ### Services & API layer
-- [ ] `src/features/auth/services/auth.service.ts`
-  - `login(payload)` → `POST /auth/login` → returns `AuthResponse`
-  - `register(payload)` → `POST /auth/register` → returns `AuthResponse`
-  - `resendVerification(email)` → `POST /auth/resend-verification`
-  - `verifyEmail(token)` → `POST /auth/verify-email`
-  - `googleAuth(idToken)` → `POST /auth/google` → returns `AuthResponse`
-  - `logout()` → `POST /auth/logout` (invalidate refresh token on server)
+- [ ] `src/features/onboarding/services/onboarding.service.ts`
+  - `getCategories()` → `GET /categories`
+  - `getAudienceTypes()` → `GET /audience-types`
+  - `getResourceTypes()` → `GET /resource-types`
+  - `updateBusiness(data)` → `PATCH /businesses/me`
+  - `saveAudiences(audienceTypeIds)` → `POST /businesses/me/audiences`
+  - `saveResources(resources)` → `POST /businesses/me/resources`
+  - `searchGooglePlaces(q, lat, lng)` → `GET /businesses/me/verify/search`
+  - `verifyBusiness(placeId)` → `POST /businesses/me/verify`
 
 ### Zod schemas
-- [ ] `src/features/auth/utils/validation.ts`
-  - `LoginSchema`: email (valid email) + password (min 6)
-  - `RegisterSchema`: name (optional, max 100) + email + password (min 8, 1 upper, 1 digit) + confirmPassword (match)
-  - `VerifyEmailSchema`: token (string, min 6)
+- [ ] `src/features/onboarding/utils/validation.ts`
+  - `Step1Schema`: name (required, max 200), description (optional, max 2000), categoryId (optional)
+  - `Step2Schema`: location (string), city (string), latitude (number), longitude (number)
+  - `Step3Schema`: priceRange (enum), averageCheckCents (number, optional), audienceSize (enum, optional)
+  - `Step4Schema`: instagramHandle (optional, @handle format), instagramFollowers (optional, number), website (URL optional), phone (optional)
+  - `Step5Schema`: audienceTypeIds (array of strings, min 1)
+  - `Step6Schema`: resourceTypeIds (array of strings, min 1)
+  - `Step7Schema`: placeId (optional string) — verification step
 
-### TanStack Query mutations
-- [ ] `src/features/auth/queries/useLoginMutation.ts`
-  - `useMutation` → calls `authService.login()`
-  - `onSuccess`: `setToken()` + `setUser()` → router redirects via AuthGate
-- [ ] `src/features/auth/queries/useRegisterMutation.ts`
-  - `useMutation` → calls `authService.register()`
-  - `onSuccess`: `setToken()` + `setUser()`
-- [ ] `src/features/auth/queries/useLogoutMutation.ts`
-  - Calls server logout + local `clearTokens()` + `queryClient.clear()`
+### Zustand store
+- [ ] `src/features/onboarding/stores/useOnboardingStore.ts`
+  - State: `currentStep` (1–7), form data for all steps, `isCompleted`
+  - Actions: `setStep`, `updateStepData`, `reset`, `markCompleted`
+  - Persisted in MMKV (key: `onboarding-draft`) — survives app close
+  - Cleared after successful completion
 
-### Hooks
-- [ ] `src/features/auth/hooks/useLogin.ts` — wraps mutation + form handling
-- [ ] `src/features/auth/hooks/useRegister.ts` — wraps mutation + form handling
-- [ ] `src/features/auth/hooks/useBiometric.ts`
-  - `expo-local-authentication`: `hasHardware()`, `isEnrolled()`, `authenticate()`
-  - `isBiometricAvailable`, `authenticate()` → returns boolean
-  - Stores preference in MMKV: `biometric_enabled`
+### TanStack Query
+- [ ] `src/features/onboarding/queries/useCategories.ts` — `useQuery`
+- [ ] `src/features/onboarding/queries/useAudienceTypes.ts` — `useQuery`
+- [ ] `src/features/onboarding/queries/useResourceTypes.ts` — `useQuery`
+- [ ] `src/features/onboarding/queries/usePlacesSearch.ts` — `useQuery` with debounce
+- [ ] `src/features/onboarding/queries/useCompleteOnboarding.ts` — `useMutation`, calls all save endpoints sequentially, updates `useAuthStore` user on success
 
-### Feature components
-- [ ] `src/features/auth/components/AuthHeader.tsx`
-  - Logo + tagline; used in all auth screens
-- [ ] `src/features/auth/components/LoginForm.tsx`
-  - `react-hook-form` + `zodResolver(LoginSchema)`
-  - Email field (email keyboard, autoComplete="email")
-  - Password field (secureTextEntry, show/hide toggle)
-  - "Forgot password?" link (placeholder)
-  - Submit button with loading state
-  - Error display (API errors)
-- [ ] `src/features/auth/components/RegisterForm.tsx`
-  - Name field (optional)
-  - Email field
-  - Password field + confirmPassword field
-  - Password strength indicator
-  - Submit button with loading state
-- [ ] `src/features/auth/components/GoogleSignInButton.tsx`
-  - `expo-auth-session` + Google OAuth (web client ID from env)
-  - Calls `authService.googleAuth(idToken)` on success
-  - Haptic feedback on press
-- [ ] `src/features/auth/components/BiometricButton.tsx`
-  - Shows only when `isBiometricAvailable && biometric_enabled`
-  - Face ID / Touch ID icon (platform-aware)
-  - Triggers `useBiometric.authenticate()`
-  - On success: reads stored credentials from SecureStore, calls login
+### Components
+- [ ] `src/features/onboarding/components/OnboardingProgress.tsx`
+  - Animated step indicators (1–7), current step highlighted
+  - Animated progress bar with Reanimated
 
-### Screens (rewrite stubs)
-- [ ] `app/(auth)/sign-in.tsx`
-  - `AuthHeader` (logo + "Sign in to MicroCollab")
-  - `LoginForm`
-  - `BiometricButton` (conditional)
-  - Divider "або"
-  - `GoogleSignInButton`
-  - Footer: "Немає акаунту?" → sign-up link
-  - `KeyboardAvoidingView` + `ScrollView`
-  - Dark/light mode
+- [ ] `src/features/onboarding/components/OnboardingNavButtons.tsx`
+  - "Назад" / "Далі" / "Завершити" buttons
+  - Disable "Далі" while validating
 
-- [ ] `app/(auth)/sign-up.tsx`
-  - `AuthHeader` (logo + "Створіть акаунт")
-  - `RegisterForm`
-  - Divider "або"
-  - `GoogleSignInButton`
-  - Footer: "Вже є акаунт?" → sign-in link
-  - `KeyboardAvoidingView` + `ScrollView`
+- [ ] `src/features/onboarding/components/steps/Step1BasicInfo.tsx`
+  - React Hook Form + zodResolver(Step1Schema)
+  - Business name TextInput (required, maxLength 200)
+  - Description TextInput (multiline, maxLength 2000, optional)
+  - Category — custom Picker/Select from categories list (from useCategories)
 
-- [ ] `app/(auth)/verify-email.tsx`
-  - Email icon / illustration
-  - "Перевірте пошту" + description
-  - Resend button (with 60s cooldown countdown)
-  - "Я вже підтвердив" → re-check profile button
-  - Deep link handler for `?token=...` → auto-verify
+- [ ] `src/features/onboarding/components/steps/Step2Location.tsx`
+  - "Визначити геолокацію" button → `expo-location` requestForegroundPermissionsAsync + getCurrentPositionAsync
+  - Reverse geocode result fills `location` and `city` fields
+  - Manual text input for location + city
+  - `react-native-maps` MapView with a draggable marker (lat/lng)
+  - Uses `GET /geocode/forward?q=...` for address → coords if needed (simple fallback: Expo Location)
 
-- [ ] `app/(auth)/_layout.tsx`
-  - Ensure redirect if already authenticated
+- [ ] `src/features/onboarding/components/steps/Step3BusinessDetails.tsx`
+  - Price Range: 4-option radio (budget/mid/premium/luxury)
+  - Average Check: numeric TextInput (displayed in UAH, stored as cents)
+  - Audience Size: 5-option Picker (micro/small/medium/large/enterprise)
+
+- [ ] `src/features/onboarding/components/steps/Step4Social.tsx`
+  - Instagram Handle: TextInput with `@` prefix display
+  - Instagram Followers: numeric TextInput
+  - Website: URL TextInput (https:// hint)
+  - Phone: phone TextInput
+
+- [ ] `src/features/onboarding/components/steps/Step5Audience.tsx`
+  - Multi-select chip grid from `useAudienceTypes`
+  - Chips toggle selected/unselected with color change
+  - Skeleton loading state
+
+- [ ] `src/features/onboarding/components/steps/Step6Resources.tsx`
+  - Multi-select chip grid from `useResourceTypes`
+  - For each selected resource: expandable row with title, description (optional), quantity (number), unit (string)
+  - Animated expand/collapse with Reanimated LayoutAnimation
+
+- [ ] `src/features/onboarding/components/steps/Step7Verification.tsx`
+  - Search input with debounce (300ms) → `usePlacesSearch`
+  - Results list: place name + address
+  - Select a place → show confirmation card with "Верифікувати" button
+  - "Пропустити" option (verification is optional)
+  - Success state: "Верифіковано ✓" badge
+
+### Screen
+- [ ] `app/(onboarding)/index.tsx` — rewrite stub
+  - Renders `OnboardingProgress` + current step component + `OnboardingNavButtons`
+  - `KeyboardAvoidingView` + `ScrollView` for each step
+  - Safe area handling (top + bottom)
+  - Step validation before advancing (RHF `trigger()`)
+  - On last step "Завершити": calls `useCompleteOnboarding` mutation → on success: `router.replace('/(tabs)/discover')`
+  - On "Назад" from step 1: nothing (or Alert "Онбординг обов'язковий")
+
+### Navigation
+- [ ] `app/(onboarding)/_layout.tsx` — already exists, verify headerShown: false
+- [ ] `app/_layout.tsx` — verify redirect logic:
+  - `isAuthenticated && !user.businessId && !user.hasCompletedOnboarding` → `/(onboarding)`
 
 ### Styling & Theme
-- [ ] All screens: `bg-white dark:bg-gray-950`
-- [ ] Form inputs: border styling, focus states, error states
-- [ ] Consistent spacing with Tailwind utilities (no inline styles)
-- [ ] Safe area insets (top/bottom)
-- [ ] Keyboard-aware scrolling (`KeyboardAvoidingView`)
+- [ ] All components: `bg-white dark:bg-gray-950`
+- [ ] Step progress: animated colored indicators (blue active, gray inactive, green completed)
+- [ ] Chip selected state: `bg-blue-100 border-blue-500 dark:bg-blue-900 dark:border-blue-400`
+- [ ] Map: `h-48 rounded-xl overflow-hidden` container
+- [ ] No inline styles — NativeWind only
+- [ ] Safe area insets (top + bottom)
 
 ### Accessibility
-- [ ] `accessibilityRole="button"` on all Pressables
-- [ ] `accessibilityLabel` on icon-only buttons (show/hide password, biometric)
+- [ ] `accessibilityRole="button"` on all chips and pressables
+- [ ] `accessibilityState={{ selected }}` on chips
+- [ ] `accessibilityLabel` on icon-only buttons
 - [ ] `accessibilityState={{ disabled, busy }}` on submit buttons
-- [ ] `autoCapitalize="none"` on email fields
-- [ ] `textContentType` for iOS autofill (email, password, newPassword)
-- [ ] Minimum 48×48 touch targets
-- [ ] Error messages linked via `accessibilityHint`
+- [ ] Min 48×48 touch targets for chips and navigation buttons
+- [ ] `autoCapitalize="none"` on handle/URL/email fields
+- [ ] Progress: `accessibilityLabel="Крок 3 з 7"` on stepper
 
 ### Testing
-- [ ] `src/features/auth/__tests__/LoginForm.test.tsx`
-  - Renders fields, validates empty submission, shows API error
-- [ ] `src/features/auth/__tests__/RegisterForm.test.tsx`
-  - Password mismatch validation
-- [ ] `src/features/auth/__tests__/useLoginMutation.test.ts`
-  - Success path, error path
+- [ ] `src/features/onboarding/__tests__/validation.test.ts` — Zod schema tests (all 7 schemas)
+- [ ] `src/features/onboarding/__tests__/Step1BasicInfo.test.tsx` — renders, validates empty, max length
 
 ---
 
 ## Phase 2: Review Findings
 
-### P0 — Fixed automatically
-
-| ID | Issue | File:Line | Status |
-| -- | ----- | --------- | ------ |
-| CR-M21 | LoginSchema min password 6 vs RegisterSchema min 8 | validation.ts:5 | [x] Fixed |
-| CR-M23 | BiometricButton показував Alert "введіть пароль" — broken UX | sign-in.tsx:27 | [x] Removed |
-| CR-M24 | Після login не відбувалась навігація (mutate замість mutateAsync) | sign-in.tsx | [x] Fixed |
-| P0-1 | Math.random() fallback у generateRandomHex — слабка крипто | storage.ts:21 | [x] Throws now |
-| P0-2 | getMMKV() fallback — незашифрований MMKV instance | storage.ts:40 | [x] Throws now |
-| P1-5sec | Refresh queue без finally — постійний lock при throw | client.ts:94 | [x] Fixed |
-| P1-4sec | email з URL param без валідації → API injection | verify-email.tsx:15 | [x] Zod validated |
-
-### P1 — Important (pending user decision)
-
-| ID | Issue | File:Line |
-| -- | ----- | --------- |
-| CR-M22 | `queryClient.invalidateQueries()` без ключа — скидає всі запити | useLoginMutation.ts:16 |
-| P1-1 | Сирі backend error messages у UI (розкриває внутрішні деталі) | client.ts:126 |
-| P1-2 | Мін. пароль 8 символів (NIST рекомендує 12+) | validation.ts |
-| P1-3 | Server logout best-effort — refresh token не завжди відкликається | useLogoutMutation.ts:14 |
-| P1-6 | user object з PII (email, businessId) персистується в MMKV | useAuthStore.ts:33 |
-| CR-P1a | Dark mode hardcoded кольори в деяких компонентах | components |
-| CR-P1b | 0 тестів для auth feature | features/auth/__tests__/ |
-
-### P2 — Suggestions
-
-| ID | Issue |
-| -- | ----- |
-| P2-1 | Certificate pinning for auth endpoints |
-| P2-2 | Password strength indicator threshold too low (8 = "strong") |
-| P2-3 | No screenshot protection on auth screens |
-| P2-4 | No jailbreak/root detection |
-| P2-5 | Resend cooldown client-side only (resets on navigation) |
+| Priority | Issue | File:Line | Status |
+| -------- | ----- | --------- | ------ |
+| —        | —     | —         | —      |
 
 ---
 
@@ -187,29 +171,35 @@ Already done in Phase 1:
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `src/features/auth/services/auth.service.ts` | Create | [ ] |
-| `src/features/auth/utils/validation.ts` | Create | [ ] |
-| `src/features/auth/queries/useLoginMutation.ts` | Create | [ ] |
-| `src/features/auth/queries/useRegisterMutation.ts` | Create | [ ] |
-| `src/features/auth/queries/useLogoutMutation.ts` | Create | [ ] |
-| `src/features/auth/hooks/useLogin.ts` | Create | [ ] |
-| `src/features/auth/hooks/useRegister.ts` | Create | [ ] |
-| `src/features/auth/hooks/useBiometric.ts` | Create | [ ] |
-| `src/features/auth/components/AuthHeader.tsx` | Create | [ ] |
-| `src/features/auth/components/LoginForm.tsx` | Create | [ ] |
-| `src/features/auth/components/RegisterForm.tsx` | Create | [ ] |
-| `src/features/auth/components/GoogleSignInButton.tsx` | Create | [ ] |
-| `src/features/auth/components/BiometricButton.tsx` | Create | [ ] |
-| `app/(auth)/sign-in.tsx` | Rewrite | [ ] |
-| `app/(auth)/sign-up.tsx` | Rewrite | [ ] |
-| `app/(auth)/verify-email.tsx` | Rewrite | [ ] |
-| `app/(auth)/_layout.tsx` | Update | [ ] |
+| `src/features/onboarding/services/onboarding.service.ts` | Create | [ ] |
+| `src/features/onboarding/utils/validation.ts` | Create | [ ] |
+| `src/features/onboarding/stores/useOnboardingStore.ts` | Create | [ ] |
+| `src/features/onboarding/queries/useCategories.ts` | Create | [ ] |
+| `src/features/onboarding/queries/useAudienceTypes.ts` | Create | [ ] |
+| `src/features/onboarding/queries/useResourceTypes.ts` | Create | [ ] |
+| `src/features/onboarding/queries/usePlacesSearch.ts` | Create | [ ] |
+| `src/features/onboarding/queries/useCompleteOnboarding.ts` | Create | [ ] |
+| `src/features/onboarding/components/OnboardingProgress.tsx` | Create | [ ] |
+| `src/features/onboarding/components/OnboardingNavButtons.tsx` | Create | [ ] |
+| `src/features/onboarding/components/steps/Step1BasicInfo.tsx` | Create | [ ] |
+| `src/features/onboarding/components/steps/Step2Location.tsx` | Create | [ ] |
+| `src/features/onboarding/components/steps/Step3BusinessDetails.tsx` | Create | [ ] |
+| `src/features/onboarding/components/steps/Step4Social.tsx` | Create | [ ] |
+| `src/features/onboarding/components/steps/Step5Audience.tsx` | Create | [ ] |
+| `src/features/onboarding/components/steps/Step6Resources.tsx` | Create | [ ] |
+| `src/features/onboarding/components/steps/Step7Verification.tsx` | Create | [ ] |
+| `app/(onboarding)/index.tsx` | Rewrite | [ ] |
+| `app/_layout.tsx` | Update (onboarding redirect) | [ ] |
+| `src/features/onboarding/__tests__/validation.test.ts` | Create | [ ] |
+| `src/features/onboarding/__tests__/Step1BasicInfo.test.tsx` | Create | [ ] |
 
 ---
 
 ## Completion Checklist
 
-- [ ] All screens/components implemented
+- [ ] All 7 step components implemented
+- [ ] Wizard navigation works (forward + back + validation)
+- [ ] MMKV draft persistence works
 - [ ] TypeScript compiles clean (`npx tsc --noEmit`)
 - [ ] No P0 issues
 - [ ] P1 issues resolved or accepted by user

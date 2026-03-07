@@ -1,0 +1,184 @@
+import { forwardRef, useImperativeHandle } from 'react';
+import { View, Text, Pressable, TextInput } from 'react-native';
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { cn } from '@/shared/lib/cn';
+import { Step3Schema, type Step3Data } from '../../utils/validation';
+import type { StepRef } from './Step1BasicInfo';
+import type { PriceRange, AudienceSize } from '@/shared/types/business';
+
+interface Step3BusinessDetailsProps {
+  onValidSubmit: (data: Step3Data) => void;
+  defaultValues?: Step3Data;
+}
+
+const priceRanges: { value: PriceRange; label: string; emoji: string }[] = [
+  { value: 'budget', label: 'Бюджет', emoji: '💰' },
+  { value: 'mid', label: 'Середній', emoji: '💳' },
+  { value: 'premium', label: 'Преміум', emoji: '✨' },
+  { value: 'luxury', label: 'Люкс', emoji: '👑' },
+];
+
+const audienceSizes: { value: AudienceSize; label: string; sub: string }[] = [
+  { value: 'micro', label: 'Мікро', sub: '< 1K' },
+  { value: 'small', label: 'Малий', sub: '1K–10K' },
+  { value: 'medium', label: 'Середній', sub: '10K–100K' },
+  { value: 'large', label: 'Великий', sub: '100K–1M' },
+  { value: 'enterprise', label: 'Корпорація', sub: '> 1M' },
+];
+
+export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProps>(
+  ({ onValidSubmit, defaultValues }, ref) => {
+    const {
+      control,
+      handleSubmit,
+      setValue,
+      watch,
+      formState: { errors },
+    } = useForm<Step3Data>({
+      resolver: zodResolver(Step3Schema),
+      defaultValues: defaultValues ?? {},
+    });
+
+    const priceRange = watch('priceRange');
+    const audienceSize = watch('audienceSize');
+
+    useImperativeHandle(ref, () => ({
+      submit: () =>
+        new Promise<boolean>((resolve) => {
+          void handleSubmit(
+            (data) => {
+              onValidSubmit(data);
+              resolve(true);
+            },
+            () => resolve(false),
+          )();
+        }),
+    }));
+
+    return (
+      <View className="gap-6 px-4">
+        <View>
+          <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
+            Деталі бізнесу
+          </Text>
+          <Text className="text-base text-gray-500 dark:text-gray-400">
+            Всі поля необов'язкові
+          </Text>
+        </View>
+
+        <View className="gap-3">
+          <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            Цінова категорія
+          </Text>
+          <View className="flex-row flex-wrap gap-3">
+            {priceRanges.map((item) => (
+              <Pressable
+                key={item.value}
+                onPress={() =>
+                  setValue('priceRange', priceRange === item.value ? undefined : item.value)
+                }
+                accessibilityRole="button"
+                accessibilityLabel={item.label}
+                accessibilityState={{ selected: priceRange === item.value }}
+                className={cn(
+                  'flex-1 basis-[45%] items-center rounded-xl border-2 py-4',
+                  priceRange === item.value
+                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-950'
+                    : 'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
+                )}
+              >
+                <Text className="text-xl">{item.emoji}</Text>
+                <Text
+                  className={cn(
+                    'mt-1 text-sm font-semibold',
+                    priceRange === item.value
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : 'text-gray-700 dark:text-gray-300',
+                  )}
+                >
+                  {item.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+          {errors.priceRange && (
+            <Text className="text-sm text-red-500">{errors.priceRange.message}</Text>
+          )}
+        </View>
+
+        <Controller
+          control={control}
+          name="averageCheckCents"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <View className="gap-1.5">
+              <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                Середній чек (UAH)
+              </Text>
+              <TextInput
+                value={value !== undefined ? String(Math.round(value / 100)) : ''}
+                onChangeText={(text) => {
+                  const parsed = parseInt(text, 10);
+                  onChange(isNaN(parsed) ? undefined : parsed * 100);
+                }}
+                onBlur={onBlur}
+                keyboardType="numeric"
+                placeholder="500"
+                placeholderTextColor="#9ca3af"
+                accessibilityLabel="Середній чек в гривнях"
+                className={cn(
+                  'h-12 rounded-xl border px-4 text-base text-gray-900 dark:text-white',
+                  errors.averageCheckCents
+                    ? 'border-red-500 bg-red-50 dark:bg-red-950'
+                    : 'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
+                )}
+              />
+              {errors.averageCheckCents && (
+                <Text className="text-sm text-red-500">{errors.averageCheckCents.message}</Text>
+              )}
+            </View>
+          )}
+        />
+
+        <View className="gap-3">
+          <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            Розмір аудиторії
+          </Text>
+          <View className="flex-row flex-wrap gap-2">
+            {audienceSizes.map((item) => (
+              <Pressable
+                key={item.value}
+                onPress={() =>
+                  setValue('audienceSize', audienceSize === item.value ? undefined : item.value)
+                }
+                accessibilityRole="button"
+                accessibilityLabel={`${item.label}: ${item.sub}`}
+                accessibilityState={{ selected: audienceSize === item.value }}
+                className={cn(
+                  'items-center rounded-xl border-2 px-3 py-2',
+                  audienceSize === item.value
+                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-950'
+                    : 'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
+                )}
+              >
+                <Text
+                  className={cn(
+                    'text-sm font-semibold',
+                    audienceSize === item.value
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : 'text-gray-700 dark:text-gray-300',
+                  )}
+                >
+                  {item.label}
+                </Text>
+                <Text className="text-xs text-gray-400">{item.sub}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      </View>
+    );
+  },
+);
+
+Step3BusinessDetails.displayName = 'Step3BusinessDetails';

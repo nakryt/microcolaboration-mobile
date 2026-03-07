@@ -1,0 +1,261 @@
+import { forwardRef, useImperativeHandle, useState } from 'react';
+import { View, Text, Pressable, TextInput, LayoutAnimation } from 'react-native';
+import { useForm, Controller, useFieldArray } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { cn } from '@/shared/lib/cn';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { Step6Schema, type Step6Data } from '../../utils/validation';
+import { useResourceTypes } from '../../queries/useResourceTypes';
+import type { StepRef } from './Step1BasicInfo';
+
+interface Step6ResourcesProps {
+  onValidSubmit: (data: Step6Data) => void;
+  defaultValues?: Step6Data;
+}
+
+export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
+  ({ onValidSubmit, defaultValues }, ref) => {
+    const { data: resourceTypes, isLoading } = useResourceTypes();
+    const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+
+    const {
+      control,
+      handleSubmit,
+      watch,
+      setValue,
+      formState: { errors },
+    } = useForm<Step6Data>({
+      resolver: zodResolver(Step6Schema),
+      defaultValues: defaultValues ?? { resourceTypeIds: [], resources: [] },
+    });
+
+    const { fields, append, remove } = useFieldArray({ control, name: 'resources' });
+    const selectedIds = watch('resourceTypeIds');
+
+    const toggleResource = (id: string, name: string) => {
+      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+
+      if (selectedIds.includes(id)) {
+        const next = selectedIds.filter((s) => s !== id);
+        setValue('resourceTypeIds', next, { shouldValidate: true });
+
+        const idx = fields.findIndex((f) => f.resourceTypeId === id);
+        if (idx !== -1) remove(idx);
+
+        setExpandedIds((prev) => {
+          const s = new Set(prev);
+          s.delete(id);
+          return s;
+        });
+      } else {
+        setValue('resourceTypeIds', [...selectedIds, id], { shouldValidate: true });
+        append({ resourceTypeId: id, title: name });
+      }
+    };
+
+    const toggleExpand = (id: string) => {
+      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      setExpandedIds((prev) => {
+        const s = new Set(prev);
+        if (s.has(id)) s.delete(id);
+        else s.add(id);
+        return s;
+      });
+    };
+
+    useImperativeHandle(ref, () => ({
+      submit: () =>
+        new Promise<boolean>((resolve) => {
+          void handleSubmit(
+            (data) => {
+              onValidSubmit(data);
+              resolve(true);
+            },
+            () => resolve(false),
+          )();
+        }),
+    }));
+
+    return (
+      <View className="gap-5 px-4">
+        <View>
+          <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
+            Ресурси
+          </Text>
+          <Text className="text-base text-gray-500 dark:text-gray-400">
+            Оберіть хоча б один ресурс вашого бізнесу
+          </Text>
+        </View>
+
+        {isLoading ? (
+          <View className="flex-row flex-wrap gap-2">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-10 w-28 rounded-full" />
+            ))}
+          </View>
+        ) : (
+          <View className="flex-row flex-wrap gap-2">
+            {resourceTypes?.map((type) => {
+              const isSelected = selectedIds.includes(type.id);
+              return (
+                <Pressable
+                  key={type.id}
+                  onPress={() => toggleResource(type.id, type.name)}
+                  accessibilityRole="checkbox"
+                  accessibilityLabel={type.name}
+                  accessibilityState={{ checked: isSelected }}
+                  className={cn(
+                    'rounded-full border-2 px-4 py-2',
+                    isSelected
+                      ? 'border-blue-500 bg-blue-100 dark:border-blue-400 dark:bg-blue-900'
+                      : 'border-gray-300 bg-gray-100 dark:border-gray-600 dark:bg-gray-800',
+                  )}
+                >
+                  <Text
+                    className={cn(
+                      'text-sm font-medium',
+                      isSelected
+                        ? 'text-blue-700 dark:text-blue-300'
+                        : 'text-gray-700 dark:text-gray-300',
+                    )}
+                  >
+                    {type.name}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
+
+        {errors.resourceTypeIds && (
+          <Text className="text-sm text-red-500">{errors.resourceTypeIds.message}</Text>
+        )}
+
+        {fields.map((field, index) => {
+          const typeName =
+            resourceTypes?.find((t) => t.id === field.resourceTypeId)?.name ?? field.resourceTypeId;
+          const isExpanded = expandedIds.has(field.resourceTypeId);
+
+          return (
+            <View
+              key={field.id}
+              className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <Pressable
+                onPress={() => toggleExpand(field.resourceTypeId)}
+                accessibilityRole="button"
+                accessibilityLabel={`Налаштувати ресурс: ${typeName}`}
+                accessibilityState={{ expanded: isExpanded }}
+                className="flex-row items-center justify-between bg-gray-50 px-4 py-3 dark:bg-gray-900"
+              >
+                <Text className="text-sm font-semibold text-gray-900 dark:text-white">
+                  {typeName}
+                </Text>
+                <Text className="text-gray-400">{isExpanded ? '▲' : '▼'}</Text>
+              </Pressable>
+
+              {isExpanded && (
+                <View className="gap-3 p-4">
+                  <Controller
+                    control={control}
+                    name={`resources.${index}.title`}
+                    render={({ field: f }) => (
+                      <View className="gap-1">
+                        <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                          Назва (необов'язково)
+                        </Text>
+                        <TextInput
+                          value={f.value ?? ''}
+                          onChangeText={f.onChange}
+                          onBlur={f.onBlur}
+                          placeholder={typeName}
+                          placeholderTextColor="#9ca3af"
+                          accessibilityLabel={`Назва ресурсу ${typeName}`}
+                          className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+                        />
+                      </View>
+                    )}
+                  />
+
+                  <Controller
+                    control={control}
+                    name={`resources.${index}.description`}
+                    render={({ field: f }) => (
+                      <View className="gap-1">
+                        <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                          Опис (необов'язково)
+                        </Text>
+                        <TextInput
+                          value={f.value ?? ''}
+                          onChangeText={f.onChange}
+                          onBlur={f.onBlur}
+                          multiline
+                          numberOfLines={3}
+                          placeholder="Детальніше про ресурс..."
+                          placeholderTextColor="#9ca3af"
+                          accessibilityLabel={`Опис ресурсу ${typeName}`}
+                          textAlignVertical="top"
+                          className="min-h-[72px] rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+                        />
+                      </View>
+                    )}
+                  />
+
+                  <View className="flex-row gap-3">
+                    <Controller
+                      control={control}
+                      name={`resources.${index}.quantity`}
+                      render={({ field: f }) => (
+                        <View className="flex-1 gap-1">
+                          <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                            Кількість
+                          </Text>
+                          <TextInput
+                            value={f.value !== undefined ? String(f.value) : ''}
+                            onChangeText={(t) => {
+                              const n = parseInt(t, 10);
+                              f.onChange(isNaN(n) ? undefined : n);
+                            }}
+                            onBlur={f.onBlur}
+                            keyboardType="numeric"
+                            placeholder="1"
+                            placeholderTextColor="#9ca3af"
+                            accessibilityLabel={`Кількість ресурсу ${typeName}`}
+                            className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+                          />
+                        </View>
+                      )}
+                    />
+
+                    <Controller
+                      control={control}
+                      name={`resources.${index}.unit`}
+                      render={({ field: f }) => (
+                        <View className="flex-1 gap-1">
+                          <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                            Одиниця
+                          </Text>
+                          <TextInput
+                            value={f.value ?? ''}
+                            onChangeText={f.onChange}
+                            onBlur={f.onBlur}
+                            placeholder="шт, год, кг..."
+                            placeholderTextColor="#9ca3af"
+                            accessibilityLabel={`Одиниця вимірювання ${typeName}`}
+                            className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+                          />
+                        </View>
+                      )}
+                    />
+                  </View>
+                </View>
+              )}
+            </View>
+          );
+        })}
+      </View>
+    );
+  },
+);
+
+Step6Resources.displayName = 'Step6Resources';
