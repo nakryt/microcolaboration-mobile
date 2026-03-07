@@ -10,9 +10,9 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [ ]
-- Phase 2: Code Review + Security Audit (parallel) [ ]
-- Phase 3: Fixes [ ]
+- Phase 1: Implementation [x]
+- Phase 2: Code Review + Security Audit (parallel) [x]
+- Phase 3: Fixes [x] (P0 auto-fixed)
 
 ---
 
@@ -147,9 +147,39 @@ Already done in Phase 1:
 
 ## Phase 2: Review Findings
 
-| Priority | Issue | File:Line | Status |
-| -------- | ----- | --------- | ------ |
-| —        | —     | —         | —      |
+### P0 — Fixed automatically
+
+| ID | Issue | File:Line | Status |
+| -- | ----- | --------- | ------ |
+| CR-M21 | LoginSchema min password 6 vs RegisterSchema min 8 | validation.ts:5 | [x] Fixed |
+| CR-M23 | BiometricButton показував Alert "введіть пароль" — broken UX | sign-in.tsx:27 | [x] Removed |
+| CR-M24 | Після login не відбувалась навігація (mutate замість mutateAsync) | sign-in.tsx | [x] Fixed |
+| P0-1 | Math.random() fallback у generateRandomHex — слабка крипто | storage.ts:21 | [x] Throws now |
+| P0-2 | getMMKV() fallback — незашифрований MMKV instance | storage.ts:40 | [x] Throws now |
+| P1-5sec | Refresh queue без finally — постійний lock при throw | client.ts:94 | [x] Fixed |
+| P1-4sec | email з URL param без валідації → API injection | verify-email.tsx:15 | [x] Zod validated |
+
+### P1 — Important (pending user decision)
+
+| ID | Issue | File:Line |
+| -- | ----- | --------- |
+| CR-M22 | `queryClient.invalidateQueries()` без ключа — скидає всі запити | useLoginMutation.ts:16 |
+| P1-1 | Сирі backend error messages у UI (розкриває внутрішні деталі) | client.ts:126 |
+| P1-2 | Мін. пароль 8 символів (NIST рекомендує 12+) | validation.ts |
+| P1-3 | Server logout best-effort — refresh token не завжди відкликається | useLogoutMutation.ts:14 |
+| P1-6 | user object з PII (email, businessId) персистується в MMKV | useAuthStore.ts:33 |
+| CR-P1a | Dark mode hardcoded кольори в деяких компонентах | components |
+| CR-P1b | 0 тестів для auth feature | features/auth/__tests__/ |
+
+### P2 — Suggestions
+
+| ID | Issue |
+| -- | ----- |
+| P2-1 | Certificate pinning for auth endpoints |
+| P2-2 | Password strength indicator threshold too low (8 = "strong") |
+| P2-3 | No screenshot protection on auth screens |
+| P2-4 | No jailbreak/root detection |
+| P2-5 | Resend cooldown client-side only (resets on navigation) |
 
 ---
 

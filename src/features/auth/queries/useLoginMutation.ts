@@ -13,7 +13,7 @@ export function useLoginMutation() {
       if (!result.ok) return;
       await setToken(result.data.accessToken, result.data.refreshToken);
       setUser(result.data.user);
-      queryClient.invalidateQueries();
+      queryClient.invalidateQueries({ queryKey: ['user', 'profile'] });
     },
   });
 }

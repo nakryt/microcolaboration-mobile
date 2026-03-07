@@ -33,7 +33,9 @@ export const useAuthStore = create<AuthState>()(
     {
       name: 'auth-store',
       storage: createJSONStorage(() => mmkvStorage),
-      partialize: (state) => ({ user: state.user, isAuthenticated: state.isAuthenticated }),
+      // user is intentionally excluded — re-hydrated from /users/profile on each launch via AuthProvider.
+      // Only isAuthenticated is persisted as a hint to skip the auth screen flash.
+      partialize: (state) => ({ isAuthenticated: state.isAuthenticated }),
     },
   ),
 );

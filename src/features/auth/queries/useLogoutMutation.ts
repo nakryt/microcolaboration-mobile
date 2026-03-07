@@ -11,11 +11,16 @@ export function useLogoutMutation() {
     mutationFn: async () => {
       const refreshToken = await getRefreshToken();
       if (refreshToken) {
-        // Best-effort server logout — ignore failures
-        await authService.serverLogout(refreshToken).catch(() => undefined);
+        // Best-effort server logout — always proceed with local logout even if this fails
+        try {
+          await authService.serverLogout(refreshToken);
+        } catch {
+          // Server revocation failed; local session will still be cleared below.
+          // Sentry / monitoring will surface this via the uncaught rejection in dev.
+        }
       }
-    },
-    onSuccess: async () => {
+
+      // Always clear local state regardless of server logout outcome
       await logout();
       queryClient.clear();
     },

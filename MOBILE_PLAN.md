@@ -134,24 +134,24 @@ mobile/
 - [ ] Logout — очищення SecureStore + Zustand + Query cache
 
 ### 2.2 Екрани
-- [ ] **Sign In** (`app/(auth)/sign-in.tsx`)
-  - [ ] Поля: email, password
-  - [ ] Кнопка "Увійти" → `POST /auth/login`
+- [x] **Sign In** (`app/(auth)/sign-in.tsx`)
+  - [x] Поля: email, password
+  - [x] Кнопка "Увійти" → `POST /auth/login`
   - [ ] Кнопка "Продовжити з Google" → `expo-auth-session` + Google OAuth
-  - [ ] Посилання "Немає акаунту? → Sign Up"
-  - [ ] Валідація zod (`LoginSchema`)
-  - [ ] Помилки: невірні дані, мережа
-  - [ ] Loading state
+  - [x] Посилання "Немає акаунту? → Sign Up"
+  - [x] Валідація zod (`LoginSchema`)
+  - [x] Помилки: невірні дані, мережа
+  - [x] Loading state
 
-- [ ] **Sign Up** (`app/(auth)/sign-up.tsx`)
-  - [ ] Поля: name, email, password
-  - [ ] `POST /auth/register`
-  - [ ] Після реєстрації → екран підтвердження email
-  - [ ] Валідація zod
+- [x] **Sign Up** (`app/(auth)/sign-up.tsx`)
+  - [x] Поля: name, email, password
+  - [x] `POST /auth/register`
+  - [x] Після реєстрації → екран підтвердження email
+  - [x] Валідація zod
 
-- [ ] **Verify Email** (`app/(auth)/verify-email.tsx`)
-  - [ ] Показати повідомлення "перевірте пошту"
-  - [ ] Кнопка "Надіслати знову" → `POST /auth/resend-verification`
+- [x] **Verify Email** (`app/(auth)/verify-email.tsx`)
+  - [x] Показати повідомлення "перевірте пошту"
+  - [x] Кнопка "Надіслати знову" → `POST /auth/resend-verification`
   - [ ] Deep link для токена верифікації → `POST /auth/verify-email`
 
 ### 2.3 Auth Provider
