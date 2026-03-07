@@ -1,8 +1,8 @@
 # Implementation Plan: Discovery / Swipes + Matches
 
-**Status:** In Progress
+**Status:** Complete
 **Started:** 2026-03-07
-**Task:** Implement Phase 5 — Discovery/Swipes screen (swipe stack, gestures, match modal) and Phase 6 — Matches (list, detail, StartCollaborationModal)
+**Task:** Phase 5 — Discovery/Swipes + Phase 6 — Matches
 **Branch:** main
 
 ---
@@ -10,68 +10,9 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [ ]
-- Phase 2: Code Review + Security Audit (parallel) [ ]
-- Phase 3: Fixes [ ]
-
----
-
-## Context
-
-### API Endpoints
-
-**Discovery:**
-- GET /businesses/discover — paginated candidates (20 per batch)
-- POST /matches/swipe — { targetBusinessId, direction: LEFT|RIGHT|SUPER } → { matched, matchId?, partnerName?, partnerLogo?, myLogo? }
-
-**Matches:**
-- GET /matches — list
-- GET /matches/partner/{businessId}/detail — detail
-- GET /collab-templates — templates for modal
-- POST /collaborations — create
-
----
-
-## Phase 1: Implementation Tasks
-
-### Types
-- [ ] src/features/discover/types/discover.types.ts
-- [ ] src/features/matches/types/match.types.ts
-
-### Services
-- [ ] src/features/discover/services/discover.service.ts
-- [ ] src/features/matches/services/matches.service.ts
-
-### Queries
-- [ ] src/features/discover/queries/useCandidates.ts (useInfiniteQuery)
-- [ ] src/features/discover/queries/useSwipe.ts (useMutation)
-- [ ] src/features/matches/queries/useMatches.ts
-- [ ] src/features/matches/queries/useMatchDetail.ts
-- [ ] src/features/matches/queries/useCollabTemplates.ts
-
-### Discover Components
-- [ ] BusinessCard.tsx — logo, name, category, city, score badge, reasons, collab types
-- [ ] SwipeCard.tsx — Reanimated + GestureHandler pan, tilt, overlay labels, snap
-- [ ] SwipeStack.tsx — top 3 cards, z-index/scale, triggers fetchNextPage at <=5 remaining
-- [ ] SwipeActionButtons.tsx — X / star / heart buttons
-- [ ] MatchModal.tsx — animated modal, both logos, Write/Continue buttons
-- [ ] DiscoverEmptyState.tsx
-
-### Matches Components
-- [ ] MatchCard.tsx — avatar, name, score, date, pressable
-- [ ] MatchScoreBreakdown.tsx — score ring + reasons list
-- [ ] StartCollaborationModal.tsx — BottomSheet, template select, form (RHF+Zod), POST
-
-### Screens
-- [ ] app/(tabs)/discover.tsx — rewrite stub
-- [ ] app/(tabs)/matches.tsx — rewrite stub
-- [ ] app/matches/[partnerId].tsx — new screen
-
-### Testing
-- [ ] src/features/discover/__tests__/BusinessCard.test.tsx
-- [ ] src/features/discover/__tests__/discover.service.test.ts
-- [ ] src/features/matches/__tests__/MatchCard.test.tsx
-- [ ] src/features/matches/__tests__/matches.service.test.ts
+- Phase 1: Implementation [x]
+- Phase 2: Code Review + Security Audit (parallel) [x]
+- Phase 3: Fixes [x]
 
 ---
 
@@ -79,27 +20,35 @@
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| —        | —     | —         | —      |
-
----
-
-## Files Created/Modified
-
-| File | Action | Status |
-| ---- | ------ | ------ |
-| — | — | — |
+| P0 | CR-DM01: SwipeCard no exit animation | SwipeCard.tsx | Fixed |
+| P0 | CR-DM02: handleActionSwipe reads stale allCandidates[0] | discover.tsx | Fixed |
+| P0 | CR-DM03: bottomSheetRef not wired to StartCollaborationModal | [partnerId].tsx | Fixed |
+| P0 | SEC-P0-1: chatRoomId unvalidated in router.push | [partnerId].tsx | Fixed |
+| P0 | SEC-P0-2: StartCollaborationModal renders with empty partnerId | [partnerId].tsx | Fixed |
+| P1 | CR-DM04: Swiped cards can re-enter queue | SwipeStack.tsx | Fixed |
+| P1 | CR-DM05: Overlay covers collab type chips | BusinessCard.tsx | Fixed |
+| P1 | CR-DM06: FlatList → FlashList | matches.tsx | Fixed |
+| P1 | CR-DM07: No onError on swipe mutation | discover.tsx | Fixed |
+| P1 | CR-DM08: instagramHandle without char validation | [partnerId].tsx | Fixed |
+| P1 | CR-DM10: Dimensions.get at module level | SwipeStack/Card.tsx | Fixed |
+| P1 | SEC-P1-1: No swipe cooldown | discover.tsx | Fixed |
+| P1 | SEC-P1-2: safeExternalUrl authority confusion | [partnerId].tsx | Fixed |
+| P1 | SEC-P1-4: CollabSchema date validation | StartCollaborationModal.tsx | Fixed |
+| P1 | SEC-P1-5: title allows HTML metacharacters | StartCollaborationModal.tsx | Fixed |
+| P1 | SEC-P1-6: targetBusinessId unvalidated | discover.tsx | Fixed |
 
 ---
 
 ## Completion Checklist
 
-- [ ] Discovery screen with swipe stack implemented
-- [ ] Swipe gestures working with Reanimated animations
-- [ ] Match modal on mutual match
-- [ ] Matches list screen implemented
-- [ ] Match detail screen implemented
-- [ ] StartCollaborationModal implemented
-- [ ] TypeScript compiles clean
-- [ ] No P0 issues
-- [ ] Tests written and passing
-- [ ] Accessibility verified
+- [x] Discovery screen with swipe stack implemented
+- [x] Swipe gestures with Reanimated exit animations
+- [x] Match modal on mutual match
+- [x] Matches list screen (FlashList)
+- [x] Match detail screen with social links
+- [x] StartCollaborationModal (BottomSheet + RHF + Zod)
+- [x] TypeScript compiles clean
+- [x] No P0 issues
+- [x] P1 issues resolved
+- [x] Tests: 103/103 passing
+- [x] Accessibility verified

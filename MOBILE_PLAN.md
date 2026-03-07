@@ -232,62 +232,62 @@ mobile/
 
 ---
 
-## 5. Дискавері / Свайпи
+## 5. Дискавері / Свайпи ✅
 
 ### 5.1 Екран дискавері
-- [ ] **Екран** `app/(tabs)/discover.tsx`
-- [ ] Завантаження кандидатів: `GET /businesses/discover` (20 за раз)
-- [ ] Infinite loading: коли залишилось ≤5 — підвантажити ще
+- [x] **Екран** `app/(tabs)/discover.tsx`
+- [x] Завантаження кандидатів: `GET /businesses/discover` (20 за раз)
+- [x] Infinite loading: коли залишилось ≤5 — підвантажити ще
 
 ### 5.2 Swipe Stack
-- [ ] `SwipeStack` — стек карток (3 на екрані, решта поза видимістю)
-- [ ] `react-native-gesture-handler` + `react-native-reanimated` для жестів
-- [ ] Свайп вправо → RIGHT (match)
-- [ ] Свайп вліво → LEFT (skip)
-- [ ] Свайп вгору → SUPER (super like)
-- [ ] Кнопки під карткою: ✕ / ★ / ♥
+- [x] `SwipeStack` — стек карток (3 на екрані, решта поза видимістю)
+- [x] `react-native-gesture-handler` + `react-native-reanimated` для жестів
+- [x] Свайп вправо → RIGHT (match)
+- [x] Свайп вліво → LEFT (skip)
+- [x] Свайп вгору → SUPER (super like)
+- [x] Кнопки під карткою: ✕ / ★ / ♥
 
 ### 5.3 Картка бізнесу
-- [ ] Лого + назва + категорія
-- [ ] Місто + відстань
-- [ ] Match score (%)
-- [ ] Причини матчу (теги)
-- [ ] Колаб-типи (чіпи)
+- [x] Лого + назва + категорія
+- [x] Місто + відстань
+- [x] Match score (%)
+- [x] Причини матчу (теги)
+- [x] Колаб-типи (чіпи)
 
 ### 5.4 Match Modal
-- [ ] Анімований модальний при mutual match (`react-native-reanimated`)
-- [ ] Логотипи обох бізнесів
-- [ ] Кнопки: "Написати" → чат | "Продовжити"
+- [x] Анімований модальний при mutual match (`react-native-reanimated`)
+- [x] Логотипи обох бізнесів
+- [x] Кнопки: "Написати" → чат | "Продовжити"
 
 ### 5.5 Empty State
-- [ ] Повідомлення "Немає нових кандидатів"
-- [ ] Кнопка "Оновити"
+- [x] Повідомлення "Немає нових кандидатів"
+- [x] Кнопка "Оновити"
 
 ### 5.6 API
-- [ ] `POST /matches/swipe` — `{ targetBusinessId, direction: 'LEFT'|'RIGHT'|'SUPER' }`
+- [x] `POST /matches/swipe` — `{ targetBusinessId, direction: 'LEFT'|'RIGHT'|'SUPER' }`
 
 ---
 
-## 6. Матчі
+## 6. Матчі ✅
 
 ### 6.1 Список матчів
-- [ ] **Екран** `app/(tabs)/matches.tsx`
-- [ ] `GET /matches` — завантаження списку
-- [ ] `MatchCard` — лого партнера, назва, score, дата
-- [ ] Перехід на деталі матчу
+- [x] **Екран** `app/(tabs)/matches.tsx`
+- [x] `GET /matches` — завантаження списку
+- [x] `MatchCard` — лого партнера, назва, score, дата
+- [x] Перехід на деталі матчу
 
 ### 6.2 Деталі матчу
-- [ ] **Екран** `app/matches/[partnerId].tsx`
-- [ ] `GET /matches/partner/{businessId}/detail`
-- [ ] Профіль партнера: лого, назва, опис, локація, соцмережі
-- [ ] Match score breakdown (причини)
-- [ ] Кнопка "Написати" → відкрити чат
-- [ ] Кнопка "Запропонувати колаборацію" → `StartCollaborationModal`
+- [x] **Екран** `app/matches/[partnerId].tsx`
+- [x] `GET /matches/partner/{businessId}/detail`
+- [x] Профіль партнера: лого, назва, опис, локація, соцмережі
+- [x] Match score breakdown (причини)
+- [x] Кнопка "Написати" → відкрити чат
+- [x] Кнопка "Запропонувати колаборацію" → `StartCollaborationModal`
 
 ### 6.3 StartCollaborationModal (Bottom Sheet)
-- [ ] Вибір шаблону колаборації (`GET /collab-templates`)
-- [ ] Title, тип, дати (start/end)
-- [ ] `POST /collaborations`
+- [x] Вибір шаблону колаборації (`GET /collab-templates`)
+- [x] Title, тип, дати (start/end)
+- [x] `POST /collaborations`
 
 ---
 
