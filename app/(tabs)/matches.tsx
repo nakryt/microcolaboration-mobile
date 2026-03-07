@@ -1,4 +1,6 @@
-import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
+import { Pressable, RefreshControl, Text, View } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
+import type { ListRenderItemInfo } from '@shopify/flash-list';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { useMatches } from '@/features/matches/queries/useMatches';
@@ -17,6 +19,14 @@ function EmptyState() {
       </Text>
     </View>
   );
+}
+
+function renderMatchItem({ item }: ListRenderItemInfo<Match>) {
+  return <MatchCard match={item} />;
+}
+
+function MatchSeparator() {
+  return <View style={{ height: 10 }} />;
 }
 
 export default function MatchesScreen() {
@@ -65,11 +75,12 @@ export default function MatchesScreen() {
         <Text className="text-2xl font-bold text-gray-900 dark:text-white">Матчі</Text>
       </View>
 
-      <FlatList<Match>
+      <FlashList<Match>
         data={matches ?? []}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <MatchCard match={item} />}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, gap: 10, flexGrow: 1 }}
+        renderItem={renderMatchItem}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24 }}
+        ItemSeparatorComponent={MatchSeparator}
         ListEmptyComponent={<EmptyState />}
         refreshControl={
           <RefreshControl

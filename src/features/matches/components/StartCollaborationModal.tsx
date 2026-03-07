@@ -10,16 +10,45 @@ import { placeholderColor } from '@/shared/constants/colors';
 import { useCollabTemplates } from '../queries/useCollabTemplates';
 import { matchesService } from '../services/matches.service';
 
-const CollabSchema = z.object({
-  templateId: z.string().min(1, 'Оберіть шаблон'),
-  title: z.string().min(2, "Назва обов'язкова").max(100),
-  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Формат: РРРР-ММ-ДД'),
-  endDate: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Формат: РРРР-ММ-ДД')
-    .optional()
-    .or(z.literal('')),
-});
+const CollabSchema = z
+  .object({
+    templateId: z.string().min(1, 'Оберіть шаблон'),
+    title: z
+      .string()
+      .min(2, "Назва обов'язкова")
+      .max(100)
+      .regex(/^[^\x00-\x1F<>&"']+$/, 'Недопустимі символи в назві'),
+    startDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Формат: РРРР-ММ-ДД')
+      .refine((d) => {
+        const date = new Date(d);
+        if (isNaN(date.getTime())) return false;
+        // Allow today or future
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return date >= today;
+      }, 'Дата початку не може бути в минулому'),
+    endDate: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Формат: РРРР-ММ-ДД')
+      .refine((d) => {
+        const date = new Date(d);
+        return !isNaN(date.getTime());
+      }, 'Невірна дата')
+      .optional()
+      .or(z.literal('')),
+  })
+  .refine(
+    (data) => {
+      if (!data.endDate || data.endDate === '') return true;
+      return new Date(data.endDate) > new Date(data.startDate);
+    },
+    {
+      message: 'Дата закінчення має бути пізніше дати початку',
+      path: ['endDate'],
+    },
+  );
 
 type CollabFormValues = z.infer<typeof CollabSchema>;
 

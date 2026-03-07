@@ -17,13 +17,19 @@ const CHAT_ROOM_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
 function safeExternalUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   try {
-    const parsed = new URL(url.startsWith('http') ? url : `https://${url}`);
+    const withScheme = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+    const parsed = new URL(withScheme);
+    // Only allow HTTPS
     if (parsed.protocol !== 'https:') return null;
+    // Reject URLs with userinfo (e.g. evil@host authority confusion)
+    if (parsed.username || parsed.password) return null;
     return parsed.href;
   } catch {
     return null;
   }
 }
+
+const IG_HANDLE_REGEX = /^[a-zA-Z0-9_.]{1,30}$/;
 
 function MatchDetailSkeleton() {
   return (
@@ -124,9 +130,10 @@ export default function MatchDetailScreen() {
 
   const { partner, score, matchReasons } = data;
   const logoSrc = isSafeImageUrl(partner.logo) ? partner.logo : null;
-  const instagramUrl = partner.instagramHandle
-    ? safeExternalUrl(`https://instagram.com/${partner.instagramHandle}`)
-    : null;
+  const instagramUrl =
+    partner.instagramHandle && IG_HANDLE_REGEX.test(partner.instagramHandle)
+      ? safeExternalUrl(`https://instagram.com/${encodeURIComponent(partner.instagramHandle)}`)
+      : null;
   const websiteUrl = safeExternalUrl(partner.website);
 
   return (

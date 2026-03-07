@@ -1,4 +1,4 @@
-import { Dimensions, ViewStyle } from 'react-native';
+import { useWindowDimensions, ViewStyle } from 'react-native';
 import { GestureDetector, Gesture } from 'react-native-gesture-handler';
 import Animated, {
   useSharedValue,
@@ -13,7 +13,6 @@ import type { DiscoverCandidate, SwipeDirection } from '../types/discover.types'
 
 const SWIPE_X_THRESHOLD = 100;
 const SWIPE_Y_THRESHOLD = -100;
-const SCREEN_WIDTH = Dimensions.get('window').width;
 const EXIT_DURATION = 250;
 
 interface SwipeCardProps {
@@ -24,6 +23,8 @@ interface SwipeCardProps {
 }
 
 export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) {
+  const { width: SCREEN_WIDTH } = useWindowDimensions();
+
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
 

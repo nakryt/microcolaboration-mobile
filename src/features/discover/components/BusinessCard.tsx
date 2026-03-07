@@ -94,33 +94,30 @@ export function BusinessCard({ candidate, style }: BusinessCardProps) {
             </ScrollView>
           </View>
         )}
-
-        {/* Collab types */}
-        {candidate.collabTypes.length > 0 && (
-          <View className="mt-3">
-            <Text className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
-              Формати
-            </Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 6 }}
-            >
-              {candidate.collabTypes.map((type, idx) => (
-                <View
-                  key={idx}
-                  className="rounded-full bg-blue-50 px-3 py-1 dark:bg-blue-950"
-                >
-                  <Text className="text-xs text-blue-700 dark:text-blue-300">{type}</Text>
-                </View>
-              ))}
-            </ScrollView>
-          </View>
-        )}
       </View>
 
-      {/* Bottom dark overlay for legibility */}
-      <View className="absolute bottom-0 left-0 right-0 h-24 rounded-b-3xl bg-black/50" />
+      {/* Gradient overlay covering middle section (name, category, score) — does NOT extend to chips */}
+      <View className="absolute bottom-12 left-0 right-0 h-24 bg-black/50" />
+
+      {/* Collab type chips — sit outside the overlay at the very bottom of the card */}
+      {candidate.collabTypes.length > 0 && (
+        <View className="rounded-b-3xl bg-black/30 px-3 py-2">
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ gap: 6 }}
+          >
+            {candidate.collabTypes.map((type, idx) => (
+              <View
+                key={idx}
+                className="rounded-full bg-blue-50 px-3 py-1 dark:bg-blue-950"
+              >
+                <Text className="text-xs text-blue-700 dark:text-blue-300">{type}</Text>
+              </View>
+            ))}
+          </ScrollView>
+        </View>
+      )}
     </View>
   );
 }

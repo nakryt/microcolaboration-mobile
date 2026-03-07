@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Dimensions, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useWindowDimensions, View } from 'react-native';
 import { SwipeCard } from './SwipeCard';
 import type { DiscoverCandidate, SwipeDirection } from '../types/discover.types';
 
-const CARD_HEIGHT = Dimensions.get('window').height * 0.6;
 const STACK_VISIBLE = 3;
 const NEED_MORE_THRESHOLD = 5;
 
@@ -21,6 +20,12 @@ const BEHIND_TRANSFORMS: Array<{ scale: number; offsetY: number }> = [
 ];
 
 export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChange }: SwipeStackProps) {
+  const { height } = useWindowDimensions();
+  const CARD_HEIGHT = height * 0.6;
+
+  // Tracks IDs that have already been swiped so they never re-enter the queue
+  const swipedIds = useRef<Set<string>>(new Set());
+
   // Local display queue — we keep a slice of the first STACK_VISIBLE items
   const [queue, setQueue] = useState<DiscoverCandidate[]>([]);
 
@@ -29,7 +34,9 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
     setQueue((prev) => {
       // Only fill slots up to STACK_VISIBLE; avoid removing cards in progress
       const existing = prev.map((c) => c.id);
-      const toAdd = candidates.filter((c) => !existing.includes(c.id));
+      const toAdd = candidates.filter(
+        (c) => !existing.includes(c.id) && !swipedIds.current.has(c.id),
+      );
       const merged = [...prev, ...toAdd].slice(0, STACK_VISIBLE);
       return merged;
     });
@@ -51,15 +58,21 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
     (direction: SwipeDirection) => {
       const top = queue[0];
       if (!top) return;
-      // Remove the swiped card and refill from remaining candidates
+
+      // Track this ID so it is never refilled into the queue
+      swipedIds.current.add(top.id);
+
+      // Remove the swiped card and refill from remaining candidates, excluding swiped ones
       setQueue((prev) => {
         const next = prev.slice(1);
-        // Pull the next candidate from global list that is not already in queue
         const queueIds = new Set(next.map((c) => c.id));
-        const refill = candidates.find((c) => !queueIds.has(c.id) && c.id !== top.id);
+        const refill = candidates.find(
+          (c) => !queueIds.has(c.id) && !swipedIds.current.has(c.id),
+        );
         if (refill) return [...next, refill];
         return next;
       });
+
       onSwipe(top, direction);
     },
     [queue, candidates, onSwipe],

@@ -11,6 +11,9 @@ import { SwipeActionButtons } from '@/features/discover/components/SwipeActionBu
 import { SwipeStack } from '@/features/discover/components/SwipeStack';
 import type { DiscoverCandidate, SwipeDirection, SwipeResult } from '@/features/discover/types/discover.types';
 
+const BUSINESS_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
+const SWIPE_COOLDOWN_MS = 600;
+
 function DiscoverSkeleton() {
   return (
     <View className="flex-1 gap-4 px-4 pt-4">
@@ -25,10 +28,14 @@ export default function DiscoverScreen() {
   const { mutate: swipeMutate, isPending: isSwipePending } = useSwipe();
 
   const [matchModalData, setMatchModalData] = useState<SwipeResult | null>(null);
+  const [swipeError, setSwipeError] = useState(false);
 
   // Tracks the card currently on top of the SwipeStack — kept in a ref so
   // action-button handlers always read the latest value without stale closure issues.
   const topCandidateRef = useRef<DiscoverCandidate | null>(null);
+
+  // Rate-limit ref — prevents API spam from rapid swipes
+  const lastSwipeAt = useRef<number>(0);
 
   // Flatten all pages into a single array
   const allCandidates = useMemo<DiscoverCandidate[]>(
@@ -44,6 +51,17 @@ export default function DiscoverScreen() {
 
   const handleSwipe = useCallback(
     (candidate: DiscoverCandidate, direction: SwipeDirection) => {
+      // Rate-limit guard
+      const now = Date.now();
+      if (now - lastSwipeAt.current < SWIPE_COOLDOWN_MS) return;
+      lastSwipeAt.current = now;
+
+      // Pending guard — do not queue another mutation while one is in-flight
+      if (isSwipePending) return;
+
+      // Validate candidate ID before hitting the network
+      if (!BUSINESS_ID_REGEX.test(candidate.id)) return;
+
       swipeMutate(
         { targetBusinessId: candidate.id, direction },
         {
@@ -52,10 +70,15 @@ export default function DiscoverScreen() {
               setMatchModalData(result);
             }
           },
+          onError: () => {
+            // Card was already removed from the queue — show a brief error banner
+            setSwipeError(true);
+            setTimeout(() => setSwipeError(false), 3000);
+          },
         },
       );
     },
-    [swipeMutate],
+    [swipeMutate, isSwipePending],
   );
 
   const handleTopCandidateChange = useCallback((candidate: DiscoverCandidate | null) => {
@@ -64,13 +87,23 @@ export default function DiscoverScreen() {
 
   const handleActionSwipe = useCallback(
     (direction: SwipeDirection) => {
+      // Rate-limit guard
+      const now = Date.now();
+      if (now - lastSwipeAt.current < SWIPE_COOLDOWN_MS) return;
+
+      // Pending guard
+      if (isSwipePending) return;
+
       // Use the ref so we always read the current top card, not a stale allCandidates[0]
       const top = topCandidateRef.current;
-      if (top) {
-        handleSwipe(top, direction);
-      }
+      if (!top) return;
+
+      // Validate candidate ID before delegating to handleSwipe
+      if (!BUSINESS_ID_REGEX.test(top.id)) return;
+
+      handleSwipe(top, direction);
     },
-    [handleSwipe],
+    [handleSwipe, isSwipePending],
   );
 
   const handleModalChat = useCallback(() => {
@@ -133,6 +166,15 @@ export default function DiscoverScreen() {
       </View>
 
       {renderContent()}
+
+      {/* Swipe error banner */}
+      {swipeError && (
+        <View className="absolute left-4 right-4 top-4 rounded-xl bg-red-500 px-4 py-2">
+          <Text className="text-center text-sm font-medium text-white">
+            Не вдалось зберегти свайп. Спробуйте ще раз.
+          </Text>
+        </View>
+      )}
 
       {/* Match modal */}
       <MatchModal
