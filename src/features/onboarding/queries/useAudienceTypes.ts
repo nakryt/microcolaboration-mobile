@@ -4,7 +4,7 @@ import { onboardingService } from '../services/onboarding.service';
 
 export function useAudienceTypes() {
   return useQuery({
-    queryKey: queryKeys.onboarding.audienceTypes(),
+    queryKey: queryKeys.business.audienceTypes(),
     queryFn: onboardingService.getAudienceTypes,
     staleTime: 1000 * 60 * 60,
   });

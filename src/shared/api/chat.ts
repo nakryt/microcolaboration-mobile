@@ -1,4 +1,4 @@
-import { apiCallUnwrap } from './client';
+import { apiCallUnwrap, type QueryParams } from './client';
 import type { ChatRoom, ChatMessage } from '@/shared/types/chat';
 
 export interface SendMessagePayload {
@@ -22,7 +22,7 @@ export const chatApi = {
   ): Promise<{ messages: ChatMessage[]; hasMore: boolean }> =>
     apiCallUnwrap<{ messages: ChatMessage[]; hasMore: boolean }>(
       `/chat/rooms/${roomId}/messages`,
-      { query: params as Record<string, string | number | boolean | null | undefined> },
+      { query: params as QueryParams },
     ),
 
   sendMessage: (roomId: string, payload: SendMessagePayload): Promise<ChatMessage> =>

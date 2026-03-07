@@ -4,7 +4,7 @@ import { onboardingService } from '../services/onboarding.service';
 
 export function useResourceTypes() {
   return useQuery({
-    queryKey: queryKeys.onboarding.resourceTypes(),
+    queryKey: queryKeys.business.resourceTypes(),
     queryFn: onboardingService.getResourceTypes,
     staleTime: 1000 * 60 * 60,
   });

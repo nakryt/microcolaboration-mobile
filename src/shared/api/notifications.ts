@@ -1,4 +1,4 @@
-import { apiCallUnwrap } from './client';
+import { apiCallUnwrap, type QueryParams } from './client';
 
 export interface AppNotification {
   id: string;
@@ -19,7 +19,7 @@ export interface NotificationsResponse {
 export const notificationsApi = {
   list: (params?: { page?: number; unreadOnly?: boolean }): Promise<NotificationsResponse> =>
     apiCallUnwrap<NotificationsResponse>('/notifications', {
-      query: params as Record<string, string | number | boolean | null | undefined>,
+      query: params as QueryParams,
     }),
 
   markRead: (id: string): Promise<void> =>

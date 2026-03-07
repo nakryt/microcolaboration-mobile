@@ -51,12 +51,19 @@ export const uploadApi = {
   uploadToS3: async (uploadUrl: string, file: Blob, contentType: string): Promise<void> => {
     validateS3Url(uploadUrl);
 
-    const res = await fetch(uploadUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': contentType },
-      body: file,
-    });
-    if (!res.ok) throw new Error(`S3 upload failed: ${res.status}`);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60_000);
+    try {
+      const res = await fetch(uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': contentType },
+        body: file,
+        signal: controller.signal,
+      });
+      if (!res.ok) throw new Error('File upload failed. Please try again.');
+    } finally {
+      clearTimeout(timeout);
+    }
   },
 
   updateLogo: (publicUrl: string): Promise<void> =>

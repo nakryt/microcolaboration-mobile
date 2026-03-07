@@ -5,12 +5,15 @@ import type { ApiResult } from '@/shared/types/api';
 // Re-export for consumers that import from this module
 export type { ApiSuccess, ApiError, ApiResult } from '@/shared/types/api';
 
+/** Allowed scalar types for query string parameters. */
+export type QueryParams = Record<string, string | number | boolean | null | undefined>;
+
 export interface ApiCallOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   /** @deprecated Tokens are now managed automatically. Use skipAuth instead. */
   token?: string;
   body?: unknown;
-  query?: Record<string, string | number | boolean | null | undefined>;
+  query?: QueryParams;
   headers?: Record<string, string>;
   skipAuth?: boolean;
   _isRetry?: boolean;

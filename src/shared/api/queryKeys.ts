@@ -6,7 +6,7 @@ export const queryKeys = {
   business: {
     all: () => ['business'] as const,
     myProfile: () => ['business', 'me'] as const,
-    byId: (id: string) => ['business', id] as const,
+    byId: (id: string) => ['business', 'detail', id] as const,
     categories: () => ['business', 'categories'] as const,
     audienceTypes: () => ['business', 'audienceTypes'] as const,
     resourceTypes: () => ['business', 'resourceTypes'] as const,
@@ -33,14 +33,14 @@ export const queryKeys = {
   collaborations: {
     all: () => ['collaborations'] as const,
     list: (params?: { status?: string }) => ['collaborations', 'list', params] as const,
-    detail: (id: string) => ['collaborations', id] as const,
+    detail: (id: string) => ['collaborations', 'detail', id] as const,
   },
 
   vouchers: {
     all: () => ['vouchers'] as const,
     list: (params?: { status?: string; collaborationId?: string }) =>
       ['vouchers', 'list', params] as const,
-    detail: (id: string) => ['vouchers', id] as const,
+    detail: (id: string) => ['vouchers', 'detail', id] as const,
   },
 
   analytics: {
@@ -58,9 +58,4 @@ export const queryKeys = {
     summary: () => ['dashboard', 'summary'] as const,
   },
 
-  onboarding: {
-    categories: () => ['onboarding', 'categories'] as const,
-    audienceTypes: () => ['onboarding', 'audienceTypes'] as const,
-    resourceTypes: () => ['onboarding', 'resourceTypes'] as const,
-  },
 } as const;

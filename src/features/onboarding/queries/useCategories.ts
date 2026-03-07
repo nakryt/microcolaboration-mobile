@@ -4,7 +4,7 @@ import { onboardingService } from '../services/onboarding.service';
 
 export function useCategories() {
   return useQuery({
-    queryKey: queryKeys.onboarding.categories(),
+    queryKey: queryKeys.business.categories(),
     queryFn: onboardingService.getCategories,
     staleTime: 1000 * 60 * 60,
   });

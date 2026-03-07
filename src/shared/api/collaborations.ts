@@ -1,4 +1,4 @@
-import { apiCallUnwrap } from './client';
+import { apiCallUnwrap, type QueryParams } from './client';
 
 export type CollaborationStatus = 'pending' | 'active' | 'completed' | 'cancelled';
 
@@ -39,7 +39,7 @@ export const collaborationsApi = {
     page?: number;
   }): Promise<{ collaborations: Collaboration[]; total: number }> =>
     apiCallUnwrap<{ collaborations: Collaboration[]; total: number }>('/collaborations', {
-      query: params as Record<string, string | number | boolean | null | undefined>,
+      query: params as QueryParams,
     }),
 
   getById: (id: string): Promise<CollaborationDetail> =>

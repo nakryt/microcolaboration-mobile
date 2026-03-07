@@ -70,16 +70,16 @@ describe('queryKeys', () => {
       expect(Array.isArray(queryKeys.dashboard.summary())).toBe(true);
     });
 
-    it('onboarding.categories returns an array', () => {
-      expect(Array.isArray(queryKeys.onboarding.categories())).toBe(true);
+    it('business.categories returns an array', () => {
+      expect(Array.isArray(queryKeys.business.categories())).toBe(true);
     });
 
-    it('onboarding.audienceTypes returns an array', () => {
-      expect(Array.isArray(queryKeys.onboarding.audienceTypes())).toBe(true);
+    it('business.audienceTypes returns an array', () => {
+      expect(Array.isArray(queryKeys.business.audienceTypes())).toBe(true);
     });
 
-    it('onboarding.resourceTypes returns an array', () => {
-      expect(Array.isArray(queryKeys.onboarding.resourceTypes())).toBe(true);
+    it('business.resourceTypes returns an array', () => {
+      expect(Array.isArray(queryKeys.business.resourceTypes())).toBe(true);
     });
   });
 
@@ -95,7 +95,6 @@ describe('queryKeys', () => {
       queryKeys.analytics.referrals()[0],
       queryKeys.notifications.list()[0],
       queryKeys.dashboard.summary()[0],
-      queryKeys.onboarding.categories()[0],
     ];
 
     it('all domain root segments are unique', () => {
@@ -216,6 +215,28 @@ describe('queryKeys', () => {
       const all = queryKeys.notifications.all();
       const list = queryKeys.notifications.list();
       expect(list.slice(0, all.length)).toEqual(all);
+    });
+  });
+
+  describe('collision safety — reserved ids do not collide with static keys', () => {
+    it("business.byId('me') does not equal business.myProfile()", () => {
+      expect(queryKeys.business.byId('me')).not.toEqual(queryKeys.business.myProfile());
+    });
+
+    it("business.byId('categories') does not equal business.categories()", () => {
+      expect(queryKeys.business.byId('categories')).not.toEqual(queryKeys.business.categories());
+    });
+
+    it("collaborations.detail('list') does not equal collaborations.list()", () => {
+      const detail = queryKeys.collaborations.detail('list');
+      const list = queryKeys.collaborations.list();
+      expect(JSON.stringify(detail)).not.toBe(JSON.stringify(list));
+    });
+
+    it("vouchers.detail('list') does not equal vouchers.list()", () => {
+      const detail = queryKeys.vouchers.detail('list');
+      const list = queryKeys.vouchers.list();
+      expect(JSON.stringify(detail)).not.toBe(JSON.stringify(list));
     });
   });
 });

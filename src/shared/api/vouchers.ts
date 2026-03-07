@@ -1,4 +1,4 @@
-import { apiCallUnwrap } from './client';
+import { apiCallUnwrap, type QueryParams } from './client';
 
 export type VoucherStatus = 'active' | 'redeemed' | 'expired' | 'cancelled';
 
@@ -28,7 +28,7 @@ export interface CreateVoucherPayload {
 export const vouchersApi = {
   list: (params?: { status?: VoucherStatus; collaborationId?: string }): Promise<Voucher[]> =>
     apiCallUnwrap<Voucher[]>('/vouchers', {
-      query: params as Record<string, string | number | boolean | null | undefined>,
+      query: params as QueryParams,
     }),
 
   getById: (id: string): Promise<Voucher> =>
