@@ -10,6 +10,7 @@ import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { useMatchDetail } from '@/features/matches/queries/useMatchDetail';
 import { MatchScoreBreakdown } from '@/features/matches/components/MatchScoreBreakdown';
 import { StartCollaborationModal } from '@/features/matches/components/StartCollaborationModal';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 const PARTNER_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
 const CHAT_ROOM_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
@@ -51,6 +52,7 @@ function MatchDetailSkeleton() {
 export default function MatchDetailScreen() {
   const { partnerId } = useLocalSearchParams<{ partnerId: string }>();
   const router = useRouter();
+  const { t } = useTranslation();
   const bottomSheetRef = useRef<BottomSheet>(null);
 
   // Validate route param before querying
@@ -78,19 +80,19 @@ export default function MatchDetailScreen() {
   if (!isValidId) {
     return (
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white dark:bg-gray-950">
-        <Stack.Screen options={{ title: 'Матч', headerShown: true }} />
+        <Stack.Screen options={{ title: t('matches.header'), headerShown: true }} />
         <View className="flex-1 items-center justify-center gap-4">
           <Text className="text-base text-gray-600 dark:text-gray-400">
-            Невірний ідентифікатор
+            {t('matches.detail.invalidId')}
           </Text>
           <Pressable
             onPress={() => router.back()}
             accessibilityRole="button"
-            accessibilityLabel="Повернутися назад"
+            accessibilityLabel={t('common.back')}
             className="rounded-xl bg-blue-500 px-6 py-3"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
-            <Text className="font-semibold text-white">Назад</Text>
+            <Text className="font-semibold text-white">{t('common.back')}</Text>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -100,7 +102,7 @@ export default function MatchDetailScreen() {
   if (isLoading) {
     return (
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white dark:bg-gray-950">
-        <Stack.Screen options={{ title: 'Матч', headerShown: true }} />
+        <Stack.Screen options={{ title: t('matches.header'), headerShown: true }} />
         <MatchDetailSkeleton />
       </SafeAreaView>
     );
@@ -109,19 +111,19 @@ export default function MatchDetailScreen() {
   if (isError || !data) {
     return (
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white dark:bg-gray-950">
-        <Stack.Screen options={{ title: 'Матч', headerShown: true }} />
+        <Stack.Screen options={{ title: t('matches.header'), headerShown: true }} />
         <View className="flex-1 items-center justify-center gap-4">
           <Text className="text-base text-gray-600 dark:text-gray-400">
-            Помилка завантаження
+            {t('matches.detail.loadError')}
           </Text>
           <Pressable
             onPress={() => router.back()}
             accessibilityRole="button"
-            accessibilityLabel="Повернутися назад"
+            accessibilityLabel={t('common.back')}
             className="rounded-xl bg-blue-500 px-6 py-3"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
-            <Text className="font-semibold text-white">Назад</Text>
+            <Text className="font-semibold text-white">{t('common.back')}</Text>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -186,12 +188,12 @@ export default function MatchDetailScreen() {
               <Pressable
                 onPress={() => void Linking.openURL(instagramUrl)}
                 accessibilityRole="link"
-                accessibilityLabel="Відкрити Instagram"
+                accessibilityLabel={t('matches.detail.instagram')}
                 className="flex-row items-center gap-1 rounded-full bg-pink-50 px-4 py-2 dark:bg-pink-950"
                 style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
               >
                 <Text className="text-sm font-medium text-pink-600 dark:text-pink-400">
-                  Instagram
+                  {t('matches.detail.instagram')}
                 </Text>
               </Pressable>
             )}
@@ -199,12 +201,12 @@ export default function MatchDetailScreen() {
               <Pressable
                 onPress={() => void Linking.openURL(websiteUrl)}
                 accessibilityRole="link"
-                accessibilityLabel="Відкрити сайт"
+                accessibilityLabel={t('matches.detail.website')}
                 className="flex-row items-center gap-1 rounded-full bg-blue-50 px-4 py-2 dark:bg-blue-950"
                 style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
               >
                 <Text className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                  Сайт
+                  {t('matches.detail.website')}
                 </Text>
               </Pressable>
             )}
@@ -223,7 +225,7 @@ export default function MatchDetailScreen() {
         {partner.collabTypes.length > 0 && (
           <View className="mx-5 mt-6">
             <Text className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
-              Формати колаборацій:
+              {t('matches.detail.collabTypes')}:
             </Text>
             <View className="flex-row flex-wrap gap-2">
               {partner.collabTypes.map((type, idx) => (
@@ -240,22 +242,22 @@ export default function MatchDetailScreen() {
           <Pressable
             onPress={handleChatPress}
             accessibilityRole="button"
-            accessibilityLabel="Написати партнеру"
+            accessibilityLabel={t('matches.detail.chatButton')}
             className="rounded-xl bg-blue-500 py-3"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
-            <Text className="text-center text-base font-semibold text-white">Написати</Text>
+            <Text className="text-center text-base font-semibold text-white">{t('matches.detail.chatButton')}</Text>
           </Pressable>
 
           <Pressable
             onPress={openCollabModal}
             accessibilityRole="button"
-            accessibilityLabel="Запропонувати колаборацію"
+            accessibilityLabel={t('matches.detail.collabButton')}
             className="rounded-xl border border-blue-500 py-3"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
             <Text className="text-center text-base font-semibold text-blue-500">
-              Запропонувати колаборацію
+              {t('matches.detail.collabButton')}
             </Text>
           </Pressable>
         </View>

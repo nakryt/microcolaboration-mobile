@@ -5,10 +5,12 @@ import { AuthHeader } from '@/features/auth/components/AuthHeader';
 import { RegisterForm } from '@/features/auth/components/RegisterForm';
 import { GoogleSignInButton } from '@/features/auth/components/GoogleSignInButton';
 import { useRegisterMutation } from '@/features/auth/queries/useRegisterMutation';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { RegisterInput } from '@/features/auth/utils/validation';
 
 export default function SignUpScreen(): React.JSX.Element {
   const router = useRouter();
+  const { t } = useTranslation();
   const { mutate: register, isPending, data: mutationResult } = useRegisterMutation();
 
   const apiError =
@@ -59,7 +61,7 @@ export default function SignUpScreen(): React.JSX.Element {
             {/* Divider */}
             <View className="my-6 flex-row items-center gap-3">
               <View className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
-              <Text className="text-sm text-gray-400 dark:text-gray-500">або</Text>
+              <Text className="text-sm text-gray-400 dark:text-gray-500">{t('auth.signUp.orDivider')}</Text>
               <View className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
             </View>
 
@@ -67,14 +69,14 @@ export default function SignUpScreen(): React.JSX.Element {
 
             {/* Footer */}
             <View className="mt-8 flex-row items-center justify-center gap-1">
-              <Text className="text-sm text-gray-500 dark:text-gray-400">Вже є акаунт?</Text>
+              <Text className="text-sm text-gray-500 dark:text-gray-400">{t('auth.signUp.hasAccount')}</Text>
               <Pressable
                 onPress={() => router.push('/(auth)/sign-in')}
                 accessibilityRole="link"
-                accessibilityLabel="Перейти до входу"
+                accessibilityLabel={t('auth.signUp.signInLink')}
                 hitSlop={8}
               >
-                <Text className="text-sm font-semibold text-indigo-500">Увійти</Text>
+                <Text className="text-sm font-semibold text-indigo-500">{t('auth.signUp.signInLink')}</Text>
               </Pressable>
             </View>
           </View>

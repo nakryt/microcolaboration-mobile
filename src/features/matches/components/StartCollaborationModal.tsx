@@ -9,6 +9,7 @@ import { cn } from '@/shared/lib/cn';
 import { placeholderColor } from '@/shared/constants/colors';
 import { useCollabTemplates } from '../queries/useCollabTemplates';
 import { matchesService } from '../services/matches.service';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 const CollabSchema = z
   .object({
@@ -64,6 +65,7 @@ const PARTNER_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
 
 export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaborationModalProps>(
   function StartCollaborationModal({ partnerId, onClose, onSuccess }, ref) {
+  const { t } = useTranslation();
   // Fallback internal ref — used if no external ref is provided (shouldn't happen in practice)
   const internalRef = useRef<BottomSheet>(null);
   const sheetRef = (ref as React.RefObject<BottomSheet>) ?? internalRef;
@@ -117,12 +119,12 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
     >
       <BottomSheetView className="flex-1 px-5 pb-8">
         <Text className="mb-5 text-xl font-bold text-gray-900 dark:text-white">
-          Запропонувати колаборацію
+          {t('matches.collab.title')}
         </Text>
 
         {/* Template selector */}
         <Text className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-          Шаблон *
+          {t('matches.collab.templateLabel')} *
         </Text>
         {templatesLoading ? (
           <ActivityIndicator size="small" />
@@ -133,7 +135,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
                 key={tpl.id}
                 onPress={() => setValue('templateId', tpl.id, { shouldValidate: true })}
                 accessibilityRole="button"
-                accessibilityLabel={`Шаблон ${tpl.name}`}
+                accessibilityLabel={`${t('matches.collab.templateLabel')} ${tpl.name}`}
                 accessibilityState={{ selected: selectedTemplateId === tpl.id }}
                 className={cn(
                   'rounded-full border px-4 py-2',
@@ -162,7 +164,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
 
         {/* Title */}
         <Text className="mb-1 mt-4 text-sm font-medium text-gray-700 dark:text-gray-300">
-          Назва *
+          {t('matches.collab.titleLabel')} *
         </Text>
         <Controller
           control={control}
@@ -172,7 +174,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
               value={value}
               onChangeText={onChange}
               onBlur={onBlur}
-              placeholder="Назва колаборації"
+              placeholder={t('matches.collab.titleLabel')}
               placeholderTextColor={placeholderColor}
               className="mb-1 rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
               maxLength={100}
@@ -185,7 +187,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
 
         {/* Start date */}
         <Text className="mb-1 mt-3 text-sm font-medium text-gray-700 dark:text-gray-300">
-          Дата початку * (РРРР-ММ-ДД)
+          {t('matches.collab.startDateLabel')} * ({t('matches.collab.startDateFormat')})
         </Text>
         <Controller
           control={control}
@@ -209,7 +211,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
 
         {/* End date (optional) */}
         <Text className="mb-1 mt-3 text-sm font-medium text-gray-700 dark:text-gray-300">
-          Дата закінчення (необов'язково)
+          {t('matches.collab.endDateLabel')}
         </Text>
         <Controller
           control={control}
@@ -241,14 +243,14 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
           onPress={() => void handleSubmit(onSubmit)()}
           disabled={isPending}
           accessibilityRole="button"
-          accessibilityLabel="Запропонувати колаборацію"
+          accessibilityLabel={t('matches.collab.submitButton')}
           className="mt-5 rounded-xl bg-blue-500 py-3"
           style={({ pressed }) => ({ opacity: pressed || isPending ? 0.7 : 1 })}
         >
           {isPending ? (
             <ActivityIndicator color="#ffffff" />
           ) : (
-            <Text className="text-center text-base font-semibold text-white">Запропонувати</Text>
+            <Text className="text-center text-base font-semibold text-white">{t('matches.collab.submitButton')}</Text>
           )}
         </Pressable>
       </BottomSheetView>

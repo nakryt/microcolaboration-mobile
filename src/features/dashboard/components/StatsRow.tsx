@@ -1,5 +1,6 @@
 import { ScrollView, View } from 'react-native';
 import { StatsCard } from './StatsCard';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { DashboardStats } from '../types/dashboard.types';
 
 interface StatsRowProps {
@@ -8,6 +9,8 @@ interface StatsRowProps {
 }
 
 export function StatsRow({ stats, loading }: StatsRowProps) {
+  const { t } = useTranslation();
+
   return (
     <ScrollView
       horizontal
@@ -16,22 +19,22 @@ export function StatsRow({ stats, loading }: StatsRowProps) {
     >
       <View className="flex-row gap-3">
         <StatsCard
-          label="Активні колаборації"
+          label={t('dashboard.stats.activeCollabs')}
           value={stats?.activeCollaborations ?? 0}
           loading={loading}
         />
         <StatsCard
-          label="Партнери"
+          label={t('dashboard.stats.partners')}
           value={stats?.partners ?? 0}
           loading={loading}
         />
         <StatsCard
-          label="Вхідні реферали"
+          label={t('dashboard.stats.incomingReferrals')}
           value={stats?.incomingReferrals ?? 0}
           loading={loading}
         />
         <StatsCard
-          label="Конверсії"
+          label={t('dashboard.stats.conversions')}
           value={stats?.conversions ?? 0}
           loading={loading}
         />

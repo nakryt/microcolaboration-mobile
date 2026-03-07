@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { authService } from '@/features/auth/services/auth.service';
 import { apiCall } from '@/shared/api/client';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import { tabColors } from '@/shared/constants/colors';
 
 const EmailSchema = z.string().email();
@@ -16,6 +17,7 @@ const COOLDOWN_SECONDS = 60;
 
 export default function VerifyEmailScreen(): React.JSX.Element {
   const router = useRouter();
+  const { t } = useTranslation();
   const params = useLocalSearchParams<{ email?: string }>();
   const { user, setUser } = useAuthStore();
 
@@ -104,7 +106,9 @@ export default function VerifyEmailScreen(): React.JSX.Element {
   }, [router, setUser]);
 
   const resendLabel =
-    cooldown > 0 ? `Надіслати знову (${cooldown}с)` : 'Надіслати знову';
+    cooldown > 0
+      ? t('auth.verifyEmail.resendCooldown', { seconds: cooldown })
+      : t('auth.verifyEmail.resendButton');
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['bottom']}>
@@ -119,11 +123,11 @@ export default function VerifyEmailScreen(): React.JSX.Element {
         </View>
 
         <Text className="mb-3 text-2xl font-bold text-gray-900 dark:text-white">
-          Підтвердіть email
+          {t('auth.verifyEmail.title')}
         </Text>
 
         <Text className="mb-2 text-center text-base text-gray-500 dark:text-gray-400">
-          Ми надіслали лист{email ? ` на ${email}` : ' на вашу пошту'}.
+          {t('auth.verifyEmail.subtitle')}{email ? ` ${email}` : ''}.
         </Text>
         <Text className="mb-8 text-center text-base text-gray-500 dark:text-gray-400">
           Перевірте папку {'"'}Спам{'"'} якщо лист не прийшов.
@@ -136,9 +140,9 @@ export default function VerifyEmailScreen(): React.JSX.Element {
             disabled={isChecking || isResending}
             variant="primary"
             size="lg"
-            accessibilityLabel="Оновити статус верифікації"
+            accessibilityLabel={t('auth.verifyEmail.updateStatus')}
           >
-            Оновити статус
+            {t('auth.verifyEmail.updateStatus')}
           </Button>
 
           <Button

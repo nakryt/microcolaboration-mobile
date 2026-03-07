@@ -1,0 +1,303 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "continue": "Continuer",
+    "back": "Retour",
+    "next": "Suivant",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "all": "Tous →",
+    "noData": "Aucune donnée",
+    "required": "Champ obligatoire",
+    "optional": "optionnel",
+    "loadError": "Échec du chargement",
+    "refreshing": "Actualisation...",
+    "update": "Actualiser"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Connexion",
+      "subtitle": "Connectez-vous à votre compte",
+      "emailLabel": "Email",
+      "emailPlaceholder": "votre@email.com",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Mot de passe oublié ?",
+      "submitButton": "Se connecter",
+      "noAccount": "Vous n'avez pas de compte ?",
+      "signUpLink": "S'inscrire",
+      "orDivider": "ou",
+      "googleButton": "Continuer avec Google",
+      "biometricButton": "Se connecter avec Face ID / Touch ID",
+      "loading": "Chargement...",
+      "error": "Erreur de connexion"
+    },
+    "signUp": {
+      "title": "Inscription",
+      "subtitle": "Créez un nouveau compte",
+      "emailLabel": "Email",
+      "emailPlaceholder": "votre@email.com",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Minimum 8 caractères",
+      "confirmPasswordLabel": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "Répétez le mot de passe",
+      "submitButton": "S'inscrire",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "signInLink": "Se connecter",
+      "orDivider": "ou",
+      "googleButton": "S'inscrire avec Google"
+    },
+    "verifyEmail": {
+      "title": "Vérifiez votre email",
+      "subtitle": "Nous avons envoyé un email à",
+      "instruction": "Vérifiez votre boîte de réception et cliquez sur le lien de confirmation",
+      "resendButton": "Renvoyer",
+      "resendCooldown": "Renvoyer dans {{seconds}}s",
+      "changeEmail": "Changer d'email",
+      "checkingStatus": "Vérification...",
+      "alreadyVerified": "Email déjà vérifié",
+      "tokenInvalid": "Le lien est invalide ou expiré",
+      "updateStatus": "Mettre à jour le statut"
+    },
+    "validation": {
+      "emailRequired": "L'email est obligatoire",
+      "emailInvalid": "Entrez un email valide",
+      "passwordRequired": "Le mot de passe est obligatoire",
+      "passwordMin": "Minimum 8 caractères",
+      "passwordUppercase": "Au moins une lettre majuscule requise",
+      "passwordNumber": "Au moins un chiffre requis",
+      "confirmPasswordRequired": "Confirmez votre mot de passe",
+      "passwordsMustMatch": "Les mots de passe ne correspondent pas"
+    }
+  },
+  "onboarding": {
+    "nav": {
+      "step": "Étape {{current}} sur {{total}}",
+      "prev": "Retour",
+      "next": "Suivant",
+      "finish": "Terminer",
+      "skip": "Passer"
+    },
+    "step1": {
+      "title": "Informations de base",
+      "subtitle": "Parlez-nous de votre entreprise",
+      "nameLabel": "Nom de l'entreprise",
+      "namePlaceholder": "Café 'Arôme'",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Brève description de votre entreprise...",
+      "categoryLabel": "Catégorie",
+      "categoryPlaceholder": "Sélectionner une catégorie",
+      "loadingCategories": "Chargement des catégories...",
+      "categoriesError": "Impossible de charger les catégories"
+    },
+    "step2": {
+      "title": "Localisation",
+      "subtitle": "Où se trouve votre entreprise ?",
+      "searchPlaceholder": "Saisir une adresse...",
+      "useMyLocation": "Utiliser ma position",
+      "locationPermissionDenied": "Accès à la localisation refusé",
+      "searchError": "Erreur lors de la recherche d'adresse",
+      "confirmLocation": "Confirmer la localisation",
+      "dragToAdjust": "Faites glisser le marqueur pour ajuster la position"
+    },
+    "step3": {
+      "title": "Détails de l'entreprise",
+      "subtitle": "Dites-nous en plus sur votre entreprise",
+      "priceRangeLabel": "Gamme de prix",
+      "averageCheckLabel": "Ticket moyen (UAH)",
+      "averageCheckPlaceholder": "500",
+      "audienceSizeLabel": "Taille de l'audience"
+    },
+    "step4": {
+      "title": "Réseaux sociaux",
+      "subtitle": "Ajoutez vos profils de réseaux sociaux",
+      "instagramLabel": "Instagram",
+      "instagramPlaceholder": "@votreentreprise",
+      "followersLabel": "Nombre d'abonnés",
+      "followersPlaceholder": "1000",
+      "websiteLabel": "Site web",
+      "websitePlaceholder": "https://votreentreprise.com",
+      "phoneLabel": "Téléphone",
+      "phonePlaceholder": "+33 x xx xx xx xx"
+    },
+    "step5": {
+      "title": "Type d'audience",
+      "subtitle": "Sélectionnez au moins un type d'audience",
+      "loadError": "Impossible de charger les types d'audience"
+    },
+    "step6": {
+      "title": "Ressources",
+      "subtitle": "Sélectionnez au moins une ressource d'entreprise",
+      "loadError": "Impossible de charger les types de ressources",
+      "resourceNameLabel": "Nom (optionnel)",
+      "resourceDescLabel": "Description (optionnel)",
+      "resourceDescPlaceholder": "Plus de détails sur la ressource...",
+      "quantityLabel": "Quantité",
+      "quantityPlaceholder": "1",
+      "unitLabel": "Unité",
+      "unitPlaceholder": "pcs, h, kg...",
+      "configureResource": "Configurer la ressource : {{name}}"
+    },
+    "step7": {
+      "title": "Vérification",
+      "subtitle": "Vérifiez votre entreprise",
+      "searchPlaceholder": "Rechercher votre entreprise sur Google...",
+      "searchHint": "Saisissez le nom de votre entreprise pour la rechercher",
+      "verified": "Vérifié",
+      "notVerified": "Non vérifié",
+      "verifyButton": "Vérifier",
+      "confirmPlace": "Confirmer le lieu"
+    },
+    "validation": {
+      "nameRequired": "Le nom est obligatoire",
+      "nameMin": "Minimum 2 caractères",
+      "nameMax": "Maximum 100 caractères",
+      "categoryRequired": "La catégorie est obligatoire",
+      "locationRequired": "La localisation est obligatoire",
+      "audienceMin": "Sélectionnez au moins un type d'audience",
+      "resourcesMin": "Sélectionnez au moins une ressource",
+      "latitudeRange": "Latitude invalide",
+      "longitudeRange": "Longitude invalide"
+    },
+    "completing": "Finalisation de l'inscription...",
+    "completeError": "Erreur lors de la finalisation de l'onboarding"
+  },
+  "dashboard": {
+    "header": {
+      "appName": "MicroCollab",
+      "notifications": "Notifications"
+    },
+    "stats": {
+      "activeCollabs": "Collaborations actives",
+      "partners": "Partenaires",
+      "incomingReferrals": "Références entrantes",
+      "conversions": "Conversions"
+    },
+    "recentMatches": {
+      "title": "Correspondances récentes",
+      "seeAll": "Tous →",
+      "empty": "Pas encore de correspondances",
+      "matchWith": "Correspondance avec {{name}}, score {{score}}"
+    },
+    "activeCollabs": {
+      "title": "Collaborations actives",
+      "seeAll": "Tous →",
+      "empty": "Aucune collaboration active",
+      "collabWith": "Collaboration avec {{name}}"
+    },
+    "quickAccess": {
+      "discover": "Découvrir",
+      "chat": "Chat",
+      "campaigns": "Campagnes"
+    },
+    "loadError": "Échec du chargement",
+    "retry": "Réessayer"
+  },
+  "discover": {
+    "header": "Découvrir",
+    "matchLabel": "MATCH ❤️",
+    "skipLabel": "PASSER ✕",
+    "superLabel": "SUPER ★",
+    "score": "{{score}}% match",
+    "distance": "{{km}} km",
+    "cityDistance": "{{city}} · {{km}} km",
+    "actions": {
+      "skip": "Passer",
+      "superLike": "Super like",
+      "like": "J'aime"
+    },
+    "empty": {
+      "title": "Aucun nouveau candidat",
+      "refresh": "Actualiser"
+    },
+    "matchModal": {
+      "title": "🎉 C'est un Match !",
+      "subtitle": "Vous et {{name}} vous êtes plu !",
+      "chat": "Message",
+      "continue": "Continuer"
+    },
+    "loadError": "Erreur de chargement",
+    "swipeError": "Impossible d'enregistrer le swipe. Veuillez réessayer.",
+    "retry": "Réessayer",
+    "loading": "Chargement des candidats..."
+  },
+  "matches": {
+    "header": "Correspondances",
+    "empty": {
+      "title": "Pas encore de correspondances",
+      "subtitle": "Commencez à swiper dans Découvrir"
+    },
+    "loadError": "Impossible de charger les correspondances",
+    "retry": "Réessayer",
+    "matchWith": "Correspondance avec {{name}}",
+    "scoreLabel": "{{score}}% compatibilité",
+    "detail": {
+      "loadError": "Erreur de chargement",
+      "invalidId": "Identifiant invalide",
+      "instagram": "Instagram",
+      "website": "Site web",
+      "chatButton": "Message",
+      "collabButton": "Proposer une collaboration",
+      "scoreTitle": "Compatibilité",
+      "collabTypes": "Types de collaboration",
+      "description": "À propos de l'entreprise"
+    },
+    "collab": {
+      "title": "Proposer une collaboration",
+      "templateLabel": "Modèle",
+      "templateRequired": "Sélectionnez un modèle",
+      "titleLabel": "Titre",
+      "titleRequired": "Le titre est obligatoire",
+      "titleInvalidChars": "Caractères invalides dans le titre",
+      "startDateLabel": "Date de début",
+      "startDateFormat": "Format : AAAA-MM-JJ",
+      "startDatePast": "La date de début ne peut pas être dans le passé",
+      "endDateLabel": "Date de fin (optionnel)",
+      "endDateFormat": "Format : AAAA-MM-JJ",
+      "endDateInvalid": "Date invalide",
+      "endDateBeforeStart": "La date de fin doit être postérieure à la date de début",
+      "submitButton": "Proposer",
+      "submitting": "Envoi en cours...",
+      "submitError": "Impossible de créer la collaboration. Veuillez réessayer.",
+      "loadTemplatesError": "Impossible de charger les modèles"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "language": "Langue",
+    "languageTitle": "Choisir la langue",
+    "account": "Compte",
+    "logout": "Se déconnecter",
+    "logoutConfirm": "Êtes-vous sûr de vouloir vous déconnecter ?",
+    "logoutCancel": "Annuler",
+    "version": "Version",
+    "profile": "Profil",
+    "notifications": "Notifications",
+    "support": "Assistance",
+    "privacyPolicy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation"
+  },
+  "status": {
+    "active": "Active",
+    "pending": "En attente",
+    "completed": "Terminée",
+    "cancelled": "Annulée",
+    "expired": "Expirée"
+  },
+  "datePicker": {
+    "invalidDate": "Date invalide",
+    "tooEarly": "Date trop ancienne",
+    "tooLate": "Date trop tardive",
+    "selectDate": "Sélectionner la date",
+    "confirm": "Confirmer",
+    "day": "Jour",
+    "month": "Mois",
+    "year": "Année"
+  }
+}

@@ -8,6 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface MatchModalProps {
   visible: boolean;
@@ -26,6 +27,7 @@ export function MatchModal({
   onChat,
   onContinue,
 }: MatchModalProps) {
+  const { t } = useTranslation();
   const scale = useSharedValue(0.8);
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export function MatchModal({
         >
           {/* Title */}
           <Text className="text-center text-2xl font-bold text-gray-900 dark:text-white">
-            🎉 Взаємний матч!
+            {t('discover.matchModal.title')}
           </Text>
 
           {/* Logos */}
@@ -91,23 +93,23 @@ export function MatchModal({
           <Pressable
             onPress={onChat}
             accessibilityRole="button"
-            accessibilityLabel="Написати партнеру"
+            accessibilityLabel={t('discover.matchModal.chat')}
             className="mt-6 rounded-xl bg-blue-500 py-3"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
-            <Text className="text-center text-base font-semibold text-white">Написати</Text>
+            <Text className="text-center text-base font-semibold text-white">{t('discover.matchModal.chat')}</Text>
           </Pressable>
 
           {/* Continue button */}
           <Pressable
             onPress={onContinue}
             accessibilityRole="button"
-            accessibilityLabel="Продовжити переглядати"
+            accessibilityLabel={t('discover.matchModal.continue')}
             className="mt-3 rounded-xl border border-gray-300 py-3 dark:border-gray-700"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
             <Text className="text-center text-base font-semibold text-gray-700 dark:text-gray-300">
-              Продовжити
+              {t('discover.matchModal.continue')}
             </Text>
           </Pressable>
         </Animated.View>

@@ -7,6 +7,7 @@ import { Step3Schema, type Step3Data } from '../../utils/validation';
 import type { StepRef } from './Step1BasicInfo';
 import type { PriceRange, AudienceSize } from '@/shared/types/business';
 import { placeholderColor } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface Step3BusinessDetailsProps {
   onValidSubmit: (data: Step3Data) => void;
@@ -30,6 +31,7 @@ const audienceSizes: { value: AudienceSize; label: string; sub: string }[] = [
 
 export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
+    const { t } = useTranslation();
     const {
       control,
       handleSubmit,
@@ -61,16 +63,16 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
       <View className="gap-6 px-4">
         <View>
           <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
-            Деталі бізнесу
+            {t('onboarding.step3.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
-            Всі поля необов'язкові
+            {t('onboarding.step3.subtitle')}
           </Text>
         </View>
 
         <View className="gap-3">
           <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Цінова категорія
+            {t('onboarding.step3.priceRangeLabel')}
           </Text>
           <View className="flex-row flex-wrap gap-3">
             {priceRanges.map((item) => (
@@ -114,7 +116,7 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="gap-1.5">
               <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Середній чек (UAH)
+                {t('onboarding.step3.averageCheckLabel')}
               </Text>
               <TextInput
                 value={value !== undefined ? String(Math.round(value / 100)) : ''}
@@ -124,9 +126,9 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
                 }}
                 onBlur={onBlur}
                 keyboardType="numeric"
-                placeholder="500"
+                placeholder={t('onboarding.step3.averageCheckPlaceholder')}
                 placeholderTextColor={placeholderColor}
-                accessibilityLabel="Середній чек в гривнях"
+                accessibilityLabel={t('onboarding.step3.averageCheckLabel')}
                 className={cn(
                   'h-12 rounded-xl border px-4 text-base text-gray-900 dark:text-white',
                   errors.averageCheckCents
@@ -143,7 +145,7 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
 
         <View className="gap-3">
           <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Розмір аудиторії
+            {t('onboarding.step3.audienceSizeLabel')}
           </Text>
           <View className="flex-row flex-wrap gap-2">
             {audienceSizes.map((item) => (

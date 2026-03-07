@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 import { cn } from '@/shared/lib/cn';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface MatchScoreBreakdownProps {
   score: number;
@@ -19,6 +20,8 @@ function getTextClass(score: number): string {
 }
 
 export function MatchScoreBreakdown({ score, reasons }: MatchScoreBreakdownProps) {
+  const { t } = useTranslation();
+
   return (
     <View className="gap-4">
       {/* Score circle */}
@@ -30,7 +33,7 @@ export function MatchScoreBreakdown({ score, reasons }: MatchScoreBreakdownProps
           )}
         >
           <Text className={cn('text-3xl font-black', getTextClass(score))}>{score}</Text>
-          <Text className="text-xs text-gray-500 dark:text-gray-400">матч</Text>
+          <Text className="text-xs text-gray-500 dark:text-gray-400">{t('matches.detail.scoreTitle')}</Text>
         </View>
       </View>
 

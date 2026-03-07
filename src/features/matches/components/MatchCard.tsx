@@ -6,6 +6,7 @@ import { cn } from '@/shared/lib/cn';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { formatDate } from '@/shared/lib/format';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { Match } from '../types/match.types';
 
 const PARTNER_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
@@ -22,6 +23,7 @@ function getScoreClass(score: number): string {
 
 function MatchCardInner({ match }: MatchCardProps) {
   const router = useRouter();
+  const { t } = useTranslation();
   const logoSrc = isSafeImageUrl(match.partnerLogo) ? match.partnerLogo : null;
 
   function handlePress() {
@@ -33,7 +35,7 @@ function MatchCardInner({ match }: MatchCardProps) {
     <Pressable
       onPress={handlePress}
       accessibilityRole="button"
-      accessibilityLabel={`Матч з ${match.partnerName}`}
+      accessibilityLabel={t('matches.matchWith', { name: match.partnerName })}
       className="flex-row items-center gap-3 rounded-2xl bg-white px-4 py-3 dark:bg-gray-900"
       style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
     >

@@ -29,10 +29,12 @@ import type {
   Step5Data,
   Step6Data,
 } from '@/features/onboarding/utils/validation';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 
 
 export default function OnboardingWizard() {
+  const { t } = useTranslation();
   const router = useRouter();
   const store = useOnboardingStore();
   const { mutateAsync: completeOnboarding, isPending } = useCompleteOnboarding();
@@ -79,10 +81,10 @@ export default function OnboardingWizard() {
       store.reset();
       router.replace('/(tabs)/dashboard');
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Невідома помилка';
-      Alert.alert('Помилка', `Не вдалося завершити реєстрацію: ${message}`);
+      const message = err instanceof Error ? err.message : t('common.error');
+      Alert.alert(t('common.error'), `${t('onboarding.completeError')}: ${message}`);
     }
-  }, [completeOnboarding, store, router]);
+  }, [completeOnboarding, store, router, t]);
 
   const handleStep7Skip = useCallback(() => {
     void handleFinish();

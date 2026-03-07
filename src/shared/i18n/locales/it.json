@@ -1,0 +1,303 @@
+{
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Errore",
+    "retry": "Riprova",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "continue": "Continua",
+    "back": "Indietro",
+    "next": "Avanti",
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "all": "Tutti →",
+    "noData": "Nessun dato",
+    "required": "Campo obbligatorio",
+    "optional": "opzionale",
+    "loadError": "Caricamento fallito",
+    "refreshing": "Aggiornamento...",
+    "update": "Aggiorna"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Accedi",
+      "subtitle": "Accedi al tuo account",
+      "emailLabel": "Email",
+      "emailPlaceholder": "tuo@email.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Password dimenticata?",
+      "submitButton": "Accedi",
+      "noAccount": "Non hai un account?",
+      "signUpLink": "Registrati",
+      "orDivider": "o",
+      "googleButton": "Continua con Google",
+      "biometricButton": "Accedi con Face ID / Touch ID",
+      "loading": "Caricamento...",
+      "error": "Errore di accesso"
+    },
+    "signUp": {
+      "title": "Registrati",
+      "subtitle": "Crea un nuovo account",
+      "emailLabel": "Email",
+      "emailPlaceholder": "tuo@email.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Minimo 8 caratteri",
+      "confirmPasswordLabel": "Conferma password",
+      "confirmPasswordPlaceholder": "Ripeti la password",
+      "submitButton": "Registrati",
+      "hasAccount": "Hai già un account?",
+      "signInLink": "Accedi",
+      "orDivider": "o",
+      "googleButton": "Registrati con Google"
+    },
+    "verifyEmail": {
+      "title": "Verifica la tua email",
+      "subtitle": "Abbiamo inviato un'email a",
+      "instruction": "Controlla la tua casella di posta e clicca sul link di conferma",
+      "resendButton": "Reinvia",
+      "resendCooldown": "Reinvia tra {{seconds}}s",
+      "changeEmail": "Cambia email",
+      "checkingStatus": "Controllo in corso...",
+      "alreadyVerified": "Email già verificata",
+      "tokenInvalid": "Il link non è valido o è scaduto",
+      "updateStatus": "Aggiorna stato"
+    },
+    "validation": {
+      "emailRequired": "L'email è obbligatoria",
+      "emailInvalid": "Inserisci un'email valida",
+      "passwordRequired": "La password è obbligatoria",
+      "passwordMin": "Minimo 8 caratteri",
+      "passwordUppercase": "Almeno una lettera maiuscola richiesta",
+      "passwordNumber": "Almeno un numero richiesto",
+      "confirmPasswordRequired": "Conferma la tua password",
+      "passwordsMustMatch": "Le password non corrispondono"
+    }
+  },
+  "onboarding": {
+    "nav": {
+      "step": "Passaggio {{current}} di {{total}}",
+      "prev": "Indietro",
+      "next": "Avanti",
+      "finish": "Fine",
+      "skip": "Salta"
+    },
+    "step1": {
+      "title": "Informazioni di base",
+      "subtitle": "Raccontaci della tua attività",
+      "nameLabel": "Nome dell'attività",
+      "namePlaceholder": "Caffetteria 'Aroma'",
+      "descriptionLabel": "Descrizione",
+      "descriptionPlaceholder": "Breve descrizione della tua attività...",
+      "categoryLabel": "Categoria",
+      "categoryPlaceholder": "Seleziona categoria",
+      "loadingCategories": "Caricamento categorie...",
+      "categoriesError": "Impossibile caricare le categorie"
+    },
+    "step2": {
+      "title": "Posizione",
+      "subtitle": "Dove si trova la tua attività?",
+      "searchPlaceholder": "Inserisci indirizzo...",
+      "useMyLocation": "Usa la mia posizione",
+      "locationPermissionDenied": "Accesso alla posizione negato",
+      "searchError": "Errore nella ricerca dell'indirizzo",
+      "confirmLocation": "Conferma posizione",
+      "dragToAdjust": "Trascina il marker per regolare la posizione"
+    },
+    "step3": {
+      "title": "Dettagli attività",
+      "subtitle": "Raccontaci di più sulla tua attività",
+      "priceRangeLabel": "Fascia di prezzo",
+      "averageCheckLabel": "Scontrino medio (UAH)",
+      "averageCheckPlaceholder": "500",
+      "audienceSizeLabel": "Dimensione del pubblico"
+    },
+    "step4": {
+      "title": "Social media",
+      "subtitle": "Aggiungi i tuoi profili social",
+      "instagramLabel": "Instagram",
+      "instagramPlaceholder": "@tuaattivita",
+      "followersLabel": "Numero di follower",
+      "followersPlaceholder": "1000",
+      "websiteLabel": "Sito web",
+      "websitePlaceholder": "https://tuaattivita.com",
+      "phoneLabel": "Telefono",
+      "phonePlaceholder": "+39 xxx xxx xxxx"
+    },
+    "step5": {
+      "title": "Tipo di pubblico",
+      "subtitle": "Seleziona almeno un tipo di pubblico",
+      "loadError": "Impossibile caricare i tipi di pubblico"
+    },
+    "step6": {
+      "title": "Risorse",
+      "subtitle": "Seleziona almeno una risorsa aziendale",
+      "loadError": "Impossibile caricare i tipi di risorse",
+      "resourceNameLabel": "Nome (opzionale)",
+      "resourceDescLabel": "Descrizione (opzionale)",
+      "resourceDescPlaceholder": "Maggiori dettagli sulla risorsa...",
+      "quantityLabel": "Quantità",
+      "quantityPlaceholder": "1",
+      "unitLabel": "Unità",
+      "unitPlaceholder": "pz, ore, kg...",
+      "configureResource": "Configura risorsa: {{name}}"
+    },
+    "step7": {
+      "title": "Verifica",
+      "subtitle": "Verifica la tua attività",
+      "searchPlaceholder": "Cerca la tua attività su Google...",
+      "searchHint": "Inserisci il nome della tua attività per cercarla",
+      "verified": "Verificato",
+      "notVerified": "Non verificato",
+      "verifyButton": "Verifica",
+      "confirmPlace": "Conferma luogo"
+    },
+    "validation": {
+      "nameRequired": "Il nome è obbligatorio",
+      "nameMin": "Minimo 2 caratteri",
+      "nameMax": "Massimo 100 caratteri",
+      "categoryRequired": "La categoria è obbligatoria",
+      "locationRequired": "La posizione è obbligatoria",
+      "audienceMin": "Seleziona almeno un tipo di pubblico",
+      "resourcesMin": "Seleziona almeno una risorsa",
+      "latitudeRange": "Latitudine non valida",
+      "longitudeRange": "Longitudine non valida"
+    },
+    "completing": "Completamento registrazione...",
+    "completeError": "Errore nel completamento dell'onboarding"
+  },
+  "dashboard": {
+    "header": {
+      "appName": "MicroCollab",
+      "notifications": "Notifiche"
+    },
+    "stats": {
+      "activeCollabs": "Collaborazioni attive",
+      "partners": "Partner",
+      "incomingReferrals": "Referral in entrata",
+      "conversions": "Conversioni"
+    },
+    "recentMatches": {
+      "title": "Match recenti",
+      "seeAll": "Tutti →",
+      "empty": "Nessun match ancora",
+      "matchWith": "Match con {{name}}, punteggio {{score}}"
+    },
+    "activeCollabs": {
+      "title": "Collaborazioni attive",
+      "seeAll": "Tutti →",
+      "empty": "Nessuna collaborazione attiva",
+      "collabWith": "Collaborazione con {{name}}"
+    },
+    "quickAccess": {
+      "discover": "Scopri",
+      "chat": "Chat",
+      "campaigns": "Campagne"
+    },
+    "loadError": "Caricamento fallito",
+    "retry": "Riprova"
+  },
+  "discover": {
+    "header": "Scopri",
+    "matchLabel": "MATCH ❤️",
+    "skipLabel": "SALTA ✕",
+    "superLabel": "SUPER ★",
+    "score": "{{score}}% match",
+    "distance": "{{km}} km",
+    "cityDistance": "{{city}} · {{km}} km",
+    "actions": {
+      "skip": "Salta",
+      "superLike": "Super like",
+      "like": "Mi piace"
+    },
+    "empty": {
+      "title": "Nessun nuovo candidato",
+      "refresh": "Aggiorna"
+    },
+    "matchModal": {
+      "title": "🎉 È un Match!",
+      "subtitle": "Tu e {{name}} vi siete piaciuti!",
+      "chat": "Messaggio",
+      "continue": "Continua"
+    },
+    "loadError": "Errore di caricamento",
+    "swipeError": "Impossibile salvare lo swipe. Riprova.",
+    "retry": "Riprova",
+    "loading": "Caricamento candidati..."
+  },
+  "matches": {
+    "header": "Match",
+    "empty": {
+      "title": "Nessun match ancora",
+      "subtitle": "Inizia a fare swipe in Scopri"
+    },
+    "loadError": "Impossibile caricare i match",
+    "retry": "Riprova",
+    "matchWith": "Match con {{name}}",
+    "scoreLabel": "{{score}}% compatibilità",
+    "detail": {
+      "loadError": "Errore di caricamento",
+      "invalidId": "Identificatore non valido",
+      "instagram": "Instagram",
+      "website": "Sito web",
+      "chatButton": "Messaggio",
+      "collabButton": "Proponi collaborazione",
+      "scoreTitle": "Compatibilità",
+      "collabTypes": "Tipi di collaborazione",
+      "description": "Sull'attività"
+    },
+    "collab": {
+      "title": "Proponi collaborazione",
+      "templateLabel": "Modello",
+      "templateRequired": "Seleziona un modello",
+      "titleLabel": "Titolo",
+      "titleRequired": "Il titolo è obbligatorio",
+      "titleInvalidChars": "Caratteri non validi nel titolo",
+      "startDateLabel": "Data di inizio",
+      "startDateFormat": "Formato: AAAA-MM-GG",
+      "startDatePast": "La data di inizio non può essere nel passato",
+      "endDateLabel": "Data di fine (opzionale)",
+      "endDateFormat": "Formato: AAAA-MM-GG",
+      "endDateInvalid": "Data non valida",
+      "endDateBeforeStart": "La data di fine deve essere successiva a quella di inizio",
+      "submitButton": "Proponi",
+      "submitting": "Invio in corso...",
+      "submitError": "Impossibile creare la collaborazione. Riprova.",
+      "loadTemplatesError": "Impossibile caricare i modelli"
+    }
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": "Lingua",
+    "languageTitle": "Seleziona lingua",
+    "account": "Account",
+    "logout": "Esci",
+    "logoutConfirm": "Sei sicuro di voler uscire?",
+    "logoutCancel": "Annulla",
+    "version": "Versione",
+    "profile": "Profilo",
+    "notifications": "Notifiche",
+    "support": "Supporto",
+    "privacyPolicy": "Informativa sulla privacy",
+    "terms": "Termini di utilizzo"
+  },
+  "status": {
+    "active": "Attiva",
+    "pending": "In attesa",
+    "completed": "Completata",
+    "cancelled": "Annullata",
+    "expired": "Scaduta"
+  },
+  "datePicker": {
+    "invalidDate": "Data non valida",
+    "tooEarly": "Data troppo precedente",
+    "tooLate": "Data troppo lontana",
+    "selectDate": "Seleziona data",
+    "confirm": "Conferma",
+    "day": "Giorno",
+    "month": "Mese",
+    "year": "Anno"
+  }
+}

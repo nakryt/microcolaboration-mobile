@@ -12,6 +12,7 @@ import { cn } from '@/shared/lib/cn';
 import { Step1Schema, type Step1Data } from '../../utils/validation';
 import { useCategories } from '../../queries/useCategories';
 import { placeholderColor } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 export interface StepRef {
   submit: () => Promise<boolean>;
@@ -24,6 +25,7 @@ interface Step1BasicInfoProps {
 
 export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
+    const { t } = useTranslation();
     const [showCategories, setShowCategories] = useState(false);
     const { data: categories, isLoading: categoriesLoading, isError: categoriesError, refetch: refetchCategories } = useCategories();
 
@@ -59,10 +61,10 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
       <View className="gap-5 px-4">
         <View>
           <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
-            Основна інформація
+            {t('onboarding.step1.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
-            Розкажіть про ваш бізнес
+            {t('onboarding.step1.subtitle')}
           </Text>
         </View>
 
@@ -72,14 +74,14 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="gap-1.5">
               <Input
-                label="Назва бізнесу *"
+                label={`${t('onboarding.step1.nameLabel')} *`}
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.name?.message}
                 maxLength={200}
-                placeholder="Наприклад: Кав'ярня Арома"
-                accessibilityLabel="Назва бізнесу"
+                placeholder={t('onboarding.step1.namePlaceholder')}
+                accessibilityLabel={t('onboarding.step1.nameLabel')}
               />
               <Text className="text-right text-xs text-gray-400">
                 {(value ?? '').length}/200
@@ -94,7 +96,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="gap-1.5">
               <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Опис (необов'язково)
+                {t('onboarding.step1.descriptionLabel')} ({t('common.optional')})
               </Text>
               <TextInput
                 value={value ?? ''}
@@ -103,9 +105,9 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                 multiline
                 numberOfLines={4}
                 maxLength={2000}
-                placeholder="Розкажіть більше про ваш бізнес..."
+                placeholder={t('onboarding.step1.descriptionPlaceholder')}
                 placeholderTextColor={placeholderColor}
-                accessibilityLabel="Опис бізнесу"
+                accessibilityLabel={t('onboarding.step1.descriptionLabel')}
                 className={cn(
                   'min-h-[96px] rounded-xl border px-4 py-3 text-base text-gray-900 dark:text-white',
                   errors.description
@@ -126,12 +128,12 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
 
         <View className="gap-1.5">
           <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Категорія (необов'язково)
+            {t('onboarding.step1.categoryLabel')} ({t('common.optional')})
           </Text>
           <Pressable
             onPress={() => setShowCategories(true)}
             accessibilityRole="button"
-            accessibilityLabel="Обрати категорію бізнесу"
+            accessibilityLabel={t('onboarding.step1.categoryPlaceholder')}
             className={cn(
               'h-12 flex-row items-center justify-between rounded-xl border px-4',
               'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
@@ -145,7 +147,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                   : 'text-gray-400',
               )}
             >
-              {selectedCategory ? selectedCategory.name : 'Оберіть категорію'}
+              {selectedCategory ? selectedCategory.name : t('onboarding.step1.categoryPlaceholder')}
             </Text>
             <Text className="text-gray-400">›</Text>
           </Pressable>
@@ -160,15 +162,15 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
           <View className="flex-1 bg-white dark:bg-gray-950">
             <View className="flex-row items-center justify-between border-b border-gray-200 px-4 py-4 dark:border-gray-800">
               <Text className="text-lg font-semibold text-gray-900 dark:text-white">
-                Оберіть категорію
+                {t('onboarding.step1.categoryPlaceholder')}
               </Text>
               <Pressable
                 onPress={() => setShowCategories(false)}
                 accessibilityRole="button"
-                accessibilityLabel="Закрити"
+                accessibilityLabel={t('common.close')}
                 className="rounded-lg p-2"
               >
-                <Text className="text-base text-blue-500">Закрити</Text>
+                <Text className="text-base text-blue-500">{t('common.close')}</Text>
               </Pressable>
             </View>
 
@@ -182,15 +184,15 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
               ) : categoriesError ? (
                 <View className="items-center gap-3 p-8">
                   <Text className="text-center text-sm text-gray-500 dark:text-gray-400">
-                    Не вдалося завантажити категорії
+                    {t('onboarding.step1.categoriesError')}
                   </Text>
                   <Pressable
                     onPress={() => void refetchCategories()}
                     accessibilityRole="button"
-                    accessibilityLabel="Спробувати знову"
+                    accessibilityLabel={t('common.retry')}
                     className="rounded-lg bg-blue-500 px-4 py-2"
                   >
-                    <Text className="text-sm font-semibold text-white">Спробувати знову</Text>
+                    <Text className="text-sm font-semibold text-white">{t('common.retry')}</Text>
                   </Pressable>
                 </View>
               ) : (

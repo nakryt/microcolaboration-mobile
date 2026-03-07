@@ -1,0 +1,303 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "retry": "Intentar de nuevo",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "all": "Todos →",
+    "noData": "Sin datos",
+    "required": "Campo obligatorio",
+    "optional": "opcional",
+    "loadError": "Error al cargar",
+    "refreshing": "Actualizando...",
+    "update": "Actualizar"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Iniciar sesión",
+      "subtitle": "Inicia sesión en tu cuenta",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@email.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "submitButton": "Iniciar sesión",
+      "noAccount": "¿No tienes cuenta?",
+      "signUpLink": "Regístrate",
+      "orDivider": "o",
+      "googleButton": "Continuar con Google",
+      "biometricButton": "Iniciar sesión con Face ID / Touch ID",
+      "loading": "Cargando...",
+      "error": "Error al iniciar sesión"
+    },
+    "signUp": {
+      "title": "Registrarse",
+      "subtitle": "Crea una nueva cuenta",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@email.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Mínimo 8 caracteres",
+      "confirmPasswordLabel": "Confirmar contraseña",
+      "confirmPasswordPlaceholder": "Repite la contraseña",
+      "submitButton": "Registrarse",
+      "hasAccount": "¿Ya tienes una cuenta?",
+      "signInLink": "Iniciar sesión",
+      "orDivider": "o",
+      "googleButton": "Registrarse con Google"
+    },
+    "verifyEmail": {
+      "title": "Verifica tu correo",
+      "subtitle": "Te enviamos un correo a",
+      "instruction": "Revisa tu bandeja de entrada y haz clic en el enlace de confirmación",
+      "resendButton": "Reenviar",
+      "resendCooldown": "Reenviar en {{seconds}}s",
+      "changeEmail": "Cambiar correo",
+      "checkingStatus": "Verificando...",
+      "alreadyVerified": "Correo ya verificado",
+      "tokenInvalid": "El enlace no es válido o ha expirado",
+      "updateStatus": "Actualizar estado"
+    },
+    "validation": {
+      "emailRequired": "El correo es obligatorio",
+      "emailInvalid": "Ingresa un correo válido",
+      "passwordRequired": "La contraseña es obligatoria",
+      "passwordMin": "Mínimo 8 caracteres",
+      "passwordUppercase": "Se requiere al menos una letra mayúscula",
+      "passwordNumber": "Se requiere al menos un número",
+      "confirmPasswordRequired": "Confirma tu contraseña",
+      "passwordsMustMatch": "Las contraseñas no coinciden"
+    }
+  },
+  "onboarding": {
+    "nav": {
+      "step": "Paso {{current}} de {{total}}",
+      "prev": "Atrás",
+      "next": "Siguiente",
+      "finish": "Finalizar",
+      "skip": "Omitir"
+    },
+    "step1": {
+      "title": "Información básica",
+      "subtitle": "Cuéntanos sobre tu negocio",
+      "nameLabel": "Nombre del negocio",
+      "namePlaceholder": "Cafetería 'Aroma'",
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "Breve descripción de tu negocio...",
+      "categoryLabel": "Categoría",
+      "categoryPlaceholder": "Seleccionar categoría",
+      "loadingCategories": "Cargando categorías...",
+      "categoriesError": "Error al cargar las categorías"
+    },
+    "step2": {
+      "title": "Ubicación",
+      "subtitle": "¿Dónde está tu negocio?",
+      "searchPlaceholder": "Ingresa la dirección...",
+      "useMyLocation": "Usar mi ubicación",
+      "locationPermissionDenied": "Acceso a ubicación denegado",
+      "searchError": "Error al buscar la dirección",
+      "confirmLocation": "Confirmar ubicación",
+      "dragToAdjust": "Arrastra el marcador para ajustar la posición"
+    },
+    "step3": {
+      "title": "Detalles del negocio",
+      "subtitle": "Cuéntanos más sobre tu negocio",
+      "priceRangeLabel": "Rango de precios",
+      "averageCheckLabel": "Ticket promedio (UAH)",
+      "averageCheckPlaceholder": "500",
+      "audienceSizeLabel": "Tamaño de audiencia"
+    },
+    "step4": {
+      "title": "Redes sociales",
+      "subtitle": "Agrega tus perfiles de redes sociales",
+      "instagramLabel": "Instagram",
+      "instagramPlaceholder": "@tunegocio",
+      "followersLabel": "Número de seguidores",
+      "followersPlaceholder": "1000",
+      "websiteLabel": "Sitio web",
+      "websitePlaceholder": "https://tunegocio.com",
+      "phoneLabel": "Teléfono",
+      "phonePlaceholder": "+34 xxx xxx xxxx"
+    },
+    "step5": {
+      "title": "Tipo de audiencia",
+      "subtitle": "Selecciona al menos un tipo de audiencia",
+      "loadError": "Error al cargar los tipos de audiencia"
+    },
+    "step6": {
+      "title": "Recursos",
+      "subtitle": "Selecciona al menos un recurso de negocio",
+      "loadError": "Error al cargar los tipos de recursos",
+      "resourceNameLabel": "Nombre (opcional)",
+      "resourceDescLabel": "Descripción (opcional)",
+      "resourceDescPlaceholder": "Más detalles sobre el recurso...",
+      "quantityLabel": "Cantidad",
+      "quantityPlaceholder": "1",
+      "unitLabel": "Unidad",
+      "unitPlaceholder": "uds, hrs, kg...",
+      "configureResource": "Configurar recurso: {{name}}"
+    },
+    "step7": {
+      "title": "Verificación",
+      "subtitle": "Verifica tu negocio",
+      "searchPlaceholder": "Busca tu negocio en Google...",
+      "searchHint": "Ingresa el nombre de tu negocio para buscarlo",
+      "verified": "Verificado",
+      "notVerified": "No verificado",
+      "verifyButton": "Verificar",
+      "confirmPlace": "Confirmar lugar"
+    },
+    "validation": {
+      "nameRequired": "El nombre es obligatorio",
+      "nameMin": "Mínimo 2 caracteres",
+      "nameMax": "Máximo 100 caracteres",
+      "categoryRequired": "La categoría es obligatoria",
+      "locationRequired": "La ubicación es obligatoria",
+      "audienceMin": "Selecciona al menos un tipo de audiencia",
+      "resourcesMin": "Selecciona al menos un recurso",
+      "latitudeRange": "Latitud no válida",
+      "longitudeRange": "Longitud no válida"
+    },
+    "completing": "Completando registro...",
+    "completeError": "Error al completar el onboarding"
+  },
+  "dashboard": {
+    "header": {
+      "appName": "MicroCollab",
+      "notifications": "Notificaciones"
+    },
+    "stats": {
+      "activeCollabs": "Colaboraciones activas",
+      "partners": "Socios",
+      "incomingReferrals": "Referencias entrantes",
+      "conversions": "Conversiones"
+    },
+    "recentMatches": {
+      "title": "Coincidencias recientes",
+      "seeAll": "Todos →",
+      "empty": "Aún no hay coincidencias",
+      "matchWith": "Coincidencia con {{name}}, puntuación {{score}}"
+    },
+    "activeCollabs": {
+      "title": "Colaboraciones activas",
+      "seeAll": "Todos →",
+      "empty": "No hay colaboraciones activas",
+      "collabWith": "Colaboración con {{name}}"
+    },
+    "quickAccess": {
+      "discover": "Descubrir",
+      "chat": "Chat",
+      "campaigns": "Campañas"
+    },
+    "loadError": "Error al cargar",
+    "retry": "Intentar de nuevo"
+  },
+  "discover": {
+    "header": "Descubrir",
+    "matchLabel": "MATCH ❤️",
+    "skipLabel": "OMITIR ✕",
+    "superLabel": "SUPER ★",
+    "score": "{{score}}% match",
+    "distance": "{{km}} km",
+    "cityDistance": "{{city}} · {{km}} km",
+    "actions": {
+      "skip": "Omitir",
+      "superLike": "Super like",
+      "like": "Me gusta"
+    },
+    "empty": {
+      "title": "Sin nuevos candidatos",
+      "refresh": "Actualizar"
+    },
+    "matchModal": {
+      "title": "🎉 ¡Es un Match!",
+      "subtitle": "¡Tú y {{name}} se gustaron!",
+      "chat": "Mensaje",
+      "continue": "Continuar"
+    },
+    "loadError": "Error de carga",
+    "swipeError": "Error al guardar el swipe. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "loading": "Cargando candidatos..."
+  },
+  "matches": {
+    "header": "Coincidencias",
+    "empty": {
+      "title": "Aún no hay coincidencias",
+      "subtitle": "Comienza a hacer swipe en Descubrir"
+    },
+    "loadError": "Error al cargar las coincidencias",
+    "retry": "Intentar de nuevo",
+    "matchWith": "Coincidencia con {{name}}",
+    "scoreLabel": "{{score}}% compatibilidad",
+    "detail": {
+      "loadError": "Error de carga",
+      "invalidId": "Identificador no válido",
+      "instagram": "Instagram",
+      "website": "Sitio web",
+      "chatButton": "Mensaje",
+      "collabButton": "Proponer colaboración",
+      "scoreTitle": "Compatibilidad",
+      "collabTypes": "Tipos de colaboración",
+      "description": "Sobre el negocio"
+    },
+    "collab": {
+      "title": "Proponer colaboración",
+      "templateLabel": "Plantilla",
+      "templateRequired": "Selecciona una plantilla",
+      "titleLabel": "Título",
+      "titleRequired": "El título es obligatorio",
+      "titleInvalidChars": "Caracteres no válidos en el título",
+      "startDateLabel": "Fecha de inicio",
+      "startDateFormat": "Formato: AAAA-MM-DD",
+      "startDatePast": "La fecha de inicio no puede ser en el pasado",
+      "endDateLabel": "Fecha de fin (opcional)",
+      "endDateFormat": "Formato: AAAA-MM-DD",
+      "endDateInvalid": "Fecha no válida",
+      "endDateBeforeStart": "La fecha de fin debe ser posterior a la de inicio",
+      "submitButton": "Proponer",
+      "submitting": "Enviando...",
+      "submitError": "Error al crear la colaboración. Inténtalo de nuevo.",
+      "loadTemplatesError": "Error al cargar las plantillas"
+    }
+  },
+  "settings": {
+    "title": "Configuración",
+    "language": "Idioma",
+    "languageTitle": "Seleccionar idioma",
+    "account": "Cuenta",
+    "logout": "Cerrar sesión",
+    "logoutConfirm": "¿Estás seguro de que quieres cerrar sesión?",
+    "logoutCancel": "Cancelar",
+    "version": "Versión",
+    "profile": "Perfil",
+    "notifications": "Notificaciones",
+    "support": "Soporte",
+    "privacyPolicy": "Política de privacidad",
+    "terms": "Términos de uso"
+  },
+  "status": {
+    "active": "Activa",
+    "pending": "Pendiente",
+    "completed": "Completada",
+    "cancelled": "Cancelada",
+    "expired": "Expirada"
+  },
+  "datePicker": {
+    "invalidDate": "Fecha inválida",
+    "tooEarly": "Fecha demasiado temprana",
+    "tooLate": "Fecha demasiado tardía",
+    "selectDate": "Seleccionar fecha",
+    "confirm": "Confirmar",
+    "day": "Día",
+    "month": "Mes",
+    "year": "Año"
+  }
+}

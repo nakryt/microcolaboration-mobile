@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { cn } from '@/shared/lib/cn';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { DiscoverCandidate } from '../types/discover.types';
 
 interface BusinessCardProps {
@@ -17,10 +18,11 @@ function getScoreClass(score: number): string {
 }
 
 export function BusinessCard({ candidate, style }: BusinessCardProps) {
+  const { t } = useTranslation();
   const logoSrc = isSafeImageUrl(candidate.logo) ? candidate.logo : null;
   const distanceLabel =
     candidate.distanceKm !== null
-      ? `${candidate.city} · ${candidate.distanceKm.toFixed(1)} км`
+      ? t('discover.cityDistance', { city: candidate.city, km: candidate.distanceKm.toFixed(1) })
       : candidate.city;
 
   return (
@@ -67,7 +69,9 @@ export function BusinessCard({ candidate, style }: BusinessCardProps) {
         {/* Match score badge */}
         <View className="mt-3 flex-row justify-center">
           <View className={cn('rounded-full px-4 py-1', getScoreClass(candidate.matchScore))}>
-            <Text className="text-sm font-bold text-white">{candidate.matchScore}% матч</Text>
+            <Text className="text-sm font-bold text-white">
+              {t('discover.score', { score: candidate.matchScore })}
+            </Text>
           </View>
         </View>
 

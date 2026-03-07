@@ -2,6 +2,7 @@ import { View, Text, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { CollabCard } from './CollabCard';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { ActiveCollaboration } from '../types/dashboard.types';
 
 interface ActiveCollabsSectionProps {
@@ -11,20 +12,21 @@ interface ActiveCollabsSectionProps {
 
 export function ActiveCollabsSection({ collabs, loading }: ActiveCollabsSectionProps) {
   const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <View className="gap-3 px-4">
       <View className="flex-row items-center justify-between">
         <Text className="text-lg font-bold text-gray-900 dark:text-white">
-          Активні колаборації
+          {t('dashboard.activeCollabs.title')}
         </Text>
         <Pressable
           onPress={() => router.push('/campaigns' as never)}
           accessibilityRole="button"
-          accessibilityLabel="Всі колаборації"
+          accessibilityLabel={t('dashboard.activeCollabs.seeAll')}
           className="py-3 px-2"
         >
-          <Text className="text-sm font-medium text-blue-500">Всі →</Text>
+          <Text className="text-sm font-medium text-blue-500">{t('dashboard.activeCollabs.seeAll')}</Text>
         </Pressable>
       </View>
 
@@ -36,7 +38,7 @@ export function ActiveCollabsSection({ collabs, loading }: ActiveCollabsSectionP
       ) : collabs.length === 0 ? (
         <View className="items-center py-6">
           <Text className="text-sm text-gray-400 dark:text-gray-500">
-            Немає активних колаборацій
+            {t('dashboard.activeCollabs.empty')}
           </Text>
         </View>
       ) : (

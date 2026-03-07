@@ -9,6 +9,7 @@ import Animated, {
   interpolate,
 } from 'react-native-reanimated';
 import { BusinessCard } from './BusinessCard';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { DiscoverCandidate, SwipeDirection } from '../types/discover.types';
 
 const SWIPE_X_THRESHOLD = 100;
@@ -24,6 +25,7 @@ interface SwipeCardProps {
 
 export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) {
   const { width: SCREEN_WIDTH } = useWindowDimensions();
+  const { t } = useTranslation();
 
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
@@ -104,7 +106,7 @@ export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) 
         style={rightOverlayStyle}
         pointerEvents="none"
       >
-        <Animated.Text className="text-5xl font-black text-white">МАТЧ ❤️</Animated.Text>
+        <Animated.Text className="text-5xl font-black text-white">{t('discover.matchLabel')}</Animated.Text>
       </Animated.View>
 
       {/* LEFT swipe overlay */}
@@ -113,7 +115,7 @@ export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) 
         style={leftOverlayStyle}
         pointerEvents="none"
       >
-        <Animated.Text className="text-5xl font-black text-white">ПРОПУСТИТИ ✕</Animated.Text>
+        <Animated.Text className="text-5xl font-black text-white">{t('discover.skipLabel')}</Animated.Text>
       </Animated.View>
 
       {/* SUPER swipe overlay */}
@@ -122,7 +124,7 @@ export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) 
         style={superOverlayStyle}
         pointerEvents="none"
       >
-        <Animated.Text className="text-5xl font-black text-white">СУПЕР ★</Animated.Text>
+        <Animated.Text className="text-5xl font-black text-white">{t('discover.superLabel')}</Animated.Text>
       </Animated.View>
     </Animated.View>
   );

@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/Input';
 import { Step4Schema, type Step4Data } from '../../utils/validation';
 import type { StepRef } from './Step1BasicInfo';
 import { placeholderColor } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface Step4SocialProps {
   onValidSubmit: (data: Step4Data) => void;
@@ -15,6 +16,7 @@ interface Step4SocialProps {
 
 export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
+    const { t } = useTranslation();
     const {
       control,
       handleSubmit,
@@ -46,10 +48,10 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
       <View className="gap-5 px-4">
         <View>
           <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
-            Соціальні мережі
+            {t('onboarding.step4.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
-            Всі поля необов'язкові
+            {t('onboarding.step4.subtitle')}
           </Text>
         </View>
 
@@ -59,7 +61,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="gap-1.5">
               <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Instagram
+                {t('onboarding.step4.instagramLabel')}
               </Text>
               <View className="flex-row items-center">
                 <View className="h-12 items-center justify-center rounded-l-xl border border-r-0 border-gray-200 bg-gray-100 px-3 dark:border-gray-700 dark:bg-gray-800">
@@ -95,7 +97,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="gap-1.5">
               <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Кількість підписників
+                {t('onboarding.step4.followersLabel')}
               </Text>
               <TextInput
                 value={value !== undefined ? String(value) : ''}
@@ -105,9 +107,9 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
                 }}
                 onBlur={onBlur}
                 keyboardType="numeric"
-                placeholder="10000"
+                placeholder={t('onboarding.step4.followersPlaceholder')}
                 placeholderTextColor={placeholderColor}
-                accessibilityLabel="Кількість підписників в Instagram"
+                accessibilityLabel={t('onboarding.step4.followersLabel')}
                 className={cn(
                   'h-12 rounded-xl border px-4 text-base text-gray-900 dark:text-white',
                   errors.instagramFollowers
@@ -127,16 +129,16 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
           name="website"
           render={({ field: { onChange, onBlur, value } }) => (
             <Input
-              label="Вебсайт"
+              label={t('onboarding.step4.websiteLabel')}
               value={value ?? ''}
               onChangeText={onChange}
               onBlur={onBlur}
               error={errors.website?.message}
-              placeholder="https://example.com"
+              placeholder={t('onboarding.step4.websitePlaceholder')}
               keyboardType="url"
               autoCapitalize="none"
               autoCorrect={false}
-              accessibilityLabel="Вебсайт бізнесу"
+              accessibilityLabel={t('onboarding.step4.websiteLabel')}
             />
           )}
         />
@@ -146,14 +148,14 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
           name="phone"
           render={({ field: { onChange, onBlur, value } }) => (
             <Input
-              label="Телефон"
+              label={t('onboarding.step4.phoneLabel')}
               value={value ?? ''}
               onChangeText={onChange}
               onBlur={onBlur}
               error={errors.phone?.message}
-              placeholder="+380 XX XXX XX XX"
+              placeholder={t('onboarding.step4.phonePlaceholder')}
               keyboardType="phone-pad"
-              accessibilityLabel="Номер телефону"
+              accessibilityLabel={t('onboarding.step4.phoneLabel')}
             />
           )}
         />

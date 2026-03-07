@@ -2,19 +2,21 @@ import { View, Text, Pressable, useColorScheme } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNotificationStore } from '@/stores/useNotificationStore';
 import { iconColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 export function DashboardHeader() {
+  const { t } = useTranslation();
   const unreadCount = useNotificationStore((s) => s.unreadCount);
   const colorScheme = useColorScheme();
   const iconColor = colorScheme === 'dark' ? iconColors.primaryDark : iconColors.primaryLight;
 
   return (
     <View className="flex-row items-center justify-between px-4 pt-2">
-      <Text className="text-2xl font-bold text-blue-600 dark:text-blue-400">MicroCollab</Text>
+      <Text className="text-2xl font-bold text-blue-600 dark:text-blue-400">{t('dashboard.header.appName')}</Text>
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Сповіщення"
+        accessibilityLabel={t('dashboard.header.notifications')}
         className="relative items-center justify-center"
         style={{ minWidth: 48, minHeight: 48 }}
         onPress={() => { /* TODO: navigate to notifications */ }}

@@ -11,7 +11,7 @@ describe('LoginForm', () => {
   it('renders email and password fields', () => {
     render(<LoginForm {...defaultProps} />);
     expect(screen.getByPlaceholderText('your@email.com')).toBeTruthy();
-    expect(screen.getByPlaceholderText('Введіть пароль')).toBeTruthy();
+    expect(screen.getByPlaceholderText('••••••••')).toBeTruthy();
   });
 
   it('shows validation errors on empty submit', async () => {
@@ -25,7 +25,7 @@ describe('LoginForm', () => {
   it('shows password error for short password', async () => {
     render(<LoginForm {...defaultProps} />);
     fireEvent.changeText(screen.getByPlaceholderText('your@email.com'), 'test@example.com');
-    fireEvent.changeText(screen.getByPlaceholderText('Введіть пароль'), '123');
+    fireEvent.changeText(screen.getByPlaceholderText('••••••••'), '123');
     await act(async () => { fireEvent.press(screen.getByRole('button', { name: 'Увійти' })); });
     await waitFor(() => {
       expect(screen.getByText(/мінімум 8/i)).toBeTruthy();
@@ -35,7 +35,7 @@ describe('LoginForm', () => {
   it('calls onSubmit with valid credentials', async () => {
     render(<LoginForm {...defaultProps} />);
     fireEvent.changeText(screen.getByPlaceholderText('your@email.com'), 'test@example.com');
-    fireEvent.changeText(screen.getByPlaceholderText('Введіть пароль'), 'Password1');
+    fireEvent.changeText(screen.getByPlaceholderText('••••••••'), 'Password1');
     await act(async () => { fireEvent.press(screen.getByRole('button', { name: 'Увійти' })); });
     expect(mockOnSubmit).toHaveBeenCalled();
     expect(mockOnSubmit.mock.calls[0][0]).toEqual({ email: 'test@example.com', password: 'Password1' });

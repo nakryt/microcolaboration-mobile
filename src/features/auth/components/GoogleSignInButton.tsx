@@ -1,19 +1,24 @@
 import { Pressable, Text, View, ActivityIndicator } from 'react-native';
 import { iconColors, brandColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface GoogleSignInButtonProps {
   onPress: () => void;
   loading?: boolean;
+  mode?: 'signIn' | 'signUp';
 }
 
-export function GoogleSignInButton({ onPress, loading = false }: GoogleSignInButtonProps): React.JSX.Element {
+export function GoogleSignInButton({ onPress, loading = false, mode = 'signIn' }: GoogleSignInButtonProps): React.JSX.Element {
+  const { t } = useTranslation();
+  const label = mode === 'signUp' ? t('auth.signUp.googleButton') : t('auth.signIn.googleButton');
+
   return (
     <Pressable
       onPress={onPress}
       disabled={loading}
       className="h-14 flex-row items-center justify-center rounded-xl border border-gray-200 bg-white active:opacity-75 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800"
       accessibilityRole="button"
-      accessibilityLabel="Продовжити з Google"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: loading, busy: loading }}
     >
       {loading ? (
@@ -27,7 +32,7 @@ export function GoogleSignInButton({ onPress, loading = false }: GoogleSignInBut
             </Text>
           </View>
           <Text className="text-base font-semibold text-gray-700 dark:text-gray-200">
-            Продовжити з Google
+            {label}
           </Text>
         </View>
       )}

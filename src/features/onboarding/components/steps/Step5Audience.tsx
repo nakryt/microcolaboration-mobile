@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Step5Schema, type Step5Data } from '../../utils/validation';
 import { useAudienceTypes } from '../../queries/useAudienceTypes';
 import type { StepRef } from './Step1BasicInfo';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface Step5AudienceProps {
   onValidSubmit: (data: Step5Data) => void;
@@ -15,6 +16,7 @@ interface Step5AudienceProps {
 
 export const Step5Audience = forwardRef<StepRef, Step5AudienceProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
+    const { t } = useTranslation();
     const { data: audienceTypes, isLoading, isError, refetch } = useAudienceTypes();
 
     const {
@@ -54,10 +56,10 @@ export const Step5Audience = forwardRef<StepRef, Step5AudienceProps>(
       <View className="gap-5 px-4">
         <View>
           <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
-            Тип аудиторії
+            {t('onboarding.step5.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
-            Оберіть хоча б один тип вашої аудиторії
+            {t('onboarding.step5.subtitle')}
           </Text>
         </View>
 
@@ -75,15 +77,15 @@ export const Step5Audience = forwardRef<StepRef, Step5AudienceProps>(
               ) : isError ? (
                 <View className="items-center gap-3 py-6">
                   <Text className="text-center text-sm text-gray-500 dark:text-gray-400">
-                    Не вдалося завантажити типи аудиторії
+                    {t('onboarding.step5.loadError')}
                   </Text>
                   <Pressable
                     onPress={() => void refetch()}
                     accessibilityRole="button"
-                    accessibilityLabel="Спробувати знову"
+                    accessibilityLabel={t('common.retry')}
                     className="rounded-lg bg-blue-500 px-4 py-2"
                   >
-                    <Text className="text-sm font-semibold text-white">Спробувати знову</Text>
+                    <Text className="text-sm font-semibold text-white">{t('common.retry')}</Text>
                   </Pressable>
                 </View>
               ) : (

@@ -2,6 +2,7 @@ import { View, Text, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { RecentMatchCard } from './RecentMatchCard';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { RecentMatch } from '../types/dashboard.types';
 
 interface RecentMatchesSectionProps {
@@ -11,20 +12,21 @@ interface RecentMatchesSectionProps {
 
 export function RecentMatchesSection({ matches, loading }: RecentMatchesSectionProps) {
   const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <View className="gap-3">
       <View className="flex-row items-center justify-between px-4">
         <Text className="text-lg font-bold text-gray-900 dark:text-white">
-          Нещодавні матчі
+          {t('dashboard.recentMatches.title')}
         </Text>
         <Pressable
           onPress={() => router.push('/(tabs)/matches')}
           accessibilityRole="button"
-          accessibilityLabel="Всі матчі"
+          accessibilityLabel={t('dashboard.recentMatches.seeAll')}
           className="py-3 px-2"
         >
-          <Text className="text-sm font-medium text-blue-500">Всі →</Text>
+          <Text className="text-sm font-medium text-blue-500">{t('dashboard.recentMatches.seeAll')}</Text>
         </Pressable>
       </View>
 
@@ -44,7 +46,7 @@ export function RecentMatchesSection({ matches, loading }: RecentMatchesSectionP
         </ScrollView>
       ) : matches.length === 0 ? (
         <View className="items-center py-6">
-          <Text className="text-sm text-gray-400 dark:text-gray-500">Поки немає матчів</Text>
+          <Text className="text-sm text-gray-400 dark:text-gray-500">{t('dashboard.recentMatches.empty')}</Text>
         </View>
       ) : (
         <ScrollView

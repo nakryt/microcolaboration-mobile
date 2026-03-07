@@ -2,6 +2,7 @@ import { View, Text, Pressable, useColorScheme } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { iconColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface QuickAccessButtonProps {
   icon: React.ReactNode;
@@ -27,6 +28,7 @@ function QuickAccessButton({ icon, label, accessibilityLabel, onPress }: QuickAc
 
 export function QuickAccessButtons() {
   const router = useRouter();
+  const { t } = useTranslation();
   const colorScheme = useColorScheme();
   const iconColor = colorScheme === 'dark' ? iconColors.primaryDark : iconColors.primaryLight;
 
@@ -34,20 +36,20 @@ export function QuickAccessButtons() {
     <View className="flex-row justify-around px-4">
       <QuickAccessButton
         icon={<Ionicons name="search-outline" size={28} color={iconColor} />}
-        label="Пошук"
-        accessibilityLabel="Перейти до пошуку"
+        label={t('dashboard.quickAccess.discover')}
+        accessibilityLabel={t('dashboard.quickAccess.discover')}
         onPress={() => router.push('/(tabs)/discover')}
       />
       <QuickAccessButton
         icon={<Ionicons name="chatbubbles-outline" size={28} color={iconColor} />}
-        label="Чат"
-        accessibilityLabel="Перейти до чату"
+        label={t('dashboard.quickAccess.chat')}
+        accessibilityLabel={t('dashboard.quickAccess.chat')}
         onPress={() => router.push('/(tabs)/chat')}
       />
       <QuickAccessButton
         icon={<Ionicons name="megaphone-outline" size={28} color={iconColor} />}
-        label="Кампанії"
-        accessibilityLabel="Перейти до кампаній"
+        label={t('dashboard.quickAccess.campaigns')}
+        accessibilityLabel={t('dashboard.quickAccess.campaigns')}
         onPress={() => router.push('/campaigns' as never)}
       />
     </View>

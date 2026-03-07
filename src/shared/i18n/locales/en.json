@@ -1,0 +1,303 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "all": "All →",
+    "noData": "No data",
+    "required": "Required field",
+    "optional": "optional",
+    "loadError": "Failed to load",
+    "refreshing": "Refreshing...",
+    "update": "Refresh"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Sign In",
+      "subtitle": "Sign in to your account",
+      "emailLabel": "Email",
+      "emailPlaceholder": "your@email.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Forgot password?",
+      "submitButton": "Sign In",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign Up",
+      "orDivider": "or",
+      "googleButton": "Continue with Google",
+      "biometricButton": "Sign in with Face ID / Touch ID",
+      "loading": "Loading...",
+      "error": "Sign in error"
+    },
+    "signUp": {
+      "title": "Sign Up",
+      "subtitle": "Create a new account",
+      "emailLabel": "Email",
+      "emailPlaceholder": "your@email.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Minimum 8 characters",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Repeat password",
+      "submitButton": "Sign Up",
+      "hasAccount": "Already have an account?",
+      "signInLink": "Sign In",
+      "orDivider": "or",
+      "googleButton": "Sign up with Google"
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "subtitle": "We sent an email to",
+      "instruction": "Check your inbox and click the confirmation link",
+      "resendButton": "Resend",
+      "resendCooldown": "Resend in {{seconds}}s",
+      "changeEmail": "Change email",
+      "checkingStatus": "Checking...",
+      "alreadyVerified": "Email already verified",
+      "tokenInvalid": "Link is invalid or expired",
+      "updateStatus": "Update status"
+    },
+    "validation": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email",
+      "passwordRequired": "Password is required",
+      "passwordMin": "Minimum 8 characters",
+      "passwordUppercase": "At least one uppercase letter required",
+      "passwordNumber": "At least one number required",
+      "confirmPasswordRequired": "Confirm your password",
+      "passwordsMustMatch": "Passwords do not match"
+    }
+  },
+  "onboarding": {
+    "nav": {
+      "step": "Step {{current}} of {{total}}",
+      "prev": "Back",
+      "next": "Next",
+      "finish": "Finish",
+      "skip": "Skip"
+    },
+    "step1": {
+      "title": "Basic Information",
+      "subtitle": "Tell us about your business",
+      "nameLabel": "Business Name",
+      "namePlaceholder": "Coffee Shop 'Smorodyna'",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Brief about your business...",
+      "categoryLabel": "Category",
+      "categoryPlaceholder": "Select category",
+      "loadingCategories": "Loading categories...",
+      "categoriesError": "Failed to load categories"
+    },
+    "step2": {
+      "title": "Location",
+      "subtitle": "Where is your business located?",
+      "searchPlaceholder": "Enter address...",
+      "useMyLocation": "Use my location",
+      "locationPermissionDenied": "Location access denied",
+      "searchError": "Address search error",
+      "confirmLocation": "Confirm location",
+      "dragToAdjust": "Drag marker to adjust position"
+    },
+    "step3": {
+      "title": "Business Details",
+      "subtitle": "Tell us more about your business",
+      "priceRangeLabel": "Price range",
+      "averageCheckLabel": "Average check (UAH)",
+      "averageCheckPlaceholder": "500",
+      "audienceSizeLabel": "Audience size"
+    },
+    "step4": {
+      "title": "Social Media",
+      "subtitle": "Add your social media profiles",
+      "instagramLabel": "Instagram",
+      "instagramPlaceholder": "@yourbusiness",
+      "followersLabel": "Followers count",
+      "followersPlaceholder": "1000",
+      "websiteLabel": "Website",
+      "websitePlaceholder": "https://yourbusiness.com",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+380 xx xxx xx xx"
+    },
+    "step5": {
+      "title": "Audience Type",
+      "subtitle": "Select at least one audience type",
+      "loadError": "Failed to load audience types"
+    },
+    "step6": {
+      "title": "Resources",
+      "subtitle": "Select at least one business resource",
+      "loadError": "Failed to load resource types",
+      "resourceNameLabel": "Name (optional)",
+      "resourceDescLabel": "Description (optional)",
+      "resourceDescPlaceholder": "More about the resource...",
+      "quantityLabel": "Quantity",
+      "quantityPlaceholder": "1",
+      "unitLabel": "Unit",
+      "unitPlaceholder": "pcs, hrs, kg...",
+      "configureResource": "Configure resource: {{name}}"
+    },
+    "step7": {
+      "title": "Verification",
+      "subtitle": "Verify your business",
+      "searchPlaceholder": "Search your business on Google...",
+      "searchHint": "Enter your business name to search",
+      "verified": "Verified",
+      "notVerified": "Not verified",
+      "verifyButton": "Verify",
+      "confirmPlace": "Confirm place"
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "nameMin": "Minimum 2 characters",
+      "nameMax": "Maximum 100 characters",
+      "categoryRequired": "Category is required",
+      "locationRequired": "Location is required",
+      "audienceMin": "Select at least one audience type",
+      "resourcesMin": "Select at least one resource",
+      "latitudeRange": "Invalid latitude",
+      "longitudeRange": "Invalid longitude"
+    },
+    "completing": "Completing registration...",
+    "completeError": "Error completing onboarding"
+  },
+  "dashboard": {
+    "header": {
+      "appName": "MicroCollab",
+      "notifications": "Notifications"
+    },
+    "stats": {
+      "activeCollabs": "Active collaborations",
+      "partners": "Partners",
+      "incomingReferrals": "Incoming referrals",
+      "conversions": "Conversions"
+    },
+    "recentMatches": {
+      "title": "Recent Matches",
+      "seeAll": "All →",
+      "empty": "No matches yet",
+      "matchWith": "Match with {{name}}, score {{score}}"
+    },
+    "activeCollabs": {
+      "title": "Active Collaborations",
+      "seeAll": "All →",
+      "empty": "No active collaborations",
+      "collabWith": "Collaboration with {{name}}"
+    },
+    "quickAccess": {
+      "discover": "Discover",
+      "chat": "Chat",
+      "campaigns": "Campaigns"
+    },
+    "loadError": "Failed to load",
+    "retry": "Try again"
+  },
+  "discover": {
+    "header": "Discover",
+    "matchLabel": "MATCH ❤️",
+    "skipLabel": "SKIP ✕",
+    "superLabel": "SUPER ★",
+    "score": "{{score}}% match",
+    "distance": "{{km}} km",
+    "cityDistance": "{{city}} · {{km}} km",
+    "actions": {
+      "skip": "Skip",
+      "superLike": "Super like",
+      "like": "Like"
+    },
+    "empty": {
+      "title": "No new candidates",
+      "refresh": "Refresh"
+    },
+    "matchModal": {
+      "title": "🎉 It's a Match!",
+      "subtitle": "You and {{name}} liked each other!",
+      "chat": "Message",
+      "continue": "Continue"
+    },
+    "loadError": "Loading error",
+    "swipeError": "Failed to save swipe. Please try again.",
+    "retry": "Try again",
+    "loading": "Loading candidates..."
+  },
+  "matches": {
+    "header": "Matches",
+    "empty": {
+      "title": "No matches yet",
+      "subtitle": "Start swiping in Discover"
+    },
+    "loadError": "Failed to load matches",
+    "retry": "Try again",
+    "matchWith": "Match with {{name}}",
+    "scoreLabel": "{{score}}% compatibility",
+    "detail": {
+      "loadError": "Loading error",
+      "invalidId": "Invalid identifier",
+      "instagram": "Instagram",
+      "website": "Website",
+      "chatButton": "Message",
+      "collabButton": "Propose collaboration",
+      "scoreTitle": "Compatibility",
+      "collabTypes": "Collaboration types",
+      "description": "About the business"
+    },
+    "collab": {
+      "title": "Propose Collaboration",
+      "templateLabel": "Template",
+      "templateRequired": "Select a template",
+      "titleLabel": "Title",
+      "titleRequired": "Title is required",
+      "titleInvalidChars": "Invalid characters in title",
+      "startDateLabel": "Start date",
+      "startDateFormat": "Format: YYYY-MM-DD",
+      "startDatePast": "Start date cannot be in the past",
+      "endDateLabel": "End date (optional)",
+      "endDateFormat": "Format: YYYY-MM-DD",
+      "endDateInvalid": "Invalid date",
+      "endDateBeforeStart": "End date must be after start date",
+      "submitButton": "Propose",
+      "submitting": "Sending...",
+      "submitError": "Failed to create collaboration. Please try again.",
+      "loadTemplatesError": "Failed to load templates"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageTitle": "Select Language",
+    "account": "Account",
+    "logout": "Log Out",
+    "logoutConfirm": "Are you sure you want to log out?",
+    "logoutCancel": "Cancel",
+    "version": "Version",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "support": "Support",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms of Use"
+  },
+  "status": {
+    "active": "Active",
+    "pending": "Pending",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "expired": "Expired"
+  },
+  "datePicker": {
+    "invalidDate": "Invalid date",
+    "tooEarly": "Date is too early",
+    "tooLate": "Date is too late",
+    "selectDate": "Select date",
+    "confirm": "Confirm",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year"
+  }
+}

@@ -7,6 +7,7 @@ import { useOnboardingStore } from '../../stores/useOnboardingStore';
 import type { GooglePlace } from '../../services/onboarding.service';
 import type { StepRef } from './Step1BasicInfo';
 import { placeholderColor, iconColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface Step7VerificationProps {
   onSkip: () => void;
@@ -15,6 +16,7 @@ interface Step7VerificationProps {
 
 export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
   ({ onSkip, onVerified }, ref) => {
+    const { t } = useTranslation();
     const step2 = useOnboardingStore((s) => s.step2);
     const [searchText, setSearchText] = useState('');
     const [selectedPlace, setSelectedPlace] = useState<GooglePlace | null>(null);
@@ -48,10 +50,10 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
       <View className="gap-5 px-4">
         <View>
           <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
-            Верифікація бізнесу
+            {t('onboarding.step7.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
-            Знайдіть ваш бізнес у Google Maps (необов'язково)
+            {t('onboarding.step7.subtitle')}
           </Text>
         </View>
 
@@ -59,10 +61,10 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
           <View className="items-center gap-4 rounded-xl bg-green-50 p-6 dark:bg-green-950">
             <Text className="text-4xl">✓</Text>
             <Text className="text-lg font-bold text-green-700 dark:text-green-400">
-              Верифіковано!
+              {t('onboarding.step7.verified')}
             </Text>
             <Text className="text-center text-sm text-green-600 dark:text-green-500">
-              Ваш бізнес успішно верифіковано через Google Maps
+              {t('onboarding.step7.subtitle')}
             </Text>
           </View>
         ) : (
@@ -80,9 +82,9 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
                     setSearchText(text);
                     if (selectedPlace) setSelectedPlace(null);
                   }}
-                  placeholder="Пошук бізнесу в Google Maps..."
+                  placeholder={t('onboarding.step7.searchPlaceholder')}
                   placeholderTextColor={placeholderColor}
-                  accessibilityLabel="Пошук бізнесу"
+                  accessibilityLabel={t('onboarding.step7.searchPlaceholder')}
                   className="flex-1 text-base text-gray-900 dark:text-white"
                 />
                 {isFetching && <ActivityIndicator color={iconColors.primaryLight} size="small" />}
@@ -120,7 +122,7 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
             {selectedPlace && (
               <View className="gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950">
                 <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                  Ви обрали:
+                  {t('onboarding.step7.confirmPlace')}
                 </Text>
                 <Text className="text-base font-bold text-gray-900 dark:text-white">
                   {selectedPlace.name}
@@ -132,20 +134,22 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
                 <Pressable
                   onPress={handleConfirmPlace}
                   accessibilityRole="button"
-                  accessibilityLabel="Підтвердити вибір бізнесу"
+                  accessibilityLabel={t('onboarding.step7.confirmPlace')}
                   className="items-center rounded-xl bg-blue-500 py-3"
                 >
-                  <Text className="text-base font-semibold text-white">Підтвердити вибір</Text>
+                  <Text className="text-base font-semibold text-white">
+                    {t('onboarding.step7.confirmPlace')}
+                  </Text>
                 </Pressable>
 
                 <Pressable
                   onPress={() => setSelectedPlace(null)}
                   accessibilityRole="button"
-                  accessibilityLabel="Обрати інший результат"
+                  accessibilityLabel={t('common.back')}
                   className="items-center py-1"
                 >
                   <Text className="text-sm text-gray-500 dark:text-gray-400">
-                    Обрати інший
+                    {t('common.back')}
                   </Text>
                 </Pressable>
               </View>
@@ -156,11 +160,11 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
         <Pressable
           onPress={onSkip}
           accessibilityRole="button"
-          accessibilityLabel="Пропустити верифікацію"
+          accessibilityLabel={t('onboarding.nav.skip')}
           className="items-center py-3"
         >
           <Text className="text-base text-gray-500 underline dark:text-gray-400">
-            Пропустити
+            {t('onboarding.nav.skip')}
           </Text>
         </Pressable>
       </View>

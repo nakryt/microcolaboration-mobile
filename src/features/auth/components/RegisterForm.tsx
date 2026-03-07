@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { RegisterSchema } from '../utils/validation';
 import type { RegisterInput } from '../utils/validation';
 import { iconColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface RegisterFormProps {
   onSubmit: (data: RegisterInput) => void;
@@ -61,6 +62,7 @@ function PasswordStrengthIndicator({ password }: PasswordStrengthIndicatorProps)
 }
 
 export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProps): React.JSX.Element {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -105,8 +107,8 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
         name="email"
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
-            label="Email"
-            placeholder="your@email.com"
+            label={t('auth.signUp.emailLabel')}
+            placeholder={t('auth.signUp.emailPlaceholder')}
             keyboardType="email-address"
             autoCapitalize="none"
             autoComplete="email"
@@ -115,7 +117,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
             onChangeText={onChange}
             onBlur={onBlur}
             error={errors.email?.message}
-            accessibilityLabel="Email"
+            accessibilityLabel={t('auth.signUp.emailLabel')}
           />
         )}
       />
@@ -127,8 +129,8 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="relative">
               <Input
-                label="Пароль"
-                placeholder="Мінімум 8 символів"
+                label={t('auth.signUp.passwordLabel')}
+                placeholder={t('auth.signUp.passwordPlaceholder')}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 autoComplete="new-password"
@@ -137,7 +139,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.password?.message}
-                accessibilityLabel="Пароль"
+                accessibilityLabel={t('auth.signUp.passwordLabel')}
               />
               <Pressable
                 onPress={togglePassword}
@@ -165,8 +167,8 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="relative">
               <Input
-                label="Підтвердіть пароль"
-                placeholder="Повторіть пароль"
+                label={t('auth.signUp.confirmPasswordLabel')}
+                placeholder={t('auth.signUp.confirmPasswordPlaceholder')}
                 secureTextEntry={!showConfirm}
                 autoCapitalize="none"
                 autoComplete="new-password"
@@ -175,7 +177,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.confirmPassword?.message}
-                accessibilityLabel="Підтвердіть пароль"
+                accessibilityLabel={t('auth.signUp.confirmPasswordLabel')}
               />
               <Pressable
                 onPress={toggleConfirm}
@@ -210,9 +212,9 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
         disabled={isLoading}
         variant="primary"
         size="lg"
-        accessibilityLabel="Зареєструватись"
+        accessibilityLabel={t('auth.signUp.submitButton')}
       >
-        Зареєструватись
+        {t('auth.signUp.submitButton')}
       </Button>
     </View>
   );

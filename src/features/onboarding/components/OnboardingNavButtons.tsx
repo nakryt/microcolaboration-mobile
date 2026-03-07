@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import { Button } from '@/components/ui/Button';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface OnboardingNavButtonsProps {
   onBack: () => void;
@@ -18,6 +19,8 @@ export function OnboardingNavButtons({
   isLoading,
   isBackDisabled,
 }: OnboardingNavButtonsProps) {
+  const { t } = useTranslation();
+
   return (
     <View className="flex-row gap-3 px-4 pb-4 pt-2">
       {!isBackDisabled && (
@@ -27,9 +30,9 @@ export function OnboardingNavButtons({
             size="lg"
             onPress={onBack}
             disabled={isBackDisabled || isLoading}
-            accessibilityLabel="Назад"
+            accessibilityLabel={t('onboarding.nav.prev')}
           >
-            Назад
+            {t('onboarding.nav.prev')}
           </Button>
         </View>
       )}
@@ -41,9 +44,9 @@ export function OnboardingNavButtons({
           onPress={isLastStep ? onFinish : onNext}
           loading={isLoading}
           disabled={isLoading}
-          accessibilityLabel={isLastStep ? 'Завершити реєстрацію' : 'Перейти до наступного кроку'}
+          accessibilityLabel={isLastStep ? t('onboarding.nav.finish') : t('onboarding.nav.next')}
         >
-          {isLastStep ? 'Завершити' : 'Далі'}
+          {isLastStep ? t('onboarding.nav.finish') : t('onboarding.nav.next')}
         </Button>
       </View>
     </View>

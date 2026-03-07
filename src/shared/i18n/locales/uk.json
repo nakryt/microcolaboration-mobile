@@ -1,0 +1,303 @@
+{
+  "common": {
+    "loading": "Завантаження...",
+    "error": "Помилка",
+    "retry": "Спробувати знову",
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "continue": "Продовжити",
+    "back": "Назад",
+    "next": "Далі",
+    "close": "Закрити",
+    "confirm": "Підтвердити",
+    "delete": "Видалити",
+    "edit": "Редагувати",
+    "all": "Всі →",
+    "noData": "Немає даних",
+    "required": "Обов'язкове поле",
+    "optional": "необов'язково",
+    "loadError": "Не вдалося завантажити",
+    "refreshing": "Оновлення...",
+    "update": "Оновити"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Вхід",
+      "subtitle": "Увійдіть у свій акаунт",
+      "emailLabel": "Email",
+      "emailPlaceholder": "your@email.com",
+      "passwordLabel": "Пароль",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Забули пароль?",
+      "submitButton": "Увійти",
+      "noAccount": "Немає акаунту?",
+      "signUpLink": "Зареєструватись",
+      "orDivider": "або",
+      "googleButton": "Продовжити з Google",
+      "biometricButton": "Увійти через Face ID / Touch ID",
+      "loading": "Завантаження...",
+      "error": "Помилка входу"
+    },
+    "signUp": {
+      "title": "Реєстрація",
+      "subtitle": "Створіть новий акаунт",
+      "emailLabel": "Email",
+      "emailPlaceholder": "your@email.com",
+      "passwordLabel": "Пароль",
+      "passwordPlaceholder": "Мінімум 8 символів",
+      "confirmPasswordLabel": "Підтвердіть пароль",
+      "confirmPasswordPlaceholder": "Повторіть пароль",
+      "submitButton": "Зареєструватись",
+      "hasAccount": "Вже є акаунт?",
+      "signInLink": "Увійти",
+      "orDivider": "або",
+      "googleButton": "Зареєструватись з Google"
+    },
+    "verifyEmail": {
+      "title": "Підтвердіть email",
+      "subtitle": "Ми надіслали листа на",
+      "instruction": "Перевірте вашу пошту та натисніть на посилання для підтвердження",
+      "resendButton": "Надіслати повторно",
+      "resendCooldown": "Надіслати повторно через {{seconds}}с",
+      "changeEmail": "Змінити email",
+      "checkingStatus": "Перевіряємо...",
+      "alreadyVerified": "Email вже підтверджено",
+      "tokenInvalid": "Посилання недійсне або застаріле",
+      "updateStatus": "Оновити статус"
+    },
+    "validation": {
+      "emailRequired": "Email обов'язковий",
+      "emailInvalid": "Введіть дійсний email",
+      "passwordRequired": "Пароль обов'язковий",
+      "passwordMin": "Мінімум 8 символів",
+      "passwordUppercase": "Потрібна хоча б одна велика літера",
+      "passwordNumber": "Потрібна хоча б одна цифра",
+      "confirmPasswordRequired": "Підтвердіть пароль",
+      "passwordsMustMatch": "Паролі не співпадають"
+    }
+  },
+  "onboarding": {
+    "nav": {
+      "step": "Крок {{current}} з {{total}}",
+      "prev": "Назад",
+      "next": "Далі",
+      "finish": "Завершити",
+      "skip": "Пропустити"
+    },
+    "step1": {
+      "title": "Основна інформація",
+      "subtitle": "Розкажіть про ваш бізнес",
+      "nameLabel": "Назва бізнесу",
+      "namePlaceholder": "Кав'ярня 'Смородина'",
+      "descriptionLabel": "Опис",
+      "descriptionPlaceholder": "Коротко про ваш бізнес...",
+      "categoryLabel": "Категорія",
+      "categoryPlaceholder": "Оберіть категорію",
+      "loadingCategories": "Завантаження категорій...",
+      "categoriesError": "Не вдалося завантажити категорії"
+    },
+    "step2": {
+      "title": "Локація",
+      "subtitle": "Де знаходиться ваш бізнес?",
+      "searchPlaceholder": "Введіть адресу...",
+      "useMyLocation": "Використати моє місцезнаходження",
+      "locationPermissionDenied": "Доступ до геолокації заборонено",
+      "searchError": "Помилка пошуку адреси",
+      "confirmLocation": "Підтвердити місцезнаходження",
+      "dragToAdjust": "Перетягніть маркер для точного налаштування"
+    },
+    "step3": {
+      "title": "Деталі бізнесу",
+      "subtitle": "Розкажіть більше про ваш бізнес",
+      "priceRangeLabel": "Цінова категорія",
+      "averageCheckLabel": "Середній чек (грн)",
+      "averageCheckPlaceholder": "500",
+      "audienceSizeLabel": "Розмір аудиторії"
+    },
+    "step4": {
+      "title": "Соціальні мережі",
+      "subtitle": "Додайте ваші соціальні мережі",
+      "instagramLabel": "Instagram",
+      "instagramPlaceholder": "@yourbusiness",
+      "followersLabel": "Кількість підписників",
+      "followersPlaceholder": "1000",
+      "websiteLabel": "Вебсайт",
+      "websitePlaceholder": "https://yourbusiness.com",
+      "phoneLabel": "Телефон",
+      "phonePlaceholder": "+380 xx xxx xx xx"
+    },
+    "step5": {
+      "title": "Тип аудиторії",
+      "subtitle": "Оберіть хоча б один тип вашої аудиторії",
+      "loadError": "Не вдалося завантажити типи аудиторії"
+    },
+    "step6": {
+      "title": "Ресурси",
+      "subtitle": "Оберіть хоча б один ресурс вашого бізнесу",
+      "loadError": "Не вдалося завантажити типи ресурсів",
+      "resourceNameLabel": "Назва (необов'язково)",
+      "resourceDescLabel": "Опис (необов'язково)",
+      "resourceDescPlaceholder": "Детальніше про ресурс...",
+      "quantityLabel": "Кількість",
+      "quantityPlaceholder": "1",
+      "unitLabel": "Одиниця",
+      "unitPlaceholder": "шт, год, кг...",
+      "configureResource": "Налаштувати ресурс: {{name}}"
+    },
+    "step7": {
+      "title": "Верифікація",
+      "subtitle": "Підтвердіть ваш бізнес",
+      "searchPlaceholder": "Пошук вашого бізнесу в Google...",
+      "searchHint": "Введіть назву вашого бізнесу для пошуку",
+      "verified": "Підтверджено",
+      "notVerified": "Не підтверджено",
+      "verifyButton": "Верифікувати",
+      "confirmPlace": "Підтвердити місце"
+    },
+    "validation": {
+      "nameRequired": "Назва обов'язкова",
+      "nameMin": "Мінімум 2 символи",
+      "nameMax": "Максимум 100 символів",
+      "categoryRequired": "Категорія обов'язкова",
+      "locationRequired": "Локація обов'язкова",
+      "audienceMin": "Оберіть хоча б один тип аудиторії",
+      "resourcesMin": "Оберіть хоча б один ресурс",
+      "latitudeRange": "Некоректна широта",
+      "longitudeRange": "Некоректна довгота"
+    },
+    "completing": "Завершуємо реєстрацію...",
+    "completeError": "Помилка при завершенні онбордингу"
+  },
+  "dashboard": {
+    "header": {
+      "appName": "MicroCollab",
+      "notifications": "Сповіщення"
+    },
+    "stats": {
+      "activeCollabs": "Активні колаборації",
+      "partners": "Партнери",
+      "incomingReferrals": "Вхідні реферали",
+      "conversions": "Конверсії"
+    },
+    "recentMatches": {
+      "title": "Нещодавні матчі",
+      "seeAll": "Всі →",
+      "empty": "Поки немає матчів",
+      "matchWith": "Матч з {{name}}, рейтинг {{score}}"
+    },
+    "activeCollabs": {
+      "title": "Активні колаборації",
+      "seeAll": "Всі →",
+      "empty": "Немає активних колаборацій",
+      "collabWith": "Колаборація з {{name}}"
+    },
+    "quickAccess": {
+      "discover": "Пошук",
+      "chat": "Чат",
+      "campaigns": "Кампанії"
+    },
+    "loadError": "Не вдалося завантажити",
+    "retry": "Спробувати знову"
+  },
+  "discover": {
+    "header": "Дискавері",
+    "matchLabel": "МАТЧ ❤️",
+    "skipLabel": "ПРОПУСТИТИ ✕",
+    "superLabel": "СУПЕР ★",
+    "score": "{{score}}% матч",
+    "distance": "{{km}} км",
+    "cityDistance": "{{city}} · {{km}} км",
+    "actions": {
+      "skip": "Пропустити",
+      "superLike": "Супер лайк",
+      "like": "Сподобалось"
+    },
+    "empty": {
+      "title": "Немає нових кандидатів",
+      "refresh": "Оновити"
+    },
+    "matchModal": {
+      "title": "🎉 Взаємний матч!",
+      "subtitle": "Ви і {{name}} сподобались одне одному!",
+      "chat": "Написати",
+      "continue": "Продовжити"
+    },
+    "loadError": "Помилка завантаження",
+    "swipeError": "Не вдалось зберегти свайп. Спробуйте ще раз.",
+    "retry": "Спробувати знову",
+    "loading": "Завантаження кандидатів..."
+  },
+  "matches": {
+    "header": "Матчі",
+    "empty": {
+      "title": "Ще немає матчів",
+      "subtitle": "Починайте свайпати в Дискавері"
+    },
+    "loadError": "Помилка завантаження матчів",
+    "retry": "Спробувати знову",
+    "matchWith": "Матч з {{name}}",
+    "scoreLabel": "{{score}}% сумісність",
+    "detail": {
+      "loadError": "Помилка завантаження",
+      "invalidId": "Некоректний ідентифікатор",
+      "instagram": "Instagram",
+      "website": "Сайт",
+      "chatButton": "Написати",
+      "collabButton": "Запропонувати колаборацію",
+      "scoreTitle": "Сумісність",
+      "collabTypes": "Формати колаборацій",
+      "description": "Про бізнес"
+    },
+    "collab": {
+      "title": "Запропонувати колаборацію",
+      "templateLabel": "Шаблон",
+      "templateRequired": "Оберіть шаблон",
+      "titleLabel": "Назва",
+      "titleRequired": "Назва обов'язкова",
+      "titleInvalidChars": "Недопустимі символи в назві",
+      "startDateLabel": "Дата початку",
+      "startDateFormat": "Формат: РРРР-ММ-ДД",
+      "startDatePast": "Дата початку не може бути в минулому",
+      "endDateLabel": "Дата закінчення (необов'язково)",
+      "endDateFormat": "Формат: РРРР-ММ-ДД",
+      "endDateInvalid": "Невірна дата",
+      "endDateBeforeStart": "Дата закінчення має бути пізніше дати початку",
+      "submitButton": "Запропонувати",
+      "submitting": "Відправляємо...",
+      "submitError": "Не вдалося створити колаборацію. Спробуйте ще раз.",
+      "loadTemplatesError": "Не вдалося завантажити шаблони"
+    }
+  },
+  "settings": {
+    "title": "Налаштування",
+    "language": "Мова",
+    "languageTitle": "Оберіть мову",
+    "account": "Акаунт",
+    "logout": "Вийти",
+    "logoutConfirm": "Ви впевнені, що хочете вийти?",
+    "logoutCancel": "Скасувати",
+    "version": "Версія",
+    "profile": "Профіль",
+    "notifications": "Сповіщення",
+    "support": "Підтримка",
+    "privacyPolicy": "Політика конфіденційності",
+    "terms": "Умови використання"
+  },
+  "status": {
+    "active": "Активна",
+    "pending": "Очікує",
+    "completed": "Завершена",
+    "cancelled": "Скасована",
+    "expired": "Прострочена"
+  },
+  "datePicker": {
+    "invalidDate": "Некоректна дата",
+    "tooEarly": "Дата занадто рання",
+    "tooLate": "Дата занадто пізня",
+    "selectDate": "Оберіть дату",
+    "confirm": "Підтвердити",
+    "day": "День",
+    "month": "Місяць",
+    "year": "Рік"
+  }
+}

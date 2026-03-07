@@ -287,3 +287,35 @@
 - [ ] **[CR-DM14]** Date input is plain text -- use `@react-native-community/datetimepicker`
 - [ ] **[CR-DM15]** SwipeActionButtons inconsistent button sizes (52 vs 60)
 - [ ] **[CR-DM16]** MatchCard handlePress not in useCallback, defeats React.memo
+
+---
+
+## Phase 6 -- UI Kit Components (TextArea, Select, Checkbox, Switch, EmptyState, ErrorState, Tabs, Toast, Divider, StatusBadge, Modal, DatePicker, MultiSelect)
+
+## P0 Critical
+- [ ] **[CR-UI01]** DatePicker hardcoded English error strings bypass i18n (`DatePicker.tsx:72,74,87,141`)
+  - Strings: 'Invalid date', 'Date is too early', 'Date is too late', 'Select date'
+  - Assignee: --
+  - Due: before merge
+- [ ] **[CR-UI02]** DatePicker hardcoded English accessibility labels (`DatePicker.tsx:165,178,191`)
+  - Strings: "Day", "Month", "Year"
+  - Assignee: --
+  - Due: before merge
+
+## P1 Important
+- [ ] **[CR-UI03]** Switch hardcoded hex colors ignore dark mode (`Switch.tsx:30-32`)
+- [ ] **[CR-UI04]** Modal/Select close button touch target 32x32, below 48x48 minimum (`Modal.tsx:39`, `Select.tsx:92`)
+- [ ] **[CR-UI05]** Tabs touch targets below 48px height (`Tabs.tsx:34`)
+- [ ] **[CR-UI06]** Toast not user-dismissible, no exit animation (`Toast.tsx:66`)
+- [ ] **[CR-UI07]** MultiSelect missing accessibilityLabel prop (`MultiSelect.tsx:9-18`)
+- [ ] **[CR-UI08]** DatePicker min/max date comparison includes time component (`DatePicker.tsx:82-88`)
+- [ ] **[CR-UI09]** Select uses invalid `menuitem` accessibilityRole (`Select.tsx:110`)
+- [ ] **[CR-UI10]** StatusBadge unsafe type assertion on translation key (`StatusBadge.tsx:48`)
+
+## P2 Suggestions
+- [ ] **[CR-UI11]** Extract shared ModalHeader subcomponent (DRY across Select, Modal, DatePicker)
+- [ ] **[CR-UI12]** Extract shared FormError component (DRY across 4 components)
+- [ ] **[CR-UI13]** ToastStore ID generation could use incrementing counter
+- [ ] **[CR-UI14]** ToastStore setTimeout not cancelable on dismiss
+- [ ] **[CR-UI15]** Missing tests for Toast, Divider, Switch, Modal, DatePicker (5 components untested)
+- [ ] **[CR-UI16]** Checkbox/Select tests missing disabled-state assertions

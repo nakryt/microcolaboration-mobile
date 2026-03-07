@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { Step2Schema, type Step2Data } from '../../utils/validation';
 import type { StepRef } from './Step1BasicInfo';
 import { iconColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface Step2LocationProps {
   onValidSubmit: (data: Step2Data) => void;
@@ -23,6 +24,7 @@ const DEFAULT_REGION = {
 
 export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
+    const { t } = useTranslation();
     const [locating, setLocating] = useState(false);
 
     const {
@@ -64,7 +66,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
         if (status !== 'granted') {
           Alert.alert(
             'Немає доступу',
-            'Надайте доступ до геолокації в налаштуваннях',
+            t('onboarding.step2.locationPermissionDenied'),
           );
           return;
         }
@@ -114,17 +116,17 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
       <View className="gap-5 px-4">
         <View>
           <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
-            Місцезнаходження
+            {t('onboarding.step2.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
-            Вкажіть де знаходиться ваш бізнес
+            {t('onboarding.step2.subtitle')}
           </Text>
         </View>
 
         <Pressable
           onPress={() => void handleDetectLocation()}
           accessibilityRole="button"
-          accessibilityLabel="Визначити геолокацію автоматично"
+          accessibilityLabel={t('onboarding.step2.useMyLocation')}
           accessibilityState={{ busy: locating }}
           className="flex-row items-center justify-center gap-2 rounded-xl border border-blue-500 bg-blue-50 py-3 dark:bg-blue-950"
         >
@@ -132,7 +134,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
             <ActivityIndicator color={iconColors.primaryLight} size="small" />
           ) : (
             <Text className="text-base font-semibold text-blue-600 dark:text-blue-400">
-              📍 Визначити геолокацію
+              📍 {t('onboarding.step2.useMyLocation')}
             </Text>
           )}
         </Pressable>
@@ -169,7 +171,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
               onChangeText={onChange}
               onBlur={onBlur}
               error={errors.location?.message}
-              placeholder="вул. Хрещатик, 1"
+              placeholder={t('onboarding.step2.searchPlaceholder')}
               accessibilityLabel="Адреса бізнесу"
             />
           )}

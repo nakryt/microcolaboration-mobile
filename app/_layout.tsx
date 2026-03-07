@@ -1,6 +1,9 @@
+import '@/shared/i18n';
+import { Toast } from '@/components/ui';
 import '../global.css';
 
 import { useEffect } from 'react';
+import { useLanguageStore } from '@/stores/useLanguageStore';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Stack, useRouter, useSegments } from 'expo-router';
@@ -50,6 +53,15 @@ function AuthGate() {
   return null;
 }
 
+function LanguageInit() {
+  const { language, setLanguage } = useLanguageStore();
+  useEffect(() => {
+    void setLanguage(language);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
+}
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
@@ -58,6 +70,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <QueryProvider>
           <AuthProvider>
+            <LanguageInit />
             <AuthGate />
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(auth)" />
@@ -68,6 +81,7 @@ export default function RootLayout() {
               <Stack.Screen name="+not-found" />
             </Stack>
             <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+            <Toast />
           </AuthProvider>
         </QueryProvider>
       </SafeAreaProvider>

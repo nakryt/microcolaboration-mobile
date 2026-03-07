@@ -521,47 +521,49 @@ mobile/
 
 ---
 
-## 16. i18n — Локалізація
+## 16. i18n — Локалізація ✅
 
-- [ ] `expo-localization` — визначити мову пристрою
-- [ ] `i18n-js` або `react-i18next` — переклади
-- [ ] Підтримка 6 мов: **en, uk, it, es, fr, bg**
-- [ ] Перенести всі ключі з `web/src/i18n/locales/*.json`
-- [ ] Перемикач мови в налаштуваннях
-- [ ] RTL-сумісність (за потреби)
+- [x] `expo-localization` — визначити мову пристрою
+- [x] `react-i18next` — переклади (з TypeScript типізацією ключів)
+- [x] Підтримка 6 мов: **en, uk, it, es, fr, bg**
+- [x] Всі хардкоджені тексти замінено на ключі перекладу (33 файли)
+- [x] Перемикач мови в налаштуваннях (`app/(tabs)/more.tsx` + `LanguageSwitcher`)
+- [x] Збереження вибраної мови в MMKV через `useLanguageStore`
+- [ ] RTL-сумісність (не актуально — жодна з 6 мов не є RTL)
 - [ ] Форматування дат/чисел згідно локалі
 
 ---
 
-## 17. Загальні компоненти
+## 17. Загальні компоненти ✅ (часткова)
 
 ### UI Kit (базові)
 - [x] `Button` — variants: primary, secondary, ghost, danger; sizes: sm, md, lg; loading state
 - [x] `Input` — text, email, password, number; error state; label
-- [ ] `TextArea` — multiline input
-- [ ] `Select` / `Picker` — dropdown (iOS ActionSheet / Android Dialog)
-- [ ] `Checkbox` / `Switch`
+- [x] `TextArea` — multiline input з char count та error state
+- [x] `Select` — dropdown Modal (iOS/Android), typed options, error state
+- [x] `Checkbox` — pressable з анімацією, accessibilityRole="checkbox"
+- [x] `Switch` — wrapper над RN Switch з label та dark mode
 - [x] `Badge` — status chip (color variants)
 - [x] `Avatar` — з fallback ініціалами
 - [x] `Card` — контейнер з тінню
 - [x] `Skeleton` — loading placeholder (shimmer)
-- [ ] `EmptyState` — ілюстрація + текст + кнопка
-- [ ] `ErrorState` — помилка + retry
-- [ ] `Tabs` — горизонтальні вкладки
-- [ ] `BottomSheet` — `@gorhom/bottom-sheet`
-- [ ] `Modal` — повноекранне модальне
-- [ ] `Toast` / `Snackbar` — тимчасові сповіщення
-- [ ] `Divider`
-- [ ] `StatusBadge` — для статусів колаборацій / ваучерів
+- [x] `EmptyState` — icon + title + subtitle + optional CTA
+- [x] `ErrorState` — icon + message + retry (з захистом від raw API помилок)
+- [x] `Tabs` — горизонтальні scrollable вкладки з active indicator
+- [ ] `BottomSheet` — `@gorhom/bottom-sheet` (використовується напряму в фічах)
+- [x] `Modal` — fullscreen модальне з SafeArea та close button
+- [x] `Toast` / `Snackbar` — slide-up анімація, auto-dismiss, dismissible tap, Zustand store
+- [x] `Divider` — горизонтальна/вертикальна з optional label
+- [x] `StatusBadge` — active/pending/completed/cancelled/expired з i18n
 
 ### Функціональні
-- [ ] `NotificationBell` — іконка + unread count
-- [ ] `LogoUpload` — ImagePicker + presign upload + preview
-- [ ] `MapPreview` — `react-native-maps` мінімальна карта
-- [ ] `QRCodeDisplay` — SVG через `react-native-svg`
-- [ ] `QRCodeScanner` — `expo-camera`
-- [ ] `DatePicker` — нативний date picker
-- [ ] `MultiSelect` — чіп-селектор для аудиторій/ресурсів
+- [ ] `NotificationBell` — іконка + unread count (потребує push notifications фічі)
+- [ ] `LogoUpload` — ImagePicker + presign upload + preview (окрема фіча)
+- [ ] `MapPreview` — `react-native-maps` мінімальна карта (онбордінг фіча)
+- [ ] `QRCodeDisplay` — SVG через `react-native-svg` (QR фіча)
+- [ ] `QRCodeScanner` — `expo-camera` (QR фіча)
+- [x] `DatePicker` — date picker з validation (DD/MM/YYYY TextInput Modal)
+- [x] `MultiSelect` — чіп-селектор з maxSelection enforcement
 
 ---
 

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { LoginSchema } from '../utils/validation';
 import type { LoginInput } from '../utils/validation';
 import { iconColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface LoginFormProps {
   onSubmit: (data: LoginInput) => void;
@@ -16,6 +17,7 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): React.JSX.Element {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -36,8 +38,8 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
         name="email"
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
-            label="Email"
-            placeholder="your@email.com"
+            label={t('auth.signIn.emailLabel')}
+            placeholder={t('auth.signIn.emailPlaceholder')}
             keyboardType="email-address"
             autoCapitalize="none"
             autoComplete="email"
@@ -46,7 +48,7 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
             onChangeText={onChange}
             onBlur={onBlur}
             error={errors.email?.message}
-            accessibilityLabel="Email"
+            accessibilityLabel={t('auth.signIn.emailLabel')}
           />
         )}
       />
@@ -58,8 +60,8 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="relative">
               <Input
-                label="Пароль"
-                placeholder="Введіть пароль"
+                label={t('auth.signIn.passwordLabel')}
+                placeholder={t('auth.signIn.passwordPlaceholder')}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 autoComplete="password"
@@ -68,7 +70,7 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.password?.message}
-                accessibilityLabel="Пароль"
+                accessibilityLabel={t('auth.signIn.passwordLabel')}
               />
               <Pressable
                 onPress={togglePasswordVisibility}
@@ -103,9 +105,9 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
         disabled={isLoading}
         variant="primary"
         size="lg"
-        accessibilityLabel="Увійти"
+        accessibilityLabel={t('auth.signIn.submitButton')}
       >
-        Увійти
+        {t('auth.signIn.submitButton')}
       </Button>
     </View>
   );

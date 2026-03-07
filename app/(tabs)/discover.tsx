@@ -9,6 +9,7 @@ import { DiscoverEmptyState } from '@/features/discover/components/DiscoverEmpty
 import { MatchModal } from '@/features/discover/components/MatchModal';
 import { SwipeActionButtons } from '@/features/discover/components/SwipeActionButtons';
 import { SwipeStack } from '@/features/discover/components/SwipeStack';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { DiscoverCandidate, SwipeDirection, SwipeResult } from '@/features/discover/types/discover.types';
 
 const BUSINESS_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
@@ -24,6 +25,7 @@ function DiscoverSkeleton() {
 
 export default function DiscoverScreen() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { data, isLoading, isError, fetchNextPage, hasNextPage, refetch } = useCandidates();
   const { mutate: swipeMutate, isPending: isSwipePending } = useSwipe();
 
@@ -124,16 +126,16 @@ export default function DiscoverScreen() {
       return (
         <View className="flex-1 items-center justify-center gap-4">
           <Text className="text-base text-gray-600 dark:text-gray-400">
-            Помилка завантаження
+            {t('discover.loadError')}
           </Text>
           <Pressable
             onPress={() => void refetch()}
             accessibilityRole="button"
-            accessibilityLabel="Повторити спробу"
+            accessibilityLabel={t('discover.retry')}
             className="rounded-xl bg-blue-500 px-6 py-3"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
-            <Text className="font-semibold text-white">Спробувати ще раз</Text>
+            <Text className="font-semibold text-white">{t('discover.retry')}</Text>
           </Pressable>
         </View>
       );
@@ -162,7 +164,7 @@ export default function DiscoverScreen() {
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
       {/* Header */}
       <View className="px-4 py-3">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white">Дискавері</Text>
+        <Text className="text-2xl font-bold text-gray-900 dark:text-white">{t('discover.header')}</Text>
       </View>
 
       {renderContent()}
@@ -171,7 +173,7 @@ export default function DiscoverScreen() {
       {swipeError && (
         <View className="absolute left-4 right-4 top-4 rounded-xl bg-red-500 px-4 py-2">
           <Text className="text-center text-sm font-medium text-white">
-            Не вдалось зберегти свайп. Спробуйте ще раз.
+            {t('discover.swipeError')}
           </Text>
         </View>
       )}

@@ -110,8 +110,29 @@
 | CR-DM15  | P2 Suggestion | Inconsistent button sizes                        | Pending | --       | --     |
 | CR-DM16  | P2 Suggestion | handlePress defeats React.memo                   | Pending | --       | --     |
 
-**Total (all phases)**: 87 open | 0 resolved | 0 in progress
+## Phase 6 -- UI Kit Components
 
-**Blocker count**: 18 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 -- must fix before merge)
+| ID       | Severity      | Description                                      | Status  | Assignee | Sentry |
+|----------|---------------|--------------------------------------------------|---------|----------|--------|
+| CR-UI01  | P0 Critical   | DatePicker hardcoded English error strings       | Pending | --       | --     |
+| CR-UI02  | P0 Critical   | DatePicker hardcoded English a11y labels         | Pending | --       | --     |
+| CR-UI03  | P1 Important  | Switch hardcoded hex colors (no dark mode)       | Pending | --       | --     |
+| CR-UI04  | P1 Important  | Modal/Select close button < 48px touch target    | Pending | --       | --     |
+| CR-UI05  | P1 Important  | Tabs touch targets < 48px                        | Pending | --       | --     |
+| CR-UI06  | P1 Important  | Toast not dismissible, no exit animation         | Pending | --       | --     |
+| CR-UI07  | P1 Important  | MultiSelect missing accessibilityLabel prop      | Pending | --       | --     |
+| CR-UI08  | P1 Important  | DatePicker min/max compares time, not just date  | Pending | --       | --     |
+| CR-UI09  | P1 Important  | Select uses invalid menuitem a11y role           | Pending | --       | --     |
+| CR-UI10  | P1 Important  | StatusBadge unsafe type assertion                | Pending | --       | --     |
+| CR-UI11  | P2 Suggestion | Extract shared ModalHeader                       | Pending | --       | --     |
+| CR-UI12  | P2 Suggestion | Extract shared FormError component               | Pending | --       | --     |
+| CR-UI13  | P2 Suggestion | ToastStore ID generation improvement             | Pending | --       | --     |
+| CR-UI14  | P2 Suggestion | ToastStore setTimeout not cancelable             | Pending | --       | --     |
+| CR-UI15  | P2 Suggestion | 5 components missing tests                       | Pending | --       | --     |
+| CR-UI16  | P2 Suggestion | Checkbox/Select tests missing disabled cases     | Pending | --       | --     |
+
+**Total (all phases)**: 103 open | 0 resolved | 0 in progress
+
+**Blocker count**: 20 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).

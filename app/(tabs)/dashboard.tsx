@@ -7,20 +7,22 @@ import { StatsRow } from '@/features/dashboard/components/StatsRow';
 import { RecentMatchesSection } from '@/features/dashboard/components/RecentMatchesSection';
 import { ActiveCollabsSection } from '@/features/dashboard/components/ActiveCollabsSection';
 import { QuickAccessButtons } from '@/features/dashboard/components/QuickAccessButtons';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 function ErrorState({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation();
   return (
     <View className="items-center gap-4 px-4 py-8">
       <Text className="text-center text-base text-gray-500 dark:text-gray-400">
-        Не вдалося завантажити
+        {t('dashboard.loadError')}
       </Text>
       <Pressable
         onPress={onRetry}
         accessibilityRole="button"
-        accessibilityLabel="Спробувати знову"
+        accessibilityLabel={t('dashboard.retry')}
         className="rounded-xl bg-blue-500 px-6 py-3"
       >
-        <Text className="text-sm font-semibold text-white">Спробувати знову</Text>
+        <Text className="text-sm font-semibold text-white">{t('dashboard.retry')}</Text>
       </Pressable>
     </View>
   );

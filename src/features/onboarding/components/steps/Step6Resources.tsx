@@ -8,6 +8,7 @@ import { Step6Schema, type Step6Data } from '../../utils/validation';
 import { useResourceTypes } from '../../queries/useResourceTypes';
 import type { StepRef } from './Step1BasicInfo';
 import { placeholderColor } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface Step6ResourcesProps {
   onValidSubmit: (data: Step6Data) => void;
@@ -16,6 +17,7 @@ interface Step6ResourcesProps {
 
 export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
+    const { t } = useTranslation();
     const { data: resourceTypes, isLoading, isError, refetch } = useResourceTypes();
     const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
@@ -81,10 +83,10 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
       <View className="gap-5 px-4">
         <View>
           <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
-            Ресурси
+            {t('onboarding.step6.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
-            Оберіть хоча б один ресурс вашого бізнесу
+            {t('onboarding.step6.subtitle')}
           </Text>
         </View>
 
@@ -97,15 +99,15 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
         ) : isError ? (
           <View className="items-center gap-3 py-6">
             <Text className="text-center text-sm text-gray-500 dark:text-gray-400">
-              Не вдалося завантажити типи ресурсів
+              {t('onboarding.step6.loadError')}
             </Text>
             <Pressable
               onPress={() => void refetch()}
               accessibilityRole="button"
-              accessibilityLabel="Спробувати знову"
+              accessibilityLabel={t('common.retry')}
               className="rounded-lg bg-blue-500 px-4 py-2"
             >
-              <Text className="text-sm font-semibold text-white">Спробувати знову</Text>
+              <Text className="text-sm font-semibold text-white">{t('common.retry')}</Text>
             </Pressable>
           </View>
         ) : (
@@ -148,7 +150,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
 
         {fields.map((field, index) => {
           const typeName =
-            resourceTypes?.find((t) => t.id === field.resourceTypeId)?.name ?? field.resourceTypeId;
+            resourceTypes?.find((rt) => rt.id === field.resourceTypeId)?.name ?? field.resourceTypeId;
           const isExpanded = expandedIds.has(field.resourceTypeId);
 
           return (
@@ -159,7 +161,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
               <Pressable
                 onPress={() => toggleExpand(field.resourceTypeId)}
                 accessibilityRole="button"
-                accessibilityLabel={`Налаштувати ресурс: ${typeName}`}
+                accessibilityLabel={t('onboarding.step6.configureResource', { name: typeName })}
                 accessibilityState={{ expanded: isExpanded }}
                 className="flex-row items-center justify-between bg-gray-50 px-4 py-3 dark:bg-gray-900"
               >
@@ -177,7 +179,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                     render={({ field: f }) => (
                       <View className="gap-1">
                         <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                          Назва (необов'язково)
+                          {t('onboarding.step6.resourceNameLabel')}
                         </Text>
                         <TextInput
                           value={f.value ?? ''}
@@ -185,7 +187,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                           onBlur={f.onBlur}
                           placeholder={typeName}
                           placeholderTextColor={placeholderColor}
-                          accessibilityLabel={`Назва ресурсу ${typeName}`}
+                          accessibilityLabel={t('onboarding.step6.resourceNameLabel')}
                           className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                         />
                       </View>
@@ -198,7 +200,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                     render={({ field: f }) => (
                       <View className="gap-1">
                         <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                          Опис (необов'язково)
+                          {t('onboarding.step6.resourceDescLabel')}
                         </Text>
                         <TextInput
                           value={f.value ?? ''}
@@ -206,9 +208,9 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                           onBlur={f.onBlur}
                           multiline
                           numberOfLines={3}
-                          placeholder="Детальніше про ресурс..."
+                          placeholder={t('onboarding.step6.resourceDescPlaceholder')}
                           placeholderTextColor={placeholderColor}
-                          accessibilityLabel={`Опис ресурсу ${typeName}`}
+                          accessibilityLabel={t('onboarding.step6.resourceDescLabel')}
                           textAlignVertical="top"
                           className="min-h-[72px] rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                         />
@@ -223,19 +225,19 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                       render={({ field: f }) => (
                         <View className="flex-1 gap-1">
                           <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                            Кількість
+                            {t('onboarding.step6.quantityLabel')}
                           </Text>
                           <TextInput
                             value={f.value !== undefined ? String(f.value) : ''}
-                            onChangeText={(t) => {
-                              const n = parseInt(t, 10);
+                            onChangeText={(text) => {
+                              const n = parseInt(text, 10);
                               f.onChange(isNaN(n) ? undefined : n);
                             }}
                             onBlur={f.onBlur}
                             keyboardType="numeric"
-                            placeholder="1"
+                            placeholder={t('onboarding.step6.quantityPlaceholder')}
                             placeholderTextColor={placeholderColor}
-                            accessibilityLabel={`Кількість ресурсу ${typeName}`}
+                            accessibilityLabel={t('onboarding.step6.quantityLabel')}
                             className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                           />
                         </View>
@@ -248,15 +250,15 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                       render={({ field: f }) => (
                         <View className="flex-1 gap-1">
                           <Text className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                            Одиниця
+                            {t('onboarding.step6.unitLabel')}
                           </Text>
                           <TextInput
                             value={f.value ?? ''}
                             onChangeText={f.onChange}
                             onBlur={f.onBlur}
-                            placeholder="шт, год, кг..."
+                            placeholder={t('onboarding.step6.unitPlaceholder')}
                             placeholderTextColor={placeholderColor}
-                            accessibilityLabel={`Одиниця вимірювання ${typeName}`}
+                            accessibilityLabel={t('onboarding.step6.unitLabel')}
                             className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                           />
                         </View>

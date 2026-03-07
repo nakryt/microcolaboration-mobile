@@ -1,0 +1,303 @@
+{
+  "common": {
+    "loading": "Зареждане...",
+    "error": "Грешка",
+    "retry": "Опитай отново",
+    "save": "Запази",
+    "cancel": "Отказ",
+    "continue": "Продължи",
+    "back": "Назад",
+    "next": "Напред",
+    "close": "Затвори",
+    "confirm": "Потвърди",
+    "delete": "Изтрий",
+    "edit": "Редактирай",
+    "all": "Всички →",
+    "noData": "Няма данни",
+    "required": "Задължително поле",
+    "optional": "незадължително",
+    "loadError": "Неуспешно зареждане",
+    "refreshing": "Обновяване...",
+    "update": "Обнови"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Вход",
+      "subtitle": "Влезте в акаунта си",
+      "emailLabel": "Имейл",
+      "emailPlaceholder": "вашият@имейл.com",
+      "passwordLabel": "Парола",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "Забравена парола?",
+      "submitButton": "Вход",
+      "noAccount": "Нямате акаунт?",
+      "signUpLink": "Регистрирайте се",
+      "orDivider": "или",
+      "googleButton": "Продължи с Google",
+      "biometricButton": "Вход с Face ID / Touch ID",
+      "loading": "Зареждане...",
+      "error": "Грешка при вход"
+    },
+    "signUp": {
+      "title": "Регистрация",
+      "subtitle": "Създайте нов акаунт",
+      "emailLabel": "Имейл",
+      "emailPlaceholder": "вашият@имейл.com",
+      "passwordLabel": "Парола",
+      "passwordPlaceholder": "Минимум 8 символа",
+      "confirmPasswordLabel": "Потвърди паролата",
+      "confirmPasswordPlaceholder": "Повторете паролата",
+      "submitButton": "Регистрирай се",
+      "hasAccount": "Вече имате акаунт?",
+      "signInLink": "Вход",
+      "orDivider": "или",
+      "googleButton": "Регистрирай се с Google"
+    },
+    "verifyEmail": {
+      "title": "Потвърдете имейла",
+      "subtitle": "Изпратихме имейл до",
+      "instruction": "Проверете пощата си и кликнете на линка за потвърждение",
+      "resendButton": "Изпрати отново",
+      "resendCooldown": "Изпрати отново след {{seconds}}с",
+      "changeEmail": "Смени имейл",
+      "checkingStatus": "Проверяване...",
+      "alreadyVerified": "Имейлът вече е потвърден",
+      "tokenInvalid": "Линкът е невалиден или изтекъл",
+      "updateStatus": "Обнови статуса"
+    },
+    "validation": {
+      "emailRequired": "Имейлът е задължителен",
+      "emailInvalid": "Въведете валиден имейл",
+      "passwordRequired": "Паролата е задължителна",
+      "passwordMin": "Минимум 8 символа",
+      "passwordUppercase": "Необходима е поне една главна буква",
+      "passwordNumber": "Необходима е поне една цифра",
+      "confirmPasswordRequired": "Потвърдете паролата",
+      "passwordsMustMatch": "Паролите не съвпадат"
+    }
+  },
+  "onboarding": {
+    "nav": {
+      "step": "Стъпка {{current}} от {{total}}",
+      "prev": "Назад",
+      "next": "Напред",
+      "finish": "Завърши",
+      "skip": "Пропусни"
+    },
+    "step1": {
+      "title": "Основна информация",
+      "subtitle": "Разкажете ни за вашия бизнес",
+      "nameLabel": "Наименование на бизнеса",
+      "namePlaceholder": "Кафене 'Аромат'",
+      "descriptionLabel": "Описание",
+      "descriptionPlaceholder": "Кратко описание на вашия бизнес...",
+      "categoryLabel": "Категория",
+      "categoryPlaceholder": "Изберете категория",
+      "loadingCategories": "Зареждане на категории...",
+      "categoriesError": "Неуспешно зареждане на категории"
+    },
+    "step2": {
+      "title": "Местоположение",
+      "subtitle": "Къде се намира вашият бизнес?",
+      "searchPlaceholder": "Въведете адрес...",
+      "useMyLocation": "Използвай моето местоположение",
+      "locationPermissionDenied": "Достъпът до местоположение е отказан",
+      "searchError": "Грешка при търсене на адрес",
+      "confirmLocation": "Потвърди местоположението",
+      "dragToAdjust": "Плъзнете маркера за прецизна настройка"
+    },
+    "step3": {
+      "title": "Детайли за бизнеса",
+      "subtitle": "Разкажете повече за вашия бизнес",
+      "priceRangeLabel": "Ценова категория",
+      "averageCheckLabel": "Средна сметка (UAH)",
+      "averageCheckPlaceholder": "500",
+      "audienceSizeLabel": "Размер на аудиторията"
+    },
+    "step4": {
+      "title": "Социални мрежи",
+      "subtitle": "Добавете профилите си в социалните мрежи",
+      "instagramLabel": "Instagram",
+      "instagramPlaceholder": "@вашиябизнес",
+      "followersLabel": "Брой последователи",
+      "followersPlaceholder": "1000",
+      "websiteLabel": "Уебсайт",
+      "websitePlaceholder": "https://вашиябизнес.com",
+      "phoneLabel": "Телефон",
+      "phonePlaceholder": "+359 xx xxx xxxx"
+    },
+    "step5": {
+      "title": "Тип аудитория",
+      "subtitle": "Изберете поне един тип аудитория",
+      "loadError": "Неуспешно зареждане на типовете аудитория"
+    },
+    "step6": {
+      "title": "Ресурси",
+      "subtitle": "Изберете поне един бизнес ресурс",
+      "loadError": "Неуспешно зареждане на типовете ресурси",
+      "resourceNameLabel": "Наименование (незадължително)",
+      "resourceDescLabel": "Описание (незадължително)",
+      "resourceDescPlaceholder": "Повече за ресурса...",
+      "quantityLabel": "Количество",
+      "quantityPlaceholder": "1",
+      "unitLabel": "Единица",
+      "unitPlaceholder": "бр, ч, кг...",
+      "configureResource": "Настрой ресурс: {{name}}"
+    },
+    "step7": {
+      "title": "Верификация",
+      "subtitle": "Потвърдете вашия бизнес",
+      "searchPlaceholder": "Търсете бизнеса си в Google...",
+      "searchHint": "Въведете името на бизнеса за търсене",
+      "verified": "Верифициран",
+      "notVerified": "Неверифициран",
+      "verifyButton": "Верифицирай",
+      "confirmPlace": "Потвърди мястото"
+    },
+    "validation": {
+      "nameRequired": "Наименованието е задължително",
+      "nameMin": "Минимум 2 символа",
+      "nameMax": "Максимум 100 символа",
+      "categoryRequired": "Категорията е задължителна",
+      "locationRequired": "Местоположението е задължително",
+      "audienceMin": "Изберете поне един тип аудитория",
+      "resourcesMin": "Изберете поне един ресурс",
+      "latitudeRange": "Невалидна ширина",
+      "longitudeRange": "Невалидна дължина"
+    },
+    "completing": "Завършване на регистрацията...",
+    "completeError": "Грешка при завършване на онбординга"
+  },
+  "dashboard": {
+    "header": {
+      "appName": "MicroCollab",
+      "notifications": "Известия"
+    },
+    "stats": {
+      "activeCollabs": "Активни колаборации",
+      "partners": "Партньори",
+      "incomingReferrals": "Входящи препоръки",
+      "conversions": "Конверсии"
+    },
+    "recentMatches": {
+      "title": "Скорошни съвпадения",
+      "seeAll": "Всички →",
+      "empty": "Все още няма съвпадения",
+      "matchWith": "Съвпадение с {{name}}, резултат {{score}}"
+    },
+    "activeCollabs": {
+      "title": "Активни колаборации",
+      "seeAll": "Всички →",
+      "empty": "Няма активни колаборации",
+      "collabWith": "Колаборация с {{name}}"
+    },
+    "quickAccess": {
+      "discover": "Открий",
+      "chat": "Чат",
+      "campaigns": "Кампании"
+    },
+    "loadError": "Неуспешно зареждане",
+    "retry": "Опитай отново"
+  },
+  "discover": {
+    "header": "Открий",
+    "matchLabel": "СЪВПАДЕНИЕ ❤️",
+    "skipLabel": "ПРОПУСНИ ✕",
+    "superLabel": "СУПЕР ★",
+    "score": "{{score}}% съвпадение",
+    "distance": "{{km}} км",
+    "cityDistance": "{{city}} · {{km}} км",
+    "actions": {
+      "skip": "Пропусни",
+      "superLike": "Супер харесване",
+      "like": "Харесай"
+    },
+    "empty": {
+      "title": "Няма нови кандидати",
+      "refresh": "Обнови"
+    },
+    "matchModal": {
+      "title": "🎉 Имате съвпадение!",
+      "subtitle": "Вие и {{name}} се харесахте!",
+      "chat": "Съобщение",
+      "continue": "Продължи"
+    },
+    "loadError": "Грешка при зареждане",
+    "swipeError": "Неуспешно записване на swipe. Опитайте отново.",
+    "retry": "Опитай отново",
+    "loading": "Зареждане на кандидати..."
+  },
+  "matches": {
+    "header": "Съвпадения",
+    "empty": {
+      "title": "Все още няма съвпадения",
+      "subtitle": "Започнете да свайпате в Открий"
+    },
+    "loadError": "Неуспешно зареждане на съвпаденията",
+    "retry": "Опитай отново",
+    "matchWith": "Съвпадение с {{name}}",
+    "scoreLabel": "{{score}}% съвместимост",
+    "detail": {
+      "loadError": "Грешка при зареждане",
+      "invalidId": "Невалиден идентификатор",
+      "instagram": "Instagram",
+      "website": "Уебсайт",
+      "chatButton": "Съобщение",
+      "collabButton": "Предложи колаборация",
+      "scoreTitle": "Съвместимост",
+      "collabTypes": "Видове колаборация",
+      "description": "За бизнеса"
+    },
+    "collab": {
+      "title": "Предложи колаборация",
+      "templateLabel": "Шаблон",
+      "templateRequired": "Изберете шаблон",
+      "titleLabel": "Заглавие",
+      "titleRequired": "Заглавието е задължително",
+      "titleInvalidChars": "Невалидни символи в заглавието",
+      "startDateLabel": "Начална дата",
+      "startDateFormat": "Формат: ГГГГ-ММ-ДД",
+      "startDatePast": "Началната дата не може да бъде в миналото",
+      "endDateLabel": "Крайна дата (незадължително)",
+      "endDateFormat": "Формат: ГГГГ-ММ-ДД",
+      "endDateInvalid": "Невалидна дата",
+      "endDateBeforeStart": "Крайната дата трябва да е след началната",
+      "submitButton": "Предложи",
+      "submitting": "Изпращане...",
+      "submitError": "Неуспешно създаване на колаборация. Опитайте отново.",
+      "loadTemplatesError": "Неуспешно зареждане на шаблоните"
+    }
+  },
+  "settings": {
+    "title": "Настройки",
+    "language": "Език",
+    "languageTitle": "Изберете език",
+    "account": "Акаунт",
+    "logout": "Изход",
+    "logoutConfirm": "Сигурни ли сте, че искате да излезете?",
+    "logoutCancel": "Отказ",
+    "version": "Версия",
+    "profile": "Профил",
+    "notifications": "Известия",
+    "support": "Поддръжка",
+    "privacyPolicy": "Политика за поверителност",
+    "terms": "Условия за ползване"
+  },
+  "status": {
+    "active": "Активна",
+    "pending": "Изчаква",
+    "completed": "Завършена",
+    "cancelled": "Отменена",
+    "expired": "Изтекла"
+  },
+  "datePicker": {
+    "invalidDate": "Невалидна дата",
+    "tooEarly": "Датата е твърде ранна",
+    "tooLate": "Датата е твърде късна",
+    "selectDate": "Изберете дата",
+    "confirm": "Потвърди",
+    "day": "Ден",
+    "month": "Месец",
+    "year": "Година"
+  }
+}
