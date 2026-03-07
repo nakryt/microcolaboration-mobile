@@ -1,0 +1,32 @@
+import { View, Text, Pressable, useColorScheme } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useNotificationStore } from '@/stores/useNotificationStore';
+
+export function DashboardHeader() {
+  const unreadCount = useNotificationStore((s) => s.unreadCount);
+  const colorScheme = useColorScheme();
+  const iconColor = colorScheme === 'dark' ? '#60a5fa' : '#3b82f6';
+
+  return (
+    <View className="flex-row items-center justify-between px-4 pt-2">
+      <Text className="text-2xl font-bold text-blue-600 dark:text-blue-400">MicroCollab</Text>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Сповіщення"
+        className="relative items-center justify-center"
+        style={{ minWidth: 48, minHeight: 48 }}
+        onPress={() => { /* TODO: navigate to notifications */ }}
+      >
+        <Ionicons name="notifications-outline" size={26} color={iconColor} />
+        {unreadCount > 0 && (
+          <View className="absolute right-0 top-1 h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1">
+            <Text className="text-[10px] font-bold text-white">
+              {unreadCount > 99 ? '99+' : String(unreadCount)}
+            </Text>
+          </View>
+        )}
+      </Pressable>
+    </View>
+  );
+}

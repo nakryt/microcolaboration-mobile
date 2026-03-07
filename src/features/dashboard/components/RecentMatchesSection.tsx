@@ -1,0 +1,64 @@
+import { View, Text, ScrollView, Pressable } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { RecentMatchCard } from './RecentMatchCard';
+import type { RecentMatch } from '../types/dashboard.types';
+
+interface RecentMatchesSectionProps {
+  matches: RecentMatch[];
+  loading: boolean;
+}
+
+export function RecentMatchesSection({ matches, loading }: RecentMatchesSectionProps) {
+  const router = useRouter();
+
+  return (
+    <View className="gap-3">
+      <View className="flex-row items-center justify-between px-4">
+        <Text className="text-lg font-bold text-gray-900 dark:text-white">
+          Нещодавні матчі
+        </Text>
+        <Pressable
+          onPress={() => router.push('/(tabs)/matches')}
+          accessibilityRole="button"
+          accessibilityLabel="Всі матчі"
+          className="py-3 px-2"
+        >
+          <Text className="text-sm font-medium text-blue-500">Всі →</Text>
+        </Pressable>
+      </View>
+
+      {loading ? (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: 16 }}
+        >
+          <View className="flex-row gap-3">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <View key={i} style={{ width: 160 }}>
+                <Skeleton className="h-[120px] w-full" rounded="lg" />
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+      ) : matches.length === 0 ? (
+        <View className="items-center py-6">
+          <Text className="text-sm text-gray-400 dark:text-gray-500">Поки немає матчів</Text>
+        </View>
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: 16 }}
+        >
+          <View className="flex-row gap-3">
+            {matches.slice(0, 5).map((match) => (
+              <RecentMatchCard key={match.id} match={match} />
+            ))}
+          </View>
+        </ScrollView>
+      )}
+    </View>
+  );
+}

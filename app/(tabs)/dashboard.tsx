@@ -1,13 +1,73 @@
-import { View, Text } from 'react-native';
+import { useState, useCallback } from 'react';
+import { ScrollView, View, Text, Pressable, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useDashboardSummary } from '@/features/dashboard/queries/useDashboardSummary';
+import { DashboardHeader } from '@/features/dashboard/components/DashboardHeader';
+import { StatsRow } from '@/features/dashboard/components/StatsRow';
+import { RecentMatchesSection } from '@/features/dashboard/components/RecentMatchesSection';
+import { ActiveCollabsSection } from '@/features/dashboard/components/ActiveCollabsSection';
+import { QuickAccessButtons } from '@/features/dashboard/components/QuickAccessButtons';
+
+function ErrorState({ onRetry }: { onRetry: () => void }) {
+  return (
+    <View className="items-center gap-4 px-4 py-8">
+      <Text className="text-center text-base text-gray-500 dark:text-gray-400">
+        Не вдалося завантажити
+      </Text>
+      <Pressable
+        onPress={onRetry}
+        accessibilityRole="button"
+        accessibilityLabel="Спробувати знову"
+        className="rounded-xl bg-blue-500 px-6 py-3"
+      >
+        <Text className="text-sm font-semibold text-white">Спробувати знову</Text>
+      </Pressable>
+    </View>
+  );
+}
 
 export default function DashboardScreen() {
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { data, isLoading, isError, refetch } = useDashboardSummary();
+
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+    try {
+      await refetch();
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, [refetch]);
+
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950">
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard</Text>
-        <Text className="mt-2 text-gray-500 dark:text-gray-400">Coming soon</Text>
-      </View>
+    <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
+      <ScrollView
+        refreshControl={
+          <RefreshControl refreshing={isRefreshing} onRefresh={() => void handleRefresh()} />
+        }
+        accessibilityState={{ busy: isRefreshing }}
+        showsVerticalScrollIndicator={false}
+        className="flex-1"
+        contentContainerClassName="pb-6 gap-6"
+      >
+        <DashboardHeader />
+
+        {isError && data == null && <ErrorState onRetry={() => void refetch()} />}
+
+        <StatsRow stats={data?.stats} loading={isLoading} />
+
+        <RecentMatchesSection
+          matches={data?.recentMatches ?? []}
+          loading={isLoading}
+        />
+
+        <ActiveCollabsSection
+          collabs={data?.activeCollaborations ?? []}
+          loading={isLoading}
+        />
+
+        <QuickAccessButtons />
+      </ScrollView>
     </SafeAreaView>
   );
 }
