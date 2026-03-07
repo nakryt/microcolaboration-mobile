@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { authService } from '@/features/auth/services/auth.service';
 import { apiCall } from '@/shared/api/client';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { tabColors } from '@/shared/constants/colors';
 
 const EmailSchema = z.string().email();
 
@@ -114,7 +115,7 @@ export default function VerifyEmailScreen(): React.JSX.Element {
           accessibilityRole="image"
           accessibilityLabel="Іконка електронної пошти"
         >
-          <Mail size={40} color="#6366f1" />
+          <Mail size={40} color={tabColors.active} />
         </View>
 
         <Text className="mb-3 text-2xl font-bold text-gray-900 dark:text-white">

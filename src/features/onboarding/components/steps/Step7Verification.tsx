@@ -6,6 +6,7 @@ import { usePlacesSearch } from '../../queries/usePlacesSearch';
 import { useOnboardingStore } from '../../stores/useOnboardingStore';
 import type { GooglePlace } from '../../services/onboarding.service';
 import type { StepRef } from './Step1BasicInfo';
+import { placeholderColor, iconColors } from '@/shared/constants/colors';
 
 interface Step7VerificationProps {
   onSkip: () => void;
@@ -80,11 +81,11 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
                     if (selectedPlace) setSelectedPlace(null);
                   }}
                   placeholder="Пошук бізнесу в Google Maps..."
-                  placeholderTextColor="#9ca3af"
+                  placeholderTextColor={placeholderColor}
                   accessibilityLabel="Пошук бізнесу"
                   className="flex-1 text-base text-gray-900 dark:text-white"
                 />
-                {isFetching && <ActivityIndicator color="#3b82f6" size="small" />}
+                {isFetching && <ActivityIndicator color={iconColors.primaryLight} size="small" />}
               </View>
 
               {debouncedQuery.length >= 2 && !selectedPlace && places && places.length > 0 && (

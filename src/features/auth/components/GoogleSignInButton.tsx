@@ -1,4 +1,5 @@
 import { Pressable, Text, View, ActivityIndicator } from 'react-native';
+import { iconColors, brandColors } from '@/shared/constants/colors';
 
 interface GoogleSignInButtonProps {
   onPress: () => void;
@@ -16,12 +17,12 @@ export function GoogleSignInButton({ onPress, loading = false }: GoogleSignInBut
       accessibilityState={{ disabled: loading, busy: loading }}
     >
       {loading ? (
-        <ActivityIndicator size="small" color="#6b7280" />
+        <ActivityIndicator size="small" color={iconColors.spinner} />
       ) : (
         <View className="flex-row items-center gap-3">
           {/* Google "G" logo rendered with colored text segments */}
           <View className="h-5 w-5 items-center justify-center">
-            <Text className="text-base font-bold" style={{ color: '#4285F4' }}>
+            <Text className="text-base font-bold" style={{ color: brandColors.google }}>
               G
             </Text>
           </View>

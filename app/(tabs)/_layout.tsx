@@ -2,15 +2,16 @@ import { Tabs } from 'expo-router';
 import { useColorScheme } from 'react-native';
 import { Home, Compass, Users, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { useNotificationStore } from '@/stores/useNotificationStore';
+import { tabColors } from '@/shared/constants/colors';
 
 export default function TabsLayout() {
   const colorScheme = useColorScheme();
   const unreadCount = useNotificationStore((s) => s.unreadCount);
 
   const isDark = colorScheme === 'dark';
-  const activeTint = '#6366f1';
-  const inactiveTint = isDark ? '#6b7280' : '#9ca3af';
-  const bg = isDark ? '#0f0f0f' : '#ffffff';
+  const activeTint = tabColors.active;
+  const inactiveTint = isDark ? tabColors.inactiveDark : tabColors.inactiveLight;
+  const bg = isDark ? tabColors.backgroundDark : tabColors.backgroundLight;
 
   return (
     <Tabs
@@ -18,7 +19,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: activeTint,
         tabBarInactiveTintColor: inactiveTint,
-        tabBarStyle: { backgroundColor: bg, borderTopColor: isDark ? '#1f1f1f' : '#f3f4f6' },
+        tabBarStyle: { backgroundColor: bg, borderTopColor: isDark ? tabColors.borderDark : tabColors.borderLight },
       }}
     >
       <Tabs.Screen

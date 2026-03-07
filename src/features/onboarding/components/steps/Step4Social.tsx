@@ -6,6 +6,7 @@ import { cn } from '@/shared/lib/cn';
 import { Input } from '@/components/ui/Input';
 import { Step4Schema, type Step4Data } from '../../utils/validation';
 import type { StepRef } from './Step1BasicInfo';
+import { placeholderColor } from '@/shared/constants/colors';
 
 interface Step4SocialProps {
   onValidSubmit: (data: Step4Data) => void;
@@ -69,7 +70,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
                   onChangeText={onChange}
                   onBlur={onBlur}
                   placeholder="username"
-                  placeholderTextColor="#9ca3af"
+                  placeholderTextColor={placeholderColor}
                   autoCapitalize="none"
                   autoCorrect={false}
                   accessibilityLabel="Instagram handle"
@@ -105,7 +106,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
                 onBlur={onBlur}
                 keyboardType="numeric"
                 placeholder="10000"
-                placeholderTextColor="#9ca3af"
+                placeholderTextColor={placeholderColor}
                 accessibilityLabel="Кількість підписників в Instagram"
                 className={cn(
                   'h-12 rounded-xl border px-4 text-base text-gray-900 dark:text-white',

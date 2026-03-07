@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { LoginSchema } from '../utils/validation';
 import type { LoginInput } from '../utils/validation';
+import { iconColors } from '@/shared/constants/colors';
 
 interface LoginFormProps {
   onSubmit: (data: LoginInput) => void;
@@ -77,9 +78,9 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
                 hitSlop={8}
               >
                 {showPassword ? (
-                  <EyeOff size={20} color="#9ca3af" />
+                  <EyeOff size={20} color={iconColors.muted} />
                 ) : (
-                  <Eye size={20} color="#9ca3af" />
+                  <Eye size={20} color={iconColors.muted} />
                 )}
               </Pressable>
             </View>

@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { RegisterSchema } from '../utils/validation';
 import type { RegisterInput } from '../utils/validation';
+import { iconColors } from '@/shared/constants/colors';
 
 interface RegisterFormProps {
   onSubmit: (data: RegisterInput) => void;
@@ -146,9 +147,9 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
                 hitSlop={8}
               >
                 {showPassword ? (
-                  <EyeOff size={20} color="#9ca3af" />
+                  <EyeOff size={20} color={iconColors.muted} />
                 ) : (
-                  <Eye size={20} color="#9ca3af" />
+                  <Eye size={20} color={iconColors.muted} />
                 )}
               </Pressable>
             </View>
@@ -184,9 +185,9 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
                 hitSlop={8}
               >
                 {showConfirm ? (
-                  <EyeOff size={20} color="#9ca3af" />
+                  <EyeOff size={20} color={iconColors.muted} />
                 ) : (
-                  <Eye size={20} color="#9ca3af" />
+                  <Eye size={20} color={iconColors.muted} />
                 )}
               </Pressable>
             </View>

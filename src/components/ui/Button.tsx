@@ -1,6 +1,7 @@
 import { Pressable, Text, ActivityIndicator } from 'react-native';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/shared/lib/cn';
+import { buttonColors } from '@/shared/constants/colors';
 
 const buttonVariants = cva(
   'flex-row items-center justify-center rounded-xl active:opacity-75',
@@ -71,7 +72,7 @@ export function Button({
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === 'secondary' ? '#374151' : '#ffffff'}
+          color={variant === 'secondary' ? buttonColors.secondaryText : buttonColors.primaryText}
           size="small"
         />
       ) : (

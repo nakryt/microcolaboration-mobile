@@ -5,12 +5,13 @@ import { useRouter } from 'expo-router';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { formatDate } from '@/shared/lib/format';
 import { isSafeImageUrl } from '@/shared/lib/images';
+import { shadowColor } from '@/shared/constants/colors';
 import type { ActiveCollaboration } from '../types/dashboard.types';
 
 const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
 
 const CARD_SHADOW = {
-  shadowColor: '#000',
+  shadowColor,
   shadowOffset: { width: 0, height: 1 },
   shadowOpacity: 0.06,
   shadowRadius: 4,

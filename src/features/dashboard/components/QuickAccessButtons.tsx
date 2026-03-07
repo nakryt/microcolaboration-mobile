@@ -1,6 +1,7 @@
 import { View, Text, Pressable, useColorScheme } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { iconColors } from '@/shared/constants/colors';
 
 interface QuickAccessButtonProps {
   icon: React.ReactNode;
@@ -27,7 +28,7 @@ function QuickAccessButton({ icon, label, accessibilityLabel, onPress }: QuickAc
 export function QuickAccessButtons() {
   const router = useRouter();
   const colorScheme = useColorScheme();
-  const iconColor = colorScheme === 'dark' ? '#60a5fa' : '#3b82f6';
+  const iconColor = colorScheme === 'dark' ? iconColors.primaryDark : iconColors.primaryLight;
 
   return (
     <View className="flex-row justify-around px-4">

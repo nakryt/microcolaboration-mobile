@@ -199,3 +199,34 @@
 - [ ] **[CR-RN19]** Add test coverage for Steps 2-7 components, Zustand store, and `useCompleteOnboarding` mutation
 
 - [ ] **[CR-RN20]** Remove unused `_isStep7Verified` state variable (`app/(onboarding)/index.tsx:41`)
+
+---
+
+## Phase 4 -- Dashboard
+
+## P0 Critical
+- [ ] **[CR-D01]** Hardcoded icon colors ignore dark mode (`DashboardHeader.tsx:18`, `QuickAccessButtons.tsx:33-48`)
+  - Use `useColorScheme()` to select color or NativeWind-compatible approach
+  - Assignee: --
+- [ ] **[CR-D02]** `as never` type casts on `router.push` hide invalid routes (`CollabCard.tsx:52`, `ActiveCollabsSection.tsx:22`, `QuickAccessButtons.tsx:48`)
+  - Risk: runtime crash if route does not exist; add routes to typed config or fix paths
+  - Assignee: --
+- [ ] **[CR-D03]** `type` and `status` on `ActiveCollaboration` are untyped `string` (`dashboard.types.ts:21-22`)
+  - Risk: `StatusBadge` silently falls through to "pending" for unknown values; use union types
+  - Assignee: --
+
+## P1 Important
+- [ ] **[CR-D04]** Notification bell `Pressable` has no `onPress` handler (`DashboardHeader.tsx:12-25`)
+- [ ] **[CR-D05]** Shadow style objects re-created every render (`StatsCard.tsx:30,41`, `RecentMatchCard.tsx:21`, `CollabCard.tsx:56-62`) -- extract to module-level constant
+- [ ] **[CR-D06]** `formatDate` in `CollabCard.tsx:8-14` should be extracted to `src/shared/lib/format.ts`
+- [ ] **[CR-D07]** `BLURHASH` constant duplicated in `RecentMatchCard.tsx:6` and `CollabCard.tsx:7`
+- [ ] **[CR-D08]** `RecentMatchCard` navigates to matches list instead of match detail (`RecentMatchCard.tsx:17`)
+- [ ] **[CR-D09]** "See all" Pressable touch targets under 48x48 (`RecentMatchesSection.tsx:21`, `ActiveCollabsSection.tsx:21`)
+- [ ] **[CR-D10]** Mixed Ukrainian/English labels in `QuickAccessButtons.tsx:34-48`
+- [ ] **[CR-D11]** `RecentMatchCard` and `CollabCard` not wrapped in `React.memo` -- re-render on every parent state change
+- [ ] **[CR-D12]** Missing test coverage for DashboardHeader, RecentMatchesSection, ActiveCollabsSection, QuickAccessButtons, DashboardScreen
+
+## P2 Suggestions
+- [ ] **[CR-D13]** `expo-image` source `undefined` fallback -- consider default avatar URI
+- [ ] **[CR-D14]** Loading skeleton missing `accessibilityLabel` (`StatsCard.tsx:28-35`)
+- [ ] **[CR-D15]** `ErrorState` could use an error icon for visibility

@@ -1,11 +1,12 @@
 import { View, Text, Pressable, useColorScheme } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNotificationStore } from '@/stores/useNotificationStore';
+import { iconColors } from '@/shared/constants/colors';
 
 export function DashboardHeader() {
   const unreadCount = useNotificationStore((s) => s.unreadCount);
   const colorScheme = useColorScheme();
-  const iconColor = colorScheme === 'dark' ? '#60a5fa' : '#3b82f6';
+  const iconColor = colorScheme === 'dark' ? iconColors.primaryDark : iconColors.primaryLight;
 
   return (
     <View className="flex-row items-center justify-between px-4 pt-2">

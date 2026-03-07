@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Step6Schema, type Step6Data } from '../../utils/validation';
 import { useResourceTypes } from '../../queries/useResourceTypes';
 import type { StepRef } from './Step1BasicInfo';
+import { placeholderColor } from '@/shared/constants/colors';
 
 interface Step6ResourcesProps {
   onValidSubmit: (data: Step6Data) => void;
@@ -183,7 +184,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                           onChangeText={f.onChange}
                           onBlur={f.onBlur}
                           placeholder={typeName}
-                          placeholderTextColor="#9ca3af"
+                          placeholderTextColor={placeholderColor}
                           accessibilityLabel={`Назва ресурсу ${typeName}`}
                           className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                         />
@@ -206,7 +207,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                           multiline
                           numberOfLines={3}
                           placeholder="Детальніше про ресурс..."
-                          placeholderTextColor="#9ca3af"
+                          placeholderTextColor={placeholderColor}
                           accessibilityLabel={`Опис ресурсу ${typeName}`}
                           textAlignVertical="top"
                           className="min-h-[72px] rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
@@ -233,7 +234,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                             onBlur={f.onBlur}
                             keyboardType="numeric"
                             placeholder="1"
-                            placeholderTextColor="#9ca3af"
+                            placeholderTextColor={placeholderColor}
                             accessibilityLabel={`Кількість ресурсу ${typeName}`}
                             className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                           />
@@ -254,7 +255,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                             onChangeText={f.onChange}
                             onBlur={f.onBlur}
                             placeholder="шт, год, кг..."
-                            placeholderTextColor="#9ca3af"
+                            placeholderTextColor={placeholderColor}
                             accessibilityLabel={`Одиниця вимірювання ${typeName}`}
                             className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                           />

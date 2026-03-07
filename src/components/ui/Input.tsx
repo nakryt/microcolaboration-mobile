@@ -1,6 +1,7 @@
 import { View, TextInput, Text } from 'react-native';
 import type { TextInputProps } from 'react-native';
 import { cn } from '@/shared/lib/cn';
+import { placeholderColor } from '@/shared/constants/colors';
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -22,7 +23,7 @@ export function Input({ label, error, className, ...props }: InputProps) {
             : 'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
           className,
         )}
-        placeholderTextColor="#9ca3af"
+        placeholderTextColor={placeholderColor}
         accessibilityLabel={label}
         accessibilityHint={error}
         {...props}

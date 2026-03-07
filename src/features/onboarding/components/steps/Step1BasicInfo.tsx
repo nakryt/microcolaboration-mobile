@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/shared/lib/cn';
 import { Step1Schema, type Step1Data } from '../../utils/validation';
 import { useCategories } from '../../queries/useCategories';
+import { placeholderColor } from '@/shared/constants/colors';
 
 export interface StepRef {
   submit: () => Promise<boolean>;
@@ -103,7 +104,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                 numberOfLines={4}
                 maxLength={2000}
                 placeholder="Розкажіть більше про ваш бізнес..."
-                placeholderTextColor="#9ca3af"
+                placeholderTextColor={placeholderColor}
                 accessibilityLabel="Опис бізнесу"
                 className={cn(
                   'min-h-[96px] rounded-xl border px-4 py-3 text-base text-gray-900 dark:text-white',

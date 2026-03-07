@@ -6,6 +6,7 @@ import { cn } from '@/shared/lib/cn';
 import { Step3Schema, type Step3Data } from '../../utils/validation';
 import type { StepRef } from './Step1BasicInfo';
 import type { PriceRange, AudienceSize } from '@/shared/types/business';
+import { placeholderColor } from '@/shared/constants/colors';
 
 interface Step3BusinessDetailsProps {
   onValidSubmit: (data: Step3Data) => void;
@@ -124,7 +125,7 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
                 onBlur={onBlur}
                 keyboardType="numeric"
                 placeholder="500"
-                placeholderTextColor="#9ca3af"
+                placeholderTextColor={placeholderColor}
                 accessibilityLabel="Середній чек в гривнях"
                 className={cn(
                   'h-12 rounded-xl border px-4 text-base text-gray-900 dark:text-white',

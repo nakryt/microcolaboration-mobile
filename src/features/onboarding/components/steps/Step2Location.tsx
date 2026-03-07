@@ -7,6 +7,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { Input } from '@/components/ui/Input';
 import { Step2Schema, type Step2Data } from '../../utils/validation';
 import type { StepRef } from './Step1BasicInfo';
+import { iconColors } from '@/shared/constants/colors';
 
 interface Step2LocationProps {
   onValidSubmit: (data: Step2Data) => void;
@@ -128,7 +129,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
           className="flex-row items-center justify-center gap-2 rounded-xl border border-blue-500 bg-blue-50 py-3 dark:bg-blue-950"
         >
           {locating ? (
-            <ActivityIndicator color="#3b82f6" size="small" />
+            <ActivityIndicator color={iconColors.primaryLight} size="small" />
           ) : (
             <Text className="text-base font-semibold text-blue-600 dark:text-blue-400">
               📍 Визначити геолокацію

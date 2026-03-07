@@ -1,6 +1,7 @@
 import { View, Text } from 'react-native';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/shared/lib/cn';
+import { shadowColor } from '@/shared/constants/colors';
 
 interface StatsCardProps {
   label: string;
@@ -23,7 +24,7 @@ const trendSymbol: Record<NonNullable<StatsCardProps['trend']>, string> = {
 };
 
 const CARD_SHADOW = {
-  shadowColor: '#000',
+  shadowColor,
   shadowOffset: { width: 0, height: 1 },
   shadowOpacity: 0.06,
   shadowRadius: 4,

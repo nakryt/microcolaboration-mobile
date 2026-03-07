@@ -69,8 +69,28 @@
 | CR-RN19  | P2 Suggestion | Test coverage for Steps 2-7, store, mutation             | Pending | --       | --     |
 | CR-RN20  | P2 Suggestion | Remove unused _isStep7Verified state                     | Pending | --       | --     |
 
-**Total (all phases)**: 56 open | 0 resolved | 0 in progress
+## Phase 4 -- Dashboard
 
-**Blocker count**: 12 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 -- must fix before merge)
+| ID      | Severity      | Description                                      | Status  | Assignee | Sentry |
+|---------|---------------|--------------------------------------------------|---------|----------|--------|
+| CR-D01  | P0 Critical   | Hardcoded icon colors ignore dark mode           | Pending | --       | --     |
+| CR-D02  | P0 Critical   | `as never` casts hide invalid routes             | Pending | --       | --     |
+| CR-D03  | P0 Critical   | Untyped string fields on ActiveCollaboration     | Pending | --       | --     |
+| CR-D04  | P1 Important  | Bell Pressable missing onPress                   | Pending | --       | --     |
+| CR-D05  | P1 Important  | Shadow style objects re-created per render        | Pending | --       | --     |
+| CR-D06  | P1 Important  | formatDate should be shared utility              | Pending | --       | --     |
+| CR-D07  | P1 Important  | BLURHASH constant duplicated                     | Pending | --       | --     |
+| CR-D08  | P1 Important  | RecentMatchCard navigates to list not detail     | Pending | --       | --     |
+| CR-D09  | P1 Important  | "See all" touch targets under 48x48             | Pending | --       | --     |
+| CR-D10  | P1 Important  | Mixed Ukrainian/English labels                   | Pending | --       | --     |
+| CR-D11  | P1 Important  | Missing React.memo on list item components       | Pending | --       | --     |
+| CR-D12  | P1 Important  | Missing test coverage for most components        | Pending | --       | --     |
+| CR-D13  | P2 Suggestion | expo-image undefined source fallback             | Pending | --       | --     |
+| CR-D14  | P2 Suggestion | Loading skeleton missing a11y label              | Pending | --       | --     |
+| CR-D15  | P2 Suggestion | ErrorState needs visual icon                     | Pending | --       | --     |
+
+**Total (all phases)**: 71 open | 0 resolved | 0 in progress
+
+**Blocker count**: 15 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).
