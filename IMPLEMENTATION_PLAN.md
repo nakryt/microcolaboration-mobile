@@ -1,8 +1,8 @@
-# Implementation Plan: Onboarding Wizard (7 Steps)
+# Implementation Plan: Dashboard Screen
 
-**Status:** In Progress
+**Status:** Complete
 **Started:** 2026-03-07
-**Task:** Implement Phase 3 — Onboarding (7-step wizard for new users without a business profile)
+**Task:** Implement Phase 4 — Dashboard screen with stats cards, recent matches, active collaborations, quick access buttons, pull-to-refresh
 **Branch:** main
 
 ---
@@ -10,152 +10,142 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [ ]
-- Phase 2: Code Review + Security Audit (parallel) [ ]
-- Phase 3: Fixes [ ]
+- Phase 1: Implementation [x]
+- Phase 2: Code Review + Security Audit (parallel) [x]
+- Phase 3: Fixes [x]
 
 ---
 
 ## Context
 
-- Onboarding shows for authenticated users whose `user.businessId === null`
-- After completion → redirect to `(tabs)/discover`
-- Wizard draft saved locally in MMKV (survives app close)
-- Wizard state managed by Zustand store (`useOnboardingStore`)
-- 7 steps: BasicInfo → Location → BusinessDetails → Social → Audience → Resources → Verification
-- API endpoints used:
-  - `GET /categories` → categories list (Step 1)
-  - `GET /audience-types` → audience chips (Step 5)
-  - `GET /resource-types` → resource chips (Step 6)
-  - `GET /businesses/me/verify/search?q=&lat=&lng=` → Google Places search (Step 7)
-  - `PATCH /businesses/me` → save all fields
-  - `POST /businesses/me/audiences` → save selected audience types
-  - `POST /businesses/me/resources` → save selected resources
-  - `POST /businesses/me/verify` → verify with placeId (Step 7)
+- API endpoint: `GET /analytics/dashboard-summary`
+- Response shape (inferred from MOBILE_PLAN.md):
+  ```ts
+  interface DashboardSummary {
+    stats: {
+      activeCollaborations: number;
+      partners: number;
+      incomingReferrals: number;
+      conversions: number;
+    };
+    recentMatches: {
+      id: string;
+      partnerId: string;
+      partnerName: string;
+      partnerLogo: string | null;
+      score: number;
+      matchedAt: string;
+    }[];
+    activeCollaborations: {
+      id: string;
+      partnerName: string;
+      partnerLogo: string | null;
+      type: string;
+      status: string;
+      startDate: string;
+      endDate: string | null;
+      discountPercent: number | null;
+    }[];
+  }
+  ```
+- Navigation: tab screen `app/(tabs)/dashboard.tsx` (already a stub)
+- Quick access buttons navigate to: `/(tabs)/discover`, `/(tabs)/chat`, `/campaigns`
 
 ---
 
 ## Phase 1: Implementation Tasks
 
-### Services & API layer
-- [ ] `src/features/onboarding/services/onboarding.service.ts`
-  - `getCategories()` → `GET /categories`
-  - `getAudienceTypes()` → `GET /audience-types`
-  - `getResourceTypes()` → `GET /resource-types`
-  - `updateBusiness(data)` → `PATCH /businesses/me`
-  - `saveAudiences(audienceTypeIds)` → `POST /businesses/me/audiences`
-  - `saveResources(resources)` → `POST /businesses/me/resources`
-  - `searchGooglePlaces(q, lat, lng)` → `GET /businesses/me/verify/search`
-  - `verifyBusiness(placeId)` → `POST /businesses/me/verify`
-
-### Zod schemas
-- [ ] `src/features/onboarding/utils/validation.ts`
-  - `Step1Schema`: name (required, max 200), description (optional, max 2000), categoryId (optional)
-  - `Step2Schema`: location (string), city (string), latitude (number), longitude (number)
-  - `Step3Schema`: priceRange (enum), averageCheckCents (number, optional), audienceSize (enum, optional)
-  - `Step4Schema`: instagramHandle (optional, @handle format), instagramFollowers (optional, number), website (URL optional), phone (optional)
-  - `Step5Schema`: audienceTypeIds (array of strings, min 1)
-  - `Step6Schema`: resourceTypeIds (array of strings, min 1)
-  - `Step7Schema`: placeId (optional string) — verification step
-
-### Zustand store
-- [ ] `src/features/onboarding/stores/useOnboardingStore.ts`
-  - State: `currentStep` (1–7), form data for all steps, `isCompleted`
-  - Actions: `setStep`, `updateStepData`, `reset`, `markCompleted`
-  - Persisted in MMKV (key: `onboarding-draft`) — survives app close
-  - Cleared after successful completion
+### Services & API
+- [ ] `src/features/dashboard/services/dashboard.service.ts`
+  - `getDashboardSummary()` → `GET /analytics/dashboard-summary`
 
 ### TanStack Query
-- [ ] `src/features/onboarding/queries/useCategories.ts` — `useQuery`
-- [ ] `src/features/onboarding/queries/useAudienceTypes.ts` — `useQuery`
-- [ ] `src/features/onboarding/queries/useResourceTypes.ts` — `useQuery`
-- [ ] `src/features/onboarding/queries/usePlacesSearch.ts` — `useQuery` with debounce
-- [ ] `src/features/onboarding/queries/useCompleteOnboarding.ts` — `useMutation`, calls all save endpoints sequentially, updates `useAuthStore` user on success
+- [ ] `src/features/dashboard/queries/useDashboardSummary.ts`
+  - `useQuery` with queryKey `['dashboard', 'summary']`
+  - staleTime: 60s (dashboard data refreshes on pull-to-refresh)
+  - Returns typed `DashboardSummary`
+
+### Types
+- [ ] `src/features/dashboard/types/dashboard.types.ts`
+  - `DashboardSummary`, `DashboardStats`, `RecentMatch`, `ActiveCollaboration`
 
 ### Components
-- [ ] `src/features/onboarding/components/OnboardingProgress.tsx`
-  - Animated step indicators (1–7), current step highlighted
-  - Animated progress bar with Reanimated
+- [ ] `src/features/dashboard/components/DashboardHeader.tsx`
+  - MicroCollab logo (text logo or Image) + app name on left
+  - `NotificationBell` icon on right (navigates to notifications or opens bottom sheet)
+  - Pulls `unreadCount` from `useNotificationStore`
 
-- [ ] `src/features/onboarding/components/OnboardingNavButtons.tsx`
-  - "Назад" / "Далі" / "Завершити" buttons
-  - Disable "Далі" while validating
+- [ ] `src/features/dashboard/components/StatsCard.tsx`
+  - Props: `label: string`, `value: number`, `icon?: React.ReactNode`, `trend?: 'up'|'down'|'neutral'`
+  - NativeWind styled card with shadow
+  - Large number, small label below
+  - Skeleton variant when loading
 
-- [ ] `src/features/onboarding/components/steps/Step1BasicInfo.tsx`
-  - React Hook Form + zodResolver(Step1Schema)
-  - Business name TextInput (required, maxLength 200)
-  - Description TextInput (multiline, maxLength 2000, optional)
-  - Category — custom Picker/Select from categories list (from useCategories)
+- [ ] `src/features/dashboard/components/StatsRow.tsx`
+  - Horizontal ScrollView of 4 `StatsCard` components
+  - Cards: Активні колаборації / Партнери / Вхідні реферали / Конверсії
+  - Each card: min-width 140px, no clipping
 
-- [ ] `src/features/onboarding/components/steps/Step2Location.tsx`
-  - "Визначити геолокацію" button → `expo-location` requestForegroundPermissionsAsync + getCurrentPositionAsync
-  - Reverse geocode result fills `location` and `city` fields
-  - Manual text input for location + city
-  - `react-native-maps` MapView with a draggable marker (lat/lng)
-  - Uses `GET /geocode/forward?q=...` for address → coords if needed (simple fallback: Expo Location)
+- [ ] `src/features/dashboard/components/RecentMatchCard.tsx`
+  - Props: `match: RecentMatch`
+  - Avatar (expo-image with blurhash fallback) + partner name + score badge
+  - Pressable → navigate to `/(tabs)/matches` or `matches/[partnerId]`
+  - Width: ~160px (horizontal scroll item)
 
-- [ ] `src/features/onboarding/components/steps/Step3BusinessDetails.tsx`
-  - Price Range: 4-option radio (budget/mid/premium/luxury)
-  - Average Check: numeric TextInput (displayed in UAH, stored as cents)
-  - Audience Size: 5-option Picker (micro/small/medium/large/enterprise)
+- [ ] `src/features/dashboard/components/RecentMatchesSection.tsx`
+  - Section title "Нещодавні матчі" + "Всі →" link
+  - Horizontal FlashList (or ScrollView, ≤5 items) of `RecentMatchCard`
+  - Skeleton: 3 placeholder cards while loading
+  - Empty state: "Поки немає матчів"
 
-- [ ] `src/features/onboarding/components/steps/Step4Social.tsx`
-  - Instagram Handle: TextInput with `@` prefix display
-  - Instagram Followers: numeric TextInput
-  - Website: URL TextInput (https:// hint)
-  - Phone: phone TextInput
+- [ ] `src/features/dashboard/components/CollabCard.tsx`
+  - Props: `collab: ActiveCollaboration`
+  - Partner avatar + name, collab type badge, discount%, date range
+  - Status badge (using existing `Badge` component)
+  - Pressable → navigate to `/campaigns/[id]`
 
-- [ ] `src/features/onboarding/components/steps/Step5Audience.tsx`
-  - Multi-select chip grid from `useAudienceTypes`
-  - Chips toggle selected/unselected with color change
-  - Skeleton loading state
+- [ ] `src/features/dashboard/components/ActiveCollabsSection.tsx`
+  - Section title "Активні колаборації" + "Всі →" link
+  - Vertical list (map, ≤5 items) of `CollabCard`
+  - Skeleton: 2 placeholder cards while loading
+  - Empty state: "Немає активних колаборацій"
 
-- [ ] `src/features/onboarding/components/steps/Step6Resources.tsx`
-  - Multi-select chip grid from `useResourceTypes`
-  - For each selected resource: expandable row with title, description (optional), quantity (number), unit (string)
-  - Animated expand/collapse with Reanimated LayoutAnimation
-
-- [ ] `src/features/onboarding/components/steps/Step7Verification.tsx`
-  - Search input with debounce (300ms) → `usePlacesSearch`
-  - Results list: place name + address
-  - Select a place → show confirmation card with "Верифікувати" button
-  - "Пропустити" option (verification is optional)
-  - Success state: "Верифіковано ✓" badge
+- [ ] `src/features/dashboard/components/QuickAccessButtons.tsx`
+  - 3 Pressable buttons in a row: Discover / Chat / Campaigns
+  - Each: icon + label, rounded card style
+  - Uses Expo Router `router.push()`
 
 ### Screen
-- [ ] `app/(onboarding)/index.tsx` — rewrite stub
-  - Renders `OnboardingProgress` + current step component + `OnboardingNavButtons`
-  - `KeyboardAvoidingView` + `ScrollView` for each step
-  - Safe area handling (top + bottom)
-  - Step validation before advancing (RHF `trigger()`)
-  - On last step "Завершити": calls `useCompleteOnboarding` mutation → on success: `router.replace('/(tabs)/discover')`
-  - On "Назад" from step 1: nothing (or Alert "Онбординг обов'язковий")
-
-### Navigation
-- [ ] `app/(onboarding)/_layout.tsx` — already exists, verify headerShown: false
-- [ ] `app/_layout.tsx` — verify redirect logic:
-  - `isAuthenticated && !user.businessId && !user.hasCompletedOnboarding` → `/(onboarding)`
+- [ ] `app/(tabs)/dashboard.tsx` — rewrite stub
+  - `SafeAreaView` edges={['top']} (tab bar handles bottom)
+  - `ScrollView` with `refreshControl` (pull-to-refresh via `refetch`)
+  - `DashboardHeader`
+  - `StatsRow` (horizontal stats)
+  - `RecentMatchesSection`
+  - `ActiveCollabsSection`
+  - `QuickAccessButtons`
+  - Error state: "Не вдалося завантажити" + retry button
+  - Skeleton layout while loading (first load)
 
 ### Styling & Theme
-- [ ] All components: `bg-white dark:bg-gray-950`
-- [ ] Step progress: animated colored indicators (blue active, gray inactive, green completed)
-- [ ] Chip selected state: `bg-blue-100 border-blue-500 dark:bg-blue-900 dark:border-blue-400`
-- [ ] Map: `h-48 rounded-xl overflow-hidden` container
+- [ ] All components: `bg-white dark:bg-gray-950` base
+- [ ] Cards: `bg-gray-50 dark:bg-gray-900` with subtle shadow
+- [ ] Section headers: `text-lg font-bold text-gray-900 dark:text-white`
+- [ ] Safe area top inset only (tab bar handles bottom)
 - [ ] No inline styles — NativeWind only
-- [ ] Safe area insets (top + bottom)
 
 ### Accessibility
-- [ ] `accessibilityRole="button"` on all chips and pressables
-- [ ] `accessibilityState={{ selected }}` on chips
-- [ ] `accessibilityLabel` on icon-only buttons
-- [ ] `accessibilityState={{ disabled, busy }}` on submit buttons
-- [ ] Min 48×48 touch targets for chips and navigation buttons
-- [ ] `autoCapitalize="none"` on handle/URL/email fields
-- [ ] Progress: `accessibilityLabel="Крок 3 з 7"` on stepper
+- [ ] `accessibilityRole="button"` on all Pressables
+- [ ] `accessibilityLabel` on icon-only buttons (NotificationBell)
+- [ ] `accessibilityState={{ busy: isRefreshing }}` on scroll view
+- [ ] Stats cards: `accessibilityLabel="Активні колаборації: 5"`
+- [ ] Min 48×48 touch targets
 
 ### Testing
-- [ ] `src/features/onboarding/__tests__/validation.test.ts` — Zod schema tests (all 7 schemas)
-- [ ] `src/features/onboarding/__tests__/Step1BasicInfo.test.tsx` — renders, validates empty, max length
+- [ ] `src/features/dashboard/__tests__/StatsCard.test.tsx`
+  - Renders value and label, renders skeleton, accessible label
+- [ ] `src/features/dashboard/__tests__/dashboard.service.test.ts`
+  - getDashboardSummary success + error paths (mock fetch)
 
 ---
 
@@ -163,7 +153,23 @@
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| —        | —     | —         | —      |
+| P0 | CR-D01: Hardcoded icon colors ignore dark mode | `DashboardHeader.tsx`, `QuickAccessButtons.tsx` | Fixed |
+| P0 | CR-D02: `as never` type cast hides invalid routes | `CollabCard.tsx` | Fixed |
+| P0 | CR-D03: `status: string` not union type | `dashboard.types.ts` | Fixed |
+| P0 | SEC-P0-2: collab.id unvalidated in navigation path | `CollabCard.tsx` | Fixed |
+| P0 | SEC-P0-1: HTTP fallback in production ENV | `env.ts` | Fixed |
+| P0 | SEC-P0-3: Claim token rendered in UI | `app/v/[claimToken].tsx` | Fixed |
+| P1 | CR-D04: Bell has no onPress | `DashboardHeader.tsx` | Fixed (TODO) |
+| P1 | CR-D05: Inline shadow objects recreated on every render | `StatsCard`, `RecentMatchCard`, `CollabCard` | Fixed |
+| P1 | CR-D06: formatDate defined locally | `CollabCard.tsx` | Fixed |
+| P1 | CR-D07: BLURHASH constant duplicated | `RecentMatchCard`, `CollabCard` | Fixed |
+| P1 | CR-D09: "Всі →" touch targets <48×48 | `RecentMatchesSection`, `ActiveCollabsSection` | Fixed |
+| P1 | CR-D10: English labels in QuickAccessButtons | `QuickAccessButtons.tsx` | Fixed |
+| P1 | CR-D11: React.memo missing | `RecentMatchCard`, `CollabCard` | Fixed |
+| P1 | CR-D12: Insufficient test coverage | `__tests__/` | Fixed |
+| P1 | SEC-P1-4: partnerLogo URL without domain allowlist | `RecentMatchCard`, `CollabCard` | Fixed |
+| P1 | SEC-P1-5: No Zod runtime validation on API response | `dashboard.service.ts` | Fixed |
+| P1 | SEC-P1-6: gcTime not set — sensitive data in cache | `useDashboardSummary.ts` | Fixed |
 
 ---
 
@@ -171,37 +177,28 @@
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `src/features/onboarding/services/onboarding.service.ts` | Create | [ ] |
-| `src/features/onboarding/utils/validation.ts` | Create | [ ] |
-| `src/features/onboarding/stores/useOnboardingStore.ts` | Create | [ ] |
-| `src/features/onboarding/queries/useCategories.ts` | Create | [ ] |
-| `src/features/onboarding/queries/useAudienceTypes.ts` | Create | [ ] |
-| `src/features/onboarding/queries/useResourceTypes.ts` | Create | [ ] |
-| `src/features/onboarding/queries/usePlacesSearch.ts` | Create | [ ] |
-| `src/features/onboarding/queries/useCompleteOnboarding.ts` | Create | [ ] |
-| `src/features/onboarding/components/OnboardingProgress.tsx` | Create | [ ] |
-| `src/features/onboarding/components/OnboardingNavButtons.tsx` | Create | [ ] |
-| `src/features/onboarding/components/steps/Step1BasicInfo.tsx` | Create | [ ] |
-| `src/features/onboarding/components/steps/Step2Location.tsx` | Create | [ ] |
-| `src/features/onboarding/components/steps/Step3BusinessDetails.tsx` | Create | [ ] |
-| `src/features/onboarding/components/steps/Step4Social.tsx` | Create | [ ] |
-| `src/features/onboarding/components/steps/Step5Audience.tsx` | Create | [ ] |
-| `src/features/onboarding/components/steps/Step6Resources.tsx` | Create | [ ] |
-| `src/features/onboarding/components/steps/Step7Verification.tsx` | Create | [ ] |
-| `app/(onboarding)/index.tsx` | Rewrite | [ ] |
-| `app/_layout.tsx` | Update (onboarding redirect) | [ ] |
-| `src/features/onboarding/__tests__/validation.test.ts` | Create | [ ] |
-| `src/features/onboarding/__tests__/Step1BasicInfo.test.tsx` | Create | [ ] |
+| `src/features/dashboard/types/dashboard.types.ts` | Create | [ ] |
+| `src/features/dashboard/services/dashboard.service.ts` | Create | [ ] |
+| `src/features/dashboard/queries/useDashboardSummary.ts` | Create | [ ] |
+| `src/features/dashboard/components/DashboardHeader.tsx` | Create | [ ] |
+| `src/features/dashboard/components/StatsCard.tsx` | Create | [ ] |
+| `src/features/dashboard/components/StatsRow.tsx` | Create | [ ] |
+| `src/features/dashboard/components/RecentMatchCard.tsx` | Create | [ ] |
+| `src/features/dashboard/components/RecentMatchesSection.tsx` | Create | [ ] |
+| `src/features/dashboard/components/CollabCard.tsx` | Create | [ ] |
+| `src/features/dashboard/components/ActiveCollabsSection.tsx` | Create | [ ] |
+| `src/features/dashboard/components/QuickAccessButtons.tsx` | Create | [ ] |
+| `app/(tabs)/dashboard.tsx` | Rewrite | [ ] |
+| `src/features/dashboard/__tests__/StatsCard.test.tsx` | Create | [ ] |
+| `src/features/dashboard/__tests__/dashboard.service.test.ts` | Create | [ ] |
 
 ---
 
 ## Completion Checklist
 
-- [ ] All 7 step components implemented
-- [ ] Wizard navigation works (forward + back + validation)
-- [ ] MMKV draft persistence works
-- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
-- [ ] No P0 issues
-- [ ] P1 issues resolved or accepted by user
-- [ ] Tests written and passing
-- [ ] Accessibility verified
+- [x] Dashboard screen fully implemented
+- [x] TypeScript compiles clean (`npx tsc --noEmit`)
+- [x] No P0 issues
+- [x] P1 issues resolved or accepted by user
+- [x] Tests written and passing (12/12)
+- [x] Accessibility verified
