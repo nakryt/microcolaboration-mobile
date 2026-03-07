@@ -2,14 +2,9 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { mmkvStorage } from '@/shared/lib/storage';
 import { clearTokens } from '@/shared/api/token';
+import type { AuthUser } from '@/shared/types/auth';
 
-export interface AuthUser {
-  id: string;
-  email: string;
-  name: string | null;
-  businessId: string | null;
-  hasCompletedOnboarding: boolean;
-}
+export type { AuthUser };
 
 interface AuthState {
   user: AuthUser | null;

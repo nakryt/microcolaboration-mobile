@@ -1,12 +1,156 @@
-import { View, Text } from 'react-native';
+import { useEffect, useState, useCallback } from 'react';
+import { View, Text, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { z } from 'zod';
+import { Mail } from 'lucide-react-native';
+import { Button } from '@/components/ui/Button';
+import { authService } from '@/features/auth/services/auth.service';
+import { apiCall } from '@/shared/api/client';
+import { useAuthStore } from '@/stores/useAuthStore';
 
-export default function VerifyEmailScreen() {
+const EmailSchema = z.string().email();
+
+const COOLDOWN_SECONDS = 60;
+
+export default function VerifyEmailScreen(): React.JSX.Element {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ email?: string }>();
+  const { user, setUser } = useAuthStore();
+
+  // Prefer the trusted store value; fall back to the URL param only after
+  // validating it as a well-formed email to prevent deep link injection.
+  const emailParam = params.email ?? '';
+  const email =
+    user?.email ?? (EmailSchema.safeParse(emailParam).success ? emailParam : '');
+
+  const [cooldown, setCooldown] = useState(0);
+  const [isResending, setIsResending] = useState(false);
+  const [isChecking, setIsChecking] = useState(false);
+
+  // Countdown timer
+  useEffect(() => {
+    if (cooldown <= 0) return;
+
+    const timer = setInterval(() => {
+      setCooldown((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [cooldown]);
+
+  const handleResend = useCallback(async (): Promise<void> => {
+    if (!email || cooldown > 0 || isResending) return;
+
+    setIsResending(true);
+    try {
+      const result = await authService.resendVerification(email);
+      if (result.ok) {
+        setCooldown(COOLDOWN_SECONDS);
+        Alert.alert('Надіслано', 'Лист верифікації надіслано. Перевірте вашу поштову скриньку.');
+      } else {
+        Alert.alert('Помилка', result.error ?? 'Не вдалося надіслати лист. Спробуйте пізніше.');
+      }
+    } catch {
+      Alert.alert('Помилка', 'Не вдалося надіслати лист. Спробуйте пізніше.');
+    } finally {
+      setIsResending(false);
+    }
+  }, [email, cooldown, isResending]);
+
+  const handleCheckStatus = useCallback(async (): Promise<void> => {
+    setIsChecking(true);
+    try {
+      const result = await apiCall<{
+        id: string;
+        email: string;
+        name: string | null;
+        businessId: string | null;
+        isEmailVerified?: boolean;
+      }>('/users/profile');
+
+      if (result.ok) {
+        if (result.data.isEmailVerified) {
+          setUser({
+            id: result.data.id,
+            email: result.data.email,
+            name: result.data.name,
+            businessId: result.data.businessId,
+            hasCompletedOnboarding: !!result.data.businessId,
+          });
+          // Redirect to main app — the auth gate in _layout will take over
+          router.replace('/');
+        } else {
+          Alert.alert(
+            'Ще не підтверджено',
+            'Email ще не підтверджено. Перевірте вашу поштову скриньку і папку "Спам".',
+          );
+        }
+      } else {
+        Alert.alert('Помилка', 'Не вдалося перевірити статус. Спробуйте пізніше.');
+      }
+    } catch {
+      Alert.alert('Помилка', 'Не вдалося перевірити статус. Спробуйте пізніше.');
+    } finally {
+      setIsChecking(false);
+    }
+  }, [router, setUser]);
+
+  const resendLabel =
+    cooldown > 0 ? `Надіслати знову (${cooldown}с)` : 'Надіслати знову';
+
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950">
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white">Verify Email</Text>
-        <Text className="mt-2 text-gray-500 dark:text-gray-400">Coming soon</Text>
+    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['bottom']}>
+      <View className="flex-1 items-center justify-center px-6">
+        {/* Mail icon */}
+        <View
+          className="mb-6 h-20 w-20 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-950"
+          accessibilityRole="image"
+          accessibilityLabel="Іконка електронної пошти"
+        >
+          <Mail size={40} color="#6366f1" />
+        </View>
+
+        <Text className="mb-3 text-2xl font-bold text-gray-900 dark:text-white">
+          Підтвердіть email
+        </Text>
+
+        <Text className="mb-2 text-center text-base text-gray-500 dark:text-gray-400">
+          Ми надіслали лист{email ? ` на ${email}` : ' на вашу пошту'}.
+        </Text>
+        <Text className="mb-8 text-center text-base text-gray-500 dark:text-gray-400">
+          Перевірте папку {'"'}Спам{'"'} якщо лист не прийшов.
+        </Text>
+
+        <View className="w-full gap-3">
+          <Button
+            onPress={() => void handleCheckStatus()}
+            loading={isChecking}
+            disabled={isChecking || isResending}
+            variant="primary"
+            size="lg"
+            accessibilityLabel="Оновити статус верифікації"
+          >
+            Оновити статус
+          </Button>
+
+          <Button
+            onPress={() => void handleResend()}
+            loading={isResending}
+            disabled={cooldown > 0 || isResending || isChecking}
+            variant="outline"
+            size="lg"
+            accessibilityLabel={resendLabel}
+          >
+            {resendLabel}
+          </Button>
+        </View>
       </View>
     </SafeAreaView>
   );

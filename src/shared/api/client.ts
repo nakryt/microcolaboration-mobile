@@ -1,9 +1,9 @@
 import { ENV } from '@/shared/config/env';
 import { clearTokens, getRefreshToken, getToken, setToken } from '@/shared/api/token';
+import type { ApiResult } from '@/shared/types/api';
 
-export type ApiSuccess<T> = { ok: true; data: T; status: number };
-export type ApiError = { ok: false; error: string; status: number; raw?: unknown };
-export type ApiResult<T> = ApiSuccess<T> | ApiError;
+// Re-export for consumers that import from this module
+export type { ApiSuccess, ApiError, ApiResult } from '@/shared/types/api';
 
 export interface ApiCallOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
@@ -14,6 +14,9 @@ export interface ApiCallOptions {
   headers?: Record<string, string>;
   skipAuth?: boolean;
   _isRetry?: boolean;
+  /** @internal Used by the refresh-retry path to inject the fresh token directly,
+   *  avoiding a stale SecureStore read. Not part of the public API. */
+  _freshToken?: string;
 }
 
 let isRefreshing = false;
@@ -54,6 +57,7 @@ export async function apiCall<T = unknown>(
     skipAuth = false,
     _isRetry = false,
     token: legacyToken,
+    _freshToken,
   } = options;
 
   const url = new URL(`${ENV.API_URL}${path}`);
@@ -63,7 +67,8 @@ export async function apiCall<T = unknown>(
     }
   }
 
-  const token = legacyToken ?? (skipAuth ? null : await getToken());
+  // Preference order: injected fresh token (post-refresh) > legacy token > SecureStore
+  const token = _freshToken ?? legacyToken ?? (skipAuth ? null : await getToken());
 
   const headers: Record<string, string> = {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -92,14 +97,18 @@ export async function apiCall<T = unknown>(
       });
     } else {
       isRefreshing = true;
-      newToken = await refreshAccessToken();
-      isRefreshing = false;
-      refreshQueue.forEach((cb) => cb(newToken));
-      refreshQueue = [];
+      try {
+        newToken = await refreshAccessToken();
+      } finally {
+        isRefreshing = false;
+        refreshQueue.forEach((cb) => cb(newToken ?? null));
+        refreshQueue = [];
+      }
     }
 
     if (newToken) {
-      return apiCall<T>(path, { ...options, _isRetry: true });
+      // Pass the fresh token directly to avoid a potentially stale SecureStore read
+      return apiCall<T>(path, { ...options, _isRetry: true, _freshToken: newToken });
     }
     return { ok: false, error: 'Session expired', status: 401 };
   }
@@ -126,8 +135,8 @@ export async function apiCall<T = unknown>(
   return { ok: true, data: data as T, status: res.status };
 }
 
-export function buildStreamUrl(path: string, token?: string): string {
-  const url = new URL(`${ENV.API_URL}${path}`);
-  if (token) url.searchParams.set('token', token);
-  return url.toString();
+// NOTE: SSE connections require server-side stream ticket auth.
+// Do NOT pass Bearer tokens in query params — use POST /auth/stream-ticket first.
+export function buildStreamUrl(path: string): string {
+  return `${ENV.API_URL}${path}`;
 }

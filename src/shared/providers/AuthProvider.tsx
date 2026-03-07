@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { getToken } from '@/shared/api/token';
 import { apiCall } from '@/shared/api/client';
+import { initializeStorage } from '@/shared/lib/storage';
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -21,6 +22,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     async function initAuth() {
       setLoading(true);
+      // Initialize encrypted MMKV storage before any Zustand store access
+      await initializeStorage();
       try {
         const token = await getToken();
         if (!token) {
@@ -37,10 +40,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
             hasCompletedOnboarding: !!result.data.businessId,
           });
         } else {
-          clearUser();
+          // Only clear user if we get a 401 (token actually invalid), not on network errors
+          if (result.status === 401) {
+            clearUser();
+          }
+          // For other errors (network, 500, etc), keep existing auth state — user stays logged in
         }
       } catch {
-        clearUser();
+        // Network-level exception — do not log out, keep existing auth state
       }
     }
     void initAuth();

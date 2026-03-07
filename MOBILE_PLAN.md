@@ -30,33 +30,33 @@
 
 ---
 
-## 1. Архітектура та налаштування
+## 1. Архітектура та налаштування ✅
 
 ### 1.1 Ініціалізація проекту
-- [ ] Створити Expo проект: `npx create-expo-app mobile --template expo-template-blank-typescript`
-- [ ] Налаштувати Expo Router (file-based routing)
-- [ ] Налаштувати TypeScript strict mode (`tsconfig.json`)
-- [ ] Налаштувати абсолютні імпорти (`@/`)
-- [ ] Додати Biome для лінтингу та форматування
+- [x] Створити Expo проект: `npx create-expo-app mobile --template expo-template-blank-typescript`
+- [x] Налаштувати Expo Router (file-based routing)
+- [x] Налаштувати TypeScript strict mode (`tsconfig.json`)
+- [x] Налаштувати абсолютні імпорти (`@/`)
+- [x] Додати Biome для лінтингу та форматування
 
 ### 1.2 Залежності
-- [ ] `nativewind` + `tailwindcss` — стилізація
-- [ ] `zustand` — глобальний стан (сесія, профіль)
-- [ ] `@tanstack/react-query` — серверний стан, кешування
-- [ ] `expo-secure-store` — зберігання токенів
-- [ ] `expo-router` — навігація
-- [ ] `react-hook-form` + `zod` — форми та валідація
-- [ ] `expo-image` — оптимізовані зображення
-- [ ] `expo-camera` — сканування QR
-- [ ] `expo-location` — геолокація (онбордінг)
-- [ ] `expo-notifications` — push-сповіщення
-- [ ] `react-native-reanimated` — анімації
-- [ ] `react-native-gesture-handler` — свайпи
-- [ ] `victory-native` або `react-native-chart-kit` — графіки (аналітика)
-- [ ] `react-native-maps` — карта (онбордінг)
-- [ ] `expo-image-picker` — завантаження логотипу
-- [ ] `@gorhom/bottom-sheet` — bottom sheets
-- [ ] `react-native-mmkv` — швидкий локальний кеш
+- [x] `nativewind` + `tailwindcss` — стилізація
+- [x] `zustand` — глобальний стан (сесія, профіль)
+- [x] `@tanstack/react-query` — серверний стан, кешування
+- [x] `expo-secure-store` — зберігання токенів
+- [x] `expo-router` — навігація
+- [x] `react-hook-form` + `zod` — форми та валідація
+- [x] `expo-image` — оптимізовані зображення
+- [x] `expo-camera` — сканування QR
+- [x] `expo-location` — геолокація (онбордінг)
+- [x] `expo-notifications` — push-сповіщення
+- [x] `react-native-reanimated` — анімації
+- [x] `react-native-gesture-handler` — свайпи
+- [x] `victory-native` або `react-native-chart-kit` — графіки (аналітика)
+- [x] `react-native-maps` — карта (онбордінг)
+- [x] `expo-image-picker` — завантаження логотипу
+- [x] `@gorhom/bottom-sheet` — bottom sheets
+- [x] `react-native-mmkv` — швидкий локальний кеш
 
 ### 1.3 Структура директорій
 ```
@@ -112,25 +112,25 @@ mobile/
 ```
 
 ### 1.4 Навігація
-- [ ] Root layout: перевіряє сесію → редірект на `(auth)` або `(tabs)`
-- [ ] Tab bar: Dashboard · Discover · Matches · Chat · More
-- [ ] Stack навігація всередині кожної таб
-- [ ] Deep linking для `r/[code]` та `v/[claimToken]`
-- [ ] Захищені роути (auth guard)
+- [x] Root layout: перевіряє сесію → редірект на `(auth)` або `(tabs)`
+- [x] Tab bar: Dashboard · Discover · Matches · Chat · More
+- [x] Stack навігація всередині кожної таб
+- [x] Deep linking для `r/[code]` та `v/[claimToken]`
+- [x] Захищені роути (auth guard)
 
 ### 1.5 Конфіг середовища
-- [ ] `app.config.ts` з env vars через `expo-constants`
-- [ ] `.env` файли для dev/prod (`EXPO_PUBLIC_API_URL`, ...)
-- [ ] EAS Build конфігурація (`eas.json`)
+- [x] `app.config.ts` з env vars через `expo-constants`
+- [x] `.env` файли для dev/prod (`EXPO_PUBLIC_API_URL`, ...)
+- [x] EAS Build конфігурація (`eas.json`)
 
 ---
 
 ## 2. Автентифікація
 
 ### 2.1 Зберігання токенів
-- [ ] `AuthStore` (Zustand) — `accessToken`, `user`, `isLoading`
-- [ ] `expo-secure-store` — зберігати `refreshToken` безпечно
-- [ ] Автоматичний refresh: interceptor у fetch-клієнті (якщо 401 → `/auth/refresh` → retry)
+- [x] `AuthStore` (Zustand) — `accessToken`, `user`, `isLoading`
+- [x] `expo-secure-store` — зберігати `refreshToken` безпечно
+- [x] Автоматичний refresh: interceptor у fetch-клієнті (якщо 401 → `/auth/refresh` → retry)
 - [ ] Logout — очищення SecureStore + Zustand + Query cache
 
 ### 2.2 Екрани
@@ -155,9 +155,9 @@ mobile/
   - [ ] Deep link для токена верифікації → `POST /auth/verify-email`
 
 ### 2.3 Auth Provider
-- [ ] `AuthProvider` — ініціалізація при старті (читає SecureStore)
+- [x] `AuthProvider` — ініціалізація при старті (читає SecureStore)
 - [ ] `useAuth()` hook — `{ user, accessToken, login, logout, refresh }`
-- [ ] Глобальний обробник 401 → авто-logout
+- [x] Глобальний обробник 401 → авто-logout
 
 ---
 
@@ -537,15 +537,15 @@ mobile/
 ## 17. Загальні компоненти
 
 ### UI Kit (базові)
-- [ ] `Button` — variants: primary, secondary, ghost, danger; sizes: sm, md, lg; loading state
-- [ ] `Input` — text, email, password, number; error state; label
+- [x] `Button` — variants: primary, secondary, ghost, danger; sizes: sm, md, lg; loading state
+- [x] `Input` — text, email, password, number; error state; label
 - [ ] `TextArea` — multiline input
 - [ ] `Select` / `Picker` — dropdown (iOS ActionSheet / Android Dialog)
 - [ ] `Checkbox` / `Switch`
-- [ ] `Badge` — status chip (color variants)
-- [ ] `Avatar` — з fallback ініціалами
-- [ ] `Card` — контейнер з тінню
-- [ ] `Skeleton` — loading placeholder (shimmer)
+- [x] `Badge` — status chip (color variants)
+- [x] `Avatar` — з fallback ініціалами
+- [x] `Card` — контейнер з тінню
+- [x] `Skeleton` — loading placeholder (shimmer)
 - [ ] `EmptyState` — ілюстрація + текст + кнопка
 - [ ] `ErrorState` — помилка + retry
 - [ ] `Tabs` — горизонтальні вкладки
@@ -569,10 +569,10 @@ mobile/
 ## 18. API шар
 
 ### 18.1 HTTP клієнт
-- [ ] Базова функція `apiClient(path, options)`:
-  - [ ] Авто-додавання `Authorization: Bearer {accessToken}`
-  - [ ] Перехоплення 401 → refresh → retry
-  - [ ] Стандартизований error type `{ message, status, code }`
+- [x] Базова функція `apiClient(path, options)`:
+  - [x] Авто-додавання `Authorization: Bearer {accessToken}`
+  - [x] Перехоплення 401 → refresh → retry
+  - [x] Стандартизований error type `{ message, status, code }`
 - [ ] Окремі модулі для кожного домену:
   - [ ] `lib/api/auth.ts`
   - [ ] `lib/api/business.ts`
@@ -592,7 +592,7 @@ mobile/
 - [ ] Адаптувати до мобільного контексту
 
 ### 18.3 TanStack Query
-- [ ] `QueryClientProvider` у root layout
+- [x] `QueryClientProvider` у root layout
 - [ ] Query keys як константи (`queryKeys.ts`)
 - [ ] Інвалідація кешу після мутацій
 - [ ] `prefetchQuery` для критичних даних
@@ -647,7 +647,7 @@ mobile/
 - [ ] Локалізація 6 мов
 
 ### Якість
-- [ ] TypeScript strict — 0 помилок
+- [x] TypeScript strict — 0 помилок
 - [ ] Biome — 0 попереджень
 - [ ] Тести написані
 - [ ] E2E: login → onboarding → swipe → match → chat → collaboration

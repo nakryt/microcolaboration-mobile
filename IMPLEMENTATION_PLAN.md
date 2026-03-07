@@ -1,117 +1,187 @@
-# MicroCollab Mobile — Implementation Plan
+# Implementation Plan: Authentication Screens
 
-## Phase 1: Architecture Setup [COMPLETE]
+**Status:** In Progress
+**Started:** 2026-03-07
+**Task:** Implement Phase 2 — Authentication (sign-in, sign-up, verify-email, Google OAuth, biometric)
+**Branch:** main
 
-### Tasks
+---
 
-| # | Task | Status |
-|---|------|--------|
-| 1 | Install missing dependencies | [x] |
-| 2 | Fix tsconfig.json (include app/ + correct baseUrl/paths) | [x] |
-| 3 | NativeWind v4 setup (tailwind.config.ts, global.css, metro.config.js, babel.config.js) | [x] |
-| 4 | Environment config (app.config.ts, .env.example, src/shared/config/env.ts, eas.json) | [x] |
-| 5 | Directory structure (features/, shared/, stores/, components/) | [x] |
-| 6 | Auth token system migrated to expo-secure-store | [x] |
-| 7 | Enhanced API client with auto-refresh + token queue | [x] |
-| 8 | Zustand stores (useAuthStore, useNotificationStore, useAppStore) | [x] |
-| 9 | Shared lib (storage.ts, query-client.ts, cn.ts, errors.ts) | [x] |
-| 10 | Shared types (auth, business, chat, common, api) | [x] |
-| 11 | Providers (QueryProvider, AuthProvider) | [x] |
-| 12 | Root layout rewrite with AuthGate | [x] |
-| 13 | Auth group layout + stub screens (sign-in, sign-up, verify-email) | [x] |
-| 14 | Tabs layout rewrite with lucide icons + 5 tab screens | [x] |
-| 15 | Onboarding group stub | [x] |
-| 16 | Public route stubs (r/[code], v/[claimToken]) | [x] |
-| 17 | +not-found screen | [x] |
-| 18 | UI components (Button, Input, Card, Badge, Avatar, Skeleton, ScreenLayout) | [x] |
-| 19 | Biome config fix (standalone, removed fragile web/ extends) | [x] |
-| 20 | Shared hooks (useDebounce, useNetworkStatus) | [x] |
-| 21 | TypeScript: 0 errors | [x] |
+## Progress
 
-## Files Created / Modified
+- Phase 0: Planning [x]
+- Phase 1: Implementation [ ]
+- Phase 2: Code Review + Security Audit (parallel) [ ]
+- Phase 3: Fixes [ ]
 
-| File | Action |
-|------|--------|
-| `tsconfig.json` | Modified — fixed baseUrl, paths, include glob |
-| `tailwind.config.ts` | Created |
-| `global.css` | Created |
-| `metro.config.js` | Created |
-| `babel.config.js` | Created |
-| `nativewind-env.d.ts` | Created |
-| `app.config.ts` | Created |
-| `.env.example` | Created |
-| `eas.json` | Created |
-| `biome.json` | Modified — standalone config |
-| `app/_layout.tsx` | Rewritten — GestureHandler, SafeArea, QueryProvider, AuthProvider, AuthGate |
-| `app/(auth)/_layout.tsx` | Created |
-| `app/(auth)/sign-in.tsx` | Created (stub) |
-| `app/(auth)/sign-up.tsx` | Created (stub) |
-| `app/(auth)/verify-email.tsx` | Created (stub) |
-| `app/(tabs)/_layout.tsx` | Rewritten — lucide icons, 5 tabs, unread badge |
-| `app/(tabs)/dashboard.tsx` | Created (stub) |
-| `app/(tabs)/discover.tsx` | Created (stub) |
-| `app/(tabs)/matches.tsx` | Created (stub) |
-| `app/(tabs)/chat.tsx` | Created (stub) |
-| `app/(tabs)/more.tsx` | Created (stub) |
-| `app/(onboarding)/_layout.tsx` | Created |
-| `app/(onboarding)/index.tsx` | Created (stub) |
-| `app/r/[code].tsx` | Created (stub, no auth) |
-| `app/v/[claimToken].tsx` | Created (stub, no auth) |
-| `app/+not-found.tsx` | Created |
-| `src/api/_core.ts` | Modified — deprecated, re-exports from shared/api/client |
-| `src/api/_token.ts` | Modified — deprecated, re-exports from shared/api/token |
-| `src/shared/api/token.ts` | Created — expo-secure-store backed token storage |
-| `src/shared/api/client.ts` | Created — enhanced fetch client with auto-refresh |
-| `src/shared/config/env.ts` | Created |
-| `src/shared/lib/storage.ts` | Created — MMKV + Zustand StateStorage adapter |
-| `src/shared/lib/query-client.ts` | Created |
-| `src/shared/lib/cn.ts` | Created |
-| `src/shared/lib/errors.ts` | Created |
-| `src/shared/types/auth.ts` | Created |
-| `src/shared/types/business.ts` | Created |
-| `src/shared/types/chat.ts` | Created |
-| `src/shared/types/common.ts` | Created |
-| `src/shared/types/api.ts` | Created |
-| `src/shared/types/index.ts` | Created |
-| `src/shared/providers/QueryProvider.tsx` | Created |
-| `src/shared/providers/AuthProvider.tsx` | Created |
-| `src/shared/hooks/useDebounce.ts` | Created |
-| `src/shared/hooks/useNetworkStatus.ts` | Created |
-| `src/stores/useAuthStore.ts` | Created — persist to MMKV |
-| `src/stores/useNotificationStore.ts` | Created |
-| `src/stores/useAppStore.ts` | Created |
-| `src/stores/index.ts` | Created |
-| `src/components/ui/Button.tsx` | Created — CVA + NativeWind |
-| `src/components/ui/Input.tsx` | Created |
-| `src/components/ui/Card.tsx` | Created |
-| `src/components/ui/Badge.tsx` | Created |
-| `src/components/ui/Avatar.tsx` | Created |
-| `src/components/ui/Skeleton.tsx` | Created |
-| `src/components/ui/index.ts` | Created |
-| `src/components/layouts/ScreenLayout.tsx` | Created |
-| `components/themed-text.tsx` | Modified — relative imports |
-| `components/themed-view.tsx` | Modified — relative imports |
-| `components/parallax-scroll-view.tsx` | Modified — relative imports |
-| `components/ui/collapsible.tsx` | Modified — relative imports |
-| `hooks/use-theme-color.ts` | Modified — relative imports |
+---
 
-## Architecture Decisions
+## Context
 
-- **Auth flow**: AuthGate component in root layout watches `useAuthStore` and redirects accordingly
-- **Token storage**: expo-secure-store for JWT tokens (encrypted, no JS bundle exposure)
-- **Zustand persistence**: MMKV via `mmkvStorage` adapter (synchronous, fast)
-- **API client**: Single `apiCall` function with automatic 401 -> refresh -> retry queue
-- **Styling**: NativeWind v4 + CVA for variant-driven components, `cn()` for merging
-- **Navigation**: Expo Router v6 file-based routing with typed routes
-- **Deep links**: `microcollab://r/:code` and `microcollab://v/:claimToken`
+Already done in Phase 1:
+- `useAuthStore` (Zustand + MMKV) — `user`, `isAuthenticated`, `isLoading`, `setUser`, `clearUser`, `logout`
+- `src/shared/api/client.ts` — `apiCall()` з авто-refresh queue
+- `src/shared/api/token.ts` — expo-secure-store backed token storage
+- `src/shared/types/auth.ts` — `AuthUser`, `LoginPayload`, `RegisterPayload`, `AuthResponse`
+- `src/shared/providers/AuthProvider.tsx` — bootstrap auth on startup
+- Auth screens: стаби (лише "Coming soon")
+- `src/features/auth/` — директорії створені, але порожні
 
-## Phase 2: Auth Screens [TODO]
+---
 
-- Sign-in form with React Hook Form + Zod
-- Sign-up form with email verification flow
-- Biometric authentication (Face ID / Touch ID)
+## Phase 1: Implementation Tasks
 
-## Phase 3: Core Features [TODO]
+### Services & API layer
+- [ ] `src/features/auth/services/auth.service.ts`
+  - `login(payload)` → `POST /auth/login` → returns `AuthResponse`
+  - `register(payload)` → `POST /auth/register` → returns `AuthResponse`
+  - `resendVerification(email)` → `POST /auth/resend-verification`
+  - `verifyEmail(token)` → `POST /auth/verify-email`
+  - `googleAuth(idToken)` → `POST /auth/google` → returns `AuthResponse`
+  - `logout()` → `POST /auth/logout` (invalidate refresh token on server)
 
-- Dashboard, Discover/swipe, Matches, Chat (SSE), Notifications (SSE)
-- Business profile, Vouchers, Analytics
+### Zod schemas
+- [ ] `src/features/auth/utils/validation.ts`
+  - `LoginSchema`: email (valid email) + password (min 6)
+  - `RegisterSchema`: name (optional, max 100) + email + password (min 8, 1 upper, 1 digit) + confirmPassword (match)
+  - `VerifyEmailSchema`: token (string, min 6)
+
+### TanStack Query mutations
+- [ ] `src/features/auth/queries/useLoginMutation.ts`
+  - `useMutation` → calls `authService.login()`
+  - `onSuccess`: `setToken()` + `setUser()` → router redirects via AuthGate
+- [ ] `src/features/auth/queries/useRegisterMutation.ts`
+  - `useMutation` → calls `authService.register()`
+  - `onSuccess`: `setToken()` + `setUser()`
+- [ ] `src/features/auth/queries/useLogoutMutation.ts`
+  - Calls server logout + local `clearTokens()` + `queryClient.clear()`
+
+### Hooks
+- [ ] `src/features/auth/hooks/useLogin.ts` — wraps mutation + form handling
+- [ ] `src/features/auth/hooks/useRegister.ts` — wraps mutation + form handling
+- [ ] `src/features/auth/hooks/useBiometric.ts`
+  - `expo-local-authentication`: `hasHardware()`, `isEnrolled()`, `authenticate()`
+  - `isBiometricAvailable`, `authenticate()` → returns boolean
+  - Stores preference in MMKV: `biometric_enabled`
+
+### Feature components
+- [ ] `src/features/auth/components/AuthHeader.tsx`
+  - Logo + tagline; used in all auth screens
+- [ ] `src/features/auth/components/LoginForm.tsx`
+  - `react-hook-form` + `zodResolver(LoginSchema)`
+  - Email field (email keyboard, autoComplete="email")
+  - Password field (secureTextEntry, show/hide toggle)
+  - "Forgot password?" link (placeholder)
+  - Submit button with loading state
+  - Error display (API errors)
+- [ ] `src/features/auth/components/RegisterForm.tsx`
+  - Name field (optional)
+  - Email field
+  - Password field + confirmPassword field
+  - Password strength indicator
+  - Submit button with loading state
+- [ ] `src/features/auth/components/GoogleSignInButton.tsx`
+  - `expo-auth-session` + Google OAuth (web client ID from env)
+  - Calls `authService.googleAuth(idToken)` on success
+  - Haptic feedback on press
+- [ ] `src/features/auth/components/BiometricButton.tsx`
+  - Shows only when `isBiometricAvailable && biometric_enabled`
+  - Face ID / Touch ID icon (platform-aware)
+  - Triggers `useBiometric.authenticate()`
+  - On success: reads stored credentials from SecureStore, calls login
+
+### Screens (rewrite stubs)
+- [ ] `app/(auth)/sign-in.tsx`
+  - `AuthHeader` (logo + "Sign in to MicroCollab")
+  - `LoginForm`
+  - `BiometricButton` (conditional)
+  - Divider "або"
+  - `GoogleSignInButton`
+  - Footer: "Немає акаунту?" → sign-up link
+  - `KeyboardAvoidingView` + `ScrollView`
+  - Dark/light mode
+
+- [ ] `app/(auth)/sign-up.tsx`
+  - `AuthHeader` (logo + "Створіть акаунт")
+  - `RegisterForm`
+  - Divider "або"
+  - `GoogleSignInButton`
+  - Footer: "Вже є акаунт?" → sign-in link
+  - `KeyboardAvoidingView` + `ScrollView`
+
+- [ ] `app/(auth)/verify-email.tsx`
+  - Email icon / illustration
+  - "Перевірте пошту" + description
+  - Resend button (with 60s cooldown countdown)
+  - "Я вже підтвердив" → re-check profile button
+  - Deep link handler for `?token=...` → auto-verify
+
+- [ ] `app/(auth)/_layout.tsx`
+  - Ensure redirect if already authenticated
+
+### Styling & Theme
+- [ ] All screens: `bg-white dark:bg-gray-950`
+- [ ] Form inputs: border styling, focus states, error states
+- [ ] Consistent spacing with Tailwind utilities (no inline styles)
+- [ ] Safe area insets (top/bottom)
+- [ ] Keyboard-aware scrolling (`KeyboardAvoidingView`)
+
+### Accessibility
+- [ ] `accessibilityRole="button"` on all Pressables
+- [ ] `accessibilityLabel` on icon-only buttons (show/hide password, biometric)
+- [ ] `accessibilityState={{ disabled, busy }}` on submit buttons
+- [ ] `autoCapitalize="none"` on email fields
+- [ ] `textContentType` for iOS autofill (email, password, newPassword)
+- [ ] Minimum 48×48 touch targets
+- [ ] Error messages linked via `accessibilityHint`
+
+### Testing
+- [ ] `src/features/auth/__tests__/LoginForm.test.tsx`
+  - Renders fields, validates empty submission, shows API error
+- [ ] `src/features/auth/__tests__/RegisterForm.test.tsx`
+  - Password mismatch validation
+- [ ] `src/features/auth/__tests__/useLoginMutation.test.ts`
+  - Success path, error path
+
+---
+
+## Phase 2: Review Findings
+
+| Priority | Issue | File:Line | Status |
+| -------- | ----- | --------- | ------ |
+| —        | —     | —         | —      |
+
+---
+
+## Files Created/Modified
+
+| File | Action | Status |
+| ---- | ------ | ------ |
+| `src/features/auth/services/auth.service.ts` | Create | [ ] |
+| `src/features/auth/utils/validation.ts` | Create | [ ] |
+| `src/features/auth/queries/useLoginMutation.ts` | Create | [ ] |
+| `src/features/auth/queries/useRegisterMutation.ts` | Create | [ ] |
+| `src/features/auth/queries/useLogoutMutation.ts` | Create | [ ] |
+| `src/features/auth/hooks/useLogin.ts` | Create | [ ] |
+| `src/features/auth/hooks/useRegister.ts` | Create | [ ] |
+| `src/features/auth/hooks/useBiometric.ts` | Create | [ ] |
+| `src/features/auth/components/AuthHeader.tsx` | Create | [ ] |
+| `src/features/auth/components/LoginForm.tsx` | Create | [ ] |
+| `src/features/auth/components/RegisterForm.tsx` | Create | [ ] |
+| `src/features/auth/components/GoogleSignInButton.tsx` | Create | [ ] |
+| `src/features/auth/components/BiometricButton.tsx` | Create | [ ] |
+| `app/(auth)/sign-in.tsx` | Rewrite | [ ] |
+| `app/(auth)/sign-up.tsx` | Rewrite | [ ] |
+| `app/(auth)/verify-email.tsx` | Rewrite | [ ] |
+| `app/(auth)/_layout.tsx` | Update | [ ] |
+
+---
+
+## Completion Checklist
+
+- [ ] All screens/components implemented
+- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
+- [ ] No P0 issues
+- [ ] P1 issues resolved or accepted by user
+- [ ] Tests written and passing
+- [ ] Accessibility verified
