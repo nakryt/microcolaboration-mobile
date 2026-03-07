@@ -1,0 +1,54 @@
+import React from 'react';
+import { Text, View } from 'react-native';
+import { formatMessageTime } from '../utils/formatRelativeTime';
+import type { ChatMessage } from '@/shared/types/chat';
+
+interface MessageBubbleProps {
+  message: ChatMessage;
+  isOwn: boolean;
+  showTimestamp?: boolean;
+}
+
+export function MessageBubble({ message, isOwn, showTimestamp = true }: MessageBubbleProps) {
+  const time = formatMessageTime(message.createdAt);
+  const senderLabel = isOwn ? 'Ви' : 'Партнер';
+  const accessLabel = `${senderLabel}: ${message.content}, ${time}`;
+
+  return (
+    <View
+      className={`mb-1 ${isOwn ? 'items-end' : 'items-start'}`}
+      accessibilityRole="text"
+      accessibilityLabel={accessLabel}
+    >
+      <View
+        className={`max-w-[80%] rounded-2xl px-4 py-2 ${
+          isOwn
+            ? 'rounded-br-sm bg-blue-500'
+            : 'rounded-bl-sm bg-gray-100 dark:bg-gray-800'
+        }`}
+      >
+        <Text
+          className={`text-sm leading-5 ${
+            isOwn ? 'text-white' : 'text-gray-900 dark:text-white'
+          }`}
+        >
+          {message.content}
+        </Text>
+      </View>
+
+      {showTimestamp && (
+        <View className="mt-1 flex-row items-center gap-1 px-1">
+          <Text className="text-[10px] text-gray-400 dark:text-gray-500">{time}</Text>
+          {isOwn && (
+            <Text
+              className="text-[10px] text-gray-400 dark:text-gray-500"
+              accessibilityLabel={message.isRead ? 'Прочитано' : 'Надіслано'}
+            >
+              {message.isRead ? '✓✓' : '✓'}
+            </Text>
+          )}
+        </View>
+      )}
+    </View>
+  );
+}

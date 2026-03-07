@@ -1,13 +1,80 @@
-import { View, Text } from 'react-native';
+import React, { useCallback } from 'react';
+import { RefreshControl, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { FlashList } from '@shopify/flash-list';
+import { useRouter } from 'expo-router';
+import { useTranslation } from '@/shared/i18n/useTranslation';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { SkeletonList } from '@/components/ui/Skeleton';
+import { ChatRoomItem } from '@/features/chat/components/ChatRoomItem';
+import { useChatRooms } from '@/features/chat/hooks/useChatRooms';
+import type { ChatRoom } from '@/shared/types/chat';
 
 export default function ChatScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { data: rooms, isLoading, isError, refetch, isRefetching } = useChatRooms();
+
+  const handlePress = useCallback(
+    (roomId: string) => {
+      router.push(`/chat/${roomId}`);
+    },
+    [router],
+  );
+
+  const renderItem = useCallback(
+    ({ item }: { item: ChatRoom }) => (
+      <ChatRoomItem room={item} onPress={() => handlePress(item.id)} />
+    ),
+    [handlePress],
+  );
+
+  const keyExtractor = useCallback((item: ChatRoom) => item.id, []);
+
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950">
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white">Chat</Text>
-        <Text className="mt-2 text-gray-500 dark:text-gray-400">Coming soon</Text>
+    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['top']}>
+      {/* Header */}
+      <View className="border-b border-gray-100 px-4 py-4 dark:border-gray-800">
+        <Text className="text-2xl font-bold text-gray-900 dark:text-white">
+          {t('chat.title')}
+        </Text>
       </View>
+
+      {/* Loading skeleton */}
+      {isLoading && (
+        <View className="px-4 pt-4">
+          <SkeletonList count={3} />
+        </View>
+      )}
+
+      {/* Error state */}
+      {isError && !isLoading && (
+        <ErrorState onRetry={() => void refetch()} />
+      )}
+
+      {/* List */}
+      {!isLoading && !isError && (
+        <FlashList
+          data={rooms ?? []}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          ListEmptyComponent={
+            <EmptyState
+              icon="💬"
+              title={t('chat.noRooms')}
+              subtitle={t('chat.noRoomsDescription')}
+            />
+          }
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching}
+              onRefresh={() => void refetch()}
+            />
+          }
+          contentContainerStyle={{ paddingBottom: 16 }}
+        />
+      )}
     </SafeAreaView>
   );
 }

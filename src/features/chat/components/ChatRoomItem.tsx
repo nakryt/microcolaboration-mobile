@@ -1,0 +1,79 @@
+import React from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { Image } from 'expo-image';
+import { DEFAULT_BLURHASH } from '@/shared/constants/images';
+import { isSafeImageUrl } from '@/shared/lib/images';
+import { formatRelativeTime } from '../utils/formatRelativeTime';
+import type { ChatRoom } from '@/shared/types/chat';
+
+interface ChatRoomItemProps {
+  room: ChatRoom;
+  onPress: () => void;
+}
+
+export function ChatRoomItem({ room, onPress }: ChatRoomItemProps) {
+  const { partner, lastMessagePreview, lastMessageAt, unreadCount } = room;
+  const avatarSrc = isSafeImageUrl(partner.logoUrl) ? partner.logoUrl : null;
+  const relativeTime = lastMessageAt ? formatRelativeTime(lastMessageAt) : '';
+  const unreadLabel =
+    unreadCount > 0
+      ? `, ${unreadCount} непрочитаних`
+      : '';
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${partner.name}${unreadLabel}`}
+      style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+      className="min-h-[72px] flex-row items-center gap-3 bg-white px-4 py-3 dark:bg-gray-900"
+    >
+      {/* Avatar */}
+      <View className="relative">
+        <Image
+          source={avatarSrc}
+          placeholder={DEFAULT_BLURHASH}
+          style={{ width: 52, height: 52, borderRadius: 26 }}
+          contentFit="cover"
+          transition={200}
+          accessibilityElementsHidden
+        />
+        {unreadCount > 0 && (
+          <View
+            className="absolute -right-1 -top-1 min-w-[18px] items-center justify-center rounded-full bg-blue-500 px-1"
+            accessibilityElementsHidden
+          >
+            <Text className="text-[10px] font-bold leading-[18px] text-white">
+              {unreadCount > 99 ? '99+' : unreadCount}
+            </Text>
+          </View>
+        )}
+      </View>
+
+      {/* Content */}
+      <View className="min-w-0 flex-1">
+        <View className="flex-row items-center justify-between gap-2">
+          <Text
+            className="flex-1 text-base font-semibold text-gray-900 dark:text-white"
+            numberOfLines={1}
+          >
+            {partner.name}
+          </Text>
+          {relativeTime !== '' && (
+            <Text className="shrink-0 text-xs text-gray-400 dark:text-gray-500">
+              {relativeTime}
+            </Text>
+          )}
+        </View>
+        {lastMessagePreview !== null && lastMessagePreview !== '' && (
+          <Text
+            className="mt-0.5 text-sm text-gray-500 dark:text-gray-400"
+            numberOfLines={1}
+          >
+            {lastMessagePreview}
+          </Text>
+        )}
+      </View>
+    </Pressable>
+  );
+}

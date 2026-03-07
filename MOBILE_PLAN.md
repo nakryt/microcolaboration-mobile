@@ -567,26 +567,22 @@ mobile/
 
 ---
 
-## 18. API шар
+## 18. API шар ✅
 
 ### 18.1 HTTP клієнт
 - [x] Базова функція `apiClient(path, options)`:
   - [x] Авто-додавання `Authorization: Bearer {accessToken}`
   - [x] Перехоплення 401 → refresh → retry
   - [x] Стандартизований error type `{ message, status, code }`
-- [ ] Окремі модулі для кожного домену:
-  - [ ] `lib/api/auth.ts`
-  - [ ] `lib/api/business.ts`
-  - [ ] `lib/api/matches.ts`
-  - [ ] `lib/api/chat.ts`
-  - [ ] `lib/api/collaborations.ts`
-  - [ ] `lib/api/vouchers.ts`
-  - [ ] `lib/api/qr.ts`
-  - [ ] `lib/api/analytics.ts`
-  - [ ] `lib/api/notifications.ts`
-  - [ ] `lib/api/categories.ts`
-  - [ ] `lib/api/upload.ts`
-  - [ ] `lib/api/geocode.ts`
+- [x] Окремі модулі для кожного домену:
+  - [x] `src/shared/api/business.ts`
+  - [x] `src/shared/api/chat.ts`
+  - [x] `src/shared/api/collaborations.ts`
+  - [x] `src/shared/api/vouchers.ts`
+  - [x] `src/shared/api/analytics.ts`
+  - [x] `src/shared/api/notifications.ts`
+  - [x] `src/shared/api/upload.ts` (з SSRF-захистом для S3 URL)
+  - [x] `src/shared/api/geocode.ts`
 
 ### 18.2 Zod схеми
 - [ ] Перенести схеми з `web/src/lib/schemas/`
@@ -594,14 +590,15 @@ mobile/
 
 ### 18.3 TanStack Query
 - [x] `QueryClientProvider` у root layout
-- [ ] Query keys як константи (`queryKeys.ts`)
-- [ ] Інвалідація кешу після мутацій
+- [x] Query keys як константи (`src/shared/api/queryKeys.ts`)
+- [x] Всі feature hooks використовують централізовані queryKeys
 - [ ] `prefetchQuery` для критичних даних
 
 ### 18.4 SSE (Server-Sent Events)
-- [ ] Власна реалізація через `fetch` + `ReadableStream` (EventSource не в React Native)
-- [ ] Або бібліотека `react-native-event-source`
-- [ ] `useSSE(url)` — загальний hook
+- [x] Власна реалізація через `fetch` + `ReadableStream` (EventSource не в React Native)
+- [x] `useSSE<T>(url, onMessage, options)` — типізований hook
+- [x] Авто-refresh токену при 401 перед повторним підключенням
+- [x] Exponential backoff (max 5 спроб, cap 30s)
 
 ---
 

@@ -299,5 +299,21 @@
     "day": "Giorno",
     "month": "Mese",
     "year": "Anno"
+  },
+  "chat": {
+    "title": "Chat",
+    "noRooms": "Nessuna chat",
+    "noRoomsDescription": "Le chat appariranno qui dopo il matching con i partner",
+    "typeMessage": "Scrivi un messaggio...",
+    "send": "Invia",
+    "connected": "Connesso",
+    "disconnected": "Disconnesso",
+    "reconnect": "Riconnettiti",
+    "loadingMore": "Caricamento...",
+    "you": "Tu",
+    "read": "Letto",
+    "sent": "Inviato",
+    "yesterday": "ieri",
+    "justNow": "adesso"
   }
 }

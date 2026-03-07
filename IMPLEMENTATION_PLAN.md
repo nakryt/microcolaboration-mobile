@@ -1,8 +1,8 @@
-# Implementation Plan: API шар (18)
+# Implementation Plan: Чат (реальний час) — секція 7
 
-**Status:** Complete
+**Status:** In Progress
 **Started:** 2026-03-07
-**Task:** Реалізувати 18. API шар — domain API modules, queryKeys, SSE hook
+**Task:** Реалізувати секцію 7 — повноцінний чат реального часу з SSE, список кімнат, чат-кімната
 **Branch:** main
 
 ---
@@ -10,38 +10,82 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [x]
-- Phase 2: Code Review + Security Audit (parallel) [x]
-- Phase 3: Fixes [x]
+- Phase 1: Implementation [ ]
+- Phase 2: Code Review + Security Audit (parallel) [ ]
+- Phase 3: Fixes [ ]
 
 ---
 
 ## Phase 1: Implementation Tasks
 
-### 18.1 Domain API modules (src/shared/api/)
-- [x] `business.ts` — profile, categories, audience types, resource types
-- [x] `chat.ts` — rooms list, room messages, send message, mark read
-- [x] `collaborations.ts` — list, get detail, create, update status
-- [x] `vouchers.ts` — list, get, create, redeem
-- [x] `analytics.ts` — business stats, referral stats
-- [x] `notifications.ts` — list, mark read, mark all read
-- [x] `upload.ts` — presign S3, upload file
-- [x] `geocode.ts` — search places, get place details
+### Setup & Structure
+- [ ] Перевірити існуючі типи `ChatRoom`, `ChatMessage`, `SSEChatEvent` у `src/shared/types/chat.ts`
+- [ ] Перевірити існуючий `chatApi` у `src/shared/api/chat.ts`
+- [ ] Перевірити `useSSE` hook у `src/shared/hooks/useSSE.ts`
+- [ ] Визначити маршрути: `app/(tabs)/chat.tsx` + `app/chat/[roomId].tsx`
 
-### 18.2 Query Keys (src/shared/api/queryKeys.ts)
-- [x] Centralised queryKeys object for all domains
-- [x] Update existing feature hooks to use queryKeys
+### Screens
 
-### 18.3 SSE Hook (src/shared/hooks/useSSE.ts)
-- [x] fetch + ReadableStream + TextDecoder
-- [x] Auto Bearer token injection
-- [x] Reconnect with exponential backoff (max 5 attempts)
-- [x] Generic typed: useSSE<T>(url, onMessage, options)
-- [x] Cleanup on unmount
+#### `app/(tabs)/chat.tsx` — Список чат-кімнат
+- [ ] Замінити заглушку "Coming soon" на повноцінний екран
+- [ ] `useQuery` → `chatApi.getRooms()` → список кімнат
+- [ ] Pull-to-refresh
+- [ ] `FlashList` зі `ChatRoomItem` компонентом
+- [ ] `EmptyState` (немає матчів → немає кімнат)
+- [ ] `ErrorState` при помилці завантаження
 
-### Testing
-- [x] src/shared/api/__tests__/queryKeys.test.ts
-- [x] src/shared/hooks/__tests__/useSSE.test.ts
+#### `app/chat/[roomId].tsx` — Чат-кімната
+- [ ] Header: аватар партнера + назва бізнесу + SSE статус (● / ○)
+- [ ] `useInfiniteQuery` → `chatApi.getMessages()` з пагінацією (20 повідомлень)
+- [ ] `FlashList` з інвертованим списком (нові знизу)
+- [ ] Auto-scroll до низу при новому SSE повідомленні
+- [ ] Підвантаження старіших при скролі вгору
+- [ ] `useRealtimeChat` → SSE підключення + нові повідомлення
+- [ ] `markRead` при відкритті кімнати та при фокусі
+- [ ] Optimistic UI при відправці
+- [ ] `ChatInput` компонент — TextInput + кнопка відправки
+- [ ] Кнопка "Перепідключитись" коли SSE вичерпав спроби
+
+### Feature Components (`src/features/chat/components/`)
+- [ ] `ChatRoomItem.tsx` — аватар (expo-image + blurhash), назва, останнє повідомлення, timestamp, unread badge
+- [ ] `MessageBubble.tsx` — власне (права сторона, blue) / чуже (ліва, gray); timestamp; прочитано/непрочитано
+- [ ] `ChatInput.tsx` — TextInput (multiline, max 4 рядки) + Send Button; disabled поки порожній
+- [ ] `ChatHeader.tsx` — Back + аватар + назва + SSE індикатор
+- [ ] `TypingIndicator.tsx` — анімований placeholder (3 точки)
+
+### Feature Hooks (`src/features/chat/hooks/`)
+- [ ] `useRealtimeChat.ts` — SSE через `useSSE`, onMessage → TanStack Query cache prepend; `isConnected`, `reconnect()`
+- [ ] `useSendMessage.ts` — `useMutation` → `chatApi.sendMessage()` з optimistic update
+- [ ] `useChatRooms.ts` — `useQuery` → `chatApi.getRooms()`
+- [ ] `useChatMessages.ts` — `useInfiniteQuery` → `chatApi.getMessages()` з пагінацією
+
+### Query Keys
+- [ ] Використати `queryKeys.chat.rooms()` та `queryKeys.chat.messages(roomId)` із централізованого `queryKeys.ts`
+
+### Navigation
+- [ ] `app/chat/` директорія з `_layout.tsx` (Stack) та `[roomId].tsx`
+- [ ] Перехід з `ChatRoomItem` onPress → `router.push('/chat/${roomId}')`
+- [ ] Back кнопка у ChatHeader
+
+### Styling & Theme
+- [ ] NativeWind classes — dark/light mode для всіх компонентів
+- [ ] Bubble: blue для власних, gray для чужих в обох темах
+- [ ] Safe area: `useSafeAreaInsets()` у чат-кімнаті для ChatInput над клавіатурою
+- [ ] `KeyboardAvoidingView` для правильної поведінки з клавіатурою (iOS/Android)
+
+### Accessibility
+- [ ] `accessibilityRole="button"` + `accessibilityLabel` на всіх кнопках
+- [ ] `ChatRoomItem`: `accessibilityRole="button"`, label = "Чат з {партнер}, {unread} непрочитаних"
+- [ ] `MessageBubble`: `accessibilityRole="text"`, label = "{відправник}: {текст}, {час}"
+- [ ] `ChatInput` Send button: `accessibilityLabel="Надіслати повідомлення"`, `accessibilityState={{ disabled }}`
+- [ ] Мінімальний touch target 48×48 для всіх кнопок
+
+### Testing (`src/features/chat/__tests__/`)
+- [ ] `ChatRoomItem.test.tsx` — renders, unread badge, onPress navigation
+- [ ] `MessageBubble.test.tsx` — own vs. partner bubble styles, timestamp
+- [ ] `ChatInput.test.tsx` — disabled when empty, sends on press, clears after send
+- [ ] `useChatRooms.test.ts` — query hook
+- [ ] `useRealtimeChat.test.ts` — SSE message → cache prepend, reconnect
 
 ---
 
@@ -49,16 +93,7 @@
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | ApiResult vs throw error contract | All new API modules | Fixed — apiCallUnwrap |
-| P0 | useSSE no token refresh on 401 | useSSE.ts | Fixed — onUnauthorized callback |
-| P0 | Contradictory SSE auth JSDoc | useSSE.ts | Fixed — corrected docs |
-| P0 | SSRF via unvalidated S3 uploadUrl | upload.ts | Fixed — validateS3Url() |
-| P1 | business.byId collision with reserved ids | queryKeys.ts | Fixed — 'detail' discriminator |
-| P1 | collaborations.detail / vouchers.detail collision | queryKeys.ts | Fixed — 'detail' discriminator |
-| P1 | Duplicate onboarding vs business category keys | queryKeys.ts | Fixed — consolidated to business.* |
-| P1 | useSSE enabled=false test tautology | useSSE.test.ts | Fixed — real behavior tested |
-| P1 | uploadToS3 no timeout | upload.ts | Fixed — 60s AbortController |
-| P1 | Unsafe `as Record<...>` casts | 4 API modules | Fixed — QueryParams type alias |
+| —        | —     | —         | —      |
 
 ---
 
@@ -66,36 +101,18 @@
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| src/shared/api/business.ts | Created | ✅ |
-| src/shared/api/chat.ts | Created | ✅ |
-| src/shared/api/collaborations.ts | Created | ✅ |
-| src/shared/api/vouchers.ts | Created | ✅ |
-| src/shared/api/analytics.ts | Created | ✅ |
-| src/shared/api/notifications.ts | Created | ✅ |
-| src/shared/api/upload.ts | Created | ✅ |
-| src/shared/api/geocode.ts | Created | ✅ |
-| src/shared/api/queryKeys.ts | Created | ✅ |
-| src/shared/api/client.ts | Modified — apiCallUnwrap, QueryParams | ✅ |
-| src/shared/hooks/useSSE.ts | Created | ✅ |
-| src/shared/api/__tests__/queryKeys.test.ts | Created | ✅ |
-| src/shared/hooks/__tests__/useSSE.test.ts | Created | ✅ |
-| src/features/onboarding/queries/useCategories.ts | Modified — queryKeys | ✅ |
-| src/features/onboarding/queries/useAudienceTypes.ts | Modified — queryKeys | ✅ |
-| src/features/onboarding/queries/useResourceTypes.ts | Modified — queryKeys | ✅ |
-| src/features/discover/queries/useCandidates.ts | Modified — queryKeys | ✅ |
-| src/features/matches/queries/useMatches.ts | Modified — queryKeys | ✅ |
-| src/features/matches/queries/useMatchDetail.ts | Modified — queryKeys | ✅ |
-| src/features/matches/queries/useCollabTemplates.ts | Modified — queryKeys | ✅ |
-| src/features/dashboard/queries/useDashboardSummary.ts | Modified — queryKeys | ✅ |
-| src/shared/types/business.ts | Modified — new types | ✅ |
+| — | — | — |
 
 ---
 
 ## Completion Checklist
 
-- [x] All API modules implemented
-- [x] queryKeys centralized and used in feature hooks
-- [x] useSSE hook implemented and tested
-- [x] TypeScript compiles clean
-- [x] No P0 issues
-- [x] Tests passing (200/200)
+- [ ] Список кімнат реалізований
+- [ ] Чат-кімната з пагінацією реалізована
+- [ ] SSE реального часу працює
+- [ ] Optimistic UI при відправці
+- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
+- [ ] No P0 issues
+- [ ] P1 issues resolved or accepted by user
+- [ ] Tests written and passing
+- [ ] Accessibility verified
