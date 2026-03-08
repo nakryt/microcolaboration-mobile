@@ -300,6 +300,71 @@
     "month": "Month",
     "year": "Year"
   },
+  "collaborations": {
+    "title": "Collaborations",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "proposed": "Proposed",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "empty": "No collaborations yet",
+    "emptyFiltered": "No {{status}} collaborations",
+    "detail": {
+      "title": "Collaboration Details",
+      "partner": "Partner",
+      "type": "Type",
+      "template": "Template",
+      "dates": "Dates",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "noEndDate": "Ongoing",
+      "qrCode": "QR Code",
+      "qrShare": "Share QR",
+      "landingUrl": "Landing URL",
+      "copied": "Copied!",
+      "voucherStats": "Voucher Statistics",
+      "totalScans": "Total scans",
+      "uniqueScans": "Unique scans"
+    },
+    "actions": {
+      "accept": "Accept",
+      "reject": "Reject",
+      "cancel": "Cancel",
+      "pause": "Pause",
+      "resume": "Resume",
+      "complete": "Complete",
+      "confirmAccept": "Accept this collaboration?",
+      "confirmReject": "Reject this collaboration?",
+      "confirmCancel": "Cancel this collaboration?",
+      "confirmPause": "Pause this collaboration?",
+      "confirmResume": "Resume this collaboration?",
+      "confirmComplete": "Mark as completed?"
+    },
+    "status": {
+      "proposed": "Proposed",
+      "active": "Active",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "paused": "Paused",
+      "rejected": "Rejected"
+    },
+    "editTerms": {
+      "title": "Terms",
+      "discountPercent": "Discount (%)",
+      "validDays": "Valid days",
+      "maxCoupons": "Max coupons",
+      "unlimited": "Unlimited",
+      "customTerms": "Custom terms",
+      "customTermsPlaceholder": "Additional terms and conditions...",
+      "noTerms": "No terms set"
+    }
+  },
+  "vouchers": {
+    "issued": "Issued",
+    "redeemed": "Redeemed"
+  },
   "chat": {
     "title": "Chat",
     "noRooms": "No chats",
@@ -314,6 +379,11 @@
     "read": "Read",
     "sent": "Sent",
     "yesterday": "yesterday",
-    "justNow": "just now"
+    "justNow": "just now",
+    "partner": "Partner",
+    "messageField": "Message field",
+    "sendMessage": "Send message",
+    "minutesSuffix": "m",
+    "hoursSuffix": "h"
   }
 }

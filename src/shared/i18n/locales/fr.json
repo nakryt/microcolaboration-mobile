@@ -300,6 +300,71 @@
     "month": "Mois",
     "year": "Année"
   },
+  "collaborations": {
+    "title": "Collaborations",
+    "tabs": {
+      "all": "Toutes",
+      "active": "Actives",
+      "proposed": "Proposées",
+      "completed": "Terminées",
+      "cancelled": "Annulées"
+    },
+    "empty": "Aucune collaboration pour l'instant",
+    "emptyFiltered": "Aucune collaboration {{status}}",
+    "detail": {
+      "title": "Détails de la collaboration",
+      "partner": "Partenaire",
+      "type": "Type",
+      "template": "Modèle",
+      "dates": "Dates",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "noEndDate": "En cours",
+      "qrCode": "Code QR",
+      "qrShare": "Partager le QR",
+      "landingUrl": "URL de destination",
+      "copied": "Copié !",
+      "voucherStats": "Statistiques des bons",
+      "totalScans": "Total des scans",
+      "uniqueScans": "Scans uniques"
+    },
+    "actions": {
+      "accept": "Accepter",
+      "reject": "Rejeter",
+      "cancel": "Annuler",
+      "pause": "Mettre en pause",
+      "resume": "Reprendre",
+      "complete": "Terminer",
+      "confirmAccept": "Accepter cette collaboration ?",
+      "confirmReject": "Rejeter cette collaboration ?",
+      "confirmCancel": "Annuler cette collaboration ?",
+      "confirmPause": "Mettre cette collaboration en pause ?",
+      "confirmResume": "Reprendre cette collaboration ?",
+      "confirmComplete": "Marquer comme terminée ?"
+    },
+    "status": {
+      "proposed": "Proposée",
+      "active": "Active",
+      "completed": "Terminée",
+      "cancelled": "Annulée",
+      "paused": "En pause",
+      "rejected": "Rejetée"
+    },
+    "editTerms": {
+      "title": "Conditions",
+      "discountPercent": "Remise (%)",
+      "validDays": "Jours valides",
+      "maxCoupons": "Coupons maximum",
+      "unlimited": "Illimités",
+      "customTerms": "Conditions personnalisées",
+      "customTermsPlaceholder": "Termes et conditions supplémentaires...",
+      "noTerms": "Aucune condition définie"
+    }
+  },
+  "vouchers": {
+    "issued": "Émis",
+    "redeemed": "Utilisés"
+  },
   "chat": {
     "title": "Chat",
     "noRooms": "Aucune conversation",
@@ -314,6 +379,11 @@
     "read": "Lu",
     "sent": "Envoyé",
     "yesterday": "hier",
-    "justNow": "à l'instant"
+    "justNow": "à l'instant",
+    "partner": "Partenaire",
+    "messageField": "Champ de message",
+    "sendMessage": "Envoyer le message",
+    "minutesSuffix": "min",
+    "hoursSuffix": "h"
   }
 }

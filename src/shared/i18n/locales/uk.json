@@ -300,6 +300,71 @@
     "month": "Місяць",
     "year": "Рік"
   },
+  "collaborations": {
+    "title": "Колаборації",
+    "tabs": {
+      "all": "Всі",
+      "active": "Активні",
+      "proposed": "Запропоновані",
+      "completed": "Завершені",
+      "cancelled": "Скасовані"
+    },
+    "empty": "Ще немає колаборацій",
+    "emptyFiltered": "Немає {{status}} колаборацій",
+    "detail": {
+      "title": "Деталі колаборації",
+      "partner": "Партнер",
+      "type": "Тип",
+      "template": "Шаблон",
+      "dates": "Дати",
+      "startDate": "Дата початку",
+      "endDate": "Дата закінчення",
+      "noEndDate": "Безстрокова",
+      "qrCode": "QR-код",
+      "qrShare": "Поділитись QR",
+      "landingUrl": "Лендінг URL",
+      "copied": "Скопійовано!",
+      "voucherStats": "Статистика ваучерів",
+      "totalScans": "Всього сканів",
+      "uniqueScans": "Унікальних сканів"
+    },
+    "actions": {
+      "accept": "Прийняти",
+      "reject": "Відхилити",
+      "cancel": "Скасувати",
+      "pause": "Призупинити",
+      "resume": "Відновити",
+      "complete": "Завершити",
+      "confirmAccept": "Прийняти цю колаборацію?",
+      "confirmReject": "Відхилити цю колаборацію?",
+      "confirmCancel": "Скасувати цю колаборацію?",
+      "confirmPause": "Призупинити цю колаборацію?",
+      "confirmResume": "Відновити цю колаборацію?",
+      "confirmComplete": "Позначити як завершену?"
+    },
+    "status": {
+      "proposed": "Запропонована",
+      "active": "Активна",
+      "completed": "Завершена",
+      "cancelled": "Скасована",
+      "paused": "Призупинена",
+      "rejected": "Відхилена"
+    },
+    "editTerms": {
+      "title": "Умови",
+      "discountPercent": "Знижка (%)",
+      "validDays": "Дійсних днів",
+      "maxCoupons": "Макс. купонів",
+      "unlimited": "Необмежено",
+      "customTerms": "Додаткові умови",
+      "customTermsPlaceholder": "Додаткові умови та положення...",
+      "noTerms": "Умови не встановлені"
+    }
+  },
+  "vouchers": {
+    "issued": "Видано",
+    "redeemed": "Використано"
+  },
   "chat": {
     "title": "Чат",
     "noRooms": "Немає чатів",
@@ -314,6 +379,11 @@
     "read": "Прочитано",
     "sent": "Надіслано",
     "yesterday": "вчора",
-    "justNow": "щойно"
+    "justNow": "щойно",
+    "partner": "Партнер",
+    "messageField": "Поле повідомлення",
+    "sendMessage": "Надіслати повідомлення",
+    "minutesSuffix": "хв",
+    "hoursSuffix": "год"
   }
 }

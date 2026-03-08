@@ -300,6 +300,71 @@
     "month": "Месец",
     "year": "Година"
   },
+  "collaborations": {
+    "title": "Колаборации",
+    "tabs": {
+      "all": "Всички",
+      "active": "Активни",
+      "proposed": "Предложени",
+      "completed": "Завършени",
+      "cancelled": "Отменени"
+    },
+    "empty": "Все още няма колаборации",
+    "emptyFiltered": "Няма {{status}} колаборации",
+    "detail": {
+      "title": "Детайли на колаборацията",
+      "partner": "Партньор",
+      "type": "Тип",
+      "template": "Шаблон",
+      "dates": "Дати",
+      "startDate": "Начална дата",
+      "endDate": "Крайна дата",
+      "noEndDate": "Без краен срок",
+      "qrCode": "QR код",
+      "qrShare": "Сподели QR",
+      "landingUrl": "Landing URL",
+      "copied": "Копирано!",
+      "voucherStats": "Статистика на ваучерите",
+      "totalScans": "Общо сканирания",
+      "uniqueScans": "Уникални сканирания"
+    },
+    "actions": {
+      "accept": "Приеми",
+      "reject": "Отхвърли",
+      "cancel": "Отмени",
+      "pause": "Пауза",
+      "resume": "Възобнови",
+      "complete": "Завърши",
+      "confirmAccept": "Приемете тази колаборация?",
+      "confirmReject": "Отхвърлете тази колаборация?",
+      "confirmCancel": "Отменете тази колаборация?",
+      "confirmPause": "Поставете на пауза тази колаборация?",
+      "confirmResume": "Възобновяване на тази колаборация?",
+      "confirmComplete": "Маркирайте като завършена?"
+    },
+    "status": {
+      "proposed": "Предложена",
+      "active": "Активна",
+      "completed": "Завършена",
+      "cancelled": "Отменена",
+      "paused": "На пауза",
+      "rejected": "Отхвърлена"
+    },
+    "editTerms": {
+      "title": "Условия",
+      "discountPercent": "Отстъпка (%)",
+      "validDays": "Валидни дни",
+      "maxCoupons": "Макс. купони",
+      "unlimited": "Неограничени",
+      "customTerms": "Персонализирани условия",
+      "customTermsPlaceholder": "Допълнителни условия и положения...",
+      "noTerms": "Няма зададени условия"
+    }
+  },
+  "vouchers": {
+    "issued": "Издадени",
+    "redeemed": "Осребрени"
+  },
   "chat": {
     "title": "Чат",
     "noRooms": "Няма чатове",
@@ -314,6 +379,11 @@
     "read": "Прочетено",
     "sent": "Изпратено",
     "yesterday": "вчера",
-    "justNow": "току-що"
+    "justNow": "току-що",
+    "partner": "Партньор",
+    "messageField": "Поле за съобщение",
+    "sendMessage": "Изпрати съобщение",
+    "minutesSuffix": "мин",
+    "hoursSuffix": "ч"
   }
 }
