@@ -76,6 +76,8 @@ export default function RootLayout() {
               <Stack.Screen name="(auth)" />
               <Stack.Screen name="(onboarding)" />
               <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="qr-scanner" options={{ headerShown: false }} />
+              <Stack.Screen name="qr-result" />
               <Stack.Screen name="r/[code]" />
               <Stack.Screen name="v/[claimToken]" />
               <Stack.Screen name="+not-found" />

@@ -1,11 +1,13 @@
 import { View, Text, Pressable, Alert, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { LanguageSwitcher } from '@/features/settings/components/LanguageSwitcher';
 
 export default function MoreScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const { user, logout } = useAuthStore();
 
   const handleLogout = () => {
@@ -66,6 +68,19 @@ export default function MoreScreen() {
             {t('settings.account')}
           </Text>
           <View className="overflow-hidden rounded-xl">
+            {/* Scan QR Code */}
+            <Pressable
+              onPress={() => router.push('/qr-scanner')}
+              accessibilityRole="button"
+              accessibilityLabel={t('qr.scanner.title')}
+              className="flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800"
+            >
+              <Text className="text-base font-medium text-gray-900 dark:text-white">
+                {t('qr.scanner.title')}
+              </Text>
+            </Pressable>
+
+            {/* Logout */}
             <Pressable
               onPress={handleLogout}
               accessibilityRole="button"

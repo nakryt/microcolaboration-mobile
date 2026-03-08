@@ -12,7 +12,7 @@ import { useTranslation } from '@/shared/i18n/useTranslation';
 import { toStatusType } from '../utils/statusMapping';
 import type { Collaboration, CollaborationStatus } from '@/shared/api/collaborations';
 
-const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
+import { SAFE_ID_REGEX } from '@/shared/lib/validation';
 
 interface CollaborationListItemProps {
   collaboration: Collaboration;

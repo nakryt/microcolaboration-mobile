@@ -20,8 +20,7 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { formatDate } from '@/shared/lib/format';
 import type { CollaborationTerms } from '@/shared/api/collaborations';
-
-const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
+import { SAFE_ID_REGEX } from '@/shared/lib/validation';
 
 function DetailSkeleton() {
   return (
@@ -290,7 +289,12 @@ export default function CollaborationDetailScreen() {
 
           {/* QR code section */}
           {data.qrCodes.length > 0 ? (
-            <QrCodeSection qrCodes={data.qrCodes} collaborationTitle={data.title} />
+            <QrCodeSection
+              qrCodes={data.qrCodes}
+              collaborationTitle={data.title}
+              collaborationId={data.id}
+              businessId={currentBusinessId ?? ''}
+            />
           ) : null}
 
           {/* Voucher stats */}

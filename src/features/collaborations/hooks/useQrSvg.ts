@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { collaborationsApi } from '@/shared/api/collaborations';
 import { queryKeys } from '@/shared/api/queryKeys';
 
-const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
+import { SAFE_ID_REGEX } from '@/shared/lib/validation';
 
 export function useQrSvg(collaborationId: string, businessId: string, enabled = true) {
   const isValidCollabId = SAFE_ID_REGEX.test(collaborationId);

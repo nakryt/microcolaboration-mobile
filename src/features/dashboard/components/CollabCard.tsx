@@ -8,7 +8,7 @@ import { isSafeImageUrl } from '@/shared/lib/images';
 import { shadowColor } from '@/shared/constants/colors';
 import type { ActiveCollaboration } from '../types/dashboard.types';
 
-const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
+import { SAFE_ID_REGEX } from '@/shared/lib/validation';
 
 const CARD_SHADOW = {
   shadowColor,

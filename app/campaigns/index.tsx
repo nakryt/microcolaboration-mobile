@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
-import { View, RefreshControl } from 'react-native';
+import { View, Text, Pressable, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -33,6 +33,7 @@ function CollaborationsListSkeleton() {
 
 export default function CampaignsScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<FilterTabKey>('all');
 
   const statusFilter: CollaborationStatus | undefined =
@@ -79,6 +80,18 @@ export default function CampaignsScreen() {
         options={{
           title: t('collaborations.title'),
           headerShown: true,
+          headerRight: () => (
+            <Pressable
+              onPress={() => router.push('/qr-scanner')}
+              accessibilityRole="button"
+              accessibilityLabel={t('qr.scanner.title')}
+              className="mr-2 rounded-full bg-indigo-50 px-3 py-1.5 active:bg-indigo-100 dark:bg-indigo-950 dark:active:bg-indigo-900"
+            >
+              <Text className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                {t('qr.scanner.title')}
+              </Text>
+            </Pressable>
+          ),
         }}
       />
 
