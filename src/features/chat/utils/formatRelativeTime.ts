@@ -1,8 +1,13 @@
 /**
- * Formats an ISO date string as a human-readable relative time label in Ukrainian.
+ * Formats an ISO date string as a human-readable relative time label.
+ * Accepts a `t` i18n function so labels are fully localised.
  * Intended for chat room list timestamps.
+ *
+ * The `t` parameter accepts any callable that takes a string key and returns
+ * a string — compatible with react-i18next's TFunction.
  */
-export function formatRelativeTime(isoString: string): string {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function formatRelativeTime(isoString: string, t: (...args: any[]) => string): string {
   const date = new Date(isoString);
   if (isNaN(date.getTime())) return '';
 
@@ -11,9 +16,9 @@ export function formatRelativeTime(isoString: string): string {
   const diffMin = Math.floor(diffMs / 60_000);
   const diffHours = Math.floor(diffMs / 3_600_000);
 
-  if (diffMin < 1) return 'щойно';
-  if (diffMin < 60) return `${diffMin}хв`;
-  if (diffHours < 24) return `${diffHours}год`;
+  if (diffMin < 1) return t('chat.justNow');
+  if (diffMin < 60) return `${diffMin}${t('chat.minutesSuffix')}`;
+  if (diffHours < 24) return `${diffHours}${t('chat.hoursSuffix')}`;
 
   // Check if it was yesterday
   const yesterday = new Date(now);
@@ -23,7 +28,7 @@ export function formatRelativeTime(isoString: string): string {
     date.getMonth() === yesterday.getMonth() &&
     date.getFullYear() === yesterday.getFullYear()
   ) {
-    return 'вчора';
+    return t('chat.yesterday');
   }
 
   // Older — format as DD.MM

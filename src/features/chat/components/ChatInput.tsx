@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import { ArrowUp } from 'lucide-react-native';
 import { useColorScheme } from 'react-native';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 interface ChatInputProps {
   onSend: (text: string) => void;
@@ -9,6 +10,7 @@ interface ChatInputProps {
 }
 
 export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
+  const { t } = useTranslation();
   const [text, setText] = useState('');
   const inputRef = useRef<TextInput>(null);
   const colorScheme = useColorScheme();
@@ -30,12 +32,12 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
         ref={inputRef}
         value={text}
         onChangeText={setText}
-        placeholder="Написати повідомлення..."
+        placeholder={t('chat.typeMessage')}
         placeholderTextColor={isDark ? '#6b7280' : '#9ca3af'}
         multiline
         maxLength={4000}
         scrollEnabled
-        accessibilityLabel="Поле повідомлення"
+        accessibilityLabel={t('chat.messageField')}
         className="max-h-24 min-h-[40px] flex-1 rounded-2xl bg-gray-100 px-4 py-2 text-sm text-gray-900 dark:bg-gray-800 dark:text-white"
         style={{ textAlignVertical: 'center' }}
         onSubmitEditing={handleSend}
@@ -45,7 +47,7 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
         onPress={handleSend}
         disabled={!canSend}
         accessibilityRole="button"
-        accessibilityLabel="Надіслати повідомлення"
+        accessibilityLabel={t('chat.sendMessage')}
         accessibilityState={{ disabled: !canSend }}
         className={`min-h-[48px] min-w-[48px] items-center justify-center rounded-full ${
           canSend ? 'bg-blue-500' : 'bg-gray-200 dark:bg-gray-700'

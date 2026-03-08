@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { formatRelativeTime } from '../utils/formatRelativeTime';
@@ -12,9 +13,10 @@ interface ChatRoomItemProps {
 }
 
 export function ChatRoomItem({ room, onPress }: ChatRoomItemProps) {
+  const { t } = useTranslation();
   const { partner, lastMessagePreview, lastMessageAt, unreadCount } = room;
   const avatarSrc = isSafeImageUrl(partner.logoUrl) ? partner.logoUrl : null;
-  const relativeTime = lastMessageAt ? formatRelativeTime(lastMessageAt) : '';
+  const relativeTime = lastMessageAt ? formatRelativeTime(lastMessageAt, t) : '';
   const unreadLabel =
     unreadCount > 0
       ? `, ${unreadCount} непрочитаних`

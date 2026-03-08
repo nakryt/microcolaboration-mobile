@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { apiCallUnwrap, type QueryParams } from './client';
 import type { ChatRoom, ChatMessage } from '@/shared/types/chat';
 
@@ -5,6 +6,11 @@ export interface SendMessagePayload {
   content: string;
   messageType?: 'text' | 'image';
 }
+
+const sendMessageSchema = z.object({
+  content: z.string().min(1, 'Message cannot be empty').max(4000, 'Message too long').trim(),
+  messageType: z.enum(['text', 'image']).optional().default('text'),
+});
 
 export interface GetMessagesParams {
   page?: number;
@@ -25,11 +31,13 @@ export const chatApi = {
       { query: params as QueryParams },
     ),
 
-  sendMessage: (roomId: string, payload: SendMessagePayload): Promise<ChatMessage> =>
-    apiCallUnwrap<ChatMessage>(`/chat/rooms/${roomId}/messages`, {
+  sendMessage: (roomId: string, payload: SendMessagePayload): Promise<ChatMessage> => {
+    const validated = sendMessageSchema.parse(payload);
+    return apiCallUnwrap<ChatMessage>(`/chat/rooms/${roomId}/messages`, {
       method: 'POST',
-      body: payload,
-    }),
+      body: validated,
+    });
+  },
 
   markRead: (roomId: string): Promise<void> =>
     apiCallUnwrap<void>(`/chat/rooms/${roomId}/read`, { method: 'POST' }),

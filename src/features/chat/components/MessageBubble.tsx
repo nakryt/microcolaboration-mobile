@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import { formatMessageTime } from '../utils/formatRelativeTime';
 import type { ChatMessage } from '@/shared/types/chat';
 
@@ -10,8 +11,9 @@ interface MessageBubbleProps {
 }
 
 export function MessageBubble({ message, isOwn, showTimestamp = true }: MessageBubbleProps) {
+  const { t } = useTranslation();
   const time = formatMessageTime(message.createdAt);
-  const senderLabel = isOwn ? 'Ви' : 'Партнер';
+  const senderLabel = isOwn ? t('chat.you') : t('chat.partner');
   const accessLabel = `${senderLabel}: ${message.content}, ${time}`;
 
   return (
@@ -42,7 +44,7 @@ export function MessageBubble({ message, isOwn, showTimestamp = true }: MessageB
           {isOwn && (
             <Text
               className="text-[10px] text-gray-400 dark:text-gray-500"
-              accessibilityLabel={message.isRead ? 'Прочитано' : 'Надіслано'}
+              accessibilityLabel={message.isRead ? t('chat.read') : t('chat.sent')}
             >
               {message.isRead ? '✓✓' : '✓'}
             </Text>

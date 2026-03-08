@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { ChevronLeft } from 'lucide-react-native';
 import { useColorScheme } from 'react-native';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { isSafeImageUrl } from '@/shared/lib/images';
 
@@ -13,6 +14,7 @@ interface ChatHeaderProps {
 }
 
 export function ChatHeader({ partner, isConnected, onBack }: ChatHeaderProps) {
+  const { t } = useTranslation();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
   const avatarSrc = isSafeImageUrl(partner.logoUrl) ? partner.logoUrl : null;
@@ -23,7 +25,7 @@ export function ChatHeader({ partner, isConnected, onBack }: ChatHeaderProps) {
       <Pressable
         onPress={onBack}
         accessibilityRole="button"
-        accessibilityLabel="Назад"
+        accessibilityLabel={t('common.back')}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
         className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full"
       >
@@ -51,12 +53,12 @@ export function ChatHeader({ partner, isConnected, onBack }: ChatHeaderProps) {
         <View className="flex-row items-center gap-1">
           <Text
             className={isConnected ? 'text-green-500' : 'text-gray-400'}
-            accessibilityLabel={isConnected ? 'Підключено' : 'Відключено'}
+            accessibilityLabel={isConnected ? t('chat.connected') : t('chat.disconnected')}
           >
             ●
           </Text>
           <Text className="text-xs text-gray-500 dark:text-gray-400">
-            {isConnected ? 'Підключено' : 'Відключено'}
+            {isConnected ? t('chat.connected') : t('chat.disconnected')}
           </Text>
         </View>
       </View>

@@ -100,8 +100,8 @@ function ChatRoomContent({ roomId }: ChatRoomContentProps) {
     sendMessage({ content: text, messageType: 'text' });
   }
 
-  // For oldest-at-top layout: scrolling to the top loads older messages (page 2+)
-  function handleScrollTop() {
+  // For oldest-at-top layout: scrolling to the top (start of the list) loads older messages
+  function handleStartReached() {
     if (hasNextPage && !isFetchingNextPage) {
       void fetchNextPage();
     }
@@ -118,6 +118,15 @@ function ChatRoomContent({ roomId }: ChatRoomContentProps) {
   );
 
   const keyExtractor = useCallback((item: ChatMessage) => item.id, []);
+
+  // Provide an estimated item height so FlashList can pre-size scroll metrics
+  // before measuring cells (message bubble ~60px average).
+  // FlashList v2's overrideItemLayout type only declares { span? } but the
+  // underlying RecyclerView also reads `size` at runtime for height estimation.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const overrideItemLayout = useCallback((layout: any) => {
+    layout.size = 60;
+  }, []);
 
   if (isError) {
     return (
@@ -157,9 +166,10 @@ function ChatRoomContent({ roomId }: ChatRoomContentProps) {
           data={messages}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
-          // Scroll to top triggers loading older messages
-          onEndReached={handleScrollTop}
-          onEndReachedThreshold={0.1}
+          overrideItemLayout={overrideItemLayout}
+          // Scrolling to the start (top) of the oldest-at-top list loads older messages
+          onStartReached={handleStartReached}
+          onStartReachedThreshold={0.1}
           ListHeaderComponent={
             isFetchingNextPage ? (
               <Text className="py-2 text-center text-xs text-gray-400 dark:text-gray-500">

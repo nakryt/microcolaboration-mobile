@@ -66,6 +66,12 @@ export function createSSEConnection<T = unknown>(params: {
    */
   onUnauthorized?: () => Promise<string | null>;
 }): { abort: () => void } {
+  // SEC-CH02: path sanity check — reject obviously malicious URLs early
+  if (!params.url || params.url.includes('..') || params.url.includes('\0')) {
+    params.onDisconnect?.();
+    return { abort: () => {} };
+  }
+
   const {
     url,
     token: initialToken,

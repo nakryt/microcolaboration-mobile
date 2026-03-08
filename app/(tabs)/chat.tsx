@@ -32,6 +32,15 @@ export default function ChatScreen() {
 
   const keyExtractor = useCallback((item: ChatRoom) => item.id, []);
 
+  // Provide an estimated item height so FlashList can pre-size scroll metrics
+  // before measuring cells (room item height ~76px).
+  // FlashList v2's overrideItemLayout type only declares { span? } but the
+  // underlying RecyclerView also reads `size` at runtime for height estimation.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const overrideItemLayout = useCallback((layout: any) => {
+    layout.size = 76;
+  }, []);
+
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['top']}>
       {/* Header */}
@@ -59,6 +68,7 @@ export default function ChatScreen() {
           data={rooms ?? []}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
+          overrideItemLayout={overrideItemLayout}
           ListEmptyComponent={
             <EmptyState
               icon="💬"
