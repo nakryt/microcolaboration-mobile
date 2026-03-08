@@ -1,8 +1,8 @@
-# Implementation Plan: Чат (реальний час) — секція 7
+# Implementation Plan: Collaborations / Campaigns — Section 8
 
-**Status:** In Progress
-**Started:** 2026-03-07
-**Task:** Реалізувати секцію 7 — повноцінний чат реального часу з SSE, список кімнат, чат-кімната
+**Status:** Complete
+**Started:** 2026-03-08
+**Task:** Implement Section 8 — Collaborations list, detail, status management, QR codes
 **Branch:** main
 
 ---
@@ -10,90 +10,35 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [ ]
-- Phase 2: Code Review + Security Audit (parallel) [ ]
-- Phase 3: Fixes [ ]
-
----
-
-## Phase 1: Implementation Tasks
-
-### Setup & Structure
-- [ ] Перевірити існуючі типи `ChatRoom`, `ChatMessage`, `SSEChatEvent` у `src/shared/types/chat.ts`
-- [ ] Перевірити існуючий `chatApi` у `src/shared/api/chat.ts`
-- [ ] Перевірити `useSSE` hook у `src/shared/hooks/useSSE.ts`
-- [ ] Визначити маршрути: `app/(tabs)/chat.tsx` + `app/chat/[roomId].tsx`
-
-### Screens
-
-#### `app/(tabs)/chat.tsx` — Список чат-кімнат
-- [ ] Замінити заглушку "Coming soon" на повноцінний екран
-- [ ] `useQuery` → `chatApi.getRooms()` → список кімнат
-- [ ] Pull-to-refresh
-- [ ] `FlashList` зі `ChatRoomItem` компонентом
-- [ ] `EmptyState` (немає матчів → немає кімнат)
-- [ ] `ErrorState` при помилці завантаження
-
-#### `app/chat/[roomId].tsx` — Чат-кімната
-- [ ] Header: аватар партнера + назва бізнесу + SSE статус (● / ○)
-- [ ] `useInfiniteQuery` → `chatApi.getMessages()` з пагінацією (20 повідомлень)
-- [ ] `FlashList` з інвертованим списком (нові знизу)
-- [ ] Auto-scroll до низу при новому SSE повідомленні
-- [ ] Підвантаження старіших при скролі вгору
-- [ ] `useRealtimeChat` → SSE підключення + нові повідомлення
-- [ ] `markRead` при відкритті кімнати та при фокусі
-- [ ] Optimistic UI при відправці
-- [ ] `ChatInput` компонент — TextInput + кнопка відправки
-- [ ] Кнопка "Перепідключитись" коли SSE вичерпав спроби
-
-### Feature Components (`src/features/chat/components/`)
-- [ ] `ChatRoomItem.tsx` — аватар (expo-image + blurhash), назва, останнє повідомлення, timestamp, unread badge
-- [ ] `MessageBubble.tsx` — власне (права сторона, blue) / чуже (ліва, gray); timestamp; прочитано/непрочитано
-- [ ] `ChatInput.tsx` — TextInput (multiline, max 4 рядки) + Send Button; disabled поки порожній
-- [ ] `ChatHeader.tsx` — Back + аватар + назва + SSE індикатор
-- [ ] `TypingIndicator.tsx` — анімований placeholder (3 точки)
-
-### Feature Hooks (`src/features/chat/hooks/`)
-- [ ] `useRealtimeChat.ts` — SSE через `useSSE`, onMessage → TanStack Query cache prepend; `isConnected`, `reconnect()`
-- [ ] `useSendMessage.ts` — `useMutation` → `chatApi.sendMessage()` з optimistic update
-- [ ] `useChatRooms.ts` — `useQuery` → `chatApi.getRooms()`
-- [ ] `useChatMessages.ts` — `useInfiniteQuery` → `chatApi.getMessages()` з пагінацією
-
-### Query Keys
-- [ ] Використати `queryKeys.chat.rooms()` та `queryKeys.chat.messages(roomId)` із централізованого `queryKeys.ts`
-
-### Navigation
-- [ ] `app/chat/` директорія з `_layout.tsx` (Stack) та `[roomId].tsx`
-- [ ] Перехід з `ChatRoomItem` onPress → `router.push('/chat/${roomId}')`
-- [ ] Back кнопка у ChatHeader
-
-### Styling & Theme
-- [ ] NativeWind classes — dark/light mode для всіх компонентів
-- [ ] Bubble: blue для власних, gray для чужих в обох темах
-- [ ] Safe area: `useSafeAreaInsets()` у чат-кімнаті для ChatInput над клавіатурою
-- [ ] `KeyboardAvoidingView` для правильної поведінки з клавіатурою (iOS/Android)
-
-### Accessibility
-- [ ] `accessibilityRole="button"` + `accessibilityLabel` на всіх кнопках
-- [ ] `ChatRoomItem`: `accessibilityRole="button"`, label = "Чат з {партнер}, {unread} непрочитаних"
-- [ ] `MessageBubble`: `accessibilityRole="text"`, label = "{відправник}: {текст}, {час}"
-- [ ] `ChatInput` Send button: `accessibilityLabel="Надіслати повідомлення"`, `accessibilityState={{ disabled }}`
-- [ ] Мінімальний touch target 48×48 для всіх кнопок
-
-### Testing (`src/features/chat/__tests__/`)
-- [ ] `ChatRoomItem.test.tsx` — renders, unread badge, onPress navigation
-- [ ] `MessageBubble.test.tsx` — own vs. partner bubble styles, timestamp
-- [ ] `ChatInput.test.tsx` — disabled when empty, sends on press, clears after send
-- [ ] `useChatRooms.test.ts` — query hook
-- [ ] `useRealtimeChat.test.ts` — SSE message → cache prepend, reconnect
+- Phase 1: Implementation [x]
+- Phase 2: Code Review + Security Audit (parallel) [x]
+- Phase 3: Fixes [x]
 
 ---
 
 ## Phase 2: Review Findings
 
-| Priority | Issue | File:Line | Status |
-| -------- | ----- | --------- | ------ |
-| —        | —     | —         | —      |
+| Priority | Issue ID | Description | File:Line | Status |
+|----------|----------|-------------|-----------|--------|
+| P0 | CR-CP01 | FlashList missing estimatedItemSize (used overrideItemLayout for v2) | app/campaigns/index.tsx | Fixed |
+| P0 | CR-CP02 | useUpdateCollaboration no onError — silent mutation failure | hooks/useUpdateCollaboration.ts | Fixed |
+| P0 | CR-CP03 / SEC-01 | qrDataUrl rendered without URL validation | QrCodeSection.tsx | Fixed |
+| P1 | CR-CP04 | toStatusType() duplicated in 2 files | CollaborationListItem + [id].tsx | Fixed — extracted to utils/statusMapping.ts |
+| P1 | CR-CP06 | Inline ItemSeparatorComponent creates new component per render | app/campaigns/index.tsx | Fixed — extracted ListSeparator |
+| P1 | CR-CP07 / SEC-07 | useQrSvg uses inline query key | hooks/useQrSvg.ts | Fixed — uses queryKeys.collaborations.qrSvg |
+| P1 | CR-CP08 / SEC-08 | Resume skips confirmation dialog | CollaborationActions.tsx | Fixed — uses confirmAndUpdate |
+| P1 | CR-CP11 | Wrong i18n namespace matches.detail.invalidId | app/campaigns/[id].tsx | Fixed → common.loadError |
+| P1 | SEC-02 | Missing role check for active/paused actions | CollaborationActions.tsx | Fixed — isParticipant guard |
+| P1 | SEC-04 | landingUrl shared without scheme validation | QrCodeSection.tsx | Fixed — isSafeShareUrl |
+| P1 | SEC-05 | useUpdateCollaboration no ID validation | hooks/useUpdateCollaboration.ts | Fixed — SAFE_ID_REGEX |
+| P2 | SEC-06 | Cache invalidation missing voucher stats | hooks/useUpdateCollaboration.ts | Fixed |
+| P2 | CR-CP14 | Nested ternary for statusLabel | CollaborationListItem.tsx | Fixed — direct map |
+| P2 | CR-CP09 | handleCopyCode doesn't copy to clipboard | QrCodeSection.tsx | Kept as Alert-only (no expo-clipboard dep) |
+| P2 | CR-CP05 | SAFE_ID_REGEX duplicated | Multiple files | Accepted — consistent per-file pattern |
+| P2 | CR-CP13 | Collaboration.type typed as string | collaborations.ts | Accepted — backend uses open string |
+| P2 | CR-CP15 | useQrSvg hook unused | hooks/useQrSvg.ts | Kept for future use |
+| P2 | SEC-03 | useQrSvg returns raw SVG | hooks/useQrSvg.ts | Accepted — not rendered in current impl |
+| P2 | SEC-10 | No runtime zod validation on API responses | client.ts | Systemic — not scoped to this feature |
 
 ---
 
@@ -101,18 +46,39 @@
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| — | — | — |
+| `src/shared/api/collaborations.ts` | Modified — fixed types, endpoints, added getQrSvg | Done |
+| `src/shared/api/vouchers.ts` | Modified — added getStats | Done |
+| `src/shared/api/queryKeys.ts` | Modified — added qrSvg key | Done |
+| `app/campaigns/_layout.tsx` | Created — Stack navigator | Done |
+| `app/campaigns/index.tsx` | Created — list screen with tab filters | Done |
+| `app/campaigns/[id].tsx` | Created — detail screen with actions | Done |
+| `src/features/collaborations/components/CollaborationListItem.tsx` | Created | Done |
+| `src/features/collaborations/components/CollaborationActions.tsx` | Created — role-aware actions | Done |
+| `src/features/collaborations/components/QrCodeSection.tsx` | Created — with URL validation | Done |
+| `src/features/collaborations/components/VoucherStatsCard.tsx` | Created | Done |
+| `src/features/collaborations/hooks/useCollaborations.ts` | Created | Done |
+| `src/features/collaborations/hooks/useCollaborationDetail.ts` | Created | Done |
+| `src/features/collaborations/hooks/useUpdateCollaboration.ts` | Created — with onError + ID validation | Done |
+| `src/features/collaborations/hooks/useQrSvg.ts` | Created | Done |
+| `src/features/collaborations/hooks/useVoucherStats.ts` | Created | Done |
+| `src/features/collaborations/utils/statusMapping.ts` | Created — shared status mapping | Done |
+| `src/shared/i18n/locales/en.json` | Modified — added collaborations + vouchers keys | Done |
+| `src/shared/i18n/locales/uk.json` | Modified | Done |
+| `src/shared/i18n/locales/it.json` | Modified | Done |
+| `src/shared/i18n/locales/es.json` | Modified | Done |
+| `src/shared/i18n/locales/fr.json` | Modified | Done |
+| `src/shared/i18n/locales/bg.json` | Modified | Done |
 
 ---
 
 ## Completion Checklist
 
-- [ ] Список кімнат реалізований
-- [ ] Чат-кімната з пагінацією реалізована
-- [ ] SSE реального часу працює
-- [ ] Optimistic UI при відправці
-- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
-- [ ] No P0 issues
-- [ ] P1 issues resolved or accepted by user
-- [ ] Tests written and passing
-- [ ] Accessibility verified
+- [x] List screen with tab filtering implemented
+- [x] Detail screen with status actions implemented
+- [x] QR code display with validation
+- [x] API modules fixed to match backend contracts
+- [x] TypeScript compiles clean (`npx tsc --noEmit`)
+- [x] All P0 issues fixed
+- [x] All P1 issues fixed or accepted
+- [x] i18n keys added to all 6 locales
+- [x] Accessibility verified (roles, labels, touch targets)

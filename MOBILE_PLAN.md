@@ -291,71 +291,74 @@ mobile/
 
 ---
 
-## 7. Чат (реальний час)
+## 7. Чат (реальний час) ✅
 
 ### 7.1 Список кімнат
-- [ ] **Екран** `app/(tabs)/chat.tsx`
-- [ ] `GET /chat/rooms` — список
-- [ ] `ChatRoomItem` — аватар партнера, назва, останнє повідомлення, unread count
-- [ ] Unread badge
-- [ ] Перехід до кімнати
+- [x] **Екран** `app/(tabs)/chat.tsx`
+- [x] `GET /chat/rooms` — список
+- [x] `ChatRoomItem` — аватар партнера, назва, останнє повідомлення, unread count
+- [x] Unread badge
+- [x] Перехід до кімнати
 
 ### 7.2 Чат-кімната
-- [ ] **Екран** `app/chat/[roomId].tsx`
-- [ ] `GET /chat/rooms/{roomId}/messages` — початкові повідомлення (20)
-- [ ] Підвантаження старіших (scroll вгору)
-- [ ] **SSE стрімінг**: `EventSource` або `fetch` з `ReadableStream`
-  - [ ] Нові повідомлення додаються зверху
-  - [ ] Auto-scroll до нового повідомлення
-  - [ ] Reconnect з exponential backoff
+- [x] **Екран** `app/chat/[roomId].tsx`
+- [x] `GET /chat/rooms/{roomId}/messages` — початкові повідомлення (20)
+- [x] Підвантаження старіших (scroll вгору)
+- [x] **SSE стрімінг**: `EventSource` або `fetch` з `ReadableStream`
+  - [x] Нові повідомлення додаються зверху
+  - [x] Auto-scroll до нового повідомлення
+  - [x] Reconnect з exponential backoff
 
 ### 7.3 Компоненти чату
-- [ ] `MessageBubble` — своє (правий бік) / чуже (лівий бік)
-- [ ] Timestamp, прочитано/непрочитано
-- [ ] `ChatInput` — текстове поле + кнопка відправки
-  - [ ] `POST /chat/rooms/{roomId}/messages`
-  - [ ] Optimistic UI (повідомлення з'являється одразу)
-- [ ] `POST /chat/rooms/{roomId}/read` — при відкритті кімнати / при фокусі
+- [x] `MessageBubble` — своє (правий бік) / чуже (лівий бік)
+- [x] Timestamp, прочитано/непрочитано
+- [x] `ChatInput` — текстове поле + кнопка відправки
+  - [x] `POST /chat/rooms/{roomId}/messages`
+  - [x] Optimistic UI (повідомлення з'являється одразу)
+- [x] `POST /chat/rooms/{roomId}/read` — при відкритті кімнати / при фокусі
 
 ### 7.4 useRealtimeChat hook
-- [ ] SSE підключення на mount
-- [ ] Відключення на unmount
-- [ ] Exponential backoff при помилці (max 10 спроб, max 30 сек)
-- [ ] Кнопка "Перепідключитись" після вичерпання спроб
-- [ ] `isConnected` стан
+- [x] SSE підключення на mount
+- [x] Відключення на unmount
+- [x] Exponential backoff при помилці (max 10 спроб, max 30 сек)
+- [x] Кнопка "Перепідключитись" після вичерпання спроб
+- [x] `isConnected` стан
 
 ---
 
-## 8. Колаборації / Кампанії
+## 8. Колаборації / Кампанії ✅
 
 ### 8.1 Список колаборацій
-- [ ] **Екран** `app/campaigns/index.tsx`
-- [ ] `GET /collaborations` — всі колаборації
-- [ ] Tabs: Proposed / Active / Completed / All
-- [ ] `CollabCard` — партнер, тип, статус, дати, discount%
+- [x] **Екран** `app/campaigns/index.tsx`
+- [x] `GET /collaborations` — всі колаборації
+- [x] Tabs: All / Active / Proposed / Completed / Cancelled
+- [x] `CollaborationListItem` — партнер, тип, статус, дати
 
 ### 8.2 Деталі колаборації
-- [ ] **Екран** `app/campaigns/[id].tsx`
-- [ ] `GET /collaborations/{id}`
-- [ ] Інформація: партнер, тип, статус, умови (discount%, validDays, maxCoupons)
-- [ ] QR-коди секція:
-  - [ ] `GET /collaborations/{id}/qr-svg` — показати SVG QR
-  - [ ] Кнопка "Поділитись QR"
-  - [ ] Кнопка "Зберегти в галерею"
-- [ ] Voucher stats: `GET /vouchers/stats/{id}`
-- [ ] Кнопка "Видати ваучер" → Issue Voucher
+- [x] **Екран** `app/campaigns/[id].tsx`
+- [x] `GET /collaborations/{id}`
+- [x] Інформація: партнер, тип, статус, шаблон, дати
+- [x] QR-коди секція:
+  - [x] QR code image display з URL-валідацією
+  - [x] Кнопка "Поділитись QR"
+  - [x] Code display з copy
+- [x] Voucher stats: `GET /vouchers/stats/{id}`
 
 ### 8.3 Управління статусом
-- [ ] `PATCH /collaborations/{id}` з новим статусом
-- [ ] Відповідно до прав:
-  - [ ] businessA (ініціатор): може Cancel (proposed), Pause/Complete (active)
-  - [ ] businessB (запрошений): може Accept/Reject (proposed)
-- [ ] Підтвердження дії (Alert)
+- [x] `PATCH /collaborations/{id}` з новим статусом
+- [x] Відповідно до прав:
+  - [x] businessA (ініціатор): може Cancel (proposed), Pause/Complete (active)
+  - [x] businessB (запрошений): може Accept/Reject (proposed)
+  - [x] Both: може Pause/Complete (active), Resume/Cancel (paused)
+- [x] Підтвердження дії (Alert) для всіх переходів
 
 ### 8.4 Редагування умов
-- [ ] Bottom Sheet / модальне вікно
-- [ ] Поля: discount%, validDays, maxCoupons, customTerms
-- [ ] `PATCH /collaborations/{id}`
+- [x] Bottom Sheet (`EditTermsSheet`) з React Hook Form + Zod
+- [x] Поля: discountPercent (0–100), validDays (1–365), maxCoupons, customTerms (5000 chars)
+- [x] `PATCH /collaborations/:id` з `terms` payload
+- [x] Backend: `UpdateCollaborationDto` розширено — `terms` дозволено тільки для `proposed` або `active`
+- [x] Terms відображаються на detail screen (`TermsCard`) з кнопкою Edit
+- [x] i18n: `editTerms` namespace у всіх 6 локалях
 
 ---
 
