@@ -25,6 +25,15 @@ export interface CreateVoucherPayload {
   expiresAt?: string;
 }
 
+export interface VoucherStats {
+  collaborationId: string;
+  totalIssued: number;
+  totalRedeemed: number;
+  totalExpired: number;
+  totalCancelled: number;
+  redemptionRate: number;
+}
+
 export const vouchersApi = {
   list: (params?: { status?: VoucherStatus; collaborationId?: string }): Promise<Voucher[]> =>
     apiCallUnwrap<Voucher[]>('/vouchers', {
@@ -39,4 +48,7 @@ export const vouchersApi = {
 
   redeem: (code: string): Promise<Voucher> =>
     apiCallUnwrap<Voucher>('/vouchers/redeem', { method: 'POST', body: { code } }),
+
+  getStats: (collaborationId: string): Promise<VoucherStats> =>
+    apiCallUnwrap<VoucherStats>(`/vouchers/stats/${collaborationId}`),
 };

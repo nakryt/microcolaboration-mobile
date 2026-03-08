@@ -51,20 +51,20 @@ async function refreshAccessToken(): Promise<string | null> {
 function toSafeErrorMessage(status: number, rawMessage: string): string {
   const lower = rawMessage.toLowerCase();
 
-  // Only forward specific known business error messages, mapped to Ukrainian
-  if (lower.includes('email already exists')) return 'Цей email вже використовується';
-  if (lower.includes('invalid credentials')) return 'Невірний email або пароль';
-  if (lower.includes('email not verified')) return 'Email не підтверджено';
-  if (lower.includes('account not found')) return 'Акаунт не знайдено';
+  // Only forward specific known business error messages
+  if (lower.includes('email already exists')) return 'This email is already in use';
+  if (lower.includes('invalid credentials')) return 'Invalid email or password';
+  if (lower.includes('email not verified')) return 'Email not verified';
+  if (lower.includes('account not found')) return 'Account not found';
 
   // Generic safe messages by HTTP status code
-  if (status === 401) return 'Невірний email або пароль';
-  if (status === 403) return 'Доступ заборонено';
-  if (status === 404) return 'Ресурс не знайдено';
-  if (status === 409) return 'Конфлікт: ресурс вже існує';
-  if (status === 422) return 'Перевірте правильність введених даних';
-  if (status >= 500) return 'Помилка сервера. Спробуйте пізніше';
-  return 'Помилка. Спробуйте ще раз';
+  if (status === 401) return 'Invalid email or password';
+  if (status === 403) return 'Access denied';
+  if (status === 404) return 'Resource not found';
+  if (status === 409) return 'Conflict: resource already exists';
+  if (status === 422) return 'Please check the entered data';
+  if (status >= 500) return 'Server error. Please try again later';
+  return 'An error occurred. Please try again';
 }
 
 export async function apiCall<T = unknown>(

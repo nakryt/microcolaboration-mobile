@@ -1,44 +1,94 @@
 import { apiCallUnwrap, type QueryParams } from './client';
 
-export type CollaborationStatus = 'pending' | 'active' | 'completed' | 'cancelled';
+export type CollaborationStatus =
+  | 'proposed'
+  | 'active'
+  | 'completed'
+  | 'cancelled'
+  | 'paused'
+  | 'rejected';
+
+export interface CollaborationPartner {
+  id: string;
+  name: string;
+  logoUrl: string | null;
+}
+
+export interface CollaborationTemplate {
+  id: string;
+  name: string;
+}
 
 export interface Collaboration {
   id: string;
-  title: string;
+  businessAId: string;
+  businessBId: string;
   templateId: string | null;
-  partnerBusinessId: string;
-  partnerName: string;
-  partnerLogo: string | null;
+  type: string | null;
+  title: string | null;
+  terms: Record<string, unknown> | null;
   status: CollaborationStatus;
-  startDate: string;
+  startDate: string | null;
   endDate: string | null;
+  totalScansA: number;
+  totalScansB: number;
   createdAt: string;
   updatedAt: string;
+  partner: CollaborationPartner | null;
+  template: CollaborationTemplate | null;
+}
+
+export interface QrCode {
+  id: string;
+  businessId: string;
+  partnerBusinessId: string;
+  code: string;
+  qrDataUrl: string | null;
+  landingUrl: string | null;
+  discountPercent: number | null;
+  totalScans: number;
+  uniqueScans: number;
+  isActive: boolean;
+  expiresAt: string | null;
 }
 
 export interface CollaborationDetail extends Collaboration {
-  description: string | null;
-  metrics: Record<string, unknown> | null;
+  qrCodes: QrCode[];
 }
 
 export interface CreateCollaborationPayload {
-  partnerId: string;
+  partnerBusinessId: string;
   templateId?: string;
   title: string;
   startDate: string;
   endDate?: string;
 }
 
-export interface UpdateCollaborationStatusPayload {
-  status: CollaborationStatus;
+export interface CollaborationTerms {
+  discountPercent?: number;
+  validDays?: number;
+  maxCoupons?: number | null;
+  customTerms?: string;
+}
+
+export interface UpdateCollaborationPayload {
+  status?: CollaborationStatus;
+  title?: string;
+  terms?: CollaborationTerms;
+}
+
+export interface QrSvgResponse {
+  svg: string;
+  code: string;
+  landingUrl: string;
 }
 
 export const collaborationsApi = {
   list: (params?: {
     status?: CollaborationStatus;
     page?: number;
-  }): Promise<{ collaborations: Collaboration[]; total: number }> =>
-    apiCallUnwrap<{ collaborations: Collaboration[]; total: number }>('/collaborations', {
+  }): Promise<Collaboration[]> =>
+    apiCallUnwrap<Collaboration[]>('/collaborations', {
       query: params as QueryParams,
     }),
 
@@ -48,12 +98,14 @@ export const collaborationsApi = {
   create: (payload: CreateCollaborationPayload): Promise<{ id: string }> =>
     apiCallUnwrap<{ id: string }>('/collaborations', { method: 'POST', body: payload }),
 
-  updateStatus: (
-    id: string,
-    payload: UpdateCollaborationStatusPayload,
-  ): Promise<CollaborationDetail> =>
-    apiCallUnwrap<CollaborationDetail>(`/collaborations/${id}/status`, {
+  update: (id: string, payload: UpdateCollaborationPayload): Promise<CollaborationDetail> =>
+    apiCallUnwrap<CollaborationDetail>(`/collaborations/${id}`, {
       method: 'PATCH',
       body: payload,
+    }),
+
+  getQrSvg: (id: string, businessId: string): Promise<QrSvgResponse> =>
+    apiCallUnwrap<QrSvgResponse>(`/collaborations/${id}/qr-svg`, {
+      query: { businessId },
     }),
 };

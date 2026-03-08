@@ -34,6 +34,8 @@ export const queryKeys = {
     all: () => ['collaborations'] as const,
     list: (params?: { status?: string }) => ['collaborations', 'list', params] as const,
     detail: (id: string) => ['collaborations', 'detail', id] as const,
+    qrSvg: (collabId: string, businessId: string) =>
+      ['collaborations', 'qr-svg', collabId, businessId] as const,
   },
 
   vouchers: {
@@ -41,6 +43,7 @@ export const queryKeys = {
     list: (params?: { status?: string; collaborationId?: string }) =>
       ['vouchers', 'list', params] as const,
     detail: (id: string) => ['vouchers', 'detail', id] as const,
+    stats: (collaborationId: string) => ['vouchers', 'stats', collaborationId] as const,
   },
 
   analytics: {
