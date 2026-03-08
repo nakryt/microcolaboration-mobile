@@ -361,6 +361,41 @@
       "noTerms": "Sin condiciones establecidas"
     }
   },
+  "qr": {
+    "scanner": {
+      "title": "Escanear código QR",
+      "permissionTitle": "Se requiere permiso de cámara",
+      "permissionMessage": "Por favor, permite el acceso a la cámara para escanear códigos QR",
+      "openSettings": "Abrir configuración",
+      "scanHint": "Apunta la cámara hacia un código QR",
+      "flash": "Flash"
+    },
+    "result": {
+      "title": "Resultado del escaneo",
+      "scanRecorded": "Escaneo registrado",
+      "discount": "{{percent}}% DE DESCUENTO",
+      "referredBy": "Referido por {{name}}",
+      "convertButton": "Marcar conversión",
+      "converting": "Guardando...",
+      "converted": "¡Conversión registrada!",
+      "scanAnother": "Escanear otro",
+      "noData": "No se encontraron datos para este código QR"
+    },
+    "landing": {
+      "title": "Oferta especial",
+      "discount": "Descuento del {{percent}}%",
+      "getVoucher": "Obtener cupón",
+      "visitWebsite": "Visitar sitio web",
+      "poweredBy": "Powered by MicroCollab",
+      "viewOnInstagram": "Ver en Instagram"
+    },
+    "display": {
+      "saveToGallery": "Guardar en galería",
+      "saved": "¡Guardado!",
+      "saveError": "Error al guardar",
+      "svgLoading": "Cargando código QR..."
+    }
+  },
   "vouchers": {
     "issued": "Emitidos",
     "redeemed": "Canjeados"

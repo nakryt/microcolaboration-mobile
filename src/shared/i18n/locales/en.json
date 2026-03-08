@@ -361,6 +361,41 @@
       "noTerms": "No terms set"
     }
   },
+  "qr": {
+    "scanner": {
+      "title": "Scan QR Code",
+      "permissionTitle": "Camera Permission Required",
+      "permissionMessage": "Please allow camera access to scan QR codes",
+      "openSettings": "Open Settings",
+      "scanHint": "Point your camera at a QR code",
+      "flash": "Flash"
+    },
+    "result": {
+      "title": "Scan Result",
+      "scanRecorded": "Scan recorded",
+      "discount": "{{percent}}% OFF",
+      "referredBy": "Referred by {{name}}",
+      "convertButton": "Mark Conversion",
+      "converting": "Converting...",
+      "converted": "Conversion recorded!",
+      "scanAnother": "Scan Another",
+      "noData": "No data found for this QR code"
+    },
+    "landing": {
+      "title": "Special Offer",
+      "discount": "{{percent}}% Discount",
+      "getVoucher": "Get Voucher",
+      "visitWebsite": "Visit Website",
+      "poweredBy": "Powered by MicroCollab",
+      "viewOnInstagram": "View on Instagram"
+    },
+    "display": {
+      "saveToGallery": "Save to Gallery",
+      "saved": "Saved!",
+      "saveError": "Failed to save",
+      "svgLoading": "Loading QR code..."
+    }
+  },
   "vouchers": {
     "issued": "Issued",
     "redeemed": "Redeemed"

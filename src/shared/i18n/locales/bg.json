@@ -361,6 +361,41 @@
       "noTerms": "Няма зададени условия"
     }
   },
+  "qr": {
+    "scanner": {
+      "title": "Сканиране на QR код",
+      "permissionTitle": "Необходим достъп до камера",
+      "permissionMessage": "Моля, разрешете достъп до камерата за сканиране на QR кодове",
+      "openSettings": "Отвори настройки",
+      "scanHint": "Насочете камерата към QR кода",
+      "flash": "Светкавица"
+    },
+    "result": {
+      "title": "Резултат от сканиране",
+      "scanRecorded": "Сканирането е записано",
+      "discount": "{{percent}}% ОТСТЪПКА",
+      "referredBy": "Препратен от {{name}}",
+      "convertButton": "Отбележи конверсия",
+      "converting": "Записване...",
+      "converted": "Конверсията е записана!",
+      "scanAnother": "Сканирай друг",
+      "noData": "Няма данни за този QR код"
+    },
+    "landing": {
+      "title": "Специална оферта",
+      "discount": "Отстъпка {{percent}}%",
+      "getVoucher": "Вземи ваучер",
+      "visitWebsite": "Посети уебсайта",
+      "poweredBy": "Powered by MicroCollab",
+      "viewOnInstagram": "Виж в Instagram"
+    },
+    "display": {
+      "saveToGallery": "Запази в галерия",
+      "saved": "Запазено!",
+      "saveError": "Неуспешно запазване",
+      "svgLoading": "Зареждане на QR код..."
+    }
+  },
   "vouchers": {
     "issued": "Издадени",
     "redeemed": "Осребрени"

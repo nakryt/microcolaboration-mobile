@@ -361,6 +361,41 @@
       "noTerms": "Умови не встановлені"
     }
   },
+  "qr": {
+    "scanner": {
+      "title": "Сканувати QR-код",
+      "permissionTitle": "Потрібен дозвіл на камеру",
+      "permissionMessage": "Будь ласка, дозвольте доступ до камери для сканування QR-кодів",
+      "openSettings": "Відкрити налаштування",
+      "scanHint": "Наведіть камеру на QR-код",
+      "flash": "Спалах"
+    },
+    "result": {
+      "title": "Результат сканування",
+      "scanRecorded": "Скан зафіксовано",
+      "discount": "{{percent}}% ЗНИЖКА",
+      "referredBy": "Від партнера {{name}}",
+      "convertButton": "Відмітити конверсію",
+      "converting": "Збереження...",
+      "converted": "Конверсію зафіксовано!",
+      "scanAnother": "Сканувати ще",
+      "noData": "Дані для цього QR-коду не знайдено"
+    },
+    "landing": {
+      "title": "Спеціальна пропозиція",
+      "discount": "Знижка {{percent}}%",
+      "getVoucher": "Отримати ваучер",
+      "visitWebsite": "Перейти на сайт",
+      "poweredBy": "Powered by MicroCollab",
+      "viewOnInstagram": "Переглянути в Instagram"
+    },
+    "display": {
+      "saveToGallery": "Зберегти в галерею",
+      "saved": "Збережено!",
+      "saveError": "Не вдалося зберегти",
+      "svgLoading": "Завантаження QR-коду..."
+    }
+  },
   "vouchers": {
     "issued": "Видано",
     "redeemed": "Використано"
