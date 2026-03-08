@@ -1,0 +1,19 @@
+import { useMutation } from '@tanstack/react-query';
+import { qrApi } from '@/shared/api/qr';
+import { SAFE_ID_REGEX } from '@/shared/lib/validation';
+
+interface MarkConversionVariables {
+  visitId: string;
+  valueCents?: number;
+}
+
+export function useMarkConversion() {
+  return useMutation<{ message: string }, Error, MarkConversionVariables>({
+    mutationFn: ({ visitId, valueCents }) => {
+      if (!SAFE_ID_REGEX.test(visitId)) {
+        return Promise.reject(new Error('Invalid visit ID'));
+      }
+      return qrApi.markConversion(visitId, valueCents !== undefined ? { valueCents } : undefined);
+    },
+  });
+}
