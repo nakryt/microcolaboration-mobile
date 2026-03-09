@@ -7,9 +7,24 @@ import { z } from 'zod';
 import { useMutation } from '@tanstack/react-query';
 import { cn } from '@/shared/lib/cn';
 import { placeholderColor } from '@/shared/constants/colors';
+import { DatePicker } from '@/components/ui/DatePicker';
 import { useCollabTemplates } from '../queries/useCollabTemplates';
 import { matchesService } from '../services/matches.service';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+function dateToFormString(date: Date): string {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function formStringToDate(str: string): Date | null {
+  if (!str) return null;
+  const d = new Date(str);
+  return isNaN(d.getTime()) ? null : d;
+}
 
 const CollabSchema = z
   .object({
@@ -186,52 +201,35 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
         )}
 
         {/* Start date */}
-        <Text className="mb-1 mt-3 text-sm font-medium text-gray-700 dark:text-gray-300">
-          {t('matches.collab.startDateLabel')} * ({t('matches.collab.startDateFormat')})
-        </Text>
         <Controller
           control={control}
           name="startDate"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <BottomSheetTextInput
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              placeholder="2024-01-01"
-              placeholderTextColor={placeholderColor}
-              className="mb-1 rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-              keyboardType="numeric"
-              maxLength={10}
+          render={({ field: { onChange, value } }) => (
+            <DatePicker
+              label={`${t('matches.collab.startDateLabel')} *`}
+              value={formStringToDate(value)}
+              onChange={(date) => onChange(dateToFormString(date))}
+              minimumDate={new Date()}
+              error={errors.startDate?.message}
+              accessibilityLabel={t('matches.collab.startDateLabel')}
             />
           )}
         />
-        {errors.startDate && (
-          <Text className="mb-2 text-xs text-red-500">{errors.startDate.message}</Text>
-        )}
 
         {/* End date (optional) */}
-        <Text className="mb-1 mt-3 text-sm font-medium text-gray-700 dark:text-gray-300">
-          {t('matches.collab.endDateLabel')}
-        </Text>
         <Controller
           control={control}
           name="endDate"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <BottomSheetTextInput
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              placeholder="2024-12-31"
-              placeholderTextColor={placeholderColor}
-              className="mb-1 rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-              keyboardType="numeric"
-              maxLength={10}
+          render={({ field: { onChange, value } }) => (
+            <DatePicker
+              label={t('matches.collab.endDateLabel')}
+              value={formStringToDate(value ?? '')}
+              onChange={(date) => onChange(dateToFormString(date))}
+              error={errors.endDate?.message}
+              accessibilityLabel={t('matches.collab.endDateLabel')}
             />
           )}
         />
-        {errors.endDate && (
-          <Text className="mb-2 text-xs text-red-500">{errors.endDate.message}</Text>
-        )}
 
         {/* Server error */}
         {mutationError && (

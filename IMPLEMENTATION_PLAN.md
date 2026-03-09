@@ -1,8 +1,8 @@
-# Implementation Plan: UI Kit Components (Phase 6)
+# Implementation Plan: Discover + Matches (Phase 5)
 
 **Status:** Complete
 **Started:** 2026-03-09
-**Task:** Phase 6 -- UI Kit Components
+**Task:** Phase 5 -- Discover + Matches
 **Branch:** main
 
 ---
@@ -10,39 +10,39 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [x] (pre-existing review findings from REVIEW_TASKS.md)
-- Phase 2: Code Review + Security Audit (parallel) [x] (issues pre-existing from REVIEW_TASKS.md)
+- Phase 1: Implementation [x]
+- Phase 2: Code Review + Security Audit (parallel) [x]
 - Phase 3: Fixes [x]
 
 ---
 
 ## Existing Implementation Status
 
-The UI Kit is fully implemented. CR-UI01..16 assessed against actual code:
+All CR-DM items assessed against actual code:
 
-### Already resolved
-- [x] CR-UI01: DatePicker already uses `t('datePicker.invalidDate/tooEarly/tooLate/selectDate')` + keys exist in all 6 locales
-- [x] CR-UI02: DatePicker already uses `t('datePicker.day/month/year')` for accessibility labels
-- [x] CR-UI06: Toast already user-dismissible (Pressable + handleDismiss) + has enter/exit Reanimated animations
-- [x] CR-UI08: DatePicker already uses `normalizeDate()` before min/max comparison
-- [x] CR-UI09: Select option rows already use `accessibilityRole="button"` (not `menuitem`)
-- [x] CR-UI10: StatusBadge uses `StatusI18nKey` typed const map + `?? 'common.noData'` fallback
-- [x] CR-UI14: `useToastStore.dismiss` already calls `clearTimeout(handle)` before removing
+### Already resolved (no action needed)
+- [x] CR-DM01: SwipeCard already animates off-screen (`withTiming` + `runOnJS`) before triggering `onSwipe`
+- [x] CR-DM02: `handleActionSwipe` already uses `topCandidateRef.current` (not stale `allCandidates[0]`)
+- [x] CR-DM03: `StartCollaborationModal` already uses `forwardRef` — ref forwarding works correctly
+- [x] CR-DM04: SwipeStack already uses `swipedIds: useRef<Set<string>>` to prevent re-entry
+- [x] CR-DM06: `matches.tsx` already uses `FlashList`
+- [x] CR-DM07: `handleSwipe` already has `onError` callback (error banner + 3s reset)
+- [x] CR-DM08: `instagramHandle` already validated with `IG_HANDLE_REGEX` before URL construction
+- [x] CR-DM10: `SwipeStack` already uses `useWindowDimensions()` hook (not module-level `Dimensions.get`)
+- [x] CR-DM12: `pageParam as number` cast already removed in Phase 7
 
-### To fix in this phase
+### Fixed in this phase
 
 #### P1 — Important
-- [x] CR-UI03: `Switch.tsx` — `trackTrue='#3b82f6'` and `thumbColor='#ffffff'` same for both modes; use design-token-aligned dark variants
-- [x] CR-UI04: Close buttons in `DatePicker.tsx` (no hitSlop), `Modal.tsx` and `Select.tsx` — visual size `h-8 w-8` (32px); upgrade to `h-12 w-12` (48px) for all three
-- [x] CR-UI05: `Tabs.tsx` tab items — `py-3` gives ~40px; add `min-h-[48px]` to satisfy a11y minimum
-- [x] CR-UI07: `MultiSelect.tsx` — container `accessibilityLabel={accessibilityLabel}` doesn't fall back to `label`; fix to `accessibilityLabel ?? label`
+- [x] CR-DM05: Removed `absolute bottom-12 h-24 bg-black/50` overlay from `BusinessCard.tsx`
+- [x] CR-DM09: Tests written — SwipeStack, SwipeCard overlays, useSwipe mutation, MatchModal, StartCollaborationModal
 
 #### P2 — Suggestions
-- [x] CR-UI11: Extract shared `ModalHeader` subcomponent (used identically in Modal, Select, DatePicker)
-- [x] CR-UI12: Extract shared `FormError` subcomponent (error `<Text>` duplicated in 4+ components)
-- [x] CR-UI13: ToastStore ID — replace `Date.now() + random` with incrementing counter
-- [x] CR-UI15: Write tests for Toast, Divider, Switch, Modal, DatePicker (5 components currently untested)
-- [x] CR-UI16: Add disabled-state assertions to existing Checkbox and Select tests
+- [x] CR-DM11: `getScoreClass` extracted to `src/shared/lib/score.ts`, removed from both components
+- [x] CR-DM13: `BusinessCard` wrapped in `React.memo`
+- [x] CR-DM14: Date inputs in `StartCollaborationModal` replaced with UI Kit `DatePicker`
+- [x] CR-DM15: `SwipeActionButtons` super-like button normalized to `60x60`
+- [x] CR-DM16: `MatchCard.handlePress` wrapped in `useCallback`
 
 ---
 
@@ -50,22 +50,22 @@ The UI Kit is fully implemented. CR-UI01..16 assessed against actual code:
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | CR-UI01: hardcoded English error strings | DatePicker.tsx:72,74,87,141 | Already fixed |
-| P0 | CR-UI02: hardcoded English a11y labels | DatePicker.tsx:165,178,191 | Already fixed |
-| P1 | CR-UI03: Switch hex colors no dark mode | Switch.tsx:22-24 | Done |
-| P1 | CR-UI04: close button 32x32 touch target | DatePicker.tsx:149, Modal.tsx:44, Select.tsx:97 | Done |
-| P1 | CR-UI05: Tabs touch target ~40px | Tabs.tsx:34 | Done |
-| P1 | CR-UI06: Toast not dismissible | Toast.tsx | Already fixed |
-| P1 | CR-UI07: MultiSelect accessibilityLabel | MultiSelect.tsx:49 | Done |
-| P1 | CR-UI08: min/max comparison with time | DatePicker.tsx:82-88 | Already fixed |
-| P1 | CR-UI09: Select menuitem role | Select.tsx:110 | Already fixed |
-| P1 | CR-UI10: StatusBadge unsafe assertion | StatusBadge.tsx:48 | Already fixed |
-| P2 | CR-UI11: ModalHeader DRY | Modal/Select/DatePicker | Done |
-| P2 | CR-UI12: FormError DRY | 4 components | Done |
-| P2 | CR-UI13: ToastStore ID counter | useToastStore.ts | Done |
-| P2 | CR-UI14: Timer cancellable on dismiss | useToastStore.ts | Already fixed |
-| P2 | CR-UI15: Missing tests (5 components) | __tests__/ | Done |
-| P2 | CR-UI16: Disabled-state test assertions | Checkbox/Select tests | Done |
+| P0 | CR-DM01: SwipeCard no off-screen animation | SwipeCard.tsx:59-66 | Already fixed |
+| P0 | CR-DM02: handleActionSwipe stale candidate | discover.tsx:57-65 | Already fixed |
+| P0 | CR-DM03: BottomSheet ref mismatch | matches/[partnerId].tsx:47 | Already fixed |
+| P1 | CR-DM04: Swiped cards re-enter queue | SwipeStack.tsx:49-56 | Already fixed |
+| P1 | CR-DM05: BusinessCard overlay obscures content | BusinessCard.tsx | Fixed |
+| P1 | CR-DM06: FlatList in matches | matches.tsx:68 | Already fixed |
+| P1 | CR-DM07: No onError on swipe mutation | discover.tsx:43-52 | Already fixed |
+| P1 | CR-DM08: instagramHandle path traversal | [partnerId].tsx:126-128 | Already fixed |
+| P1 | CR-DM09: Missing test coverage | __tests__/ | Fixed |
+| P1 | CR-DM10: Dimensions.get stale on rotation | SwipeStack.tsx:6 | Already fixed |
+| P2 | CR-DM11: getScoreClass duplicated | BusinessCard/MatchCard | Fixed |
+| P2 | CR-DM12: pageParam cast | useCandidates.ts:7 | Already fixed |
+| P2 | CR-DM13: BusinessCard not React.memo | BusinessCard.tsx | Fixed |
+| P2 | CR-DM14: Date inputs plain text | StartCollaborationModal.tsx | Fixed |
+| P2 | CR-DM15: Button sizes inconsistent | SwipeActionButtons.tsx | Fixed |
+| P2 | CR-DM16: handlePress not useCallback | MatchCard.tsx | Fixed |
 
 ---
 
@@ -73,25 +73,24 @@ The UI Kit is fully implemented. CR-UI01..16 assessed against actual code:
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `src/components/ui/Switch.tsx` | Modify | Done |
-| `src/components/ui/DatePicker.tsx` | Modify | Done |
-| `src/components/ui/Modal.tsx` | Modify | Done |
-| `src/components/ui/Select.tsx` | Modify | Done |
-| `src/components/ui/Tabs.tsx` | Modify | Done |
-| `src/components/ui/MultiSelect.tsx` | Modify | Done |
-| `src/components/ui/__tests__/Switch.test.tsx` | Create | Done |
-| `src/components/ui/__tests__/Modal.test.tsx` | Create | Done |
-| `src/components/ui/__tests__/DatePicker.test.tsx` | Create | Done |
-| `src/components/ui/__tests__/Toast.test.tsx` | Create | Done |
-| `src/components/ui/__tests__/Divider.test.tsx` | Create | Done |
+| `src/shared/lib/score.ts` | Create | Done |
+| `src/features/discover/components/BusinessCard.tsx` | Modify | Done |
+| `src/features/discover/components/SwipeActionButtons.tsx` | Modify | Done |
+| `src/features/matches/components/MatchCard.tsx` | Modify | Done |
+| `src/features/matches/components/StartCollaborationModal.tsx` | Modify | Done |
+| `src/features/discover/__tests__/SwipeStack.test.tsx` | Create | Done |
+| `src/features/discover/__tests__/SwipeCard.test.tsx` | Create | Done |
+| `src/features/discover/__tests__/useSwipe.test.tsx` | Create | Done |
+| `src/features/discover/__tests__/MatchModal.test.tsx` | Create | Done |
+| `src/features/matches/__tests__/StartCollaborationModal.test.tsx` | Create | Done |
 
 ---
 
 ## Completion Checklist
 
-- [x] All CR-UI fixes applied
+- [x] All CR-DM fixes applied
 - [x] TypeScript compiles clean (`npx tsc --noEmit`)
 - [x] No P0 issues
 - [x] P1 issues resolved
-- [x] Tests written and passing
+- [x] Tests written and passing (400/400)
 - [x] Accessibility verified

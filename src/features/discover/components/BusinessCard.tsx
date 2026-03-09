@@ -1,8 +1,10 @@
+import React from 'react';
 import { View, Text, ScrollView, ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
 import { cn } from '@/shared/lib/cn';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
+import { getScoreClass } from '@/shared/lib/score';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { DiscoverCandidate } from '../types/discover.types';
 
@@ -11,13 +13,7 @@ interface BusinessCardProps {
   style?: ViewStyle;
 }
 
-function getScoreClass(score: number): string {
-  if (score >= 70) return 'bg-green-500';
-  if (score >= 50) return 'bg-yellow-500';
-  return 'bg-red-500';
-}
-
-export function BusinessCard({ candidate, style }: BusinessCardProps) {
+function BusinessCardInner({ candidate, style }: BusinessCardProps) {
   const { t } = useTranslation();
   const logoSrc = isSafeImageUrl(candidate.logo) ? candidate.logo : null;
   const distanceLabel =
@@ -100,10 +96,7 @@ export function BusinessCard({ candidate, style }: BusinessCardProps) {
         )}
       </View>
 
-      {/* Gradient overlay covering middle section (name, category, score) — does NOT extend to chips */}
-      <View className="absolute bottom-12 left-0 right-0 h-24 bg-black/50" />
-
-      {/* Collab type chips — sit outside the overlay at the very bottom of the card */}
+      {/* Collab type chips at the bottom of the card */}
       {candidate.collabTypes.length > 0 && (
         <View className="rounded-b-3xl bg-black/30 px-3 py-2">
           <ScrollView
@@ -125,3 +118,5 @@ export function BusinessCard({ candidate, style }: BusinessCardProps) {
     </View>
   );
 }
+
+export const BusinessCard = React.memo(BusinessCardInner);

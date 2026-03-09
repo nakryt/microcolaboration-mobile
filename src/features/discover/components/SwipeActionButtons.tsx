@@ -31,10 +31,10 @@ export function SwipeActionButtons({ onSwipe, disabled = false }: SwipeActionBut
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel={t('discover.actions.superLike')}
-        className="h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-yellow-400 bg-yellow-100 dark:bg-yellow-950"
+        className="h-[60px] w-[60px] items-center justify-center rounded-full border-2 border-yellow-400 bg-yellow-100 dark:bg-yellow-950"
         style={({ pressed }) => ({ opacity: pressed || disabled ? 0.5 : 1 })}
       >
-        <Ionicons name="star" size={22} color="#eab308" />
+        <Ionicons name="star" size={28} color="#eab308" />
       </Pressable>
 
       {/* Like / RIGHT */}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
@@ -6,6 +6,7 @@ import { cn } from '@/shared/lib/cn';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { formatDate } from '@/shared/lib/format';
+import { getScoreClass } from '@/shared/lib/score';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { Match } from '../types/match.types';
 
@@ -15,21 +16,15 @@ interface MatchCardProps {
   match: Match;
 }
 
-function getScoreClass(score: number): string {
-  if (score >= 70) return 'bg-green-500';
-  if (score >= 50) return 'bg-yellow-500';
-  return 'bg-red-500';
-}
-
 function MatchCardInner({ match }: MatchCardProps) {
   const router = useRouter();
   const { t } = useTranslation();
   const logoSrc = isSafeImageUrl(match.partnerLogo) ? match.partnerLogo : null;
 
-  function handlePress() {
+  const handlePress = useCallback(() => {
     if (!PARTNER_ID_REGEX.test(match.partnerId)) return;
     router.push(`/matches/${match.partnerId}`);
-  }
+  }, [match.partnerId, router]);
 
   return (
     <Pressable
