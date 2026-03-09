@@ -85,69 +85,69 @@
 
 ## P0 Critical
 
-- [ ] **[CR-M21]** Password min-length mismatch: LoginSchema allows 6 chars, RegisterSchema requires 8 (`src/features/auth/utils/validation.ts:5`)
+- [x] **[CR-M21]** Password min-length mismatch: LoginSchema allows 6 chars, RegisterSchema requires 8 (`src/features/auth/utils/validation.ts:5`)
   - Risk: client validation inconsistency, confusing API errors
   - Assignee: --
 
-- [ ] **[CR-M22]** `queryClient.invalidateQueries()` called with no queryKey -- invalidates ALL cached queries (`src/features/auth/queries/useLoginMutation.ts:16`, `useRegisterMutation.ts:17`)
+- [x] **[CR-M22]** `queryClient.invalidateQueries()` called with no queryKey -- invalidates ALL cached queries (`src/features/auth/queries/useLoginMutation.ts:16`, `useRegisterMutation.ts:17`)
   - Risk: thundering herd of refetches after login/register
   - Assignee: --
 
-- [ ] **[CR-M23]** BiometricButton authenticates then shows "enter your password" alert -- broken UX flow (`app/(auth)/sign-in.tsx:27-31`)
+- [x] **[CR-M23]** BiometricButton authenticates then shows "enter your password" alert -- broken UX flow (`app/(auth)/sign-in.tsx:27-31`)
   - Risk: users perceive biometric auth as broken
   - Assignee: --
 
-- [ ] **[CR-M24]** No explicit navigation after successful login -- relies on layout redirect causing potential flash (`src/features/auth/queries/useLoginMutation.ts:12-17`)
+- [x] **[CR-M24]** No explicit navigation after successful login -- relies on layout redirect causing potential flash (`src/features/auth/queries/useLoginMutation.ts:12-17`)
   - Risk: visual flash of auth screen; inconsistent with register flow which calls router.replace
   - Assignee: --
 
 ## P1 Important
 
-- [ ] **[CR-M25]** Hardcoded `color="#9ca3af"` on Eye/EyeOff icons bypasses dark mode (`LoginForm.tsx:80,83`, `RegisterForm.tsx:149,152`)
+- [x] **[CR-M25]** Hardcoded `color="#9ca3af"` on Eye/EyeOff icons bypasses dark mode (`LoginForm.tsx:80,83`, `RegisterForm.tsx:149,152`)
   - Assignee: --
 
-- [ ] **[CR-M26]** Inline `style={{ color: '#4285F4' }}` on Google logo -- use NativeWind (`GoogleSignInButton.tsx:24`)
+- [x] **[CR-M26]** Inline `style={{ color: '#4285F4' }}` on Google logo -- use NativeWind (`GoogleSignInButton.tsx:24`)
   - Assignee: --
 
-- [ ] **[CR-M27]** Password toggle touch target ~36px, below 48px a11y minimum (`LoginForm.tsx:72-84`, `RegisterForm.tsx:141-153`)
+- [x] **[CR-M27]** Password toggle touch target ~36px, below 48px a11y minimum (`LoginForm.tsx:72-84`, `RegisterForm.tsx:141-153`)
   - Assignee: --
 
-- [ ] **[CR-M28]** `verify-email.tsx` imports `apiCall` directly bypassing authService abstraction (`verify-email.tsx:8,61-67`)
+- [x] **[CR-M28]** `verify-email.tsx` imports `apiCall` directly bypassing authService abstraction (`verify-email.tsx:8,61-67`)
   - Assignee: --
 
-- [ ] **[CR-M29]** Inline type for profile response duplicates AuthUser -- extract to shared type (`verify-email.tsx:61-67`)
+- [x] **[CR-M29]** Inline type for profile response duplicates AuthUser -- extract to shared type (`verify-email.tsx:61-67`)
   - Assignee: --
 
-- [ ] **[CR-M30]** PasswordStrengthIndicator has no accessibilityLabel for screen readers (`RegisterForm.tsx:47-59`)
+- [x] **[CR-M30]** PasswordStrengthIndicator has no accessibilityLabel for screen readers (`RegisterForm.tsx:47-59`)
   - Assignee: --
 
-- [ ] **[CR-M31]** Server logout failure silently swallowed -- document design decision (`useLogoutMutation.ts:15`)
+- [x] **[CR-M31]** Server logout failure silently swallowed -- document design decision (`useLogoutMutation.ts:15`)
   - Assignee: --
 
-- [ ] **[CR-M32]** No form reset or password field clear after failed API submission (LoginForm, RegisterForm)
+- [x] **[CR-M32]** No form reset or password field clear after failed API submission (LoginForm, RegisterForm)
   - Assignee: --
 
-- [ ] **[CR-M33]** Divider and footer UI patterns duplicated between sign-in.tsx and sign-up.tsx
+- [x] **[CR-M33]** Divider and footer UI patterns duplicated between sign-in.tsx and sign-up.tsx
   - Assignee: --
 
-- [ ] **[CR-M34]** Zero test files for auth feature -- critical gap for authentication module
+- [x] **[CR-M34]** Zero test files for auth feature -- critical gap for authentication module
   - Assignee: --
 
 ## P2 Suggestions
 
-- [ ] **[CR-M35]** Cache `expo-local-authentication` module after first import in useBiometric (`useBiometric.ts:74-75`)
+- [x] **[CR-M35]** Cache `expo-local-authentication` module after first import in useBiometric (`useBiometric.ts:74-75`)
   - Assignee: --
 
-- [ ] **[CR-M36]** Remove unnecessary `handleSubmit` wrapper in sign-in.tsx (`sign-in.tsx:19-21`)
+- [x] **[CR-M36]** Remove unnecessary `handleSubmit` wrapper in sign-in.tsx (`sign-in.tsx:19-21`)
   - Assignee: --
 
-- [ ] **[CR-M37]** Mixed English/Ukrainian labels (Email vs Пароль) -- consider i18n consistency
+- [x] **[CR-M37]** Mixed English/Ukrainian labels (Email vs Пароль) -- consider i18n consistency
   - Assignee: --
 
-- [ ] **[CR-M38]** AuthHeader logo hardcodes `bg-indigo-500` -- use theme variable (`AuthHeader.tsx:13`)
+- [x] **[CR-M38]** AuthHeader logo hardcodes `bg-indigo-500` -- use theme variable (`AuthHeader.tsx:13`)
   - Assignee: --
 
-- [ ] **[CR-M39]** No `onError` callback on login/register mutations for haptic/toast feedback
+- [x] **[CR-M39]** No `onError` callback on login/register mutations for haptic/toast feedback
   - Assignee: --
 
 ---
