@@ -37,6 +37,8 @@ export function StatsCard({ label, value, icon, trend, loading = false }: StatsC
       <View
         className="rounded-2xl bg-white p-4 dark:bg-gray-900"
         style={{ minWidth: 140, ...CARD_SHADOW }}
+        accessibilityLabel={label}
+        accessibilityState={{ busy: true }}
       >
         <Skeleton className="mb-3 h-7 w-16" rounded="md" />
         <Skeleton className="h-3 w-20" rounded="sm" />

@@ -56,6 +56,7 @@ export const CollabCard = React.memo(function CollabCard({ collab }: CollabCardP
     <Pressable
       onPress={() => {
         if (!SAFE_ID_REGEX.test(collab.id)) return;
+        // typed-routes: /campaigns/[id] exists at app/campaigns/[id].tsx — cast needed until `npx expo customize` regenerates .expo/types
         router.push(`/campaigns/${collab.id}` as never);
       }}
       accessibilityRole="button"
@@ -68,6 +69,7 @@ export const CollabCard = React.memo(function CollabCard({ collab }: CollabCardP
         placeholder={DEFAULT_BLURHASH}
         style={{ width: 48, height: 48, borderRadius: 24 }}
         contentFit="cover"
+        accessibilityLabel={`${collab.partnerName} лого`}
       />
 
       <View className="flex-1 gap-1">

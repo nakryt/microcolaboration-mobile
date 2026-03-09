@@ -171,7 +171,8 @@
   "dashboard": {
     "header": {
       "appName": "MicroCollab",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "notificationsSoon": "Notifications coming soon"
     },
     "stats": {
       "activeCollabs": "Active collaborations",

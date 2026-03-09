@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { shadowColor } from '@/shared/constants/colors';
+import { SAFE_ID_REGEX } from '@/shared/lib/validation';
 import type { RecentMatch } from '../types/dashboard.types';
 
 interface RecentMatchCardProps {
@@ -22,9 +23,14 @@ const CARD_SHADOW = {
 export const RecentMatchCard = React.memo(function RecentMatchCard({ match }: RecentMatchCardProps) {
   const router = useRouter();
 
+  const handlePress = useCallback(() => {
+    if (!SAFE_ID_REGEX.test(match.partnerId)) return;
+    router.push(`/matches/${match.partnerId}`);
+  }, [match.partnerId, router]);
+
   return (
     <Pressable
-      onPress={() => router.push('/(tabs)/matches')}
+      onPress={handlePress}
       accessibilityRole="button"
       accessibilityLabel={`Матч з ${match.partnerName}, рейтинг ${match.score}`}
       className="rounded-2xl bg-white p-3 dark:bg-gray-900"
@@ -35,6 +41,7 @@ export const RecentMatchCard = React.memo(function RecentMatchCard({ match }: Re
         placeholder={DEFAULT_BLURHASH}
         style={{ width: 64, height: 64, borderRadius: 32, alignSelf: 'center' }}
         contentFit="cover"
+        accessibilityLabel={`${match.partnerName} лого`}
       />
       <Text
         className="mt-2 text-center text-sm font-semibold text-gray-900 dark:text-white"

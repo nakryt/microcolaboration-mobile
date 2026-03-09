@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { ScrollView, View, Text, Pressable, RefreshControl } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDashboardSummary } from '@/features/dashboard/queries/useDashboardSummary';
 import { DashboardHeader } from '@/features/dashboard/components/DashboardHeader';
@@ -13,6 +14,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
   const { t } = useTranslation();
   return (
     <View className="items-center gap-4 px-4 py-8">
+      <Ionicons name="warning-outline" size={40} color="#9ca3af" />
       <Text className="text-center text-base text-gray-500 dark:text-gray-400">
         {t('dashboard.loadError')}
       </Text>

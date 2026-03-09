@@ -50,6 +50,7 @@ export function QuickAccessButtons() {
         icon={<Ionicons name="megaphone-outline" size={28} color={iconColor} />}
         label={t('dashboard.quickAccess.campaigns')}
         accessibilityLabel={t('dashboard.quickAccess.campaigns')}
+        // typed-routes: /campaigns exists at app/campaigns/index.tsx — cast needed until .expo/types is regenerated
         onPress={() => router.push('/campaigns' as never)}
       />
     </View>

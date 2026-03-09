@@ -21,6 +21,7 @@ export function ActiveCollabsSection({ collabs, loading }: ActiveCollabsSectionP
           {t('dashboard.activeCollabs.title')}
         </Text>
         <Pressable
+          // typed-routes: /campaigns exists at app/campaigns/index.tsx — cast needed until .expo/types is regenerated
           onPress={() => router.push('/campaigns' as never)}
           accessibilityRole="button"
           accessibilityLabel={t('dashboard.activeCollabs.seeAll')}
