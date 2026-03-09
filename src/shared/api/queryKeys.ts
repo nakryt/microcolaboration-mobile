@@ -10,6 +10,7 @@ export const queryKeys = {
     categories: () => ['business', 'categories'] as const,
     audienceTypes: () => ['business', 'audienceTypes'] as const,
     resourceTypes: () => ['business', 'resourceTypes'] as const,
+    placesSearch: (query: string) => ['business', 'places-search', query] as const,
   },
 
   discover: {
