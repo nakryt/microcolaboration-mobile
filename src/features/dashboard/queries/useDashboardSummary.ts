@@ -9,6 +9,5 @@ export function useDashboardSummary() {
     queryFn: dashboardService.getDashboardSummary,
     staleTime: 60_000,
     gcTime: 120_000,
-    refetchOnWindowFocus: true,
   });
 }

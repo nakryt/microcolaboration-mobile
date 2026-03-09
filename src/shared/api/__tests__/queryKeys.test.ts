@@ -214,6 +214,36 @@ describe('queryKeys', () => {
     });
   });
 
+  describe('snapshot — key shapes catch accidental renames', () => {
+    it('matches snapshot', () => {
+      expect({
+        'auth.profile': queryKeys.auth.profile(),
+        'business.myProfile': queryKeys.business.myProfile(),
+        'business.byId': queryKeys.business.byId('id-1'),
+        'business.categories': queryKeys.business.categories(),
+        'business.audienceTypes': queryKeys.business.audienceTypes(),
+        'business.resourceTypes': queryKeys.business.resourceTypes(),
+        'discover.candidates': queryKeys.discover.candidates(),
+        'matches.list': queryKeys.matches.list(),
+        'matches.detail': queryKeys.matches.detail('partner-1'),
+        'matches.collabTemplates': queryKeys.matches.collabTemplates(),
+        'chat.rooms': queryKeys.chat.rooms(),
+        'chat.messages': queryKeys.chat.messages('room-1'),
+        'collaborations.list': queryKeys.collaborations.list(),
+        'collaborations.detail': queryKeys.collaborations.detail('col-1'),
+        'vouchers.issued': queryKeys.vouchers.issued(),
+        'vouchers.redeemable': queryKeys.vouchers.redeemable(),
+        'vouchers.detail': queryKeys.vouchers.detail('v-1'),
+        'vouchers.stats': queryKeys.vouchers.stats('col-1'),
+        'analytics.dashboard': queryKeys.analytics.dashboard(30),
+        'notifications.list': queryKeys.notifications.list(),
+        'dashboard.summary': queryKeys.dashboard.summary(),
+        'qr.landing': queryKeys.qr.landing('code-1'),
+        'qr.scanResult': queryKeys.qr.scanResult('code-1'),
+      }).toMatchSnapshot();
+    });
+  });
+
   describe('collision safety — reserved ids do not collide with static keys', () => {
     it("business.byId('me') does not equal business.myProfile()", () => {
       expect(queryKeys.business.byId('me')).not.toEqual(queryKeys.business.myProfile());

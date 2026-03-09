@@ -19,6 +19,9 @@ export interface NotificationsResponse {
 export const notificationsApi = {
   list: (params?: { page?: number; unreadOnly?: boolean }): Promise<NotificationsResponse> =>
     apiCallUnwrap<NotificationsResponse>('/notifications', {
+      // params values (number | boolean | undefined) are all assignable to QueryParams
+      // at runtime; `as` widens the typed interface to the index-signature type that
+      // buildUrl requires — this cast is intentional and safe.
       query: params as QueryParams,
     }),
 

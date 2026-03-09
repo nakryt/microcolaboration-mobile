@@ -28,6 +28,9 @@ export const chatApi = {
   ): Promise<{ messages: ChatMessage[]; hasMore: boolean }> =>
     apiCallUnwrap<{ messages: ChatMessage[]; hasMore: boolean }>(
       `/chat/rooms/${roomId}/messages`,
+      // GetMessagesParams values (number | string | undefined) are all assignable to
+      // QueryParams at runtime; `as` widens the typed interface to the index-signature
+      // type that buildUrl requires — this cast is intentional and safe.
       { query: params as QueryParams },
     ),
 

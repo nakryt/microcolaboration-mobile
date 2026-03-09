@@ -90,6 +90,8 @@ export function createSSEConnection<T = unknown>(params: {
   let controller = new AbortController();
   // Tracks the current token so it can be updated after a successful refresh
   let currentToken = initialToken;
+  // Tracks the last event id for Last-Event-ID reconnect header (SSE spec §9.2)
+  let lastEventId: string | null = null;
 
   const abort = () => {
     aborted = true;
@@ -110,6 +112,7 @@ export function createSSEConnection<T = unknown>(params: {
       response = await fetchImpl(url, {
         headers: {
           ...(currentToken ? { Authorization: `Bearer ${currentToken}` } : {}),
+          ...(lastEventId !== null ? { 'Last-Event-ID': lastEventId } : {}),
           Accept: 'text/event-stream',
           'Cache-Control': 'no-cache',
         },
@@ -161,17 +164,29 @@ export function createSSEConnection<T = unknown>(params: {
       buffer = events.pop() ?? '';
 
       for (const event of events) {
+        let eventId: string | null = null;
+        let dataLine: string | null = null;
+
         for (const line of event.split('\n')) {
           const trimmed = line.trim();
-          if (trimmed.startsWith('data:')) {
-            const jsonStr = trimmed.slice('data:'.length).trim();
-            if (!jsonStr) continue;
-            try {
-              const parsed = JSON.parse(jsonStr) as T;
-              onMessage(parsed);
-            } catch {
-              // Malformed JSON — skip
-            }
+          if (trimmed.startsWith('id:')) {
+            eventId = trimmed.slice('id:'.length).trim();
+          } else if (trimmed.startsWith('data:')) {
+            dataLine = trimmed.slice('data:'.length).trim();
+          }
+          // retry: fields are intentionally ignored — we use our own backoff logic
+        }
+
+        if (eventId !== null) {
+          lastEventId = eventId;
+        }
+
+        if (dataLine) {
+          try {
+            const parsed = JSON.parse(dataLine) as T;
+            onMessage(parsed);
+          } catch {
+            // Malformed JSON — skip
           }
         }
       }

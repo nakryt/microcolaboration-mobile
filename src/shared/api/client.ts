@@ -173,8 +173,8 @@ export async function apiCallUnwrap<T = unknown>(
   return result.data;
 }
 
-// NOTE: SSE connections require server-side stream ticket auth.
-// Do NOT pass Bearer tokens in query params — use POST /auth/stream-ticket first.
+// Builds the full SSE endpoint URL. Authentication is handled via Bearer token
+// in the Authorization header on every request — see createSSEConnection in useSSE.ts.
 export function buildStreamUrl(path: string): string {
   return `${ENV.API_URL}${path}`;
 }

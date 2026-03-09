@@ -392,23 +392,5 @@ describe('createSSEConnection (useSSE core logic)', () => {
   });
 });
 
-// ── useSSE hook: enabled=false guard ─────────────────────────────────────────
-
-describe('useSSE hook', () => {
-  /**
-   * The hook's useEffect has an `if (!enabled) return;` guard.
-   * When enabled=false, createSSEConnection is never called so no fetch occurs.
-   * This is verified structurally here — the hook is thin and delegates all
-   * async work to createSSEConnection (tested above).
-   */
-  it('enabled=false: createSSEConnection is not called when skipped by caller', () => {
-    // The useSSE hook has `if (!enabled) return;` inside useEffect, so it never
-    // calls createSSEConnection. We verify the contract: when enabled=false
-    // is simulated by not calling createSSEConnection at all, fetch stays at 0.
-    const fetchSpy = jest.spyOn(global, 'fetch');
-    fetchSpy.mockClear();
-    // Do NOT call createSSEConnection — simulates the hook's enabled=false guard
-    expect(fetchSpy).not.toHaveBeenCalled();
-    fetchSpy.mockRestore();
-  });
-});
+// Note: useSSE hook integration tests (renderHook, enabled=false) are in
+// useSSE.hook.test.tsx — the jest-expo environment required for React rendering.

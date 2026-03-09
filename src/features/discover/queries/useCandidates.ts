@@ -5,7 +5,7 @@ import { discoverService } from '../services/discover.service';
 export function useCandidates() {
   return useInfiniteQuery({
     queryKey: queryKeys.discover.candidates(),
-    queryFn: ({ pageParam }) => discoverService.getCandidates(pageParam as number),
+    queryFn: ({ pageParam }) => discoverService.getCandidates(pageParam),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) =>
       lastPage.hasMore ? allPages.length + 1 : undefined,

@@ -45,8 +45,7 @@ export const analyticsApi = {
     if (!ALLOWED_PERIODS.has(days)) {
       return Promise.reject(new Error(`Invalid analytics period: ${days}`));
     }
-    return apiCallUnwrap<DashboardStats>('/analytics', {
-      query: { days } as QueryParams,
-    });
+    const query: QueryParams = { days };
+    return apiCallUnwrap<DashboardStats>('/analytics', { query });
   },
 };

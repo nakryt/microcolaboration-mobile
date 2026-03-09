@@ -1,8 +1,8 @@
-# Implementation Plan: Real-Time Chat Feature (Phase 8)
+# Implementation Plan: API Layer & useSSE Hook (Phase 7)
 
 **Status:** Complete
 **Started:** 2026-03-09
-**Task:** Phase 8 -- Real-Time Chat реалізуй
+**Task:** Phase 7 -- API Layer & useSSE Hook
 **Branch:** main
 
 ---
@@ -10,7 +10,7 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [x]
+- Phase 1: Implementation [x] (pre-existing review findings from REVIEW_TASKS.md)
 - Phase 2: Code Review + Security Audit (parallel) [x] (issues pre-existing from REVIEW_TASKS.md)
 - Phase 3: Fixes [x]
 
@@ -18,33 +18,27 @@
 
 ## Existing Implementation Status
 
-The chat feature was fully implemented. Most CR-CH issues were already fixed. All remaining items resolved in this phase.
+The API layer and useSSE hook were fully implemented. Pre-existing code review findings CR-API01..15 assessed:
 
 ### Already resolved
-- [x] CR-CH02: Deduplication in `useRealtimeChat` handles SSE race condition
-- [x] CR-CH04: `onStartReached` used for correct oldest-at-top pagination
-- [x] CR-CH15: `formatRelativeTime` uses `t()` i18n throughout
+- [x] CR-API01: All API modules use `apiCallUnwrap` — consistent error contract
+- [x] CR-API02: `onUnauthorized: refreshSSEToken` in `createSSEConnection` — 401 refresh present
+- [x] CR-API04: `queryKeys.business.byId` has `'detail'` discriminator (`['business', 'detail', id]`)
+- [x] CR-API05: `collaborations.detail` and `vouchers.detail` both have `'detail'` segment
+- [x] CR-API06: `useCategories` already uses `queryKeys.business.categories()` — no separate onboarding key exists
+- [x] CR-API08: `uploadToS3` has 60s timeout via AbortController
+- [x] CR-API10: Error messages in `client.ts` are English (not Ukrainian)
 
-### Fixed in this phase
+### To fix in this phase
 
 #### P0 — Critical
-- [x] CR-CH09: `reconnect` setTimeout tracked with `useRef`, cleared in `useEffect` cleanup
-
-#### P1 — Important
-- [x] CR-CH01: FlashList `overrideItemLayout` already present (estimatedItemSize not in FlashList v2 types)
-- [x] CR-CH03: `'непрочитаних'` → `t('chat.unread', { count })` + added key to all 6 locales
-- [x] CR-CH05: `messages.reverse()` → `useMemo([data])`
-- [x] CR-CH06: `ChatRoomItem` wrapped in `React.memo`
-- [x] CR-CH07: Back button `44px` → `48px` in `ChatHeader`
-- [x] CR-CH08: `KAV behavior="height"` on Android → `undefined`
-- [x] CR-CH10: `MessagesPage` extracted to `shared/types/chat.ts`
-- [x] CR-CH11: `markRead` guarded with `unreadCount > 0`
-- [x] CR-CH12: `useChatRooms()` called in `ChatRoomContent` to warm cache on deep-link
-- [x] CR-CH14: `MessageBubble` wrapped in `React.memo`
-- [x] CR-CH16: `ChatRoomItem.onPress(id: string)` eliminates inline closure in `renderItem`
-
-#### P2 — Tests
-- [x] CR-CH13: 29 unit tests for `useSendMessage` and `useRealtimeChat` logic
+- [x] CR-API03: Misleading comment in `client.ts:176-177` says "use POST /auth/stream-ticket" but `useSSE` uses `Bearer` token — removed outdated comment, clarified Bearer header auth
+- [x] CR-API07: `enabled=false` test in `useSSE.test.ts:404-413` is a tautology (never renders hook) — replaced with `renderHook` test in `useSSE.hook.test.tsx` (jest-expo env)
+- [x] CR-API09: `as QueryParams` casts — `analytics.ts` uses local `QueryParams` variable; others get explanatory comments matching vouchers.ts CR-V13 pattern
+- [x] CR-API12: Added snapshot test covering all 23 key shapes in `queryKeys.test.ts`
+- [x] CR-API13: `createSSEConnection` now tracks `lastEventId` from `id:` fields and sends `Last-Event-ID` header on reconnect
+- [x] CR-API14: Removed no-op `refetchOnWindowFocus: true` from `useDashboardSummary.ts`
+- [x] CR-API15: Removed unnecessary `pageParam as number` cast from `useCandidates.ts`
 
 ---
 
@@ -52,17 +46,13 @@ The chat feature was fully implemented. Most CR-CH issues were already fixed. Al
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | CR-CH09: setTimeout leak | useRealtimeChat.ts:116 | Fixed |
-| P1 | CR-CH03: hardcoded Ukrainian | ChatRoomItem.tsx:22 | Fixed |
-| P1 | CR-CH05: reverse() every render | [roomId].tsx:78 | Fixed |
-| P1 | CR-CH06: no React.memo | ChatRoomItem.tsx | Fixed |
-| P1 | CR-CH07: 44px touch target | ChatHeader.tsx:30 | Fixed |
-| P1 | CR-CH08: KAV height on Android | [roomId].tsx:162 | Fixed |
-| P1 | CR-CH10: MessagesPage duplicated | useRealtimeChat.ts + useSendMessage.ts | Fixed |
-| P1 | CR-CH11: markRead unconditional | [roomId].tsx:83 | Fixed |
-| P1 | CR-CH12: cold cache deep-link | [roomId].tsx:60 | Fixed |
-| P1 | CR-CH14: no React.memo | MessageBubble.tsx | Fixed |
-| P1 | CR-CH16: inline closure in renderItem | chat.tsx:26 | Fixed |
+| P0 | CR-API03: misleading stream-ticket comment | client.ts:176-177 | Fixed |
+| P1 | CR-API07: tautology enabled=false test | useSSE.test.ts:404-413 | Fixed |
+| P1 | CR-API09: `as QueryParams` casts | chat.ts:31, collaborations.ts:92, notifications.ts:22, analytics.ts:49 | Fixed |
+| P2 | CR-API12: no snapshot test for queryKeys | queryKeys.test.ts | Fixed |
+| P2 | CR-API13: no Last-Event-ID on reconnect | useSSE.ts (createSSEConnection) | Fixed |
+| P2 | CR-API14: refetchOnWindowFocus no-op | useDashboardSummary.ts:12 | Fixed |
+| P2 | CR-API15: pageParam as number cast | useCandidates.ts:8 | Fixed |
 
 ---
 
@@ -70,25 +60,26 @@ The chat feature was fully implemented. Most CR-CH issues were already fixed. Al
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `app/(tabs)/chat.tsx` | Modify | Done |
-| `app/chat/[roomId].tsx` | Modify | Done |
-| `src/features/chat/components/ChatRoomItem.tsx` | Modify | Done |
-| `src/features/chat/components/ChatHeader.tsx` | Modify | Done |
-| `src/features/chat/components/MessageBubble.tsx` | Modify | Done |
-| `src/features/chat/hooks/useRealtimeChat.ts` | Modify | Done |
-| `src/features/chat/hooks/useSendMessage.ts` | Modify | Done |
-| `src/shared/types/chat.ts` | Modify | Done |
-| `src/shared/i18n/locales/{en,uk,it,fr,bg,es}.json` | Modify | Done |
-| `src/features/chat/__tests__/useSendMessage.test.ts` | Create | Done |
-| `src/features/chat/__tests__/useRealtimeChat.test.ts` | Create | Done |
+| `src/shared/api/client.ts` | Modify | Done |
+| `src/shared/hooks/useSSE.ts` | Modify | Done |
+| `src/shared/hooks/__tests__/useSSE.test.ts` | Modify | Done |
+| `src/shared/hooks/__tests__/useSSE.hook.test.tsx` | Create | Done |
+| `src/shared/api/chat.ts` | Modify | Done |
+| `src/shared/api/collaborations.ts` | Modify | Done |
+| `src/shared/api/notifications.ts` | Modify | Done |
+| `src/shared/api/analytics.ts` | Modify | Done |
+| `src/shared/api/__tests__/queryKeys.test.ts` | Modify | Done |
+| `src/features/dashboard/queries/useDashboardSummary.ts` | Modify | Done |
+| `src/features/discover/queries/useCandidates.ts` | Modify | Done |
 
 ---
 
 ## Completion Checklist
 
-- [x] All CR-CH fixes applied
+- [x] All CR-API fixes applied
 - [x] TypeScript compiles clean (`npx tsc --noEmit`)
 - [x] No P0 issues
 - [x] P1 issues resolved
-- [x] 29 tests written and passing
-- [x] Accessibility verified
+- [x] Snapshot tests added for queryKeys
+- [x] Last-Event-ID support in SSE
+- [x] 64 tests passing
