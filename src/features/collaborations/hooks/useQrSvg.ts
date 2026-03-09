@@ -12,5 +12,13 @@ export function useQrSvg(collaborationId: string, businessId: string, enabled = 
     queryKey: queryKeys.collaborations.qrSvg(collaborationId, businessId),
     queryFn: () => collaborationsApi.getQrSvg(collaborationId, businessId),
     enabled: enabled && isValidCollabId && isValidBusinessId,
+    retry: (failureCount, error) => {
+      // Retry on 429 (rate limit) up to 3 times with back-off
+      if (error instanceof Error && error.message.includes('429')) {
+        return failureCount < 3;
+      }
+      return failureCount < 1;
+    },
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 10_000),
   });
 }

@@ -1,5 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Share, Pressable, Alert } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
+import * as MediaLibrary from 'expo-media-library';
+import { File, Paths } from 'expo-file-system';
 import { SvgXml } from 'react-native-svg';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -25,6 +28,10 @@ const DANGEROUS_SVG_PATTERNS = [
   /<foreignObject[\s>]/i,
   /on\w+\s*=/i,
   /javascript\s*:/i,
+  /data\s*:/i,
+  /<iframe[\s>]/i,
+  /<embed[\s>]/i,
+  /<object[\s>]/i,
 ];
 
 /** Validates that an SVG string is non-empty, starts with SVG markup, and has no dangerous content */
@@ -33,6 +40,27 @@ function isSafeSvgString(svg: string | null | undefined): svg is string {
   const trimmed = svg.trim();
   if (!trimmed.startsWith('<svg') && !trimmed.startsWith('<?xml')) return false;
   return !DANGEROUS_SVG_PATTERNS.some((pattern) => pattern.test(trimmed));
+}
+
+/** Max base64 payload size (5MB) to prevent memory issues during decode */
+const MAX_BASE64_SIZE = 5 * 1024 * 1024;
+
+/** Extracts the raw base64 payload from a data:image/png;base64,... string */
+function extractBase64Payload(dataUrl: string): string | null {
+  const match = /^data:image\/png;base64,(.+)$/s.exec(dataUrl);
+  const payload = match?.[1] ?? null;
+  if (payload && payload.length > MAX_BASE64_SIZE) return null;
+  return payload;
+}
+
+/** Decodes a base64 string into a Uint8Array using Hermes-compatible atob */
+function base64ToUint8Array(base64: string): Uint8Array {
+  const binaryString = atob(base64);
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return bytes;
 }
 
 interface QrCodeSectionProps {
@@ -87,13 +115,63 @@ export function QrCodeSection({
     }
   }
 
-  function handleCopyCode() {
+  async function handleCopyCode() {
+    await Clipboard.setStringAsync(activeQr.code);
     Alert.alert(t('collaborations.detail.copied'), activeQr.code);
   }
 
-  // TODO: When expo-media-library and expo-file-system are installed, implement proper
-  // gallery save by capturing the SVG as a PNG and saving to the device photo library.
-  // For now, "Save to Gallery" falls back to sharing the landing URL.
+  const [isSaving, setIsSaving] = useState(false);
+
+  async function handleSaveToGallery() {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    try {
+      // Require a base64 PNG data URL on the activeQr object
+      const { qrDataUrl } = activeQr;
+      if (!qrDataUrl) {
+        Alert.alert(t('qr.display.saveError'));
+        return;
+      }
+
+      const base64Payload = extractBase64Payload(qrDataUrl);
+      if (!base64Payload) {
+        Alert.alert(t('qr.display.saveError'));
+        return;
+      }
+
+      // Request media library permission
+      const { status } = await MediaLibrary.requestPermissionsAsync();
+      if (status !== MediaLibrary.PermissionStatus.GRANTED) {
+        Alert.alert(t('qr.display.permissionDenied'));
+        return;
+      }
+
+      // Write the PNG bytes to a temp file using the expo-file-system v2 API
+      const safeId = activeQr.id.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const tempFile = new File(Paths.cache, `qr_${safeId}.png`);
+
+      try {
+        const bytes = base64ToUint8Array(base64Payload);
+        tempFile.write(bytes);
+
+        await MediaLibrary.saveToLibraryAsync(tempFile.uri);
+
+        Alert.alert(t('qr.display.saved'));
+      } finally {
+        // Best-effort cleanup of the temp file — ignore errors
+        try {
+          tempFile.delete();
+        } catch {
+          // Ignore cleanup errors
+        }
+      }
+    } catch {
+      Alert.alert(t('qr.display.saveError'));
+    } finally {
+      setIsSaving(false);
+    }
+  }
 
   return (
     <Card className="gap-4">
@@ -117,7 +195,37 @@ export function QrCodeSection({
             height={200}
             accessibilityLabel={t('collaborations.detail.qrCode')}
           />
-        ) : null}
+        ) : (
+          <View className="h-52 w-52 items-center justify-center rounded-md bg-gray-100 dark:bg-gray-800">
+            <Text className="text-sm text-gray-400 dark:text-gray-500">
+              {t('collaborations.detail.qrCode')}
+            </Text>
+          </View>
+        )}
+      </View>
+
+      {/* Scan statistics */}
+      <View
+        className="flex-row justify-center gap-6"
+        accessibilityRole="summary"
+        accessibilityLabel={`${t('collaborations.detail.totalScans')}: ${activeQr.totalScans ?? 0}, ${t('collaborations.detail.uniqueScans')}: ${activeQr.uniqueScans ?? 0}`}
+      >
+        <View className="items-center">
+          <Text className="text-lg font-bold text-gray-900 dark:text-white">
+            {activeQr.totalScans ?? 0}
+          </Text>
+          <Text className="text-xs text-gray-500 dark:text-gray-400">
+            {t('collaborations.detail.totalScans')}
+          </Text>
+        </View>
+        <View className="items-center">
+          <Text className="text-lg font-bold text-gray-900 dark:text-white">
+            {activeQr.uniqueScans ?? 0}
+          </Text>
+          <Text className="text-xs text-gray-500 dark:text-gray-400">
+            {t('collaborations.detail.uniqueScans')}
+          </Text>
+        </View>
       </View>
 
       {/* Code display — tappable to copy */}
@@ -152,7 +260,7 @@ export function QrCodeSection({
           <Button
             onPress={() => void handleShare()}
             variant="outline"
-            size="sm"
+            size="md"
             accessibilityLabel={t('collaborations.detail.qrShare')}
           >
             {t('collaborations.detail.qrShare')}
@@ -160,9 +268,10 @@ export function QrCodeSection({
         </View>
         <View className="flex-1">
           <Button
-            onPress={() => void handleShare()}
+            onPress={() => void handleSaveToGallery()}
             variant="outline"
-            size="sm"
+            size="md"
+            loading={isSaving}
             accessibilityLabel={t('qr.display.saveToGallery')}
           >
             {t('qr.display.saveToGallery')}

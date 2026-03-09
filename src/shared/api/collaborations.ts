@@ -93,19 +93,19 @@ export const collaborationsApi = {
     }),
 
   getById: (id: string): Promise<CollaborationDetail> =>
-    apiCallUnwrap<CollaborationDetail>(`/collaborations/${id}`),
+    apiCallUnwrap<CollaborationDetail>(`/collaborations/${encodeURIComponent(id)}`),
 
   create: (payload: CreateCollaborationPayload): Promise<{ id: string }> =>
     apiCallUnwrap<{ id: string }>('/collaborations', { method: 'POST', body: payload }),
 
   update: (id: string, payload: UpdateCollaborationPayload): Promise<CollaborationDetail> =>
-    apiCallUnwrap<CollaborationDetail>(`/collaborations/${id}`, {
+    apiCallUnwrap<CollaborationDetail>(`/collaborations/${encodeURIComponent(id)}`, {
       method: 'PATCH',
       body: payload,
     }),
 
   getQrSvg: (id: string, businessId: string): Promise<QrSvgResponse> =>
-    apiCallUnwrap<QrSvgResponse>(`/collaborations/${id}/qr-svg`, {
+    apiCallUnwrap<QrSvgResponse>(`/collaborations/${encodeURIComponent(id)}/qr-svg`, {
       query: { businessId },
     }),
 };
