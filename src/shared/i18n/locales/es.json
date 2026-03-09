@@ -393,6 +393,7 @@
       "saveToGallery": "Guardar en galería",
       "saved": "¡Guardado!",
       "saveError": "Error al guardar",
+      "permissionDenied": "Se requiere permiso de galería para guardar el código QR",
       "svgLoading": "Cargando código QR..."
     }
   },
