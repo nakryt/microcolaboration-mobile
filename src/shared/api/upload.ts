@@ -16,6 +16,9 @@ export interface UploadLogoPayload {
 /**
  * Validates that a given URL is a legitimate AWS S3 HTTPS URL.
  * Prevents SSRF by rejecting any URL that does not meet the expected S3 pattern.
+ *
+ * P1-2: narrowed from `hostname.endsWith('.amazonaws.com')` (too broad) to explicit
+ * S3-specific patterns only — plain *.amazonaws.com would allow non-S3 AWS services.
  */
 function validateS3Url(url: string): void {
   let parsed: URL;
@@ -30,14 +33,17 @@ function validateS3Url(url: string): void {
   }
 
   const hostname = parsed.hostname.toLowerCase();
+
+  // Allowed S3 hostname patterns:
+  //   Virtual-hosted path-style: <bucket>.s3.<region>.amazonaws.com
+  //   Regional path-style:       s3.<region>.amazonaws.com
+  //   Global path-style:         s3.amazonaws.com
+  //   Legacy virtual-hosted:     <bucket>.s3.amazonaws.com
   const isValidS3Host =
-    hostname.endsWith('.amazonaws.com') ||
-    hostname === 'amazonaws.com' ||
-    hostname.endsWith('.s3.amazonaws.com') ||
-    // Virtual-hosted-style: <bucket>.s3.<region>.amazonaws.com
-    /\.s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname) ||
-    // Path-style: s3.<region>.amazonaws.com
-    /^s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname);
+    /^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]\.s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname) ||
+    /^s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname) ||
+    hostname === 's3.amazonaws.com' ||
+    /^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]\.s3\.amazonaws\.com$/.test(hostname);
 
   if (!isValidS3Host) {
     throw new Error('Invalid upload URL: must be a valid S3 HTTPS URL');

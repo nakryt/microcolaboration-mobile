@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react';
+import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import {
   View,
   Text,
@@ -20,16 +20,26 @@ import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { geocodeApi } from '@/shared/api/geocode';
 import type { PlaceSuggestion } from '@/shared/api/geocode';
+import { useToast } from '@/stores/useToastStore';
 import { createBusinessProfileSchema, type BusinessProfileFormData } from '../utils/validation';
 import { useUpdateBusiness } from '../queries/useUpdateBusiness';
 import { useCategories } from '@/features/onboarding/queries/useCategories';
-import type { Business } from '@/shared/types/business';
+import type { Business, PriceRange, AudienceSize } from '@/shared/types/business';
 
 interface BusinessProfileFormProps {
   business: Business;
   onSuccess: () => void;
   onCancel: () => void;
 }
+
+const VALID_PRICE_RANGES: readonly PriceRange[] = ['budget', 'mid', 'premium', 'luxury'];
+const VALID_AUDIENCE_SIZES: readonly AudienceSize[] = [
+  'micro',
+  'small',
+  'medium',
+  'large',
+  'enterprise',
+];
 
 function toFormDefaults(business: Business): BusinessProfileFormData {
   return {
@@ -40,8 +50,15 @@ function toFormDefaults(business: Business): BusinessProfileFormData {
     city: business.city ?? '',
     latitude: business.latitude ?? undefined,
     longitude: business.longitude ?? undefined,
-    priceRange: (business.priceRange as BusinessProfileFormData['priceRange']) ?? '',
-    audienceSize: (business.audienceSize as BusinessProfileFormData['audienceSize']) ?? '',
+    // CR-B07: safe check against known values instead of unsafe `as` cast
+    priceRange:
+      business.priceRange != null && VALID_PRICE_RANGES.includes(business.priceRange)
+        ? business.priceRange
+        : '',
+    audienceSize:
+      business.audienceSize != null && VALID_AUDIENCE_SIZES.includes(business.audienceSize)
+        ? business.audienceSize
+        : '',
     instagramHandle: business.instagramHandle ?? '',
     instagramFollowers: business.instagramFollowers ?? undefined,
     website: business.website ?? '',
@@ -57,6 +74,7 @@ export function BusinessProfileForm({
   const { t } = useTranslation();
   const updateMutation = useUpdateBusiness();
   const { data: categories, isLoading: categoriesLoading } = useCategories();
+  const { show: showToast } = useToast();
 
   // CR-B01: schema factory with i18n
   const schema = useMemo(() => createBusinessProfileSchema(t), [t]);
@@ -66,6 +84,18 @@ export function BusinessProfileForm({
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isSearchingLocation, setIsSearchingLocation] = useState(false);
   const [locationInputFocused, setLocationInputFocused] = useState(false);
+
+  // CR-B05: store timeout ID so it can be cleared on unmount
+  const hideSuggestionsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // CR-B05: clear pending timeout on unmount to prevent state updates on unmounted component
+  useEffect(() => {
+    return () => {
+      if (hideSuggestionsTimerRef.current !== null) {
+        clearTimeout(hideSuggestionsTimerRef.current);
+      }
+    };
+  }, []);
 
   const debouncedLocationQuery = useDebounce(locationQuery, 350);
 
@@ -136,24 +166,34 @@ export function BusinessProfileForm({
     [setValue],
   );
 
-  const priceRangeOptions: SelectOption[] = [
-    { value: 'budget', label: t('businessProfile.priceRange.budget') },
-    { value: 'mid', label: t('businessProfile.priceRange.mid') },
-    { value: 'premium', label: t('businessProfile.priceRange.premium') },
-    { value: 'luxury', label: t('businessProfile.priceRange.luxury') },
-  ];
+  // CR-B06: wrap option arrays in useMemo to avoid re-creation on every render
+  const priceRangeOptions = useMemo<SelectOption[]>(
+    () => [
+      { value: 'budget', label: t('businessProfile.priceRange.budget') },
+      { value: 'mid', label: t('businessProfile.priceRange.mid') },
+      { value: 'premium', label: t('businessProfile.priceRange.premium') },
+      { value: 'luxury', label: t('businessProfile.priceRange.luxury') },
+    ],
+    [t],
+  );
 
-  const audienceSizeOptions: SelectOption[] = [
-    { value: 'micro', label: t('businessProfile.audienceSize.micro') },
-    { value: 'small', label: t('businessProfile.audienceSize.small') },
-    { value: 'medium', label: t('businessProfile.audienceSize.medium') },
-    { value: 'large', label: t('businessProfile.audienceSize.large') },
-    { value: 'enterprise', label: t('businessProfile.audienceSize.enterprise') },
-  ];
+  const audienceSizeOptions = useMemo<SelectOption[]>(
+    () => [
+      { value: 'micro', label: t('businessProfile.audienceSize.micro') },
+      { value: 'small', label: t('businessProfile.audienceSize.small') },
+      { value: 'medium', label: t('businessProfile.audienceSize.medium') },
+      { value: 'large', label: t('businessProfile.audienceSize.large') },
+      { value: 'enterprise', label: t('businessProfile.audienceSize.enterprise') },
+    ],
+    [t],
+  );
 
-  const categoryOptions: SelectOption[] =
-    categories?.map((c) => ({ value: c.id, label: c.name })) ?? [];
+  const categoryOptions = useMemo<SelectOption[]>(
+    () => categories?.map((c) => ({ value: c.id, label: c.name })) ?? [],
+    [categories],
+  );
 
+  // CR-B08: remove redundant `as` casts — Zod already narrows the types
   const onSubmit = (data: BusinessProfileFormData) => {
     const payload: Parameters<typeof updateMutation.mutate>[0] = {
       name: data.name,
@@ -163,10 +203,8 @@ export function BusinessProfileForm({
       city: data.city || undefined,
       latitude: data.latitude,
       longitude: data.longitude,
-      priceRange: (data.priceRange as 'budget' | 'mid' | 'premium' | 'luxury') || undefined,
-      audienceSize:
-        (data.audienceSize as 'micro' | 'small' | 'medium' | 'large' | 'enterprise') ||
-        undefined,
+      priceRange: data.priceRange || undefined,
+      audienceSize: data.audienceSize || undefined,
       instagramHandle: data.instagramHandle
         ? data.instagramHandle.replace(/^@/, '')
         : undefined,
@@ -179,7 +217,11 @@ export function BusinessProfileForm({
     };
 
     updateMutation.mutate(payload, {
-      onSuccess,
+      onSuccess: () => {
+        // CR-B09: show success toast after save
+        showToast(t('businessProfile.saveSuccess'), 'success');
+        onSuccess();
+      },
     });
   };
 
@@ -246,7 +288,10 @@ export function BusinessProfileForm({
         )}
       </View>
 
-      {/* Location */}
+      {/* Location
+          TODO: Extract this autocomplete input to a LocationSearchInput component in the future.
+          It intentionally uses a raw TextInput (not the shared Input) to support the
+          suggestions overlay, but should be encapsulated to avoid form complexity. */}
       <View className="gap-1.5">
         <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
           {t('businessProfile.locationLabel')} ({t('common.optional')})
@@ -254,7 +299,9 @@ export function BusinessProfileForm({
         <View
           className={cn(
             'h-12 flex-row items-center rounded-xl border px-4',
-            'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
+            errors.location
+              ? 'border-red-400 bg-gray-50 dark:border-red-500 dark:bg-gray-900'
+              : 'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
           )}
         >
           <TextInput
@@ -266,7 +313,14 @@ export function BusinessProfileForm({
             onFocus={() => setLocationInputFocused(true)}
             onBlur={() => {
               setLocationInputFocused(false);
-              setTimeout(() => setShowSuggestions(false), 200);
+              // CR-B05: store timer ref so we can clear it on unmount
+              if (hideSuggestionsTimerRef.current !== null) {
+                clearTimeout(hideSuggestionsTimerRef.current);
+              }
+              hideSuggestionsTimerRef.current = setTimeout(() => {
+                setShowSuggestions(false);
+                hideSuggestionsTimerRef.current = null;
+              }, 200);
             }}
             placeholder={t('businessProfile.locationPlaceholder')}
             placeholderTextColor={placeholderColor}
@@ -277,6 +331,11 @@ export function BusinessProfileForm({
             <ActivityIndicator color={iconColors.primaryLight} size="small" />
           )}
         </View>
+
+        {/* CR-B15: show error message to match the shared Input component style */}
+        {errors.location?.message != null && (
+          <Text className="text-xs text-red-500">{errors.location.message}</Text>
+        )}
 
         {showSuggestions && locationSuggestions.length > 0 && (
           <View className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">

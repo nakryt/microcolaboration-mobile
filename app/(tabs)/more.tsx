@@ -5,6 +5,34 @@ import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { LanguageSwitcher } from '@/features/settings/components/LanguageSwitcher';
 
+// CR-B25: extracted repeated Pressable menu item pattern into a MenuRow component
+interface MenuRowProps {
+  onPress: () => void;
+  accessibilityLabel: string;
+  label: string;
+  labelClassName?: string;
+  className?: string;
+}
+
+function MenuRow({
+  onPress,
+  accessibilityLabel,
+  label,
+  labelClassName = 'text-base font-medium text-gray-900 dark:text-white',
+  className = 'flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800',
+}: MenuRowProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      className={className}
+    >
+      <Text className={labelClassName}>{label}</Text>
+    </Pressable>
+  );
+}
+
 export default function MoreScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -68,51 +96,33 @@ export default function MoreScreen() {
             {t('settings.account')}
           </Text>
           <View className="overflow-hidden rounded-xl">
-            {/* Analytics */}
-            <Pressable
+            <MenuRow
+              onPress={() => router.push('/business')}
+              accessibilityLabel={t('businessProfile.title')}
+              label={t('businessProfile.title')}
+            />
+            <MenuRow
               onPress={() => router.push('/analytics')}
-              accessibilityRole="button"
               accessibilityLabel={t('analytics.title')}
-              className="flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800"
-            >
-              <Text className="text-base font-medium text-gray-900 dark:text-white">
-                {t('analytics.title')}
-              </Text>
-            </Pressable>
-
-            {/* Vouchers */}
-            <Pressable
+              label={t('analytics.title')}
+            />
+            <MenuRow
               onPress={() => router.push('/vouchers')}
-              accessibilityRole="button"
               accessibilityLabel={t('vouchers.title')}
-              className="flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800"
-            >
-              <Text className="text-base font-medium text-gray-900 dark:text-white">
-                {t('vouchers.title')}
-              </Text>
-            </Pressable>
-
-            {/* Scan QR Code */}
-            <Pressable
+              label={t('vouchers.title')}
+            />
+            <MenuRow
               onPress={() => router.push('/qr-scanner')}
-              accessibilityRole="button"
               accessibilityLabel={t('qr.scanner.title')}
-              className="flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800"
-            >
-              <Text className="text-base font-medium text-gray-900 dark:text-white">
-                {t('qr.scanner.title')}
-              </Text>
-            </Pressable>
-
-            {/* Logout */}
-            <Pressable
+              label={t('qr.scanner.title')}
+            />
+            <MenuRow
               onPress={handleLogout}
-              accessibilityRole="button"
               accessibilityLabel={t('settings.logout')}
+              label={t('settings.logout')}
+              labelClassName="text-base font-medium text-red-500"
               className="flex-row items-center gap-3 bg-white px-4 py-4 active:bg-gray-50 dark:bg-gray-900 dark:active:bg-gray-800"
-            >
-              <Text className="text-base font-medium text-red-500">{t('settings.logout')}</Text>
-            </Pressable>
+            />
           </View>
         </View>
       </ScrollView>

@@ -49,12 +49,14 @@ export function createBusinessProfileSchema(t: TFn) {
       .optional()
       .or(z.literal('')),
 
+    // CR-B21: removed `.or(z.nan())` — NaN is not a valid follower count.
+    // The form's onChangeText handler already converts NaN to `undefined` before
+    // calling onChange, so Zod will only ever see a valid integer or undefined here.
     instagramFollowers: z
       .number()
       .int()
       .min(0, t('businessProfile.validation.followersPositive'))
-      .optional()
-      .or(z.nan()),
+      .optional(),
 
     website: z
       .string()

@@ -1,11 +1,12 @@
-import React, { useState, useCallback } from 'react';
-import { View, Text, TextInput, Pressable, ActivityIndicator } from 'react-native';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { View, Text, TextInput, Pressable, ActivityIndicator, InteractionManager } from 'react-native';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/shared/lib/cn';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { placeholderColor, iconColors } from '@/shared/constants/colors';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { useToast } from '@/stores/useToastStore';
 import { useSearchPlaces, useVerifyBusiness } from '../queries/useVerifyBusiness';
 import type { GooglePlace } from '@/features/onboarding/services/onboarding.service';
 
@@ -15,10 +16,14 @@ interface VerificationSectionProps {
 
 export function VerificationSection({ isVerified }: VerificationSectionProps) {
   const { t } = useTranslation();
+  const { show: showToast } = useToast();
   const [isExpanded, setIsExpanded] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [selectedPlace, setSelectedPlace] = useState<GooglePlace | null>(null);
   const [isJustVerified, setIsJustVerified] = useState(false);
+
+  // CR-B24: use a ref + InteractionManager to focus after layout settles
+  const searchInputRef = useRef<TextInput>(null);
 
   const debouncedQuery = useDebounce(searchText, 300);
 
@@ -35,6 +40,15 @@ export function VerificationSection({ isVerified }: VerificationSectionProps) {
     setSelectedPlace(null);
   }, []);
 
+  // CR-B24: focus the search input after interactions settle instead of autoFocus
+  useEffect(() => {
+    if (!isExpanded) return;
+    const task = InteractionManager.runAfterInteractions(() => {
+      searchInputRef.current?.focus();
+    });
+    return () => task.cancel();
+  }, [isExpanded]);
+
   const handleSelectPlace = useCallback((place: GooglePlace) => {
     setSelectedPlace(place);
     setSearchText(place.name);
@@ -47,10 +61,12 @@ export function VerificationSection({ isVerified }: VerificationSectionProps) {
       onSuccess: () => {
         setIsJustVerified(true);
         setIsExpanded(false);
+        // CR-B09: show success toast after verification
+        showToast(t('businessProfile.verifySuccess'), 'success');
       },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedPlace]);
+  }, [selectedPlace, showToast, t]);
 
   const handleBack = useCallback(() => {
     setSelectedPlace(null);
@@ -92,6 +108,7 @@ export function VerificationSection({ isVerified }: VerificationSectionProps) {
                 )}
               >
                 <TextInput
+                  ref={searchInputRef}
                   value={searchText}
                   onChangeText={(text) => {
                     setSearchText(text);
@@ -101,7 +118,6 @@ export function VerificationSection({ isVerified }: VerificationSectionProps) {
                   placeholderTextColor={placeholderColor}
                   accessibilityLabel={t('businessProfile.verifySearch')}
                   className="flex-1 text-base text-gray-900 dark:text-white"
-                  autoFocus
                 />
                 {isSearching && (
                   <ActivityIndicator color={iconColors.primaryLight} size="small" />
