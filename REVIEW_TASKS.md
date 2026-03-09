@@ -9,74 +9,74 @@
 
 ## P0 Critical
 
-- [ ] **[CR-M01]** Remove duplicate type definitions (`ApiSuccess`/`ApiError`/`ApiResult` in `src/shared/api/client.ts:4-6` and `AuthUser` in `src/stores/useAuthStore.ts:6-12`). Import from `src/shared/types/` instead.
+- [x] **[CR-M01]** Remove duplicate type definitions (`ApiSuccess`/`ApiError`/`ApiResult` in `src/shared/api/client.ts:4-6` and `AuthUser` in `src/stores/useAuthStore.ts:6-12`). Import from `src/shared/types/` instead.
   - Risk: type divergence across codebase
   - Assignee: --
 
-- [ ] **[CR-M02]** `buildStreamUrl` leaks auth token as URL query parameter (`src/shared/api/client.ts:129-133`). Replace with header-based auth or short-lived ticket.
+- [x] **[CR-M02]** `buildStreamUrl` leaks auth token as URL query parameter (`src/shared/api/client.ts:129-133`). Replace with header-based auth or short-lived ticket.
   - Risk: token exposure in server logs, CDN caches, Referer headers
   - Assignee: --
 
-- [ ] **[CR-M03]** `AuthProvider` silently clears user on network failure with no user feedback (`src/shared/providers/AuthProvider.tsx:42-43`). Add error state or retry prompt.
+- [x] **[CR-M03]** `AuthProvider` silently clears user on network failure with no user feedback (`src/shared/providers/AuthProvider.tsx:42-43`). Add error state or retry prompt.
   - Risk: users silently logged out on transient network issues
   - Assignee: --
 
-- [ ] **[CR-M04]** `tsconfig.json` missing `noUncheckedIndexedAccess`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters` per styleguide.
+- [x] **[CR-M04]** `tsconfig.json` missing `noUncheckedIndexedAccess`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters` per styleguide.
   - Risk: unsafe indexed access, missed return paths
   - Assignee: --
 
-- [ ] **[CR-M05]** Token refresh retry does not pass `newToken` explicitly (`src/shared/api/client.ts:102`). Potential race if SecureStore write has not flushed.
+- [x] **[CR-M05]** Token refresh retry does not pass `newToken` explicitly (`src/shared/api/client.ts:102`). Potential race if SecureStore write has not flushed.
   - Risk: infinite 401 loop on slow storage
   - Assignee: --
 
 ## P1 Important
 
-- [ ] **[CR-M06]** Hardcoded color hex values in `app/(tabs)/_layout.tsx:11-13`. Use theme tokens.
+- [x] **[CR-M06]** Hardcoded color hex values in `app/(tabs)/_layout.tsx:11-13`. Use theme tokens.
   - Assignee: --
 
-- [ ] **[CR-M07]** Hardcoded color hex in `Button` ActivityIndicator (`src/components/ui/Button.tsx:74`).
+- [x] **[CR-M07]** Hardcoded color hex in `Button` ActivityIndicator (`src/components/ui/Button.tsx:74`).
   - Assignee: --
 
-- [ ] **[CR-M08]** `Skeleton` uses legacy `Animated` API instead of `react-native-reanimated` (`src/components/ui/Skeleton.tsx:2`).
+- [x] **[CR-M08]** `Skeleton` uses legacy `Animated` API instead of `react-native-reanimated` (`src/components/ui/Skeleton.tsx:2`).
   - Risk: JS thread animation jank during scrolling
   - Assignee: --
 
-- [ ] **[CR-M09]** `Button.children` typed as `string` only (`src/components/ui/Button.tsx:47`). Blocks icon buttons / composed content.
+- [x] **[CR-M09]** `Button.children` typed as `string` only (`src/components/ui/Button.tsx:47`). Blocks icon buttons / composed content.
   - Assignee: --
 
-- [ ] **[CR-M10]** `useNetworkStatus` hook is never called -- dead code (`src/shared/hooks/useNetworkStatus.ts`).
+- [x] **[CR-M10]** `useNetworkStatus` hook is never called -- dead code (`src/shared/hooks/useNetworkStatus.ts`).
   - Assignee: --
 
-- [ ] **[CR-M11]** No `accessibilityRole="header"` on heading Text elements in placeholder screens.
+- [x] **[CR-M11]** No `accessibilityRole="header"` on heading Text elements in placeholder screens.
   - Assignee: --
 
-- [ ] **[CR-M12]** `NotificationStore.prependNotification` recalculates unreadCount via O(n) filter on every push (`src/stores/useNotificationStore.ts:32`).
+- [x] **[CR-M12]** `NotificationStore.prependNotification` recalculates unreadCount via O(n) filter on every push (`src/stores/useNotificationStore.ts:32`).
   - Assignee: --
 
-- [ ] **[CR-M13]** `QueryClient` retry logic matches errors by string inclusion -- brittle (`src/shared/lib/query-client.ts:9-11`).
+- [x] **[CR-M13]** `QueryClient` retry logic matches errors by string inclusion -- brittle (`src/shared/lib/query-client.ts:9-11`).
   - Assignee: --
 
-- [ ] **[CR-M14]** `Input` spreads `...props` after `accessibilityLabel` allowing accidental override (`src/components/ui/Input.tsx:28`).
+- [x] **[CR-M14]** `Input` spreads `...props` after `accessibilityLabel` allowing accidental override (`src/components/ui/Input.tsx:28`).
   - Assignee: --
 
 ## P2 Suggestions
 
-- [ ] **[CR-M15]** Placeholder screens duplicate `SafeAreaView` pattern instead of using `ScreenLayout` component.
+- [x] **[CR-M15]** Placeholder screens duplicate `SafeAreaView` pattern instead of using `ScreenLayout` component.
   - Assignee: --
 
-- [ ] **[CR-M16]** `Avatar` `expo-image` missing `transition` and `placeholder` props for smoother loading (`src/components/ui/Avatar.tsx:44`).
+- [x] **[CR-M16]** `Avatar` `expo-image` missing `transition` and `placeholder` props for smoother loading (`src/components/ui/Avatar.tsx:44`).
   - Assignee: --
 
-- [ ] **[CR-M17]** `Skeleton` declares `width`/`height` props but ignores them (`src/components/ui/Skeleton.tsx:7-8`).
+- [x] **[CR-M17]** `Skeleton` declares `width`/`height` props but ignores them (`src/components/ui/Skeleton.tsx:7-8`).
   - Assignee: --
 
-- [ ] **[CR-M18]** `biome.json` sets `noExplicitAny` to `"warn"` -- should be `"error"` per styleguide (`biome.json:16`).
+- [x] **[CR-M18]** `biome.json` sets `noExplicitAny` to `"warn"` -- should be `"error"` per styleguide (`biome.json:16`).
   - Assignee: --
 
-- [ ] **[CR-M19]** `UserProfileResponse` type inline in `AuthProvider.tsx:11-16` -- move to `types/auth.ts`.
+- [x] **[CR-M19]** `UserProfileResponse` type inline in `AuthProvider.tsx:11-16` -- move to `types/auth.ts`.
   - Assignee: --
 
-- [ ] **[CR-M20]** `AuthGate` component defined inside `_layout.tsx:16-51` -- extract for testability.
+- [x] **[CR-M20]** `AuthGate` component defined inside `_layout.tsx:16-51` -- extract for testability.
   - Assignee: --
 
 ---
