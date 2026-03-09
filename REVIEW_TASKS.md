@@ -593,7 +593,7 @@
 
 ## P0 Critical
 
-- [ ] **[CR-AN01]** Replace hardcoded hex colors in DailyChart with design tokens from `@/shared/constants/colors`
+- [x] **[CR-AN01]** Replace hardcoded hex colors in DailyChart with design tokens from `@/shared/constants/colors`
   - Location: `src/features/analytics/components/DailyChart.tsx:25-26,59,88`
   - Four hex values (`#6b7280`, `#9ca3af`, `#1f2937`, `#f3f4f6`, `#3b82f6`) bypass the single-source-of-truth colors.ts
   - colors.ts header comment: "All components must import from here -- no hardcoded hex values anywhere else."
@@ -601,7 +601,7 @@
   - Assignee: --
   - Due: before merge
 
-- [ ] **[CR-AN02]** Fix hardcoded `toLocaleString('en-US')` and `$` currency symbol in StatsGrid
+- [x] **[CR-AN02]** Fix hardcoded `toLocaleString('en-US')` and `$` currency symbol in StatsGrid
   - Location: `src/features/analytics/components/StatsGrid.tsx:14,68`
   - Revenue formatting ignores user locale, hardcodes USD symbol for all 6 locales
   - Fix: Use `Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD' })`
@@ -610,19 +610,19 @@
 
 ## P1 Important
 
-- [ ] **[CR-AN03]** Increase touch target size for PeriodSelector buttons to minimum 48x48dp
+- [x] **[CR-AN03]** Increase touch target size for PeriodSelector buttons to minimum 48x48dp
   - Location: `src/features/analytics/components/PeriodSelector.tsx:39`
   - Current `py-2` gives approx 30dp height, below WCAG 2.5.5 minimum
   - Fix: Add `min-h-[48px] items-center justify-center`
   - Assignee: --
 
-- [ ] **[CR-AN04]** Add `accessible` and `accessibilityLabel` to StatCard
+- [x] **[CR-AN04]** Add `accessible` and `accessibilityLabel` to StatCard
   - Location: `src/features/analytics/components/StatCard.tsx:17-37`
   - Screen readers read icon, value, and label as separate unrelated elements
   - Fix: Add `accessible accessibilityLabel={...}` to parent View
   - Assignee: --
 
-- [ ] **[CR-AN05]** Provide data summary in DailyChart accessibility label
+- [x] **[CR-AN05]** Provide data summary in DailyChart accessibility label
   - Location: `src/features/analytics/components/DailyChart.tsx:47`
   - Generic "Referral chart for 30 days" gives screen readers zero actual data
   - Fix: Compute and append totals for incoming/outgoing
@@ -638,13 +638,13 @@
   - Minimum: useAnalytics hook, StatsGrid formatting, PeriodSelector interaction, DailyChart empty state
   - Assignee: -- ✅ Fixed: 30 tests written across 3 files
 
-- [ ] **[CR-AN08]** Add defensive null guards for numeric fields in StatsGrid and TopPartnerItem
+- [x] **[CR-AN08]** Add defensive null guards for numeric fields in StatsGrid and TopPartnerItem
   - Location: `src/features/analytics/components/StatsGrid.tsx:14,18`, `src/features/analytics/components/TopPartnerItem.tsx:21`
   - `toLocaleString()` and `toFixed()` crash if API returns null/undefined
   - Fix: Use `(value ?? 0)` pattern or add Zod validation at API layer
   - Assignee: --
 
-- [ ] **[CR-AN09]** Fix inconsistent callback patterns in AnalyticsScreen
+- [x] **[CR-AN09]** Fix inconsistent callback patterns in AnalyticsScreen
   - Location: `app/analytics/index.tsx:58`
   - ErrorState retry uses inline arrow while other callbacks use useCallback
   - Fix: Pass `handleRefresh` directly to `onRetry`

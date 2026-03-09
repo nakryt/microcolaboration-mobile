@@ -27,6 +27,7 @@ const palette = {
 
   // Dark UI
   darkBorder: '#1f1f1f',
+  gray900: '#1f2937',
 } as const;
 
 // ─── Semantic tokens ──────────────────────────────────────────────────────────
@@ -79,5 +80,5 @@ export const chartColors = {
   axisLight: palette.gray400,
   axisDark: palette.gray500,
   gridLight: palette.gray100,
-  gridDark: '#1f2937',
+  gridDark: palette.gray900,
 } as const;

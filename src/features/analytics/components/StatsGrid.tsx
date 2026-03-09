@@ -9,10 +9,15 @@ interface StatsGridProps {
 }
 
 export const StatsGrid = React.memo(function StatsGrid({ stats }: StatsGridProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const revenue = stats.estimatedRevenue ?? 0;
-  const revenueFormatted = `$${Math.round(revenue).toLocaleString()}`;
+  // CR-AN02: use Intl.NumberFormat with current locale for currency formatting
+  const revenueFormatted = new Intl.NumberFormat(i18n.language, {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(revenue);
   const conversionRate = stats.conversionRate ?? 0;
   const conversionRateSuffix = `${conversionRate.toFixed(1)}%`;
 

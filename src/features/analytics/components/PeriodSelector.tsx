@@ -42,7 +42,7 @@ export const PeriodSelector = React.memo(function PeriodSelector({
             accessibilityState={{ selected: isActive }}
             style={isActive ? { backgroundColor: tabColors.active } : undefined}
             className={[
-              'rounded-full px-5 py-3',
+              'min-h-[48px] items-center justify-center rounded-full px-5',
               isActive ? '' : 'bg-gray-200 dark:bg-gray-800',
             ].join(' ')}
           >
