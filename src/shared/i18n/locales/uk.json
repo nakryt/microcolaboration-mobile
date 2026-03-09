@@ -472,7 +472,8 @@
     "messageField": "Поле повідомлення",
     "sendMessage": "Надіслати повідомлення",
     "minutesSuffix": "хв",
-    "hoursSuffix": "год"
+    "hoursSuffix": "год",
+    "unread": "{{count}} непрочитаних"
   },
   "analytics": {
     "title": "Аналітика",

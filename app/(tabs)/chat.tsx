@@ -16,6 +16,7 @@ export default function ChatScreen() {
   const router = useRouter();
   const { data: rooms, isLoading, isError, refetch, isRefetching } = useChatRooms();
 
+  // CR-CH16: stable callback passed directly to ChatRoomItem — no inline closure in renderItem
   const handlePress = useCallback(
     (roomId: string) => {
       router.push(`/chat/${roomId}`);
@@ -23,9 +24,10 @@ export default function ChatScreen() {
     [router],
   );
 
+  // CR-CH16: renderItem no longer wraps onPress in an inline function
   const renderItem = useCallback(
     ({ item }: { item: ChatRoom }) => (
-      <ChatRoomItem room={item} onPress={() => handlePress(item.id)} />
+      <ChatRoomItem room={item} onPress={handlePress} />
     ),
     [handlePress],
   );

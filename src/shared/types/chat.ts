@@ -22,6 +22,12 @@ export interface ChatMessage {
   createdAt: string;
 }
 
+/** Shared page shape used by useSendMessage and useRealtimeChat (CR-CH10) */
+export interface MessagesPage {
+  messages: ChatMessage[];
+  hasMore: boolean;
+}
+
 export type SSEChatEvent =
   | ChatMessage
   | { type: 'connected'; roomId: string }

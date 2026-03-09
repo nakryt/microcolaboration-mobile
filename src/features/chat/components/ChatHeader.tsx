@@ -27,7 +27,7 @@ export function ChatHeader({ partner, isConnected, onBack }: ChatHeaderProps) {
         accessibilityRole="button"
         accessibilityLabel={t('common.back')}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
-        className="min-h-[44px] min-w-[44px] items-center justify-center rounded-full"
+        className="min-h-[48px] min-w-[48px] items-center justify-center rounded-full"
       >
         <ChevronLeft size={24} color={isDark ? '#ffffff' : '#111827'} />
       </Pressable>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Text, View } from 'react-native';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { formatMessageTime } from '../utils/formatRelativeTime';
@@ -10,7 +10,7 @@ interface MessageBubbleProps {
   showTimestamp?: boolean;
 }
 
-export function MessageBubble({ message, isOwn, showTimestamp = true }: MessageBubbleProps) {
+export const MessageBubble = memo(function MessageBubble({ message, isOwn, showTimestamp = true }: MessageBubbleProps) {
   const { t } = useTranslation();
   const time = formatMessageTime(message.createdAt);
   const senderLabel = isOwn ? t('chat.you') : t('chat.partner');
@@ -53,4 +53,4 @@ export function MessageBubble({ message, isOwn, showTimestamp = true }: MessageB
       )}
     </View>
   );
-}
+});

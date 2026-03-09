@@ -472,7 +472,8 @@
     "messageField": "Поле за съобщение",
     "sendMessage": "Изпрати съобщение",
     "minutesSuffix": "мин",
-    "hoursSuffix": "ч"
+    "hoursSuffix": "ч",
+    "unread": "{{count}} непрочетени"
   },
   "analytics": {
     "title": "Аналитика",

@@ -472,7 +472,8 @@
     "messageField": "Campo messaggio",
     "sendMessage": "Invia messaggio",
     "minutesSuffix": "min",
-    "hoursSuffix": "h"
+    "hoursSuffix": "h",
+    "unread": "{{count}} non letti"
   },
   "analytics": {
     "title": "Analisi",

@@ -1,13 +1,8 @@
 import { useQueryClient, useMutation } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/api/queryKeys';
 import { chatApi, type SendMessagePayload } from '@/shared/api/chat';
-import type { ChatMessage } from '@/shared/types/chat';
+import type { ChatMessage, MessagesPage } from '@/shared/types/chat';
 import type { InfiniteData } from '@tanstack/react-query';
-
-interface MessagesPage {
-  messages: ChatMessage[];
-  hasMore: boolean;
-}
 
 export function useSendMessage(roomId: string, senderBusinessId: string) {
   const queryClient = useQueryClient();

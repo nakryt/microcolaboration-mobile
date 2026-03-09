@@ -1,15 +1,10 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { useSSE } from '@/shared/hooks/useSSE';
 import { queryKeys } from '@/shared/api/queryKeys';
-import type { SSEChatEvent, ChatMessage } from '@/shared/types/chat';
+import type { SSEChatEvent, ChatMessage, MessagesPage } from '@/shared/types/chat';
 import type { InfiniteData } from '@tanstack/react-query';
-
-interface MessagesPage {
-  messages: ChatMessage[];
-  hasMore: boolean;
-}
 
 // SEC-CH02: strict roomId validation to prevent path traversal
 const ROOM_ID_REGEX = /^[a-zA-Z0-9_-]{1,100}$/;
@@ -35,6 +30,17 @@ function parseChatMessage(event: SSEChatEvent): ChatMessage | null {
 export function useRealtimeChat(roomId: string) {
   const queryClient = useQueryClient();
   const [enabled, setEnabled] = useState(true);
+  // CR-CH09: track reconnect timer so it can be cleared on unmount
+  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // CR-CH09: clean up any pending reconnect timer on unmount
+  useEffect(() => {
+    return () => {
+      if (reconnectTimerRef.current !== null) {
+        clearTimeout(reconnectTimerRef.current);
+      }
+    };
+  }, []);
 
   // SEC-CH02: only connect SSE when roomId passes validation
   const isValidRoomId = ROOM_ID_REGEX.test(roomId);
@@ -111,9 +117,12 @@ export function useRealtimeChat(roomId: string) {
 
   const reconnect = useCallback(() => {
     disconnect();
-    // Toggle enabled off then on via state to restart the SSE effect
+    // CR-CH09: store timer ref so it can be cleared on unmount
     setEnabled(false);
-    setTimeout(() => setEnabled(true), 100);
+    reconnectTimerRef.current = setTimeout(() => {
+      reconnectTimerRef.current = null;
+      setEnabled(true);
+    }, 100);
   }, [disconnect]);
 
   return { isConnected, reconnect };

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo, useCallback } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useTranslation } from '@/shared/i18n/useTranslation';
@@ -9,22 +9,30 @@ import type { ChatRoom } from '@/shared/types/chat';
 
 interface ChatRoomItemProps {
   room: ChatRoom;
-  onPress: () => void;
+  /** CR-CH16: stable callback; receives room id so renderItem doesn't create inline closures */
+  onPress: (id: string) => void;
 }
 
-export function ChatRoomItem({ room, onPress }: ChatRoomItemProps) {
+export const ChatRoomItem = memo(function ChatRoomItem({ room, onPress }: ChatRoomItemProps) {
   const { t } = useTranslation();
   const { partner, lastMessagePreview, lastMessageAt, unreadCount } = room;
   const avatarSrc = isSafeImageUrl(partner.logoUrl) ? partner.logoUrl : null;
   const relativeTime = lastMessageAt ? formatRelativeTime(lastMessageAt, t) : '';
+
+  // CR-CH03: use i18n key for unread count label
   const unreadLabel =
     unreadCount > 0
-      ? `, ${unreadCount} непрочитаних`
+      ? `, ${t('chat.unread', { count: unreadCount })}`
       : '';
+
+  // CR-CH16: stable handler — avoids new closure per render in FlashList
+  const handlePress = useCallback(() => {
+    onPress(room.id);
+  }, [onPress, room.id]);
 
   return (
     <Pressable
-      onPress={onPress}
+      onPress={handlePress}
       accessibilityRole="button"
       accessibilityLabel={`${partner.name}${unreadLabel}`}
       style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
@@ -78,4 +86,4 @@ export function ChatRoomItem({ room, onPress }: ChatRoomItemProps) {
       </View>
     </Pressable>
   );
-}
+});

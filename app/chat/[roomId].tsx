@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -16,6 +16,7 @@ import { useTranslation } from '@/shared/i18n/useTranslation';
 import { chatApi } from '@/shared/api/chat';
 import { queryKeys } from '@/shared/api/queryKeys';
 import { useChatMessages } from '@/features/chat/hooks/useChatMessages';
+import { useChatRooms } from '@/features/chat/hooks/useChatRooms';
 import { useRealtimeChat } from '@/features/chat/hooks/useRealtimeChat';
 import { useSendMessage } from '@/features/chat/hooks/useSendMessage';
 import { ChatHeader } from '@/features/chat/components/ChatHeader';
@@ -56,8 +57,9 @@ function ChatRoomContent({ roomId }: ChatRoomContentProps) {
   const user = useAuthStore((s) => s.user);
   const businessId = user?.businessId ?? '';
 
-  // Read partner info from cached rooms list
-  const cachedRooms = queryClient.getQueryData<ChatRoom[]>(queryKeys.chat.rooms());
+  // CR-CH12: call useChatRooms so partner data is available even on cold-cache deep-links
+  const { data: rooms } = useChatRooms();
+  const cachedRooms = rooms ?? queryClient.getQueryData<ChatRoom[]>(queryKeys.chat.rooms());
   const room = cachedRooms?.find((r) => r.id === roomId);
   const partner = room?.partner ?? { name: '', logoUrl: null };
 
@@ -74,16 +76,19 @@ function ChatRoomContent({ roomId }: ChatRoomContentProps) {
 
   const { mutate: sendMessage, isPending: isSending } = useSendMessage(roomId, businessId);
 
-  // API returns newest-first; reverse for display (oldest at top, newest at bottom)
-  const messages: ChatMessage[] = data
-    ? [...data.pages.flatMap((page) => page.messages)].reverse()
-    : [];
+  // CR-CH05: memoize the reversed messages array to avoid re-creating it every render
+  const messages = useMemo<ChatMessage[]>(
+    () => (data ? [...data.pages.flatMap((page) => page.messages)].reverse() : []),
+    [data],
+  );
 
-  // Mark room as read on mount and every time the screen gains focus
+  // CR-CH11: only call markRead when there are unread messages to avoid unnecessary API calls
   useFocusEffect(
     useCallback(() => {
-      void chatApi.markRead(roomId);
-    }, [roomId]),
+      if ((room?.unreadCount ?? 0) > 0) {
+        void chatApi.markRead(roomId);
+      }
+    }, [roomId, room?.unreadCount]),
   );
 
   // Ref to scroll to the bottom when a new SSE message arrives
@@ -157,9 +162,10 @@ function ChatRoomContent({ roomId }: ChatRoomContentProps) {
         </View>
       )}
 
+      {/* CR-CH08: 'height' on Android causes content clipping; use 'padding' on iOS, undefined on Android */}
       <KeyboardAvoidingView
         className="flex-1"
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <FlashList
           ref={listRef}
