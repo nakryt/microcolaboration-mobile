@@ -9,58 +9,21 @@ import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useQrSvg } from '@/features/collaborations/hooks/useQrSvg';
+import { isSafeShareUrl, isSafeSvgString } from '@/shared/lib/svgSecurity';
 import type { QrCode } from '@/shared/api/collaborations';
-
-/** Validates that a URL is safe to share/display — must use https: scheme */
-function isSafeShareUrl(url: string | null | undefined): url is string {
-  if (!url) return false;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
-/** Patterns that indicate dangerous SVG content */
-const DANGEROUS_SVG_PATTERNS = [
-  /<script[\s>]/i,
-  /<foreignObject[\s>]/i,
-  /on\w+\s*=/i,
-  /javascript\s*:/i,
-  /data\s*:/i,
-  /<iframe[\s>]/i,
-  /<embed[\s>]/i,
-  /<object[\s>]/i,
-];
-
-/** Validates that an SVG string is non-empty, starts with SVG markup, and has no dangerous content */
-function isSafeSvgString(svg: string | null | undefined): svg is string {
-  if (!svg) return false;
-  const trimmed = svg.trim();
-  if (!trimmed.startsWith('<svg') && !trimmed.startsWith('<?xml')) return false;
-  return !DANGEROUS_SVG_PATTERNS.some((pattern) => pattern.test(trimmed));
-}
 
 /** Max base64 payload size (5MB) to prevent memory issues during decode */
 const MAX_BASE64_SIZE = 5 * 1024 * 1024;
 
-/** Extracts the raw base64 payload from a data:image/png;base64,... string */
-function extractBase64Payload(dataUrl: string): string | null {
-  const match = /^data:image\/png;base64,(.+)$/s.exec(dataUrl);
-  const payload = match?.[1] ?? null;
-  if (payload && payload.length > MAX_BASE64_SIZE) return null;
-  return payload;
-}
-
-/** Decodes a base64 string into a Uint8Array using Hermes-compatible atob */
-function base64ToUint8Array(base64: string): Uint8Array {
-  const binaryString = atob(base64);
-  const bytes = new Uint8Array(binaryString.length);
-  for (let i = 0; i < binaryString.length; i++) {
-    bytes[i] = binaryString.charCodeAt(i);
-  }
-  return bytes;
+/** Extracts the raw base64 payload and MIME-derived extension from a data URL */
+function extractBase64Payload(dataUrl: string): { payload: string; ext: string } | null {
+  const match = /^data:image\/(png|jpeg|webp);base64,(.+)$/s.exec(dataUrl);
+  if (!match) return null;
+  const mimeType = match[1]!;
+  const payload = match[2]!;
+  if (payload.length > MAX_BASE64_SIZE) return null;
+  const ext = mimeType === 'jpeg' ? 'jpg' : mimeType;
+  return { payload, ext };
 }
 
 interface QrCodeSectionProps {
@@ -79,6 +42,9 @@ export function QrCodeSection({
   collaborationId,
 }: QrCodeSectionProps) {
   const { t } = useTranslation();
+
+  // CR-QR01 / hooks rule: useState must be called before any conditional return
+  const [isSaving, setIsSaving] = useState(false);
 
   const activeQr = qrCodes.find((qr) => qr.isActive) ?? qrCodes[0];
 
@@ -120,25 +86,24 @@ export function QrCodeSection({
     Alert.alert(t('collaborations.detail.copied'), activeQr.code);
   }
 
-  const [isSaving, setIsSaving] = useState(false);
-
   async function handleSaveToGallery() {
     if (isSaving) return;
     setIsSaving(true);
 
     try {
-      // Require a base64 PNG data URL on the activeQr object
       const { qrDataUrl } = activeQr;
       if (!qrDataUrl) {
         Alert.alert(t('qr.display.saveError'));
         return;
       }
 
-      const base64Payload = extractBase64Payload(qrDataUrl);
-      if (!base64Payload) {
+      const result = extractBase64Payload(qrDataUrl);
+      if (!result) {
         Alert.alert(t('qr.display.saveError'));
         return;
       }
+
+      const { payload: base64Payload, ext } = result;
 
       // Request media library permission
       const { status } = await MediaLibrary.requestPermissionsAsync();
@@ -147,13 +112,13 @@ export function QrCodeSection({
         return;
       }
 
-      // Write the PNG bytes to a temp file using the expo-file-system v2 API
+      // Write binary data to a temp file using expo-file-system v2 API
+      // atob + Uint8Array.from is the standard Hermes-compatible base64 decode
       const safeId = activeQr.id.replace(/[^a-zA-Z0-9_-]/g, '_');
-      const tempFile = new File(Paths.cache, `qr_${safeId}.png`);
+      const tempFile = new File(Paths.cache, `qr_${safeId}.${ext}`);
 
       try {
-        const bytes = base64ToUint8Array(base64Payload);
-        tempFile.write(bytes);
+        tempFile.write(Uint8Array.from(atob(base64Payload), (c) => c.charCodeAt(0)));
 
         await MediaLibrary.saveToLibraryAsync(tempFile.uri);
 
@@ -193,6 +158,7 @@ export function QrCodeSection({
             xml={svgString}
             width={200}
             height={200}
+            accessibilityRole="image"
             accessibilityLabel={t('collaborations.detail.qrCode')}
           />
         ) : (
