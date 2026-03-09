@@ -398,8 +398,59 @@
     }
   },
   "vouchers": {
+    "title": "Buoni",
     "issued": "Emessi",
-    "redeemed": "Riscattati"
+    "redeemed": "Riscattati",
+    "issuedTab": "Emessi",
+    "redeemableTab": "Utilizzabili",
+    "emptyIssued": "Nessun buono emesso",
+    "emptyRedeemable": "Nessun buono utilizzabile",
+    "discount": "{{percent}}% di sconto",
+    "expiresAt": "Valido fino al {{date}}",
+    "issuedAt": "Emesso il {{date}}",
+    "redeemedAt": "Utilizzato il {{date}}",
+    "statusPendingClaim": "In attesa",
+    "statusActive": "Attivo",
+    "statusRedeemed": "Utilizzato",
+    "statusExpired": "Scaduto",
+    "statusCancelled": "Annullato",
+    "claim": {
+      "title": "Richiedi buono",
+      "discount": "{{percent}}% di sconto",
+      "at": "presso {{business}}",
+      "city": "{{city}}",
+      "emailLabel": "Email (opzionale)",
+      "emailPlaceholder": "tuo@email.com",
+      "phoneLabel": "Telefono (opzionale)",
+      "phonePlaceholder": "+39...",
+      "claimButton": "Richiedi buono",
+      "claiming": "Richiesta...",
+      "success": "Buono richiesto!",
+      "showCode": "Mostra questo codice presso l'attività:",
+      "expired": "Questo link è scaduto",
+      "alreadyClaimed": "Questo buono è già stato richiesto",
+      "notFound": "Buono non trovato",
+      "error": "Impossibile richiedere il buono"
+    },
+    "redeem": {
+      "title": "Utilizza buono",
+      "enterCode": "Inserisci il codice del buono",
+      "codePlaceholder": "ABC-1234",
+      "validateButton": "Verifica",
+      "validating": "Verifica...",
+      "redeemButton": "Utilizza",
+      "redeeming": "Utilizzo...",
+      "staffNote": "Nota (opzionale)",
+      "staffNotePlaceholder": "Aggiungi nota...",
+      "success": "Buono utilizzato con successo!",
+      "issuedBy": "Emesso da {{business}}",
+      "redemptions": "{{used}}/{{max}} utilizzi",
+      "error": "Impossibile utilizzare il buono"
+    },
+    "code": {
+      "copy": "Copia codice",
+      "copied": "Codice copiato!"
+    }
   },
   "chat": {
     "title": "Chat",

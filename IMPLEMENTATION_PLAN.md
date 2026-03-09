@@ -1,8 +1,8 @@
-# Implementation Plan: Section 9 — QR Codes (Completion)
+# Implementation Plan: Vouchers Feature
 
-**Status:** Complete
+**Status:** In Progress
 **Started:** 2026-03-09
-**Task:** Дороби 9. QR-коди — реалізувати "Save to Gallery" та додати scan stats в QrCodeSection
+**Task:** Implement full Vouchers feature — listing issued/redeemable vouchers, claim screen (public deep link), validate & redeem flow, issue from collaboration
 **Branch:** main
 
 ---
@@ -11,38 +11,74 @@
 
 - Phase 0: Planning [x]
 - Phase 1: Implementation [x]
-- Phase 2: Code Review + Security Audit (parallel) [x]
-- Phase 3: Fixes [x]
+- Phase 2: Code Review + Security Audit (parallel) [ ]
+- Phase 3: Fixes [ ]
 
 ---
 
-## Already Complete (~95%)
+## Context
 
-- [x] QR Scanner screen (`app/qr-scanner.tsx`) — camera, permissions, flash, vibration
-- [x] QR Result screen (`app/qr-result.tsx`) — landing data, scan recording, conversion
-- [x] Deep link handler (`app/r/[code].tsx`) — branded public landing page
-- [x] QR Code display (`QrCodeSection.tsx`) — SVG render, share, copy code
-- [x] Scan stats (`VoucherStatsCard.tsx`) — totalScans, uniqueScans
-- [x] Scanner overlay (`ScannerOverlay.tsx`) — corner markers, hint
-- [x] API client (`shared/api/qr.ts`) — getLanding, recordScan, markConversion
-- [x] All hooks — useQrLanding, useRecordScan, useMarkConversion, useQrSvg
-- [x] i18n keys for all screens
-- [x] Dark mode, accessibility, input validation
+### Backend API (already implemented)
+
+| Endpoint | Auth | Description |
+|----------|------|-------------|
+| `POST /vouchers/issue` | JWT | Issue a voucher for a collaboration |
+| `GET /vouchers/issued` | JWT | List vouchers issued by caller's business |
+| `GET /vouchers/redeemable` | JWT | List vouchers redeemable at caller's business |
+| `GET /vouchers/stats/:collaborationId` | JWT | Voucher stats for a collaboration |
+| `GET /vouchers/claim/:claimToken` | Public | Preview voucher before claiming |
+| `POST /vouchers/claim/:claimToken` | Public | Claim a voucher (customer-facing) |
+| `GET /vouchers/validate/:code` | JWT | Validate a voucher code |
+| `POST /vouchers/:code/redeem` | JWT | Redeem a voucher |
+
+### Existing Code
+
+- `app/v/[claimToken].tsx` — skeleton (placeholder)
+- `src/shared/api/vouchers.ts` — outdated API client (types don't match backend)
+- `src/shared/api/queryKeys.ts` — voucher query keys defined
+- `src/features/collaborations/hooks/useVoucherStats.ts` — stats hook exists
+- `src/features/collaborations/components/VoucherStatsCard.tsx` — stats card exists
+- `src/features/vouchers/` — empty directory
 
 ---
 
-## Phase 1: Implementation Tasks (Remaining Gaps)
+## Phase 1: Implementation Tasks
 
-### 1. Save QR to Gallery (`QrCodeSection.tsx`)
-- [x] Install `expo-media-library` and `expo-file-system`
-- [x] Implement `handleSaveToGallery()` — convert base64 PNG to file, save to gallery
-- [x] Request media library write permissions
-- [x] Show success/error feedback (Alert)
-- [x] Replace current "Save to Gallery" fallback
+### 1.1 Update API Client — `src/shared/api/vouchers.ts`
+- [x] Rewrite types to match backend DTOs
+- [x] Methods: `issue`, `listIssued`, `listRedeemable`, `getStats`, `getClaimPreview`, `claim`, `validate`, `redeem`
 
-### 2. QR Scan Stats inline in QrCodeSection
-- [x] Show totalScans / uniqueScans below QR code image in `QrCodeSection.tsx`
-- [x] Use existing `qrCodes` prop data (already available)
+### 1.2 Query Keys Update
+- [x] Add `claimPreview(claimToken)` and `validate(code)` keys
+
+### 1.3 TanStack Query Hooks — `src/features/vouchers/queries/`
+- [x] `useIssuedVouchers.ts` — paginated list
+- [x] `useRedeemableVouchers.ts` — paginated list
+- [x] `useClaimPreview.ts` — public query
+- [x] `useValidateVoucher.ts` — query by code
+- [x] `useIssueVoucher.ts` — mutation
+- [x] `useClaimVoucher.ts` — mutation
+- [x] `useRedeemVoucher.ts` — mutation
+
+### 1.4 Components — `src/features/vouchers/components/`
+- [x] `VoucherListItem.tsx` — card: code, discount %, status, expiry
+- [x] `VoucherStatusBadge.tsx` — colored badge (pending_claim/active/redeemed/expired/cancelled)
+- [x] `VoucherClaimCard.tsx` — public claim UI: business info, discount, claim button
+- [x] `VoucherCodeDisplay.tsx` — large formatted code ("GYM-X7K2") with copy
+- [x] `VoucherRedeemSheet.tsx` — modal: enter code, validate, confirm redeem
+
+### 1.5 Screens
+- [x] Navigation entry in `app/(tabs)/more.tsx` — "Vouchers" link
+- [x] `app/vouchers/index.tsx` — tabs: Issued / Redeemable lists
+- [x] `app/vouchers/_layout.tsx` — stack layout
+- [x] `app/v/[claimToken].tsx` — full claim screen (replace placeholder)
+
+### 1.6 i18n — 6 locales
+- [x] Add voucher keys to en, uk, bg, es, fr, it
+
+### 1.7 Accessibility
+- [x] accessibilityRole + accessibilityLabel on all interactive elements
+- [x] Touch targets >= 48x48
 
 ---
 
@@ -50,19 +86,7 @@
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | Double-tap race condition on Save to Gallery | QrCodeSection.tsx:116 | Fixed |
-| P0 | handleCopyCode doesn't copy to clipboard (only shows Alert) | QrCodeSection.tsx:108 | Fixed |
-| P1 | Button size too small (36px vs 48px min touch target) | QrCodeSection.tsx:237 | Fixed |
-| P1 | Permission denial silent — no user feedback | QrCodeSection.tsx:134 | Fixed |
-| P1 | Null guard missing on totalScans/uniqueScans display | QrCodeSection.tsx:189 | Fixed |
-| P1 | Manual base64 decode — kept (expo-file-system v19 OO API) | QrCodeSection.tsx:47 | Accepted |
-| P1 | Missing encodeURIComponent on collaborations API path params | shared/api/collaborations.ts | Fixed |
-| P1 | No base64 payload size limit before decode | QrCodeSection.tsx:120 | Fixed |
-| P2 | SVG fallback when API returns null | QrCodeSection.tsx:169 | Fixed |
-| P2 | Accessibility roles on scan stats | QrCodeSection.tsx:180 | Fixed |
-| P2 | Temp filename sanitization | QrCodeSection.tsx:139 | Fixed |
-| P2 | Expanded SVG sanitization patterns | QrCodeSection.tsx:25 | Fixed |
-| P2 | 429 rate-limit handling on QR SVG query | useQrSvg.ts:14 | Fixed |
+| —        | —     | —         | —      |
 
 ---
 
@@ -70,20 +94,33 @@
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| mobile/package.json | Add expo-media-library, expo-file-system, expo-clipboard | Done |
-| mobile/src/features/collaborations/components/QrCodeSection.tsx | Save-to-gallery + scan stats + all fixes | Done |
-| mobile/src/features/collaborations/hooks/useQrSvg.ts | 429 retry logic | Done |
-| mobile/src/shared/api/collaborations.ts | encodeURIComponent on path params | Done |
-| mobile/src/shared/i18n/locales/*.json (all 6) | permissionDenied key | Done |
+| src/shared/api/vouchers.ts | Rewrite — updated types & API methods | Done |
+| src/shared/api/queryKeys.ts | Modified — added claimPreview, validate, issued, redeemable keys | Done |
+| src/features/vouchers/queries/useIssuedVouchers.ts | Created | Done |
+| src/features/vouchers/queries/useRedeemableVouchers.ts | Created | Done |
+| src/features/vouchers/queries/useClaimPreview.ts | Created | Done |
+| src/features/vouchers/queries/useValidateVoucher.ts | Created | Done |
+| src/features/vouchers/queries/useIssueVoucher.ts | Created | Done |
+| src/features/vouchers/queries/useClaimVoucher.ts | Created | Done |
+| src/features/vouchers/queries/useRedeemVoucher.ts | Created | Done |
+| src/features/vouchers/components/VoucherStatusBadge.tsx | Created | Done |
+| src/features/vouchers/components/VoucherListItem.tsx | Created | Done |
+| src/features/vouchers/components/VoucherCodeDisplay.tsx | Created | Done |
+| src/features/vouchers/components/VoucherClaimCard.tsx | Created | Done |
+| src/features/vouchers/components/VoucherRedeemSheet.tsx | Created | Done |
+| app/vouchers/_layout.tsx | Created | Done |
+| app/vouchers/index.tsx | Created | Done |
+| app/v/[claimToken].tsx | Rewrite — full claim screen | Done |
+| app/(tabs)/more.tsx | Modified — added Vouchers nav entry | Done |
+| src/shared/i18n/locales/*.json (all 6) | Modified — added voucher i18n keys | Done |
 
 ---
 
 ## Completion Checklist
 
-- [x] Save to gallery works
-- [x] Scan stats visible in QrCodeSection
-- [x] TypeScript compiles clean (`npx tsc --noEmit`)
-- [x] No P0 issues
-- [x] P1 issues resolved or accepted
-- [x] P2 issues resolved
-- [x] Accessibility verified
+- [ ] All screens/components implemented
+- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
+- [ ] No P0 issues
+- [ ] P1 issues resolved or accepted
+- [ ] i18n complete for all 6 locales
+- [ ] Accessibility verified

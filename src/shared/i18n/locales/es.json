@@ -398,8 +398,59 @@
     }
   },
   "vouchers": {
+    "title": "Vales",
     "issued": "Emitidos",
-    "redeemed": "Canjeados"
+    "redeemed": "Canjeados",
+    "issuedTab": "Emitidos",
+    "redeemableTab": "Canjeables",
+    "emptyIssued": "No se han emitido vales",
+    "emptyRedeemable": "No hay vales canjeables",
+    "discount": "{{percent}}% de descuento",
+    "expiresAt": "Válido hasta {{date}}",
+    "issuedAt": "Emitido {{date}}",
+    "redeemedAt": "Canjeado {{date}}",
+    "statusPendingClaim": "Pendiente",
+    "statusActive": "Activo",
+    "statusRedeemed": "Canjeado",
+    "statusExpired": "Expirado",
+    "statusCancelled": "Cancelado",
+    "claim": {
+      "title": "Reclamar vale",
+      "discount": "{{percent}}% de descuento",
+      "at": "en {{business}}",
+      "city": "{{city}}",
+      "emailLabel": "Email (opcional)",
+      "emailPlaceholder": "tu@email.com",
+      "phoneLabel": "Teléfono (opcional)",
+      "phonePlaceholder": "+34...",
+      "claimButton": "Reclamar vale",
+      "claiming": "Reclamando...",
+      "success": "¡Vale reclamado!",
+      "showCode": "Muestra este código en el negocio:",
+      "expired": "Este enlace ha expirado",
+      "alreadyClaimed": "Este vale ya fue reclamado",
+      "notFound": "Vale no encontrado",
+      "error": "Error al reclamar el vale"
+    },
+    "redeem": {
+      "title": "Canjear vale",
+      "enterCode": "Introduce el código del vale",
+      "codePlaceholder": "ABC-1234",
+      "validateButton": "Validar",
+      "validating": "Validando...",
+      "redeemButton": "Canjear",
+      "redeeming": "Canjeando...",
+      "staffNote": "Nota (opcional)",
+      "staffNotePlaceholder": "Añadir nota...",
+      "success": "¡Vale canjeado con éxito!",
+      "issuedBy": "Emitido por {{business}}",
+      "redemptions": "{{used}}/{{max}} canjes",
+      "error": "Error al canjear el vale"
+    },
+    "code": {
+      "copy": "Copiar código",
+      "copied": "¡Código copiado!"
+    }
   },
   "chat": {
     "title": "Chat",

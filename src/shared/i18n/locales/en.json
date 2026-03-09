@@ -398,8 +398,59 @@
     }
   },
   "vouchers": {
+    "title": "Vouchers",
     "issued": "Issued",
-    "redeemed": "Redeemed"
+    "redeemed": "Redeemed",
+    "issuedTab": "Issued",
+    "redeemableTab": "Redeemable",
+    "emptyIssued": "No vouchers issued yet",
+    "emptyRedeemable": "No redeemable vouchers",
+    "discount": "{{percent}}% off",
+    "expiresAt": "Expires {{date}}",
+    "issuedAt": "Issued {{date}}",
+    "redeemedAt": "Redeemed {{date}}",
+    "statusPendingClaim": "Pending",
+    "statusActive": "Active",
+    "statusRedeemed": "Redeemed",
+    "statusExpired": "Expired",
+    "statusCancelled": "Cancelled",
+    "claim": {
+      "title": "Claim Voucher",
+      "discount": "{{percent}}% discount",
+      "at": "at {{business}}",
+      "city": "{{city}}",
+      "emailLabel": "Email (optional)",
+      "emailPlaceholder": "your@email.com",
+      "phoneLabel": "Phone (optional)",
+      "phonePlaceholder": "+380...",
+      "claimButton": "Claim Voucher",
+      "claiming": "Claiming...",
+      "success": "Voucher Claimed!",
+      "showCode": "Show this code at the business:",
+      "expired": "This voucher link has expired",
+      "alreadyClaimed": "This voucher has already been claimed",
+      "notFound": "Voucher not found",
+      "error": "Failed to claim voucher"
+    },
+    "redeem": {
+      "title": "Redeem Voucher",
+      "enterCode": "Enter voucher code",
+      "codePlaceholder": "ABC-1234",
+      "validateButton": "Validate",
+      "validating": "Validating...",
+      "redeemButton": "Redeem",
+      "redeeming": "Redeeming...",
+      "staffNote": "Staff note (optional)",
+      "staffNotePlaceholder": "Add a note...",
+      "success": "Voucher redeemed successfully!",
+      "issuedBy": "Issued by {{business}}",
+      "redemptions": "{{used}}/{{max}} redemptions",
+      "error": "Failed to redeem voucher"
+    },
+    "code": {
+      "copy": "Copy code",
+      "copied": "Code copied!"
+    }
   },
   "chat": {
     "title": "Chat",

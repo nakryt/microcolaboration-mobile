@@ -398,8 +398,59 @@
     }
   },
   "vouchers": {
+    "title": "Bons",
     "issued": "Émis",
-    "redeemed": "Utilisés"
+    "redeemed": "Utilisés",
+    "issuedTab": "Émis",
+    "redeemableTab": "Utilisables",
+    "emptyIssued": "Aucun bon émis",
+    "emptyRedeemable": "Aucun bon utilisable",
+    "discount": "{{percent}}% de réduction",
+    "expiresAt": "Valable jusqu'au {{date}}",
+    "issuedAt": "Émis le {{date}}",
+    "redeemedAt": "Utilisé le {{date}}",
+    "statusPendingClaim": "En attente",
+    "statusActive": "Actif",
+    "statusRedeemed": "Utilisé",
+    "statusExpired": "Expiré",
+    "statusCancelled": "Annulé",
+    "claim": {
+      "title": "Réclamer un bon",
+      "discount": "{{percent}}% de réduction",
+      "at": "chez {{business}}",
+      "city": "{{city}}",
+      "emailLabel": "Email (optionnel)",
+      "emailPlaceholder": "votre@email.com",
+      "phoneLabel": "Téléphone (optionnel)",
+      "phonePlaceholder": "+33...",
+      "claimButton": "Réclamer le bon",
+      "claiming": "Réclamation...",
+      "success": "Bon réclamé !",
+      "showCode": "Montrez ce code à l'établissement :",
+      "expired": "Ce lien a expiré",
+      "alreadyClaimed": "Ce bon a déjà été réclamé",
+      "notFound": "Bon introuvable",
+      "error": "Erreur lors de la réclamation"
+    },
+    "redeem": {
+      "title": "Utiliser un bon",
+      "enterCode": "Entrez le code du bon",
+      "codePlaceholder": "ABC-1234",
+      "validateButton": "Vérifier",
+      "validating": "Vérification...",
+      "redeemButton": "Utiliser",
+      "redeeming": "Utilisation...",
+      "staffNote": "Note (optionnel)",
+      "staffNotePlaceholder": "Ajouter une note...",
+      "success": "Bon utilisé avec succès !",
+      "issuedBy": "Émis par {{business}}",
+      "redemptions": "{{used}}/{{max}} utilisations",
+      "error": "Erreur lors de l'utilisation du bon"
+    },
+    "code": {
+      "copy": "Copier le code",
+      "copied": "Code copié !"
+    }
   },
   "chat": {
     "title": "Chat",

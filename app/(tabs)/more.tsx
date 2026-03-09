@@ -68,6 +68,18 @@ export default function MoreScreen() {
             {t('settings.account')}
           </Text>
           <View className="overflow-hidden rounded-xl">
+            {/* Vouchers */}
+            <Pressable
+              onPress={() => router.push('/vouchers')}
+              accessibilityRole="button"
+              accessibilityLabel={t('vouchers.title')}
+              className="flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800"
+            >
+              <Text className="text-base font-medium text-gray-900 dark:text-white">
+                {t('vouchers.title')}
+              </Text>
+            </Pressable>
+
             {/* Scan QR Code */}
             <Pressable
               onPress={() => router.push('/qr-scanner')}

@@ -42,8 +42,14 @@ export const queryKeys = {
     all: () => ['vouchers'] as const,
     list: (params?: { status?: string; collaborationId?: string }) =>
       ['vouchers', 'list', params] as const,
+    issued: (params?: { collaborationId?: string; status?: string; page?: number; limit?: number }) =>
+      ['vouchers', 'issued', params] as const,
+    redeemable: (params?: { collaborationId?: string; status?: string; page?: number; limit?: number }) =>
+      ['vouchers', 'redeemable', params] as const,
     detail: (id: string) => ['vouchers', 'detail', id] as const,
     stats: (collaborationId: string) => ['vouchers', 'stats', collaborationId] as const,
+    claimPreview: (claimToken: string) => ['vouchers', 'claimPreview', claimToken] as const,
+    validate: (code: string) => ['vouchers', 'validate', code] as const,
   },
 
   analytics: {

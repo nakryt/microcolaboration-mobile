@@ -398,8 +398,59 @@
     }
   },
   "vouchers": {
+    "title": "Ваучери",
     "issued": "Видано",
-    "redeemed": "Використано"
+    "redeemed": "Використано",
+    "issuedTab": "Видані",
+    "redeemableTab": "До використання",
+    "emptyIssued": "Ще не видано жодного ваучера",
+    "emptyRedeemable": "Немає ваучерів для використання",
+    "discount": "{{percent}}% знижка",
+    "expiresAt": "Діє до {{date}}",
+    "issuedAt": "Видано {{date}}",
+    "redeemedAt": "Використано {{date}}",
+    "statusPendingClaim": "Очікує",
+    "statusActive": "Активний",
+    "statusRedeemed": "Використано",
+    "statusExpired": "Прострочено",
+    "statusCancelled": "Скасовано",
+    "claim": {
+      "title": "Отримати ваучер",
+      "discount": "Знижка {{percent}}%",
+      "at": "у {{business}}",
+      "city": "{{city}}",
+      "emailLabel": "Email (необов'язково)",
+      "emailPlaceholder": "ваш@email.com",
+      "phoneLabel": "Телефон (необов'язково)",
+      "phonePlaceholder": "+380...",
+      "claimButton": "Отримати ваучер",
+      "claiming": "Отримання...",
+      "success": "Ваучер отримано!",
+      "showCode": "Покажіть цей код у закладі:",
+      "expired": "Термін дії посилання минув",
+      "alreadyClaimed": "Цей ваучер вже отримано",
+      "notFound": "Ваучер не знайдено",
+      "error": "Не вдалося отримати ваучер"
+    },
+    "redeem": {
+      "title": "Використати ваучер",
+      "enterCode": "Введіть код ваучера",
+      "codePlaceholder": "ABC-1234",
+      "validateButton": "Перевірити",
+      "validating": "Перевірка...",
+      "redeemButton": "Використати",
+      "redeeming": "Використання...",
+      "staffNote": "Нотатка (необов'язково)",
+      "staffNotePlaceholder": "Додати нотатку...",
+      "success": "Ваучер використано!",
+      "issuedBy": "Видано: {{business}}",
+      "redemptions": "{{used}}/{{max}} використань",
+      "error": "Не вдалося використати ваучер"
+    },
+    "code": {
+      "copy": "Копіювати код",
+      "copied": "Код скопійовано!"
+    }
   },
   "chat": {
     "title": "Чат",

@@ -1,54 +1,161 @@
 import { apiCallUnwrap, type QueryParams } from './client';
 
-export type VoucherStatus = 'active' | 'redeemed' | 'expired' | 'cancelled';
+// ─── Voucher status ───────────────────────────────────────────────────────────
+
+export type VoucherStatus = 'pending_claim' | 'active' | 'redeemed' | 'expired' | 'cancelled';
+
+// ─── Core entity ──────────────────────────────────────────────────────────────
 
 export interface Voucher {
   id: string;
   code: string;
   collaborationId: string;
   issuedByBusinessId: string;
-  issuedToBusinessId: string | null;
+  redeemableAtBusinessId: string;
+  discountPercent: number;
   status: VoucherStatus;
-  discountPercent: number | null;
-  discountCents: number | null;
-  description: string | null;
+  issuanceType: 'qr_scan' | 'manual';
+  maxRedemptions: number;
+  redemptionCount: number;
   expiresAt: string | null;
+  issuedAt: string;
+  claimedAt: string | null;
   redeemedAt: string | null;
-  createdAt: string;
+  metadata: Record<string, unknown> | null;
 }
 
-export interface CreateVoucherPayload {
-  collaborationId: string;
-  discountPercent?: number;
-  discountCents?: number;
-  description?: string;
-  expiresAt?: string;
+// ─── Response shapes ──────────────────────────────────────────────────────────
+
+export interface VoucherListResponse {
+  data: Voucher[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface IssueVoucherResponse {
+  voucherId: string;
+  claimToken: string;
+  claimUrl: string;
+  discountPercent: number;
+  redeemableAtBusinessName: string;
+  expiresAt: string | null;
 }
 
 export interface VoucherStats {
   collaborationId: string;
   totalIssued: number;
+  totalClaimed: number;
   totalRedeemed: number;
   totalExpired: number;
-  totalCancelled: number;
-  redemptionRate: number;
+  totalActive: number;
+  conversionRate: number;
 }
 
+export interface ClaimPreviewResponse {
+  discountPercent: number;
+  redeemableAtBusinessName: string;
+  redeemableAtBusinessCity: string;
+  collaborationId: string;
+  claimToken: string;
+}
+
+export interface ClaimVoucherResponse {
+  code: string;
+  discountPercent: number;
+  redeemableAtBusinessName: string;
+  redeemableAtBusinessCity: string;
+  expiresAt: string | null;
+}
+
+export interface ValidateVoucherResponse {
+  voucherId: string;
+  code: string;
+  discountPercent: number;
+  status: VoucherStatus;
+  issuedByBusinessName: string;
+  expiresAt: string | null;
+  redemptionCount: number;
+  maxRedemptions: number;
+}
+
+export interface RedeemVoucherResponse {
+  success: boolean;
+  voucherId: string;
+  code: string;
+  discountPercent: number;
+  redeemedAt: string;
+}
+
+// ─── Request payloads ─────────────────────────────────────────────────────────
+
+export interface IssueVoucherPayload {
+  collaborationId: string;
+  issuanceType?: 'qr_scan' | 'manual';
+}
+
+export interface ClaimVoucherPayload {
+  customerEmail?: string;
+  customerPhone?: string;
+}
+
+export interface RedeemVoucherPayload {
+  staffNote?: string;
+}
+
+export interface VoucherListParams {
+  collaborationId?: string;
+  status?: VoucherStatus;
+  page?: number;
+  limit?: number;
+}
+
+// ─── API module ───────────────────────────────────────────────────────────────
+
 export const vouchersApi = {
-  list: (params?: { status?: VoucherStatus; collaborationId?: string }): Promise<Voucher[]> =>
-    apiCallUnwrap<Voucher[]>('/vouchers', {
+  /** GET /vouchers/issued — JWT required */
+  getIssued: (params?: VoucherListParams): Promise<VoucherListResponse> =>
+    apiCallUnwrap<VoucherListResponse>('/vouchers/issued', {
       query: params as QueryParams,
     }),
 
-  getById: (id: string): Promise<Voucher> =>
-    apiCallUnwrap<Voucher>(`/vouchers/${id}`),
+  /** GET /vouchers/redeemable — JWT required */
+  getRedeemable: (params?: VoucherListParams): Promise<VoucherListResponse> =>
+    apiCallUnwrap<VoucherListResponse>('/vouchers/redeemable', {
+      query: params as QueryParams,
+    }),
 
-  create: (payload: CreateVoucherPayload): Promise<Voucher> =>
-    apiCallUnwrap<Voucher>('/vouchers', { method: 'POST', body: payload }),
-
-  redeem: (code: string): Promise<Voucher> =>
-    apiCallUnwrap<Voucher>('/vouchers/redeem', { method: 'POST', body: { code } }),
-
+  /** GET /vouchers/stats/:collaborationId — JWT required */
   getStats: (collaborationId: string): Promise<VoucherStats> =>
     apiCallUnwrap<VoucherStats>(`/vouchers/stats/${collaborationId}`),
+
+  /** GET /vouchers/claim/:claimToken — PUBLIC, no auth */
+  getClaimPreview: (claimToken: string): Promise<ClaimPreviewResponse> =>
+    apiCallUnwrap<ClaimPreviewResponse>(`/vouchers/claim/${claimToken}`, { skipAuth: true }),
+
+  /** POST /vouchers/claim/:claimToken — PUBLIC, no auth */
+  claimVoucher: (claimToken: string, payload: ClaimVoucherPayload): Promise<ClaimVoucherResponse> =>
+    apiCallUnwrap<ClaimVoucherResponse>(`/vouchers/claim/${claimToken}`, {
+      method: 'POST',
+      body: payload,
+      skipAuth: true,
+    }),
+
+  /** GET /vouchers/validate/:code — JWT required */
+  validateVoucher: (code: string): Promise<ValidateVoucherResponse> =>
+    apiCallUnwrap<ValidateVoucherResponse>(`/vouchers/validate/${code}`),
+
+  /** POST /vouchers/issue — JWT required */
+  issueVoucher: (payload: IssueVoucherPayload): Promise<IssueVoucherResponse> =>
+    apiCallUnwrap<IssueVoucherResponse>('/vouchers/issue', {
+      method: 'POST',
+      body: payload,
+    }),
+
+  /** POST /vouchers/:code/redeem — JWT required */
+  redeemVoucher: (code: string, payload?: RedeemVoucherPayload): Promise<RedeemVoucherResponse> =>
+    apiCallUnwrap<RedeemVoucherResponse>(`/vouchers/${code}/redeem`, {
+      method: 'POST',
+      body: payload ?? {},
+    }),
 };

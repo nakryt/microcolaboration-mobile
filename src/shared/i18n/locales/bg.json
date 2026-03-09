@@ -398,8 +398,59 @@
     }
   },
   "vouchers": {
+    "title": "Ваучери",
     "issued": "Издадени",
-    "redeemed": "Осребрени"
+    "redeemed": "Осребрени",
+    "issuedTab": "Издадени",
+    "redeemableTab": "За използване",
+    "emptyIssued": "Няма издадени ваучери",
+    "emptyRedeemable": "Няма ваучери за използване",
+    "discount": "{{percent}}% отстъпка",
+    "expiresAt": "Валиден до {{date}}",
+    "issuedAt": "Издаден {{date}}",
+    "redeemedAt": "Използван {{date}}",
+    "statusPendingClaim": "Изчакващ",
+    "statusActive": "Активен",
+    "statusRedeemed": "Използван",
+    "statusExpired": "Изтекъл",
+    "statusCancelled": "Отменен",
+    "claim": {
+      "title": "Получаване на ваучер",
+      "discount": "{{percent}}% отстъпка",
+      "at": "в {{business}}",
+      "city": "{{city}}",
+      "emailLabel": "Имейл (по избор)",
+      "emailPlaceholder": "вашият@email.com",
+      "phoneLabel": "Телефон (по избор)",
+      "phonePlaceholder": "+359...",
+      "claimButton": "Получи ваучер",
+      "claiming": "Получаване...",
+      "success": "Ваучерът е получен!",
+      "showCode": "Покажете този код в заведението:",
+      "expired": "Линкът е изтекъл",
+      "alreadyClaimed": "Ваучерът вече е получен",
+      "notFound": "Ваучерът не е намерен",
+      "error": "Неуспешно получаване на ваучер"
+    },
+    "redeem": {
+      "title": "Използване на ваучер",
+      "enterCode": "Въведете код на ваучер",
+      "codePlaceholder": "ABC-1234",
+      "validateButton": "Провери",
+      "validating": "Проверка...",
+      "redeemButton": "Използвай",
+      "redeeming": "Използване...",
+      "staffNote": "Бележка (по избор)",
+      "staffNotePlaceholder": "Добави бележка...",
+      "success": "Ваучерът е използван!",
+      "issuedBy": "Издаден от {{business}}",
+      "redemptions": "{{used}}/{{max}} използвания",
+      "error": "Неуспешно използване на ваучер"
+    },
+    "code": {
+      "copy": "Копирай код",
+      "copied": "Кодът е копиран!"
+    }
   },
   "chat": {
     "title": "Чат",
