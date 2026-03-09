@@ -1,8 +1,8 @@
-# Implementation Plan: Authentication (Phase 2)
+# Implementation Plan: Phase 1 Architecture
 
-**Status:** Complete
+**Status:** In Progress
 **Started:** 2026-03-09
-**Task:** Phase 2 -- Authentication
+**Task:** Phase 1 Architecture — fix CR-M01..CR-M20
 **Branch:** main
 
 ---
@@ -19,31 +19,34 @@
 ## Existing Implementation Status
 
 ### Already resolved (no action needed)
-- [x] CR-M21: Password min-length mismatch — both LoginSchema and RegisterSchema already use `min(8)`
-- [x] CR-M22: `queryClient.invalidateQueries()` — already has specific `queryKey: ['user', 'profile']`
-- [x] CR-M23: BiometricButton alert — BiometricButton not rendered in sign-in.tsx; no broken UX
-- [x] CR-M24: No navigation after login — documented design decision (AuthGate redirect) with comment
-- [x] CR-M25: Hardcoded `#9ca3af` on Eye/EyeOff — uses `iconColors.muted` from constants
-- [x] CR-M26: Inline `style={{ color: '#4285F4' }}` — uses `brandColors.google` from constants
-- [x] CR-M31: Logout failure silently swallowed — properly documented with comments in useLogoutMutation
-- [x] CR-M36: Unnecessary handleSubmit wrapper — wrapper is needed (async→void conversion)
-- [x] CR-M37: Mixed English/Ukrainian labels — i18n already in place
+- [x] CR-M01: Duplicate types — client.ts re-exports from `types/api`; useAuthStore imports from `types/auth`
+- [x] CR-M02: `buildStreamUrl` token leak — already returns URL only, comment explains header auth
+- [x] CR-M03: AuthProvider silently clears user — already only clears on 401, keeps state on network errors
+- [x] CR-M05: Token refresh passes stale token — already passes `_freshToken` directly in retry
+- [x] CR-M06: Hardcoded hex in tab layout — uses `tabColors.*` constants throughout
+- [x] CR-M07: Hardcoded hex in Button — uses `buttonColors.*` constants
 
 ### Fixed in this phase
 
-#### P1 — Important
-- [ ] CR-M27: Password toggle touch target `hitSlop={8}` → `hitSlop={14}` (LoginForm:75, RegisterForm:144,182)
-- [ ] CR-M28: `verify-email.tsx` imports `apiCall` directly → add `getProfile` to `authService`, use service method
-- [ ] CR-M29: Inline profile type in `verify-email.tsx` → import `AuthUser` from `@/shared/types/auth`
-- [ ] CR-M30: `PasswordStrengthIndicator` missing `accessibilityLabel` + `accessibilityLiveRegion`
-- [ ] CR-M32: No password field reset after failed API call → `useEffect` in LoginForm/RegisterForm to reset `password` on `apiError` change
-- [ ] CR-M34: Zero tests → add 5 test files (RegisterForm, VerifyEmail, useBiometric, useLoginMutation, useLogoutMutation)
+#### P1 — Important (8 fixes)
+- [ ] CR-M04: Add `noUncheckedIndexedAccess: true` to `tsconfig.json`; fix any resulting type errors
+- [ ] CR-M08: Migrate `Skeleton` from `react-native` `Animated` → `react-native-reanimated` `useSharedValue` + `withRepeat` + `withSequence` + `withTiming`
+- [ ] CR-M09: `Button.children` typed `string` → `React.ReactNode` (allows icon buttons, composed content)
+- [ ] CR-M10: Delete dead `useNetworkStatus.ts` + `useAppStore.ts` (isOnline never read anywhere)
+- [ ] CR-M11: Add `accessibilityRole="header"` to screen-title `Text` elements in `chat.tsx`, `more.tsx`, `discover.tsx`, `matches.tsx`
+- [ ] CR-M12: `NotificationStore.prependNotification` unreadCount O(n) → O(1) incremental update; same for `markAsRead`
+- [ ] CR-M13: Create `ApiCallError` class with `status` field; throw from `apiCallUnwrap`; fix `QueryClient` retry to use `instanceof ApiCallError` + check `.status`
+- [ ] CR-M14: Fix `Input` spread — move `{...props}` before `accessibilityLabel`/`accessibilityHint` so they can't be overridden
 
-#### P2 — Suggestions
-- [ ] CR-M33: Duplicated divider/footer in sign-in + sign-up → extract `AuthDivider` + `AuthFooter` components
-- [ ] CR-M35: Cache `expo-local-authentication` after first import in `useBiometric.ts`
-- [ ] CR-M38: `AuthHeader` hardcodes `bg-indigo-500` → use `brandColors.primary` constant
-- [ ] CR-M39: No `onError` toast on login/register mutations → add `onError` with `useToast`
+#### P2 — Suggestions (5 fixes)
+- [ ] CR-M16: Add `transition={200}` + `placeholder={PLACEHOLDER_BLURHASH}` to `Avatar` `expo-image`
+- [ ] CR-M17: Make `Skeleton` `width`/`height` props functional (apply via `style` prop)
+- [ ] CR-M18: `biome.json` `noExplicitAny: "warn"` → `"error"`
+- [ ] CR-M19: Remove duplicate `UserProfileResponse` inline type from `AuthProvider.tsx`; import from `@/shared/types/auth`
+- [ ] CR-M20: Extract `AuthGate` component from `app/_layout.tsx` to `src/shared/providers/AuthGate.tsx`
+
+#### P2 — Skipped (too large for this pass)
+- [ ] CR-M15: Extract `ScreenLayout` — affects many screens, too broad for now
 
 ---
 
@@ -51,25 +54,26 @@
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | CR-M21: Password min-length mismatch | validation.ts:5 | Already fixed |
-| P0 | CR-M22: invalidateQueries() no key | useLoginMutation.ts:16, useRegisterMutation.ts:17 | Already fixed |
-| P0 | CR-M23: Biometric broken UX | sign-in.tsx | Already fixed |
-| P0 | CR-M24: No explicit navigation after login | sign-in.tsx | Already fixed (design decision) |
-| P1 | CR-M25: Hardcoded Eye/EyeOff color | LoginForm.tsx, RegisterForm.tsx | Already fixed |
-| P1 | CR-M26: Inline Google logo color | GoogleSignInButton.tsx | Already fixed |
-| P1 | CR-M27: Touch target <48px | LoginForm.tsx:75, RegisterForm.tsx:144,182 | Fixed |
-| P1 | CR-M28: apiCall in verify-email | verify-email.tsx:9 | Fixed |
-| P1 | CR-M29: Inline profile type | verify-email.tsx:73-79 | Fixed |
-| P1 | CR-M30: PasswordStrengthIndicator a11y | RegisterForm.tsx:50-61 | Fixed |
-| P1 | CR-M31: Logout failure swallowed | useLogoutMutation.ts | Already fixed |
-| P1 | CR-M32: No form reset on error | LoginForm, RegisterForm | Fixed |
-| P1 | CR-M34: Zero test files | __tests__/ | Fixed |
-| P2 | CR-M33: Divider/footer duplicated | sign-in.tsx, sign-up.tsx | Fixed |
-| P2 | CR-M35: Cache LocalAuth module | useBiometric.ts:74-75 | Fixed |
-| P2 | CR-M36: Unnecessary wrapper | sign-in.tsx | Already fixed |
-| P2 | CR-M37: Mixed language labels | RegisterForm | Already fixed |
-| P2 | CR-M38: AuthHeader bg-indigo-500 | AuthHeader.tsx:13 | Fixed |
-| P2 | CR-M39: No onError toast | useLoginMutation, useRegisterMutation | Fixed |
+| P0 | CR-M01: Duplicate type defs | client.ts, useAuthStore.ts | Already fixed |
+| P0 | CR-M02: buildStreamUrl token leak | client.ts:178 | Already fixed |
+| P0 | CR-M03: AuthProvider clears user on network err | AuthProvider.tsx:42-43 | Already fixed |
+| P0 | CR-M04: tsconfig missing strict flags | tsconfig.json | Fixed |
+| P0 | CR-M05: Token refresh stale token | client.ts:102 | Already fixed |
+| P1 | CR-M06: Hardcoded hex in tab layout | _layout.tsx | Already fixed |
+| P1 | CR-M07: Hardcoded hex in Button | Button.tsx | Already fixed |
+| P1 | CR-M08: Skeleton uses Animated (JS thread) | Skeleton.tsx | Fixed |
+| P1 | CR-M09: Button.children: string only | Button.tsx:47 | Fixed |
+| P1 | CR-M10: useNetworkStatus dead code | useNetworkStatus.ts | Fixed (deleted) |
+| P1 | CR-M11: No accessibilityRole="header" | placeholder screens | Fixed |
+| P1 | CR-M12: prependNotification O(n) filter | useNotificationStore.ts:32 | Fixed |
+| P1 | CR-M13: QueryClient brittle retry | query-client.ts:9-11 | Fixed |
+| P1 | CR-M14: Input spreads props over accessibilityLabel | Input.tsx:28 | Fixed |
+| P2 | CR-M15: Placeholder ScreenLayout duplication | various | Skipped |
+| P2 | CR-M16: Avatar missing transition/placeholder | Avatar.tsx:44 | Fixed |
+| P2 | CR-M17: Skeleton ignores width/height props | Skeleton.tsx:7-8 | Fixed |
+| P2 | CR-M18: biome.json noExplicitAny warn | biome.json:16 | Fixed |
+| P2 | CR-M19: UserProfileResponse inline | AuthProvider.tsx:11-16 | Fixed |
+| P2 | CR-M20: AuthGate inside _layout.tsx | _layout.tsx:19-54 | Fixed |
 
 ---
 
@@ -77,23 +81,28 @@
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `src/features/auth/components/LoginForm.tsx` | Modify (hitSlop, password reset) | — |
-| `src/features/auth/components/RegisterForm.tsx` | Modify (hitSlop, password reset, a11y) | — |
-| `src/features/auth/components/AuthHeader.tsx` | Modify (use brandColors.primary) | — |
-| `src/features/auth/components/AuthDivider.tsx` | Create | — |
-| `src/features/auth/components/AuthFooter.tsx` | Create | — |
-| `src/features/auth/services/auth.service.ts` | Modify (add getProfile) | — |
-| `src/features/auth/hooks/useBiometric.ts` | Modify (module-level cache) | — |
-| `src/features/auth/queries/useLoginMutation.ts` | Modify (add onError toast) | — |
-| `src/features/auth/queries/useRegisterMutation.ts` | Modify (add onError toast) | — |
-| `app/(auth)/sign-in.tsx` | Modify (use AuthDivider/AuthFooter) | — |
-| `app/(auth)/sign-up.tsx` | Modify (use AuthDivider/AuthFooter) | — |
-| `app/(auth)/verify-email.tsx` | Modify (use authService.getProfile, extract type) | — |
-| `src/features/auth/__tests__/RegisterForm.test.tsx` | Create | — |
-| `src/features/auth/__tests__/VerifyEmail.test.tsx` | Create | — |
-| `src/features/auth/__tests__/useBiometric.test.tsx` | Create | — |
-| `src/features/auth/__tests__/useLoginMutation.test.tsx` | Create | — |
-| `src/features/auth/__tests__/useLogoutMutation.test.tsx` | Create | — |
+| `tsconfig.json` | Modify (noUncheckedIndexedAccess) | — |
+| `src/components/ui/Skeleton.tsx` | Modify (Reanimated, fix width/height) | — |
+| `src/components/ui/Button.tsx` | Modify (ReactNode children) | — |
+| `src/components/ui/Input.tsx` | Modify (spread order) | — |
+| `src/components/ui/Avatar.tsx` | Modify (transition/placeholder) | — |
+| `src/stores/useNotificationStore.ts` | Modify (O(1) unreadCount) | — |
+| `src/stores/useAppStore.ts` | Delete (dead code) | — |
+| `src/stores/index.ts` | Modify (remove useAppStore export) | — |
+| `src/shared/hooks/useNetworkStatus.ts` | Delete (dead code) | — |
+| `src/shared/api/client.ts` | Modify (add ApiCallError class) | — |
+| `src/shared/lib/query-client.ts` | Modify (use ApiCallError instanceof) | — |
+| `src/shared/providers/AuthProvider.tsx` | Modify (remove duplicate type) | — |
+| `src/shared/providers/AuthGate.tsx` | Create (extract from _layout.tsx) | — |
+| `app/_layout.tsx` | Modify (import AuthGate) | — |
+| `app/(tabs)/chat.tsx` | Modify (accessibilityRole="header") | — |
+| `app/(tabs)/more.tsx` | Modify (accessibilityRole="header") | — |
+| `app/(tabs)/discover.tsx` | Modify (accessibilityRole="header") | — |
+| `app/(tabs)/matches.tsx` | Modify (accessibilityRole="header") | — |
+| `biome.json` | Modify (noExplicitAny → error) | — |
+| `src/components/ui/__tests__/Skeleton.test.tsx` | Create | — |
+| `src/components/ui/__tests__/Button.test.tsx` | Create | — |
+| `src/stores/__tests__/useNotificationStore.test.tsx` | Create | — |
 
 ---
 

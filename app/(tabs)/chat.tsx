@@ -47,7 +47,7 @@ export default function ChatScreen() {
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['top']}>
       {/* Header */}
       <View className="border-b border-gray-100 px-4 py-4 dark:border-gray-800">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white">
+        <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
           {t('chat.title')}
         </Text>
       </View>

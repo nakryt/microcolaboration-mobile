@@ -46,16 +46,19 @@ export function QrCodeSection({
   // CR-QR01 / hooks rule: useState must be called before any conditional return
   const [isSaving, setIsSaving] = useState(false);
 
-  const activeQr = qrCodes.find((qr) => qr.isActive) ?? qrCodes[0];
+  const activeQrOrUndef = qrCodes.find((qr) => qr.isActive) ?? qrCodes[0];
 
   const {
     data: svgData,
     isLoading: isSvgLoading,
-  } = useQrSvg(collaborationId, businessId, !!activeQr);
+  } = useQrSvg(collaborationId, businessId, !!activeQrOrUndef);
 
-  if (!activeQr) {
+  if (!activeQrOrUndef) {
     return null;
   }
+
+  // activeQr is guaranteed non-null past this point
+  const activeQr = activeQrOrUndef;
 
   const safeLandingUrl = isSafeShareUrl(activeQr.landingUrl) ? activeQr.landingUrl : null;
 

@@ -4,16 +4,10 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { getToken } from '@/shared/api/token';
 import { apiCall } from '@/shared/api/client';
 import { initializeStorage } from '@/shared/lib/storage';
+import type { UserProfileResponse } from '@/shared/types/auth';
 
 interface AuthProviderProps {
   children: ReactNode;
-}
-
-interface UserProfileResponse {
-  id: string;
-  email: string;
-  name: string | null;
-  businessId: string | null;
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {

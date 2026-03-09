@@ -233,9 +233,41 @@
 | CR-AN14 | P2 Suggestion | StatCard icon prop: string -> ReactNode              | Pending | --       | --     |
 | CR-AN15 | P2 Suggestion | Add explicit gcTime to analytics query               | Pending | --       | --     |
 
-**Total (all phases)**: 180 open | 0 resolved | 0 in progress
+## Phase 12 -- Business Profile Feature
 
-**Blocker count**: 34 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 + 2 Phase 9 + 3 Phase 10 + 2 Phase 11 -- must fix before merge)
+| ID      | Severity      | Description                                           | Status  | Assignee | Sentry |
+|---------|---------------|-------------------------------------------------------|---------|----------|--------|
+| CR-B01  | P0 Critical   | Validation messages hardcoded English (not i18n)       | Pending | --       | --     |
+| CR-B02  | P0 Critical   | verifyMutation in useCallback deps (infinite recreate) | Pending | --       | --     |
+| CR-B03  | P0 Critical   | Hardcoded Kyiv coordinates for Places search           | Pending | --       | --     |
+| CR-B04  | P0 Critical   | No file size validation on logo upload                 | Pending | --       | --     |
+| CR-B05  | P1 Important  | setTimeout leak on unmount (location onBlur)           | Pending | --       | --     |
+| CR-B06  | P1 Important  | Select options re-created every render                 | Pending | --       | --     |
+| CR-B07  | P1 Important  | Unsafe `as` cast in toFormDefaults                     | Pending | --       | --     |
+| CR-B08  | P1 Important  | Redundant `as` cast in onSubmit                        | Pending | --       | --     |
+| CR-B09  | P1 Important  | No success feedback after profile save                 | Pending | --       | --     |
+| CR-B10  | P1 Important  | No success feedback after verification                 | Pending | --       | --     |
+| CR-B11  | P1 Important  | Query key not using shared factory                     | Pending | --       | --     |
+| CR-B12  | P1 Important  | Missing a11y role on logo container                    | Pending | --       | --     |
+| CR-B13  | P1 Important  | Text character used as back button icon                | Pending | --       | --     |
+| CR-B14  | P1 Important  | Back button touch target 36x36 < 48x48                | Pending | --       | --     |
+| CR-B15  | P1 Important  | Raw TextInput bypasses shared Input component          | Pending | --       | --     |
+| CR-B16  | P1 Important  | Logo upload error not shown to user                    | Pending | --       | --     |
+| CR-B17  | P2 Suggestion | InfoRow last: pseudo-class NativeWind support          | Pending | --       | --     |
+| CR-B18  | P2 Suggestion | Redundant type aliases                                 | Pending | --       | --     |
+| CR-B19  | P2 Suggestion | Extract location search to separate component          | Pending | --       | --     |
+| CR-B20  | P2 Suggestion | Duplicate Pressable elements in LogoUploader           | Pending | --       | --     |
+| CR-B21  | P2 Suggestion | z.nan() in followers schema                            | Pending | --       | --     |
+| CR-B22  | P2 Suggestion | toLocaleString without explicit locale                 | Pending | --       | --     |
+| CR-B23  | P2 Suggestion | Duplicate import paths from same module                | Pending | --       | --     |
+| CR-B24  | P2 Suggestion | autoFocus jank on Android                              | Pending | --       | --     |
+| CR-B25  | P2 Suggestion | Extract MenuRow component from more.tsx                | Pending | --       | --     |
+| CR-B26  | P2 Suggestion | React.memo with no props (no benefit)                  | Pending | --       | --     |
+| CR-B27  | P2 Suggestion | Consider optimistic update for profile save            | Pending | --       | --     |
+
+**Total (all phases)**: 207 open | 0 resolved | 0 in progress
+
+**Blocker count**: 38 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 + 2 Phase 9 + 3 Phase 10 + 2 Phase 11 + 4 Phase 12 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).
 

@@ -1,0 +1,111 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`queryKeys snapshot — key shapes catch accidental renames matches snapshot 1`] = `
+{
+  "analytics.dashboard": [
+    "analytics",
+    "dashboard",
+    30,
+  ],
+  "auth.profile": [
+    "auth",
+    "profile",
+  ],
+  "business.audienceTypes": [
+    "business",
+    "audienceTypes",
+  ],
+  "business.byId": [
+    "business",
+    "detail",
+    "id-1",
+  ],
+  "business.categories": [
+    "business",
+    "categories",
+  ],
+  "business.myProfile": [
+    "business",
+    "me",
+  ],
+  "business.resourceTypes": [
+    "business",
+    "resourceTypes",
+  ],
+  "chat.messages": [
+    "chat",
+    "messages",
+    "room-1",
+  ],
+  "chat.rooms": [
+    "chat",
+    "rooms",
+  ],
+  "collaborations.detail": [
+    "collaborations",
+    "detail",
+    "col-1",
+  ],
+  "collaborations.list": [
+    "collaborations",
+    "list",
+    undefined,
+  ],
+  "dashboard.summary": [
+    "dashboard",
+    "summary",
+  ],
+  "discover.candidates": [
+    "discover",
+    "candidates",
+  ],
+  "matches.collabTemplates": [
+    "matches",
+    "collabTemplates",
+  ],
+  "matches.detail": [
+    "matches",
+    "detail",
+    "partner-1",
+  ],
+  "matches.list": [
+    "matches",
+    "list",
+  ],
+  "notifications.list": [
+    "notifications",
+    "list",
+    undefined,
+  ],
+  "qr.landing": [
+    "qr",
+    "landing",
+    "code-1",
+  ],
+  "qr.scanResult": [
+    "qr",
+    "scanResult",
+    "code-1",
+  ],
+  "vouchers.detail": [
+    "vouchers",
+    "detail",
+    "v-1",
+  ],
+  "vouchers.issued": [
+    "vouchers",
+    "issued",
+    undefined,
+  ],
+  "vouchers.redeemable": [
+    "vouchers",
+    "redeemable",
+    undefined,
+  ],
+  "vouchers.stats": [
+    "vouchers",
+    "stats",
+    "col-1",
+  ],
+}
+`;

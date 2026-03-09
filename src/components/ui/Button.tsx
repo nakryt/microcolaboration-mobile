@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, Text, ActivityIndicator } from 'react-native';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/shared/lib/cn';
@@ -44,7 +45,7 @@ const textVariants = cva('font-semibold', {
 
 interface ButtonProps extends VariantProps<typeof buttonVariants> {
   onPress?: () => void;
-  children: string;
+  children: ReactNode;
   loading?: boolean;
   disabled?: boolean;
   className?: string;
@@ -67,7 +68,7 @@ export function Button({
       disabled={disabled || loading}
       className={cn(buttonVariants({ variant, size }), disabled && 'opacity-50', className)}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? children}
+      accessibilityLabel={accessibilityLabel ?? (typeof children === 'string' ? children : undefined)}
       accessibilityState={{ disabled: disabled || loading }}
     >
       {loading ? (

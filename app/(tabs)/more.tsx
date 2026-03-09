@@ -58,7 +58,7 @@ export default function MoreScreen() {
       <ScrollView contentContainerClassName="pb-8">
         {/* Header */}
         <View className="px-4 pb-4 pt-6">
-          <Text className="text-2xl font-bold text-gray-900 dark:text-white">
+          <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
             {t('settings.title')}
           </Text>
         </View>

@@ -164,7 +164,7 @@ export default function DiscoverScreen() {
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
       {/* Header */}
       <View className="px-4 py-3">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white">{t('discover.header')}</Text>
+        <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">{t('discover.header')}</Text>
       </View>
 
       {renderContent()}

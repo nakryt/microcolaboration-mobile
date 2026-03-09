@@ -1,5 +1,13 @@
-import { useEffect, useRef } from 'react';
-import { Animated, View } from 'react-native';
+import { useEffect } from 'react';
+import { View } from 'react-native';
+import type { ViewStyle } from 'react-native';
+import Reanimated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import { cn } from '@/shared/lib/cn';
 
 interface SkeletonProps {
@@ -9,19 +17,20 @@ interface SkeletonProps {
   rounded?: 'sm' | 'md' | 'lg' | 'full';
 }
 
-export function Skeleton({ className, rounded = 'md' }: SkeletonProps) {
-  const opacity = useRef(new Animated.Value(0.3)).current;
+export function Skeleton({ className, width, height, rounded = 'md' }: SkeletonProps) {
+  const opacity = useSharedValue(0.3);
 
   useEffect(() => {
-    const animation = Animated.loop(
-      Animated.sequence([
-        Animated.timing(opacity, { toValue: 1, duration: 800, useNativeDriver: true }),
-        Animated.timing(opacity, { toValue: 0.3, duration: 800, useNativeDriver: true }),
-      ]),
+    opacity.value = withRepeat(
+      withSequence(
+        withTiming(1, { duration: 800 }),
+        withTiming(0.3, { duration: 800 }),
+      ),
+      -1,
     );
-    animation.start();
-    return () => animation.stop();
   }, [opacity]);
+
+  const animatedStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
 
   const roundedClass = {
     sm: 'rounded',
@@ -31,8 +40,12 @@ export function Skeleton({ className, rounded = 'md' }: SkeletonProps) {
   }[rounded];
 
   return (
-    <Animated.View
-      style={{ opacity }}
+    <Reanimated.View
+      style={[
+        animatedStyle,
+        width !== undefined ? ({ width } as ViewStyle) : undefined,
+        height !== undefined ? ({ height } as ViewStyle) : undefined,
+      ]}
       className={cn('bg-gray-200 dark:bg-gray-700', roundedClass, className)}
     />
   );

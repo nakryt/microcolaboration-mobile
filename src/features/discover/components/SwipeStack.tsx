@@ -13,11 +13,17 @@ interface SwipeStackProps {
   onTopCandidateChange?: (candidate: DiscoverCandidate | null) => void;
 }
 
-const BEHIND_TRANSFORMS: Array<{ scale: number; offsetY: number }> = [
+const BEHIND_TRANSFORMS: [
+  { scale: number; offsetY: number },
+  { scale: number; offsetY: number },
+  { scale: number; offsetY: number },
+] = [
   { scale: 1, offsetY: 0 },
   { scale: 0.95, offsetY: 10 },
   { scale: 0.9, offsetY: 20 },
 ];
+
+const DEFAULT_BEHIND_TRANSFORM = BEHIND_TRANSFORMS[2];
 
 export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChange }: SwipeStackProps) {
   const { height } = useWindowDimensions();
@@ -90,7 +96,7 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
           // reversedIdx 0 = bottom of stack, reversedIdx (visible.length-1) = top
           const stackIdx = visible.length - 1 - reversedIdx;
           const isTop = stackIdx === 0;
-          const transform = BEHIND_TRANSFORMS[stackIdx] ?? BEHIND_TRANSFORMS[2];
+          const transform = BEHIND_TRANSFORMS[stackIdx] ?? DEFAULT_BEHIND_TRANSFORM;
           return (
             <View
               key={candidate.id}

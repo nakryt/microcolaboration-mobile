@@ -25,9 +25,9 @@ export function Input({ label, error, className, ...props }: InputProps) {
           className,
         )}
         placeholderTextColor={placeholderColor}
-        accessibilityLabel={label}
-        accessibilityHint={error}
         {...props}
+        accessibilityLabel={props.accessibilityLabel ?? label}
+        accessibilityHint={props.accessibilityHint ?? error}
       />
       <FormError message={error} />
     </View>

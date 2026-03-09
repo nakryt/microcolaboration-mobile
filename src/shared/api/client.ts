@@ -5,6 +5,21 @@ import type { ApiResult } from '@/shared/types/api';
 // Re-export for consumers that import from this module
 export type { ApiSuccess, ApiError, ApiResult } from '@/shared/types/api';
 
+/**
+ * Error thrown by `apiCallUnwrap` on non-OK responses.
+ * Carries the HTTP status code so consumers can match against it without
+ * brittle string parsing.
+ */
+export class ApiCallError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+  ) {
+    super(message);
+    this.name = 'ApiCallError';
+  }
+}
+
 /** Allowed scalar types for query string parameters. */
 export type QueryParams = Record<string, string | number | boolean | null | undefined>;
 
@@ -169,7 +184,7 @@ export async function apiCallUnwrap<T = unknown>(
   options: ApiCallOptions = {},
 ): Promise<T> {
   const result = await apiCall<T>(path, options);
-  if (!result.ok) throw new Error(result.error);
+  if (!result.ok) throw new ApiCallError(result.error, result.status);
   return result.data;
 }
 

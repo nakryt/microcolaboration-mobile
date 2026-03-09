@@ -29,14 +29,23 @@ export const useNotificationStore = create<NotificationState>()((set) => ({
     set((state) => {
       if (state.notifications.some((n) => n.id === notification.id)) return state;
       const notifications = [notification, ...state.notifications];
-      return { notifications, unreadCount: notifications.filter((n) => !n.isRead).length };
+      // O(1): increment only when the new notification is unread
+      const unreadCount = state.unreadCount + (notification.isRead ? 0 : 1);
+      return { notifications, unreadCount };
     }),
   markAsRead: (ids) =>
     set((state) => {
-      const notifications = state.notifications.map((n) =>
-        ids.includes(n.id) ? { ...n, isRead: true } : n,
-      );
-      return { notifications, unreadCount: notifications.filter((n) => !n.isRead).length };
+      const idSet = new Set(ids);
+      let readDelta = 0;
+      const notifications = state.notifications.map((n) => {
+        if (idSet.has(n.id) && !n.isRead) {
+          readDelta++;
+          return { ...n, isRead: true };
+        }
+        return n;
+      });
+      // O(1): subtract only the notifications that were actually unread
+      return { notifications, unreadCount: state.unreadCount - readDelta };
     }),
   setConnected: (connected) => set({ isConnected: connected }),
 }));

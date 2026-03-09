@@ -39,7 +39,7 @@ export default function MatchesScreen() {
     return (
       <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
         <View className="px-4 py-3">
-          <Text className="text-2xl font-bold text-gray-900 dark:text-white">{t('matches.header')}</Text>
+          <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">{t('matches.header')}</Text>
         </View>
         <View className="px-4">
           <SkeletonList count={3} />
@@ -52,7 +52,7 @@ export default function MatchesScreen() {
     return (
       <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
         <View className="px-4 py-3">
-          <Text className="text-2xl font-bold text-gray-900 dark:text-white">{t('matches.header')}</Text>
+          <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">{t('matches.header')}</Text>
         </View>
         <View className="flex-1 items-center justify-center gap-4">
           <Text className="text-base text-gray-600 dark:text-gray-400">
