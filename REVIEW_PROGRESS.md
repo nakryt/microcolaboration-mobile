@@ -188,9 +188,34 @@
 | CR-QR10  | P2 Suggestion | Extract SVG/URL safety utils to shared lib           | Pending | --       | --     |
 | CR-QR11  | P2 Suggestion | SvgXml missing accessibilityRole="image"             | Pending | --       | --     |
 
-**Total (all phases)**: 145 open | 0 resolved | 0 in progress
+## Phase 10 -- Vouchers Feature
 
-**Blocker count**: 29 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 + 2 Phase 9 -- must fix before merge)
+| ID      | Severity      | Description                                          | Status  | Assignee | Sentry |
+|---------|---------------|------------------------------------------------------|---------|----------|--------|
+| CR-V01  | P0 Critical   | Hardcoded English a11y label in VoucherCodeDisplay   | Pending | --       | --     |
+| CR-V02  | P0 Critical   | TOKEN_REGEX duplicated (2 files, divergence risk)    | Pending | --       | --     |
+| CR-V03  | P0 Critical   | Unsafe `error as Error` cast in claim screen         | Pending | --       | --     |
+| CR-V04  | P1 Important  | FlatList used instead of FlashList (perf)            | Pending | --       | --     |
+| CR-V05  | P1 Important  | Both tabs fetch simultaneously (battery/network)     | Pending | --       | --     |
+| CR-V06  | P1 Important  | Missing staleTime on voucher list queries            | Pending | --       | --     |
+| CR-V07  | P1 Important  | Hardcoded #6366f1 color in 2 files                   | Pending | --       | --     |
+| CR-V08  | P1 Important  | Raw ISO date displayed (missing formatDate)          | Pending | --       | --     |
+| CR-V09  | P1 Important  | No email validation before claim submission          | Pending | --       | --     |
+| CR-V10  | P1 Important  | Redeem mutation error not shown to user              | Pending | --       | --     |
+| CR-V11  | P1 Important  | Floating button obscured by system gesture bar       | Pending | --       | --     |
+| CR-V12  | P1 Important  | Code display a11y: VoiceOver reads char-by-char      | Pending | --       | --     |
+| CR-V13  | P2 Suggestion | VoucherListParams cast -- use satisfies              | Pending | --       | --     |
+| CR-V14  | P2 Suggestion | useClaimVoucher should invalidate preview query      | Pending | --       | --     |
+| CR-V15  | P2 Suggestion | STATUS_LABELS recreated every render                 | Pending | --       | --     |
+| CR-V16  | P2 Suggestion | No pagination/infinite scroll for voucher lists      | Pending | --       | --     |
+| CR-V17  | P2 Suggestion | Touch targets -- add hitSlop                         | Pending | --       | --     |
+| CR-V18  | P2 Suggestion | No test files for vouchers feature                   | Pending | --       | --     |
+| CR-V19  | P2 Suggestion | Stale validation data flash in redeem sheet          | Pending | --       | --     |
+| CR-V20  | P2 Suggestion | Unused queryKeys.vouchers.list definition            | Pending | --       | --     |
+
+**Total (all phases)**: 165 open | 0 resolved | 0 in progress
+
+**Blocker count**: 32 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 + 2 Phase 9 + 3 Phase 10 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).
 

@@ -1,6 +1,9 @@
 /** Regex for validating QR codes and IDs — alphanumeric, hyphens, underscores, max 64 chars */
 export const SAFE_CODE_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
 
+/** Regex for validating voucher claim tokens — alphanumeric, hyphens, underscores, dots, 8–256 chars */
+export const CLAIM_TOKEN_REGEX = /^[a-zA-Z0-9_.-]{8,256}$/;
+
 /** Alias for SAFE_CODE_REGEX — used for entity IDs */
 export const SAFE_ID_REGEX = SAFE_CODE_REGEX;
 

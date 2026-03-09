@@ -1,7 +1,9 @@
 import { useState, useCallback } from 'react';
-import { View, Text, FlatList, RefreshControl, Pressable } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, RefreshControl, Pressable, StyleSheet } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FlashList } from '@shopify/flash-list';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { tabColors } from '@/shared/constants/colors';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -16,6 +18,7 @@ type TabKey = 'issued' | 'redeemable';
 
 export default function VouchersScreen() {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = useState<TabKey>('issued');
   const [redeemSheetVisible, setRedeemSheetVisible] = useState(false);
 
@@ -24,8 +27,8 @@ export default function VouchersScreen() {
     { key: 'redeemable', label: t('vouchers.redeemableTab') },
   ];
 
-  const issuedQuery = useIssuedVouchers();
-  const redeemableQuery = useRedeemableVouchers();
+  const issuedQuery = useIssuedVouchers(undefined, { enabled: activeTab === 'issued' });
+  const redeemableQuery = useRedeemableVouchers(undefined, { enabled: activeTab === 'redeemable' });
 
   const activeQuery = activeTab === 'issued' ? issuedQuery : redeemableQuery;
   const vouchers: Voucher[] = activeQuery.data?.data ?? [];
@@ -89,17 +92,17 @@ export default function VouchersScreen() {
       />
 
       {/* List */}
-      <FlatList
+      <FlashList
         data={vouchers}
         renderItem={renderItem}
         keyExtractor={keyExtractor}
-        contentContainerClassName="px-4 pb-24 gap-3"
+        contentContainerStyle={styles.listContent}
         ListEmptyComponent={renderEmpty}
         refreshControl={
           <RefreshControl
             refreshing={activeQuery.isRefetching}
             onRefresh={handleRefresh}
-            tintColor="#6366f1"
+            tintColor={tabColors.active}
           />
         }
         showsVerticalScrollIndicator={false}
@@ -110,7 +113,8 @@ export default function VouchersScreen() {
         onPress={() => setRedeemSheetVisible(true)}
         accessibilityRole="button"
         accessibilityLabel={t('vouchers.redeem.title')}
-        className="absolute bottom-6 right-6 rounded-full bg-indigo-500 px-6 py-4 shadow-md active:opacity-75"
+        style={[styles.fab, { bottom: Math.max(insets.bottom, 16) + 8 }]}
+        className="absolute right-6 rounded-full bg-indigo-500 px-6 py-4 shadow-md active:opacity-75"
       >
         <Text className="text-sm font-bold text-white">{t('vouchers.redeem.title')}</Text>
       </Pressable>
@@ -123,3 +127,15 @@ export default function VouchersScreen() {
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  listContent: {
+    paddingHorizontal: 16,
+    paddingBottom: 96,
+    gap: 12,
+  },
+  fab: {
+    position: 'absolute',
+    right: 24,
+  },
+});

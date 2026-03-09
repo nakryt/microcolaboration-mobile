@@ -5,14 +5,14 @@ import { useEffect } from 'react';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useClaimPreview } from '@/features/vouchers/queries/useClaimPreview';
 import { VoucherClaimCard } from '@/features/vouchers/components/VoucherClaimCard';
-
-const TOKEN_REGEX = /^[a-zA-Z0-9_.-]{8,256}$/;
+import { CLAIM_TOKEN_REGEX } from '@/shared/lib/validation';
+import { tabColors } from '@/shared/constants/colors';
 
 function getErrorMessage(
-  error: Error,
+  error: unknown,
   t: ReturnType<typeof useTranslation>['t'],
 ): string {
-  const msg = error.message.toLowerCase();
+  const msg = (error instanceof Error ? error.message : String(error)).toLowerCase();
   if (msg.includes('expired')) return t('vouchers.claim.expired');
   if (msg.includes('already claimed') || msg.includes('already been claimed')) {
     return t('vouchers.claim.alreadyClaimed');
@@ -27,7 +27,7 @@ export default function VoucherClaimScreen() {
   const { t } = useTranslation();
 
   const tokenStr = Array.isArray(claimToken) ? claimToken[0] : (claimToken ?? '');
-  const isValidToken = TOKEN_REGEX.test(tokenStr);
+  const isValidToken = CLAIM_TOKEN_REGEX.test(tokenStr);
 
   useEffect(() => {
     if (!isValidToken) {
@@ -54,7 +54,7 @@ export default function VoucherClaimScreen() {
         {/* Loading */}
         {isLoading ? (
           <View className="flex-1 items-center justify-center gap-4">
-            <ActivityIndicator size="large" color="#6366f1" />
+            <ActivityIndicator size="large" color={tabColors.active} />
             <Text className="text-sm text-gray-500 dark:text-gray-400">
               {t('common.loading')}
             </Text>
@@ -66,7 +66,7 @@ export default function VoucherClaimScreen() {
               ⚠️
             </Text>
             <Text className="text-center text-base font-semibold text-gray-700 dark:text-gray-300">
-              {getErrorMessage(error as Error, t)}
+              {getErrorMessage(error, t)}
             </Text>
           </View>
         ) : preview ? (

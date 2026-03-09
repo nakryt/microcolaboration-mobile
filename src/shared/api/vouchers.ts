@@ -127,15 +127,15 @@ export const vouchersApi = {
 
   /** GET /vouchers/stats/:collaborationId — JWT required */
   getStats: (collaborationId: string): Promise<VoucherStats> =>
-    apiCallUnwrap<VoucherStats>(`/vouchers/stats/${collaborationId}`),
+    apiCallUnwrap<VoucherStats>(`/vouchers/stats/${encodeURIComponent(collaborationId)}`),
 
   /** GET /vouchers/claim/:claimToken — PUBLIC, no auth */
   getClaimPreview: (claimToken: string): Promise<ClaimPreviewResponse> =>
-    apiCallUnwrap<ClaimPreviewResponse>(`/vouchers/claim/${claimToken}`, { skipAuth: true }),
+    apiCallUnwrap<ClaimPreviewResponse>(`/vouchers/claim/${encodeURIComponent(claimToken)}`, { skipAuth: true }),
 
   /** POST /vouchers/claim/:claimToken — PUBLIC, no auth */
   claimVoucher: (claimToken: string, payload: ClaimVoucherPayload): Promise<ClaimVoucherResponse> =>
-    apiCallUnwrap<ClaimVoucherResponse>(`/vouchers/claim/${claimToken}`, {
+    apiCallUnwrap<ClaimVoucherResponse>(`/vouchers/claim/${encodeURIComponent(claimToken)}`, {
       method: 'POST',
       body: payload,
       skipAuth: true,
@@ -143,7 +143,7 @@ export const vouchersApi = {
 
   /** GET /vouchers/validate/:code — JWT required */
   validateVoucher: (code: string): Promise<ValidateVoucherResponse> =>
-    apiCallUnwrap<ValidateVoucherResponse>(`/vouchers/validate/${code}`),
+    apiCallUnwrap<ValidateVoucherResponse>(`/vouchers/validate/${encodeURIComponent(code)}`),
 
   /** POST /vouchers/issue — JWT required */
   issueVoucher: (payload: IssueVoucherPayload): Promise<IssueVoucherResponse> =>
@@ -154,7 +154,7 @@ export const vouchersApi = {
 
   /** POST /vouchers/:code/redeem — JWT required */
   redeemVoucher: (code: string, payload?: RedeemVoucherPayload): Promise<RedeemVoucherResponse> =>
-    apiCallUnwrap<RedeemVoucherResponse>(`/vouchers/${code}/redeem`, {
+    apiCallUnwrap<RedeemVoucherResponse>(`/vouchers/${encodeURIComponent(code)}/redeem`, {
       method: 'POST',
       body: payload ?? {},
     }),

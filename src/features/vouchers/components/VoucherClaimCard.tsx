@@ -11,6 +11,8 @@ interface VoucherClaimCardProps {
   preview: ClaimPreviewResponse;
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
@@ -18,6 +20,9 @@ export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
   const [claimedVoucher, setClaimedVoucher] = useState<ClaimVoucherResponse | null>(null);
 
   const { mutate: claimVoucher, isPending, error } = useClaimVoucher(preview.claimToken);
+
+  const trimmedEmail = email.trim();
+  const isEmailInvalid = trimmedEmail.length > 0 && !EMAIL_REGEX.test(trimmedEmail);
 
   function handleClaim() {
     claimVoucher(
@@ -90,6 +95,11 @@ export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
             textContentType="emailAddress"
             accessibilityLabel={t('vouchers.claim.emailLabel')}
           />
+          {isEmailInvalid ? (
+            <Text className="text-sm text-red-500">
+              {t('auth.validation.emailInvalid')}
+            </Text>
+          ) : null}
           <Input
             label={t('vouchers.claim.phoneLabel')}
             placeholder={t('vouchers.claim.phonePlaceholder')}
@@ -112,7 +122,7 @@ export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
         <Button
           onPress={handleClaim}
           loading={isPending}
-          disabled={isPending}
+          disabled={isPending || isEmailInvalid}
           size="lg"
           accessibilityLabel={t('vouchers.claim.claimButton')}
           className="w-full"

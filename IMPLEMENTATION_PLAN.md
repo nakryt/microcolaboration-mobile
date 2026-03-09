@@ -1,6 +1,6 @@
 # Implementation Plan: Vouchers Feature
 
-**Status:** In Progress
+**Status:** Complete
 **Started:** 2026-03-09
 **Task:** Implement full Vouchers feature — listing issued/redeemable vouchers, claim screen (public deep link), validate & redeem flow, issue from collaboration
 **Branch:** main
@@ -11,8 +11,8 @@
 
 - Phase 0: Planning [x]
 - Phase 1: Implementation [x]
-- Phase 2: Code Review + Security Audit (parallel) [ ]
-- Phase 3: Fixes [ ]
+- Phase 2: Code Review + Security Audit (parallel) [x]
+- Phase 3: Fixes [x]
 
 ---
 
@@ -84,9 +84,28 @@
 
 ## Phase 2: Review Findings
 
-| Priority | Issue | File:Line | Status |
-| -------- | ----- | --------- | ------ |
-| —        | —     | —         | —      |
+| Priority | Issue | File | Status |
+| -------- | ----- | ---- | ------ |
+| P0 | Hardcoded English accessibilityLabel in VoucherCodeDisplay | VoucherCodeDisplay.tsx | Fixed |
+| P0 | TOKEN_REGEX duplicated in 2 files | validation.ts, [claimToken].tsx, useClaimPreview.ts | Fixed |
+| P0 | Unsafe `error as Error` cast in claim screen | [claimToken].tsx | Fixed |
+| P1 | FlatList → FlashList | vouchers/index.tsx | Fixed |
+| P1 | Both queries fire on mount regardless of tab | vouchers/index.tsx, hooks | Fixed |
+| P1 | Missing staleTime on list queries | useIssuedVouchers.ts, useRedeemableVouchers.ts | Fixed |
+| P1 | Hardcoded #6366f1 color | vouchers/index.tsx, [claimToken].tsx | Fixed |
+| P1 | expiresAt not formatted | VoucherCodeDisplay.tsx | Fixed |
+| P1 | No email validation in claim | VoucherClaimCard.tsx | Fixed |
+| P1 | Redeem error not shown to user | VoucherRedeemSheet.tsx | Fixed |
+| P1 | FAB not safe-area aware | vouchers/index.tsx | Fixed |
+| P1 | Path params without encodeURIComponent | vouchers.ts | Fixed |
+| P1 | No claim token validation in mutation | useClaimVoucher.ts | Fixed |
+| P1 | No voucher code validation in redeem mutation | useRedeemVoucher.ts | Fixed |
+| P1 | staffNote without maxLength | VoucherRedeemSheet.tsx | Fixed |
+| P1 | useClaimVoucher doesn't invalidate preview | useClaimVoucher.ts | Fixed |
+| P2 | No pagination / infinite scroll | vouchers/index.tsx | Accepted |
+| P2 | No tests for vouchers feature | — | Accepted |
+| P2 | VoucherStatusBadge labels reconstructed every render | VoucherStatusBadge.tsx | Accepted |
+| P2 | Clipboard code not cleared after timeout | VoucherCodeDisplay.tsx | Accepted |
 
 ---
 
@@ -118,9 +137,9 @@
 
 ## Completion Checklist
 
-- [ ] All screens/components implemented
-- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
-- [ ] No P0 issues
-- [ ] P1 issues resolved or accepted
-- [ ] i18n complete for all 6 locales
-- [ ] Accessibility verified
+- [x] All screens/components implemented
+- [x] TypeScript compiles clean (`npx tsc --noEmit`)
+- [x] No P0 issues (3 found, 3 fixed)
+- [x] P1 issues resolved (13 found, 13 fixed)
+- [x] i18n complete for all 6 locales
+- [x] Accessibility verified

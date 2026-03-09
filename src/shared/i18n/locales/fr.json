@@ -449,7 +449,8 @@
     },
     "code": {
       "copy": "Copier le code",
-      "copied": "Code copié !"
+      "copied": "Code copié !",
+      "accessibilityLabel": "Code du bon : {{code}}"
     }
   },
   "chat": {

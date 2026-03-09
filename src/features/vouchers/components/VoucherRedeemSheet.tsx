@@ -32,7 +32,7 @@ export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps
     refetch: runValidate,
   } = useValidateVoucher(validatedCode);
 
-  const { mutate: redeemVoucher, isPending: isRedeeming } = useRedeemVoucher();
+  const { mutate: redeemVoucher, isPending: isRedeeming, error: redeemError } = useRedeemVoucher();
 
   function handleValidate() {
     if (!isCodeSafe) return;
@@ -158,6 +158,7 @@ export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps
                 value={staffNote}
                 onChangeText={setStaffNote}
                 accessibilityLabel={t('vouchers.redeem.staffNote')}
+                maxLength={500}
               />
 
               {/* Redeem button */}
@@ -172,6 +173,13 @@ export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps
                   ? t('vouchers.redeem.redeeming')
                   : t('vouchers.redeem.redeemButton')}
               </Button>
+
+              {/* Redeem error */}
+              {redeemError ? (
+                <Text className="text-center text-sm text-red-500">
+                  {t('vouchers.redeem.error')}
+                </Text>
+              ) : null}
             </View>
           ) : null}
         </View>

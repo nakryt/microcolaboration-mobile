@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { formatDate } from '@/shared/lib/format';
 
 interface VoucherCodeDisplayProps {
   code: string;
@@ -48,7 +49,7 @@ export function VoucherCodeDisplay({
         <View className="w-full rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-700 dark:bg-gray-800">
           <Text
             className="text-center font-mono text-2xl font-bold tracking-widest text-gray-900 dark:text-white"
-            accessibilityLabel={`Voucher code: ${code}`}
+            accessibilityLabel={t('vouchers.code.accessibilityLabel', { code })}
           >
             {code}
           </Text>
@@ -70,7 +71,7 @@ export function VoucherCodeDisplay({
       {/* Expiry info */}
       {expiresAt ? (
         <Text className="text-xs text-gray-400 dark:text-gray-500">
-          {t('vouchers.expiresAt', { date: expiresAt })}
+          {t('vouchers.expiresAt', { date: formatDate(expiresAt) })}
         </Text>
       ) : null}
     </View>

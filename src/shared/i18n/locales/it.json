@@ -449,7 +449,8 @@
     },
     "code": {
       "copy": "Copia codice",
-      "copied": "Codice copiato!"
+      "copied": "Codice copiato!",
+      "accessibilityLabel": "Codice buono: {{code}}"
     }
   },
   "chat": {
