@@ -46,10 +46,15 @@ export function VoucherCodeDisplay({
         <Text className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">
           {t('vouchers.claim.showCode')}
         </Text>
-        <View className="w-full rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-700 dark:bg-gray-800">
+        {/* CR-V12: accessible group prevents VoiceOver from reading code char-by-char */}
+        <View
+          className="w-full rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-700 dark:bg-gray-800"
+          accessible
+          accessibilityLabel={t('vouchers.code.accessibilityLabel', { code })}
+        >
           <Text
             className="text-center font-mono text-2xl font-bold tracking-widest text-gray-900 dark:text-white"
-            accessibilityLabel={t('vouchers.code.accessibilityLabel', { code })}
+            accessibilityElementsHidden
           >
             {code}
           </Text>

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { View, Text } from 'react-native';
 import { cn } from '@/shared/lib/cn';
 import { useTranslation } from '@/shared/i18n/useTranslation';
@@ -35,13 +36,17 @@ export function VoucherStatusBadge({ status, className }: VoucherStatusBadgeProp
   const { t } = useTranslation();
   const styles = STATUS_STYLES[status] ?? STATUS_STYLES.cancelled;
 
-  const STATUS_LABELS: Record<VoucherStatus, string> = {
-    pending_claim: t('vouchers.statusPendingClaim'),
-    active: t('vouchers.statusActive'),
-    redeemed: t('vouchers.statusRedeemed'),
-    expired: t('vouchers.statusExpired'),
-    cancelled: t('vouchers.statusCancelled'),
-  };
+  // CR-V15: memoize label map — rebuilds only when locale changes
+  const STATUS_LABELS = useMemo<Record<VoucherStatus, string>>(
+    () => ({
+      pending_claim: t('vouchers.statusPendingClaim'),
+      active: t('vouchers.statusActive'),
+      redeemed: t('vouchers.statusRedeemed'),
+      expired: t('vouchers.statusExpired'),
+      cancelled: t('vouchers.statusCancelled'),
+    }),
+    [t],
+  );
 
   return (
     <View

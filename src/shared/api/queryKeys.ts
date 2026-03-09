@@ -41,8 +41,7 @@ export const queryKeys = {
 
   vouchers: {
     all: () => ['vouchers'] as const,
-    list: (params?: { status?: string; collaborationId?: string }) =>
-      ['vouchers', 'list', params] as const,
+    // CR-V20: removed unused `list` key — queries use `issued`/`redeemable` directly
     issued: (params?: { collaborationId?: string; status?: string; page?: number; limit?: number }) =>
       ['vouchers', 'issued', params] as const,
     redeemable: (params?: { collaborationId?: string; status?: string; page?: number; limit?: number }) =>

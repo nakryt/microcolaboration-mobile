@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View, Text } from 'react-native';
+import { useQueryClient } from '@tanstack/react-query';
 import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -9,6 +10,7 @@ import { useRedeemVoucher } from '../queries/useRedeemVoucher';
 import { VoucherStatusBadge } from './VoucherStatusBadge';
 import { SAFE_CODE_REGEX } from '@/shared/lib/validation';
 import { formatDate } from '@/shared/lib/format';
+import { queryKeys } from '@/shared/api/queryKeys';
 
 interface VoucherRedeemSheetProps {
   visible: boolean;
@@ -17,6 +19,7 @@ interface VoucherRedeemSheetProps {
 
 export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps) {
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
   const [codeInput, setCodeInput] = useState('');
   const [validatedCode, setValidatedCode] = useState('');
   const [staffNote, setStaffNote] = useState('');
@@ -92,9 +95,12 @@ export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps
               value={codeInput}
               onChangeText={(text) => {
                 setCodeInput(text);
-                // Clear validation if user changes code
+                // CR-V19: clear stale validation data immediately when code changes
                 if (validatedCode && text.trim().toUpperCase() !== validatedCode) {
                   setValidatedCode('');
+                  void queryClient.removeQueries({
+                    queryKey: queryKeys.vouchers.validate(validatedCode),
+                  });
                 }
               }}
               autoCapitalize="characters"

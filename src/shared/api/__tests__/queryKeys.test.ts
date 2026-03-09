@@ -46,8 +46,8 @@ describe('queryKeys', () => {
       expect(Array.isArray(queryKeys.collaborations.detail('col-1'))).toBe(true);
     });
 
-    it('vouchers.list returns an array', () => {
-      expect(Array.isArray(queryKeys.vouchers.list())).toBe(true);
+    it('vouchers.issued returns an array', () => {
+      expect(Array.isArray(queryKeys.vouchers.issued())).toBe(true);
     });
 
     it('vouchers.detail returns an array', () => {
@@ -87,7 +87,7 @@ describe('queryKeys', () => {
       queryKeys.matches.list()[0],
       queryKeys.chat.rooms()[0],
       queryKeys.collaborations.list()[0],
-      queryKeys.vouchers.list()[0],
+      queryKeys.vouchers.all()[0],
       queryKeys.analytics.dashboard(30)[0],
       queryKeys.notifications.list()[0],
       queryKeys.dashboard.summary()[0],
@@ -195,10 +195,10 @@ describe('queryKeys', () => {
       expect(list.slice(0, all.length)).toEqual(all);
     });
 
-    it('vouchers.all() is a prefix of vouchers.list()', () => {
+    it('vouchers.all() is a prefix of vouchers.issued()', () => {
       const all = queryKeys.vouchers.all();
-      const list = queryKeys.vouchers.list();
-      expect(list.slice(0, all.length)).toEqual(all);
+      const issued = queryKeys.vouchers.issued();
+      expect(issued.slice(0, all.length)).toEqual(all);
     });
 
     it('analytics.all() is a prefix of analytics.dashboard()', () => {
@@ -229,10 +229,10 @@ describe('queryKeys', () => {
       expect(JSON.stringify(detail)).not.toBe(JSON.stringify(list));
     });
 
-    it("vouchers.detail('list') does not equal vouchers.list()", () => {
-      const detail = queryKeys.vouchers.detail('list');
-      const list = queryKeys.vouchers.list();
-      expect(JSON.stringify(detail)).not.toBe(JSON.stringify(list));
+    it("vouchers.detail('issued') does not equal vouchers.issued()", () => {
+      const detail = queryKeys.vouchers.detail('issued');
+      const issued = queryKeys.vouchers.issued();
+      expect(JSON.stringify(detail)).not.toBe(JSON.stringify(issued));
     });
   });
 });

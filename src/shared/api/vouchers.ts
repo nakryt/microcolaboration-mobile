@@ -116,12 +116,16 @@ export const vouchersApi = {
   /** GET /vouchers/issued — JWT required */
   getIssued: (params?: VoucherListParams): Promise<VoucherListResponse> =>
     apiCallUnwrap<VoucherListResponse>('/vouchers/issued', {
+      // CR-V13: VoucherListParams values are all string|number|undefined — compatible with QueryParams at runtime.
+      // `satisfies` requires an index signature which would weaken VoucherListParams typing; `as` is intentional here.
       query: params as QueryParams,
     }),
 
   /** GET /vouchers/redeemable — JWT required */
   getRedeemable: (params?: VoucherListParams): Promise<VoucherListResponse> =>
     apiCallUnwrap<VoucherListResponse>('/vouchers/redeemable', {
+      // CR-V13: VoucherListParams values are all string|number|undefined — compatible with QueryParams at runtime.
+      // `satisfies` requires an index signature which would weaken VoucherListParams typing; `as` is intentional here.
       query: params as QueryParams,
     }),
 
