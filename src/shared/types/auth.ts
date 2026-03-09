@@ -27,3 +27,11 @@ export interface AuthResponse {
   accessToken: string;
   refreshToken: string;
 }
+
+export interface UserProfileResponse {
+  id: string;
+  email: string;
+  name: string | null;
+  businessId: string | null;
+  isEmailVerified?: boolean;
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Pressable, Text } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,11 +23,18 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
   const {
     control,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginInput>({
     resolver: zodResolver(LoginSchema),
     defaultValues: { email: '', password: '' },
   });
+
+  useEffect(() => {
+    if (apiError) {
+      setValue('password', '');
+    }
+  }, [apiError, setValue]);
 
   const togglePasswordVisibility = (): void => setShowPassword((prev) => !prev);
 
@@ -77,7 +84,7 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
                 className="absolute bottom-3 right-3"
                 accessibilityRole="button"
                 accessibilityLabel={showPassword ? 'Приховати пароль' : 'Показати пароль'}
-                hitSlop={8}
+                hitSlop={14}
               >
                 {showPassword ? (
                   <EyeOff size={20} color={iconColors.muted} />

@@ -71,6 +71,7 @@ export const buttonColors = {
 export const brandColors = {
   google: palette.googleBlue,
   link: palette.linkBlue,
+  primary: palette.indigo500,
 } as const;
 
 /** Chart colors */

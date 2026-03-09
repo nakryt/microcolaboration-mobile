@@ -1,4 +1,5 @@
 import { View, Text } from 'react-native';
+import { brandColors } from '@/shared/constants/colors';
 
 interface AuthHeaderProps {
   title: string;
@@ -10,7 +11,8 @@ export function AuthHeader({ title, subtitle }: AuthHeaderProps): React.JSX.Elem
     <View className="mb-8 items-center">
       {/* App logo wordmark */}
       <View
-        className="mb-6 h-16 w-16 items-center justify-center rounded-2xl bg-indigo-500"
+        className="mb-6 h-16 w-16 items-center justify-center rounded-2xl"
+        style={{ backgroundColor: brandColors.primary }}
         accessibilityRole="image"
         accessibilityLabel="MicroCollab logo"
       >

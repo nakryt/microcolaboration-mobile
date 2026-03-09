@@ -1,9 +1,11 @@
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AuthHeader } from '@/features/auth/components/AuthHeader';
 import { RegisterForm } from '@/features/auth/components/RegisterForm';
 import { GoogleSignInButton } from '@/features/auth/components/GoogleSignInButton';
+import { AuthDivider } from '@/features/auth/components/AuthDivider';
+import { AuthFooter } from '@/features/auth/components/AuthFooter';
 import { useRegisterMutation } from '@/features/auth/queries/useRegisterMutation';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { RegisterInput } from '@/features/auth/utils/validation';
@@ -58,27 +60,15 @@ export default function SignUpScreen(): React.JSX.Element {
               isLoading={isPending}
             />
 
-            {/* Divider */}
-            <View className="my-6 flex-row items-center gap-3">
-              <View className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
-              <Text className="text-sm text-gray-400 dark:text-gray-500">{t('auth.signUp.orDivider')}</Text>
-              <View className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
-            </View>
+            <AuthDivider label={t('auth.signUp.orDivider')} />
 
             <GoogleSignInButton onPress={handleGooglePress} />
 
-            {/* Footer */}
-            <View className="mt-8 flex-row items-center justify-center gap-1">
-              <Text className="text-sm text-gray-500 dark:text-gray-400">{t('auth.signUp.hasAccount')}</Text>
-              <Pressable
-                onPress={() => router.push('/(auth)/sign-in')}
-                accessibilityRole="link"
-                accessibilityLabel={t('auth.signUp.signInLink')}
-                hitSlop={8}
-              >
-                <Text className="text-sm font-semibold text-indigo-500">{t('auth.signUp.signInLink')}</Text>
-              </Pressable>
-            </View>
+            <AuthFooter
+              prompt={t('auth.signUp.hasAccount')}
+              linkLabel={t('auth.signUp.signInLink')}
+              onPress={() => router.push('/(auth)/sign-in')}
+            />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

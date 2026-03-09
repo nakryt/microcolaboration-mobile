@@ -25,12 +25,17 @@ interface LocalAuthModule {
   }) => Promise<AuthenticateResult>;
 }
 
+let cachedLocalAuth: LocalAuthModule | null | undefined;
+
 async function tryImportLocalAuth(): Promise<LocalAuthModule | null> {
+  if (cachedLocalAuth !== undefined) return cachedLocalAuth;
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const mod = require('expo-local-authentication') as LocalAuthModule;
+    cachedLocalAuth = mod;
     return mod;
   } catch {
+    cachedLocalAuth = null;
     return null;
   }
 }

@@ -1,5 +1,5 @@
 import { apiCall } from '@/shared/api/client';
-import type { AuthResponse } from '@/shared/types/auth';
+import type { AuthResponse, UserProfileResponse } from '@/shared/types/auth';
 
 export const authService = {
   login: (payload: { email: string; password: string }) =>
@@ -19,4 +19,7 @@ export const authService = {
 
   serverLogout: (refreshToken: string) =>
     apiCall('/auth/logout', { method: 'POST', body: { refreshToken } }),
+
+  getProfile: () =>
+    apiCall<UserProfileResponse>('/users/profile'),
 };

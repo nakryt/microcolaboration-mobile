@@ -6,7 +6,6 @@ import { z } from 'zod';
 import { Mail } from 'lucide-react-native';
 import { Button } from '@/components/ui/Button';
 import { authService } from '@/features/auth/services/auth.service';
-import { apiCall } from '@/shared/api/client';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { tabColors } from '@/shared/constants/colors';
@@ -70,13 +69,7 @@ export default function VerifyEmailScreen(): React.JSX.Element {
   const handleCheckStatus = useCallback(async (): Promise<void> => {
     setIsChecking(true);
     try {
-      const result = await apiCall<{
-        id: string;
-        email: string;
-        name: string | null;
-        businessId: string | null;
-        isEmailVerified?: boolean;
-      }>('/users/profile');
+      const result = await authService.getProfile();
 
       if (result.ok) {
         if (result.data.isEmailVerified) {

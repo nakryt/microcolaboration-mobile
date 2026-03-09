@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Pressable, Text } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -47,7 +47,12 @@ function PasswordStrengthIndicator({ password }: PasswordStrengthIndicatorProps)
   const config = strengthConfig[strength];
 
   return (
-    <View className="mt-1.5">
+    <View
+      className="mt-1.5"
+      accessibilityRole="progressbar"
+      accessibilityLabel={`Надійність пароля: ${config.label}`}
+      accessibilityLiveRegion="polite"
+    >
       <View className="flex-row gap-1">
         {[1, 2, 3].map((bar) => (
           <View
@@ -70,6 +75,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
     control,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm<RegisterInput>({
     resolver: zodResolver(RegisterSchema),
@@ -77,6 +83,13 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
   });
 
   const passwordValue = watch('password');
+
+  useEffect(() => {
+    if (apiError) {
+      setValue('password', '');
+      setValue('confirmPassword', '');
+    }
+  }, [apiError, setValue]);
 
   const togglePassword = (): void => setShowPassword((prev) => !prev);
   const toggleConfirm = (): void => setShowConfirm((prev) => !prev);
@@ -146,7 +159,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
                 className="absolute bottom-3 right-3"
                 accessibilityRole="button"
                 accessibilityLabel={showPassword ? 'Приховати пароль' : 'Показати пароль'}
-                hitSlop={8}
+                hitSlop={14}
               >
                 {showPassword ? (
                   <EyeOff size={20} color={iconColors.muted} />
@@ -184,7 +197,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
                 className="absolute bottom-3 right-3"
                 accessibilityRole="button"
                 accessibilityLabel={showConfirm ? 'Приховати підтвердження' : 'Показати підтвердження'}
-                hitSlop={8}
+                hitSlop={14}
               >
                 {showConfirm ? (
                   <EyeOff size={20} color={iconColors.muted} />
