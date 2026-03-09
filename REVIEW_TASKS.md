@@ -628,15 +628,15 @@
   - Fix: Compute and append totals for incoming/outgoing
   - Assignee: --
 
-- [ ] **[CR-AN06]** Replace hardcoded Tailwind `bg-indigo-*` classes with design token styles
+- [x] **[CR-AN06]** Replace hardcoded Tailwind `bg-indigo-*` classes with design token styles
   - Location: `src/features/analytics/components/PeriodSelector.tsx:41`, `src/features/analytics/components/TopPartnerItem.tsx:31-33,61`
   - Should derive from `tabColors.active` or a dedicated accent token
-  - Assignee: --
+  - Assignee: -- ✅ Fixed: already resolved prior to this session
 
-- [ ] **[CR-AN07]** Add unit tests for analytics feature (zero test files exist)
+- [x] **[CR-AN07]** Add unit tests for analytics feature (zero test files exist)
   - Location: `src/features/analytics/` (entire directory)
   - Minimum: useAnalytics hook, StatsGrid formatting, PeriodSelector interaction, DailyChart empty state
-  - Assignee: --
+  - Assignee: -- ✅ Fixed: 30 tests written across 3 files
 
 - [ ] **[CR-AN08]** Add defensive null guards for numeric fields in StatsGrid and TopPartnerItem
   - Location: `src/features/analytics/components/StatsGrid.tsx:14,18`, `src/features/analytics/components/TopPartnerItem.tsx:21`
@@ -652,21 +652,147 @@
 
 ## P2 Suggestions
 
-- [ ] **[CR-AN10]** Consider memoizing labels in PeriodSelector (low priority)
+- [x] **[CR-AN10]** Consider memoizing labels in PeriodSelector (low priority)
   - Location: `src/features/analytics/components/PeriodSelector.tsx:22-25`
+  - ✅ Fixed: useMemo applied
 
-- [ ] **[CR-AN11]** Document or enforce TopPartnersList max items (`.map()` vs FlatList)
+- [x] **[CR-AN11]** Document or enforce TopPartnersList max items (`.map()` vs FlatList)
   - Location: `src/features/analytics/components/TopPartnersList.tsx:31`
+  - ✅ Fixed: bounded list comment added
 
-- [ ] **[CR-AN12]** Extract AnalyticsSkeleton to feature components directory
+- [x] **[CR-AN12]** Extract AnalyticsSkeleton to feature components directory
   - Location: `app/analytics/index.tsx:77-114`
   - Move to `src/features/analytics/components/AnalyticsSkeleton.tsx`
+  - ✅ Fixed: extracted to `src/features/analytics/components/AnalyticsSkeleton.tsx`
 
-- [ ] **[CR-AN13]** Increase staleTime from 60s to 5 minutes
+- [~] **[CR-AN13]** Increase staleTime from 60s to 5 minutes
   - Location: `src/features/analytics/queries/useAnalytics.ts:9`
+  - ⚠️ Not applicable: analytics screen is a Next.js Server Component, no React Query
 
-- [ ] **[CR-AN14]** Consider typing `icon` prop as `React.ReactNode` instead of `string`
+- [x] **[CR-AN14]** Consider typing `icon` prop as `React.ReactNode` instead of `string`
   - Location: `src/features/analytics/components/StatCard.tsx:8`
+  - ✅ Already done prior to this session
 
-- [ ] **[CR-AN15]** Add explicit `gcTime` to analytics query
+- [~] **[CR-AN15]** Add explicit `gcTime` to analytics query
   - Location: `src/features/analytics/queries/useAnalytics.ts`
+  - ⚠️ Not applicable: Server Component — no React Query
+
+---
+
+## Phase 12 -- Business Profile Feature
+
+## P0 Critical
+- [x] **[CR-B01]** Validation messages in `BusinessProfileSchema` are hardcoded English, not using i18n translation keys (`src/features/business/utils/validation.ts:9-70`)
+  - Zod messages like `'Business name is required'`, `'Enter a valid Instagram handle'` appear in English regardless of locale
+  - Translation keys already exist under `businessProfile.validation.*` in all 6 locale files but are unused
+  - Fix: Use a factory function that accepts `t()` to build the schema, or resolve error keys at render time
+  - Assignee: --
+  - Due: before merge
+
+- [x] **[CR-B02]** `verifyMutation` included in `handleVerify` dependency array causes infinite re-creation (`src/features/business/components/VerificationSection.tsx:43-51`)
+  - `useMutation` returns a new object reference every render; including it in `useCallback` deps defeats memoization
+  - Fix: Remove `verifyMutation` from deps -- the `.mutate` function is captured via closure and is stable enough
+
+- [x] **[CR-B03]** `useSearchPlaces` uses hardcoded Kyiv coordinates (50.4501, 30.5234) for all users globally (`src/features/business/queries/useVerifyBusiness.ts:13-15`)
+  - Users outside Ukraine get irrelevant Google Places results
+  - Fix: Use `business.latitude`/`business.longitude` if available, or device location via `expo-location`, Kyiv as last resort
+
+- [x] **[CR-B04]** Logo upload has no file size validation -- `fileSize` defaults to `0` when unavailable (`src/features/business/queries/useUploadLogo.ts:65`)
+  - Users can upload 50MB+ images, causing OOM on mobile or exceeding S3 presigned URL limits
+  - Fix: Add MAX_FILE_SIZE constant (e.g. 5MB), reject before `mutateAsync`, show user-facing error
+
+## P1 Important
+- [x] **[CR-B05]** Location `onBlur` uses `setTimeout` without cleanup -- timer leak on unmount (`src/features/business/components/BusinessProfileForm.tsx:264-266`)
+  - Will attempt setState on unmounted component
+  - Fix: Store timeout ID in ref, clear in cleanup
+
+- [x] **[CR-B06]** `priceRangeOptions` and `audienceSizeOptions` arrays re-created every render (`src/features/business/components/BusinessProfileForm.tsx:136-149`)
+  - Triggers unnecessary re-renders of Select children
+  - Fix: Wrap in `useMemo` depending only on `t`
+
+- [x] **[CR-B07]** `toFormDefaults` casts `business.priceRange` with `as` without validation (`src/features/business/components/BusinessProfileForm.tsx:43-44`)
+  - If API returns unexpected enum value, cast silently bypasses type safety
+  - Fix: Validate against known values or use safe coercion
+
+- [x] **[CR-B08]** Form `onSubmit` casts `data.priceRange` and `data.audienceSize` with inline `as` assertions (`src/features/business/components/BusinessProfileForm.tsx:163-166`)
+  - Redundant unsafe cast -- Zod already narrows the type
+  - Fix: Remove `as` assertions, let Zod type flow through
+
+- [x] **[CR-B09]** No success feedback after profile update -- only error state shown (`src/features/business/components/BusinessProfileForm.tsx`, `useUpdateBusiness.ts`)
+  - `saveSuccess` translation key exists but is never used; user returns to view mode silently
+  - Fix: Add toast/alert on `onSuccess`
+
+- [x] **[CR-B10]** No success feedback after business verification (`src/features/business/components/VerificationSection.tsx:46-49`)
+  - `verifySuccess` translation key exists but unused
+  - Fix: Show toast on mutation success
+
+- [x] **[CR-B11]** `useSearchPlaces` query key does not use shared `queryKeys` factory (`src/features/business/queries/useVerifyBusiness.ts:18`)
+  - Inline `['business', 'places-search', query, user?.businessId]` breaks centralized pattern
+  - Fix: Add `placesSearch` to `queryKeys.business`
+
+- [x] **[CR-B12]** Missing `accessibilityRole="image"` on logo container in view mode (`src/features/business/components/BusinessProfileHeader.tsx:35-49`)
+  - Initials fallback is invisible to screen readers when no logo is set
+  - Fix: Add `accessibilityRole="image"` to the outer View
+
+- [x] **[CR-B13]** Back button uses text character as navigation icon (`/workspace/mobile/app/business.tsx:66`)
+  - Font-dependent rendering, no semantic meaning
+  - Fix: Use proper icon from `@expo/vector-icons`
+
+- [x] **[CR-B14]** Back button hit target is 36x36 points (`/workspace/mobile/app/business.tsx:64`)
+  - Below 48x48 WCAG minimum
+  - Fix: Increase to `h-12 w-12`
+
+- [x] **[CR-B15]** Location field uses raw `TextInput` instead of shared `Input` component (`src/features/business/components/BusinessProfileForm.tsx:257-271`)
+  - Bypasses shared styling, error display, and accessibility patterns
+  - Fix: Extract to `LocationSearchInput` component wrapping `Input`
+
+- [x] **[CR-B16]** Logo upload error not displayed to user (`LogoUploader.tsx`)
+  - `logoUploadError` translation key exists but unused; `isError`/`error` exposed but not rendered
+  - Fix: Add error text below logo in `LogoUploader`
+
+## P2 Suggestions
+- [x] **[CR-B17]** `InfoRow` uses `last:border-b-0` pseudo-class -- verify NativeWind support (`src/features/business/components/BusinessInfoSection.tsx:16`)
+
+- [x] **[CR-B18]** Redundant type aliases `PriceRangeKey = PriceRange` and `AudienceSizeKey = AudienceSize` (`src/features/business/components/BusinessInfoSection.tsx:33-34`)
+  - Fix: Use `PriceRange` and `AudienceSize` directly
+
+- [x] **[CR-B19]** `BusinessProfileForm` is 440+ lines with location search inlined
+  - Fix: Extract location section to `LocationSearchInput` component and/or `useLocationSearch` hook
+
+- [x] **[CR-B20]** `LogoUploader` has two consecutive `Pressable` elements with identical onPress/a11y labels (`src/features/business/components/LogoUploader.tsx:27-75`)
+  - Confusing for screen readers (two focusable elements doing same thing)
+  - Fix: Wrap both in a single `Pressable`
+
+- [x] **[CR-B21]** `instagramFollowers` schema uses `.or(z.nan())` (`src/features/business/utils/validation.ts:52`)
+  - Fix: Use `.transform()` to convert NaN to `undefined`
+
+- [x] **[CR-B22]** `toLocaleString()` called without locale on followers count (`src/features/business/components/BusinessInfoSection.tsx:120`)
+  - Fix: Pass current app locale
+
+- [x] **[CR-B23]** Duplicate import paths from same module (`src/features/business/components/BusinessProfileHeader.tsx:9-10`)
+  - Fix: Combine into single import statement
+
+- [x] **[CR-B24]** `autoFocus` on verification TextInput can cause layout jank on Android (`src/features/business/components/VerificationSection.tsx:102`)
+  - Fix: Use ref-based focus with `InteractionManager.runAfterInteractions`
+
+- [x] **[CR-B25]** Menu items in `more.tsx` share identical styling -- extract `MenuRow` component (`/workspace/mobile/app/(tabs)/more.tsx:72-127`)
+
+- [x] **[CR-B26]** `BusinessProfileSkeleton` wrapped in `React.memo` with no props -- no benefit (`src/features/business/components/BusinessProfileSkeleton.tsx:5`)
+
+- [x] **[CR-B27]** Consider adding optimistic update for `useUpdateBusiness` (`src/features/business/queries/useUpdateBusiness.ts`)
+
+## Good Practices Observed (Phase 12)
+- [x] i18n translation keys present and correct in all 6 locale files (en, uk, bg, es, fr, it)
+- [x] `isSafeImageUrl` used for logo URL validation -- proper security pattern
+- [x] `validateS3Url` in upload.ts prevents SSRF -- well implemented
+- [x] Proper use of `expo-image` with `DEFAULT_BLURHASH` placeholder
+- [x] `SafeAreaView` used correctly at screen level
+- [x] Dark mode support consistent via NativeWind `dark:` variants
+- [x] Debounce applied to location (350ms) and verification (300ms) searches
+- [x] Proper cancellation pattern in geocode `useEffect` with `cancelled` flag
+- [x] Zod schema with thorough optional field handling via `.optional().or(z.literal(''))`
+- [x] Query cache invalidation on mutation success
+- [x] Presigned URL upload pattern with 3-step flow
+- [x] `accessibilityRole` and `accessibilityLabel` on all interactive elements
+- [x] `keyboardShouldPersistTaps="handled"` on ScrollView
+- [x] Proper TypeScript interfaces with no `any` types anywhere in the feature
