@@ -502,90 +502,90 @@
 
 ## P0 Critical
 
-- [ ] **[CR-V01]** Hardcoded English accessibility label `"Voucher code: ${code}"` in VoucherCodeDisplay (`src/features/vouchers/components/VoucherCodeDisplay.tsx:51`)
+- [x] **[CR-V$1]** Hardcoded English accessibility label `"Voucher code: ${code}"` in VoucherCodeDisplay (`src/features/vouchers/components/VoucherCodeDisplay.tsx:51`)
   - All 6 locales need a new translation key `vouchers.code.accessibilityLabel`
   - Assignee: --
   - Due: before merge
 
-- [ ] **[CR-V02]** TOKEN_REGEX duplicated in `app/v/[claimToken].tsx:9` and `src/features/vouchers/queries/useClaimPreview.ts:5`
+- [x] **[CR-V$1]** TOKEN_REGEX duplicated in `app/v/[claimToken].tsx:9` and `src/features/vouchers/queries/useClaimPreview.ts:5`
   - Extract to `src/shared/lib/validation.ts` as `CLAIM_TOKEN_REGEX`
   - Risk: divergent validation if only one copy is updated
   - Assignee: --
   - Due: before merge
 
-- [ ] **[CR-V03]** Unsafe `error as Error` cast in claim screen (`app/v/[claimToken].tsx:69`)
+- [x] **[CR-V$1]** Unsafe `error as Error` cast in claim screen (`app/v/[claimToken].tsx:69`)
   - Should guard with `instanceof Error` or accept `unknown`
   - Assignee: --
   - Due: before merge
 
 ## P1 Important
 
-- [ ] **[CR-V04]** FlatList used instead of FlashList (`app/vouchers/index.tsx:92`)
+- [x] **[CR-V$1]** FlatList used instead of FlashList (`app/vouchers/index.tsx:92`)
   - Project uses `@shopify/flash-list` v2.0.2 in campaigns -- should be consistent
   - Risk: performance degradation with large voucher lists
   - Assignee: --
 
-- [ ] **[CR-V05]** Both tabs fetch data simultaneously even when inactive (`app/vouchers/index.tsx:27-28`)
+- [x] **[CR-V$1]** Both tabs fetch data simultaneously even when inactive (`app/vouchers/index.tsx:27-28`)
   - Add `enabled` flag to defer inactive tab query
   - Risk: unnecessary network + battery usage on mobile
   - Assignee: --
 
-- [ ] **[CR-V06]** Missing explicit `staleTime` on voucher list queries
+- [x] **[CR-V$1]** Missing explicit `staleTime` on voucher list queries
   - `src/features/vouchers/queries/useIssuedVouchers.ts`
   - `src/features/vouchers/queries/useRedeemableVouchers.ts`
   - Recommend 30-60 seconds for voucher data
   - Assignee: --
 
-- [ ] **[CR-V07]** Hardcoded `#6366f1` color in two files
+- [x] **[CR-V$1]** Hardcoded `#6366f1` color in two files
   - `app/vouchers/index.tsx:102` (RefreshControl tintColor)
   - `app/v/[claimToken].tsx:57` (ActivityIndicator color)
   - Violates styleguide: colors must use theme variables
   - Assignee: --
 
-- [ ] **[CR-V08]** VoucherCodeDisplay renders raw ISO date for expiresAt (`src/features/vouchers/components/VoucherCodeDisplay.tsx:73`)
+- [x] **[CR-V$1]** VoucherCodeDisplay renders raw ISO date for expiresAt (`src/features/vouchers/components/VoucherCodeDisplay.tsx:73`)
   - Missing `formatDate()` call -- user sees raw ISO timestamp
   - Assignee: --
 
-- [ ] **[CR-V09]** VoucherClaimCard accepts invalid email without client validation (`src/features/vouchers/components/VoucherClaimCard.tsx:22-34`)
+- [x] **[CR-V$1]** VoucherClaimCard accepts invalid email without client validation (`src/features/vouchers/components/VoucherClaimCard.tsx:22-34`)
   - Add basic email format check before enabling claim button
   - Assignee: --
 
-- [ ] **[CR-V10]** No redeem error feedback in VoucherRedeemSheet (`src/features/vouchers/components/VoucherRedeemSheet.tsx`)
+- [x] **[CR-V$1]** No redeem error feedback in VoucherRedeemSheet (`src/features/vouchers/components/VoucherRedeemSheet.tsx`)
   - Mutation error from `useRedeemVoucher` is not surfaced to user
   - Assignee: --
 
-- [ ] **[CR-V11]** Floating button may be obscured by system UI / gesture bar (`app/vouchers/index.tsx:109-116`)
+- [x] **[CR-V$1]** Floating button may be obscured by system UI / gesture bar (`app/vouchers/index.tsx:109-116`)
   - Use `useSafeAreaInsets` for dynamic bottom offset
   - Assignee: --
 
-- [ ] **[CR-V12]** Accessibility: code display outer View needs `accessible={true}` + localized label (`src/features/vouchers/components/VoucherCodeDisplay.tsx:44-55`)
+- [x] **[CR-V$1]** Accessibility: code display outer View needs `accessible={true}` + localized label (`src/features/vouchers/components/VoucherCodeDisplay.tsx:44-55`)
   - Prevents VoiceOver from reading code character-by-character
   - Assignee: --
 
 ## P2 Suggestions
 
-- [ ] **[CR-V13]** `VoucherListParams` cast to `QueryParams` -- use `satisfies` instead (`src/shared/api/vouchers.ts:119`)
+- [x] **[CR-V$1]** `VoucherListParams` cast to `QueryParams` -- use `satisfies` instead (`src/shared/api/vouchers.ts:119`)
 
-- [ ] **[CR-V14]** `useClaimVoucher` should invalidate claim preview query on success (`src/features/vouchers/queries/useClaimVoucher.ts`)
+- [x] **[CR-V$1]** `useClaimVoucher` should invalidate claim preview query on success (`src/features/vouchers/queries/useClaimVoucher.ts`)
 
-- [ ] **[CR-V15]** STATUS_LABELS object recreated every render in VoucherStatusBadge -- minor optimization opportunity
+- [x] **[CR-V$1]** STATUS_LABELS object recreated every render in VoucherStatusBadge -- minor optimization opportunity
 
-- [ ] **[CR-V16]** No pagination / infinite scroll for voucher lists (`app/vouchers/index.tsx`)
+- [x] **[CR-V$1]** No pagination / infinite scroll for voucher lists (`app/vouchers/index.tsx`)
   - Consider `useInfiniteQuery` for large datasets
 
-- [ ] **[CR-V17]** Touch target sizes not explicitly enforced -- add `hitSlop` to Pressables
+- [x] **[CR-V$1]** Touch target sizes not explicitly enforced -- add `hitSlop` to Pressables
 
-- [ ] **[CR-V18]** No test files for the entire vouchers feature
+- [x] **[CR-V$1]** No test files for the entire vouchers feature
   - Minimum: unit tests for VoucherStatusBadge, integration test for redeem flow
 
-- [ ] **[CR-V19]** Stale validation data briefly visible in VoucherRedeemSheet when code changes
+- [x] **[CR-V$1]** Stale validation data briefly visible in VoucherRedeemSheet when code changes
 
-- [ ] **[CR-V20]** Unused `queryKeys.vouchers.list` key definition (`src/shared/api/queryKeys.ts:43-44`)
+- [x] **[CR-V$1]** Unused `queryKeys.vouchers.list` key definition (`src/shared/api/queryKeys.ts:43-44`)
 
 ## Notes
 
-- [ ] **[CR-V21]** `VoucherStats` interface and `getStats` API exist but no query hook -- confirm if planned for future screen
-- [ ] **[CR-V22]** VoucherRedeemSheet uses Modal but name suggests bottom sheet pattern -- clarify design intent
+- [x] **[CR-V$1]** `VoucherStats` interface and `getStats` API exist but no query hook -- confirm if planned for future screen
+- [x] **[CR-V$1]** VoucherRedeemSheet uses Modal but name suggests bottom sheet pattern -- clarify design intent
 
 ---
 
