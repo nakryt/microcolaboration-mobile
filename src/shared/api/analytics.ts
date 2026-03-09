@@ -2,6 +2,8 @@ import { apiCallUnwrap, type QueryParams } from './client';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
+export type AnalyticsPeriod = 30 | 90;
+
 export interface DailyDataPoint {
   date: string;        // "2026-03-01"
   incoming: number;
@@ -31,12 +33,20 @@ export interface DashboardStats {
   topPartners: TopPartner[];
 }
 
+// ─── Allowed period values ───────────────────────────────────────────────────
+
+const ALLOWED_PERIODS: ReadonlySet<number> = new Set([30, 90]);
+
 // ─── API module ───────────────────────────────────────────────────────────────
 
 export const analyticsApi = {
   /** GET /analytics?days=N — JWT required */
-  getDashboardStats: (days?: number): Promise<DashboardStats> =>
-    apiCallUnwrap<DashboardStats>('/analytics', {
+  getDashboardStats: (days: AnalyticsPeriod = 30): Promise<DashboardStats> => {
+    if (!ALLOWED_PERIODS.has(days)) {
+      return Promise.reject(new Error(`Invalid analytics period: ${days}`));
+    }
+    return apiCallUnwrap<DashboardStats>('/analytics', {
       query: { days } as QueryParams,
-    }),
+    });
+  },
 };

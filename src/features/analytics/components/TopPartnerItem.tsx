@@ -18,7 +18,7 @@ export const TopPartnerItem = React.memo(function TopPartnerItem({
     name: partner.businessName,
     sent: String(partner.sentToYou),
     received: String(partner.youSent),
-    rate: partner.conversionRate.toFixed(1),
+    rate: (partner.conversionRate ?? 0).toFixed(1),
   });
 
   return (
@@ -59,7 +59,7 @@ export const TopPartnerItem = React.memo(function TopPartnerItem({
           </Text>
         </View>
         <Text className="text-xs font-medium text-indigo-500 dark:text-indigo-400">
-          {partner.conversionRate.toFixed(1)}% {t('analytics.conversionRate')}
+          {(partner.conversionRate ?? 0).toFixed(1)}% {t('analytics.conversionRate')}
         </Text>
       </View>
     </View>

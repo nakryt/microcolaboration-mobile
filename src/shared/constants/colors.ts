@@ -71,3 +71,13 @@ export const brandColors = {
   google: palette.googleBlue,
   link: palette.linkBlue,
 } as const;
+
+/** Chart colors */
+export const chartColors = {
+  lineIncoming: palette.indigo500,
+  lineOutgoing: palette.blue500,
+  axisLight: palette.gray400,
+  axisDark: palette.gray500,
+  gridLight: palette.gray100,
+  gridDark: '#1f2937',
+} as const;

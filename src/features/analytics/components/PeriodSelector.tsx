@@ -36,7 +36,7 @@ export const PeriodSelector = React.memo(function PeriodSelector({
             accessibilityLabel={labels[period]}
             accessibilityState={{ selected: isActive }}
             className={[
-              'rounded-full px-5 py-2',
+              'rounded-full px-5 py-3',
               isActive
                 ? 'bg-indigo-500'
                 : 'bg-gray-200 dark:bg-gray-800',

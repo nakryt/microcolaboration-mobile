@@ -55,7 +55,7 @@ export default function AnalyticsScreen() {
         ) : isError || !data ? (
           <ErrorState
             message={t('common.loadError')}
-            onRetry={() => void refetch()}
+            onRetry={handleRefresh}
           />
         ) : (
           <View className="gap-6">

@@ -54,7 +54,7 @@ export const queryKeys = {
 
   analytics: {
     all: () => ['analytics'] as const,
-    dashboard: (days: number) => ['analytics', 'dashboard', days] as const,
+    dashboard: (days: 30 | 90) => ['analytics', 'dashboard', days] as const,
   },
 
   notifications: {

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, useColorScheme } from 'react-native';
 import { CartesianChart, Line } from 'victory-native';
 import { useTranslation } from '@/shared/i18n/useTranslation';
-import { tabColors } from '@/shared/constants/colors';
+import { chartColors } from '@/shared/constants/colors';
 import type { DailyDataPoint } from '@/shared/api/analytics';
 
 interface DailyChartProps {
@@ -22,8 +22,12 @@ export const DailyChart = React.memo(function DailyChart({ data, days }: DailyCh
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
 
-  const axisColor = isDark ? '#6b7280' : '#9ca3af';
-  const gridColor = isDark ? '#1f2937' : '#f3f4f6';
+  const axisColor = isDark ? chartColors.axisDark : chartColors.axisLight;
+  const gridColor = isDark ? chartColors.gridDark : chartColors.gridLight;
+
+  const totalIncoming = data.reduce((sum, d) => sum + d.incoming, 0);
+  const totalOutgoing = data.reduce((sum, d) => sum + d.outgoing, 0);
+  const chartAccessibility = `${t('analytics.chartAccessibility', { days: String(days) })}. ${t('analytics.incoming')}: ${totalIncoming}, ${t('analytics.outgoing')}: ${totalOutgoing}`;
 
   const chartData: ChartRow[] = data.map((point, index) => ({
     x: index,
@@ -44,19 +48,19 @@ export const DailyChart = React.memo(function DailyChart({ data, days }: DailyCh
   return (
     <View
       className="mx-4 rounded-xl bg-white p-4 dark:bg-gray-900"
-      accessibilityLabel={t('analytics.chartAccessibility', { days: String(days) })}
+      accessibilityLabel={chartAccessibility}
       accessibilityRole="image"
     >
       {/* Legend */}
       <View className="mb-3 flex-row gap-4">
         <View className="flex-row items-center gap-1.5">
-          <View style={[styles.legendDot, { backgroundColor: tabColors.active }]} />
+          <View style={[styles.legendDot, { backgroundColor: chartColors.lineIncoming }]} />
           <Text className="text-xs text-gray-600 dark:text-gray-400">
             {t('analytics.incoming')}
           </Text>
         </View>
         <View className="flex-row items-center gap-1.5">
-          <View style={[styles.legendDot, { backgroundColor: '#3b82f6' }]} />
+          <View style={[styles.legendDot, { backgroundColor: chartColors.lineOutgoing }]} />
           <Text className="text-xs text-gray-600 dark:text-gray-400">
             {t('analytics.outgoing')}
           </Text>
@@ -79,13 +83,13 @@ export const DailyChart = React.memo(function DailyChart({ data, days }: DailyCh
             <>
               <Line
                 points={points.incoming}
-                color={tabColors.active}
+                color={chartColors.lineIncoming}
                 strokeWidth={2}
                 animate={{ type: 'timing', duration: 400 }}
               />
               <Line
                 points={points.outgoing}
-                color="#3b82f6"
+                color={chartColors.lineOutgoing}
                 strokeWidth={2}
                 animate={{ type: 'timing', duration: 400 }}
               />

@@ -14,8 +14,15 @@ export const StatCard = React.memo(function StatCard({
   icon,
   suffix,
 }: StatCardProps) {
+  const a11yLabel = suffix ? `${label}: ${value} (${suffix})` : `${label}: ${value}`;
+
   return (
-    <View className="flex-1 rounded-xl bg-white p-4 dark:bg-gray-900">
+    <View
+      className="flex-1 rounded-xl bg-white p-4 dark:bg-gray-900"
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={a11yLabel}
+    >
       {icon ? (
         <Text className="mb-1 text-2xl" accessibilityElementsHidden>
           {icon}

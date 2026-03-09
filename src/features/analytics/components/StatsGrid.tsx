@@ -11,11 +11,10 @@ interface StatsGridProps {
 export const StatsGrid = React.memo(function StatsGrid({ stats }: StatsGridProps) {
   const { t } = useTranslation();
 
-  const revenueFormatted = stats.estimatedRevenue.toLocaleString('en-US', {
-    maximumFractionDigits: 0,
-  });
-
-  const conversionRateSuffix = `${stats.conversionRate.toFixed(1)}%`;
+  const revenue = stats.estimatedRevenue ?? 0;
+  const revenueFormatted = `$${Math.round(revenue).toLocaleString()}`;
+  const conversionRate = stats.conversionRate ?? 0;
+  const conversionRateSuffix = `${conversionRate.toFixed(1)}%`;
 
   return (
     <View className="gap-3 px-4">
@@ -23,12 +22,12 @@ export const StatsGrid = React.memo(function StatsGrid({ stats }: StatsGridProps
       <View className="flex-row gap-3">
         <StatCard
           label={t('analytics.totalCollaborations')}
-          value={stats.totalCollaborations}
+          value={stats.totalCollaborations ?? 0}
           icon="🤝"
         />
         <StatCard
           label={t('analytics.activeCollaborations')}
-          value={stats.activeCollaborations}
+          value={stats.activeCollaborations ?? 0}
           icon="✅"
         />
       </View>
@@ -37,12 +36,12 @@ export const StatsGrid = React.memo(function StatsGrid({ stats }: StatsGridProps
       <View className="flex-row gap-3">
         <StatCard
           label={t('analytics.totalPartners')}
-          value={stats.totalPartners}
+          value={stats.totalPartners ?? 0}
           icon="👥"
         />
         <StatCard
           label={t('analytics.incomingReferrals')}
-          value={stats.incomingReferrals}
+          value={stats.incomingReferrals ?? 0}
           icon="📥"
         />
       </View>
@@ -51,12 +50,12 @@ export const StatsGrid = React.memo(function StatsGrid({ stats }: StatsGridProps
       <View className="flex-row gap-3">
         <StatCard
           label={t('analytics.outgoingReferrals')}
-          value={stats.outgoingReferrals}
+          value={stats.outgoingReferrals ?? 0}
           icon="📤"
         />
         <StatCard
           label={t('analytics.conversions')}
-          value={stats.conversions}
+          value={stats.conversions ?? 0}
           icon="🎯"
           suffix={conversionRateSuffix}
         />
@@ -65,7 +64,7 @@ export const StatsGrid = React.memo(function StatsGrid({ stats }: StatsGridProps
       {/* Row 4 — Revenue (full width) */}
       <StatCard
         label={t('analytics.estimatedRevenue')}
-        value={`$${revenueFormatted}`}
+        value={revenueFormatted}
         icon="💰"
       />
     </View>
