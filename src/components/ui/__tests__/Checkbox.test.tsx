@@ -33,4 +33,20 @@ describe('Checkbox', () => {
     );
     expect(getByRole('checkbox')).toBeTruthy();
   });
+
+  it('does not call onValueChange when disabled', () => {
+    const onValueChange = jest.fn();
+    const { getByRole } = render(
+      <Checkbox value={false} onValueChange={onValueChange} accessibilityLabel="Accept" disabled />,
+    );
+    fireEvent.press(getByRole('checkbox'));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('reflects disabled in accessibilityState', () => {
+    const { getByRole } = render(
+      <Checkbox value={false} onValueChange={jest.fn()} accessibilityLabel="Accept" disabled />,
+    );
+    expect(getByRole('checkbox').props.accessibilityState.disabled).toBe(true);
+  });
 });

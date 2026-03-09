@@ -9,6 +9,7 @@ export interface Toast {
 }
 
 const MAX_TOAST_LENGTH = 200;
+let _nextToastId = 1;
 
 interface ToastState {
   toasts: Toast[];
@@ -22,7 +23,7 @@ export const useToastStore = create<ToastState>((set, get) => ({
   timers: {},
 
   show: (message, type = 'info') => {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+    const id = String(_nextToastId++);
     const safeMessage = message.trim().slice(0, MAX_TOAST_LENGTH);
     const handle = setTimeout(() => get().dismiss(id), 3000);
     set((state) => ({

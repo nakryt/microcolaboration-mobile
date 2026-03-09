@@ -31,7 +31,7 @@ export function Tabs({ tabs, activeKey, onTabChange, className }: TabsProps) {
             accessibilityRole="tab"
             accessibilityLabel={tab.label}
             accessibilityState={{ selected: isActive }}
-            className="items-center px-4 py-3"
+            className="min-h-[48px] items-center justify-center px-4 py-3"
           >
             <Text
               className={cn(

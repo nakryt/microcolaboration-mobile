@@ -62,4 +62,33 @@ describe('Select', () => {
     );
     expect(getByText('Selection required')).toBeTruthy();
   });
+
+  it('does not open modal when disabled', () => {
+    const { getByText, queryByText } = render(
+      <Select
+        options={OPTIONS}
+        value={null}
+        onValueChange={jest.fn()}
+        placeholder="Choose"
+        disabled
+      />,
+    );
+    fireEvent.press(getByText('Choose'));
+    // Options should not appear because modal did not open
+    expect(queryByText('Apple')).toBeNull();
+  });
+
+  it('reflects disabled in accessibilityState', () => {
+    const { getByRole } = render(
+      <Select
+        options={OPTIONS}
+        value={null}
+        onValueChange={jest.fn()}
+        placeholder="Choose"
+        accessibilityLabel="Fruit picker"
+        disabled
+      />,
+    );
+    expect(getByRole('combobox').props.accessibilityState.disabled).toBe(true);
+  });
 });

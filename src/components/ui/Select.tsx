@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { View, Text, Pressable, Modal, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { cn } from '@/shared/lib/cn';
-import { useTranslation } from '@/shared/i18n/useTranslation';
+import { ModalHeader } from './ModalHeader';
+import { FormError } from './FormError';
 
 export interface SelectOption {
   label: string;
@@ -32,7 +33,6 @@ export function Select({
   className,
   accessibilityLabel,
 }: SelectProps) {
-  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   const selectedLabel = options.find((o) => o.value === value)?.label;
@@ -75,7 +75,7 @@ export function Select({
         <Text className="text-gray-400 dark:text-gray-500">▾</Text>
       </Pressable>
 
-      {error && <Text className="text-sm text-red-500">{error}</Text>}
+      <FormError message={error} />
 
       <Modal
         visible={open}
@@ -85,20 +85,7 @@ export function Select({
         accessibilityViewIsModal
       >
         <SafeAreaView className="flex-1 bg-white dark:bg-gray-950">
-          <View className="flex-row items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-gray-800">
-            <Text className="text-lg font-semibold text-gray-900 dark:text-white">
-              {label ?? placeholder ?? ''}
-            </Text>
-            <Pressable
-              onPress={() => setOpen(false)}
-              accessibilityRole="button"
-              accessibilityLabel={t('common.close')}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              className="h-8 w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800"
-            >
-              <Text className="text-base font-medium text-gray-700 dark:text-gray-300">×</Text>
-            </Pressable>
-          </View>
+          <ModalHeader title={label ?? placeholder ?? ''} onClose={() => setOpen(false)} />
 
           <FlatList
             data={options}

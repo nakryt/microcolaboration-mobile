@@ -2,6 +2,7 @@ import { View, TextInput, Text } from 'react-native';
 import type { TextInputProps } from 'react-native';
 import { cn } from '@/shared/lib/cn';
 import { placeholderColor } from '@/shared/constants/colors';
+import { FormError } from './FormError';
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -28,7 +29,7 @@ export function Input({ label, error, className, ...props }: InputProps) {
         accessibilityHint={error}
         {...props}
       />
-      {error && <Text className="text-sm text-red-500">{error}</Text>}
+      <FormError message={error} />
     </View>
   );
 }

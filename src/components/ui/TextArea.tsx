@@ -1,6 +1,7 @@
 import { View, TextInput, Text } from 'react-native';
 import { cn } from '@/shared/lib/cn';
 import { placeholderColor } from '@/shared/constants/colors';
+import { FormError } from './FormError';
 
 interface TextAreaProps {
   value: string;
@@ -63,7 +64,7 @@ export function TextArea({
       />
       <View className="flex-row justify-between">
         <View className="flex-1">
-          {error && <Text className="text-sm text-red-500">{error}</Text>}
+          <FormError message={error} />
         </View>
         {showCharCount && maxLength !== undefined && (
           <Text className="text-xs text-gray-400 dark:text-gray-500">

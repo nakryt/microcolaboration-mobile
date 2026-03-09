@@ -20,7 +20,7 @@ export function Switch({
 }: SwitchProps) {
   const colorScheme = useColorScheme();
   const trackFalse = colorScheme === 'dark' ? '#4b5563' : '#d1d5db';
-  const trackTrue = '#3b82f6';
+  const trackTrue = colorScheme === 'dark' ? '#60a5fa' : '#3b82f6';
   const thumbColor = '#ffffff';
 
   return (

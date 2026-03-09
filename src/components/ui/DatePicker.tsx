@@ -5,6 +5,8 @@ import { cn } from '@/shared/lib/cn';
 import { placeholderColor } from '@/shared/constants/colors';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { Button } from './Button';
+import { ModalHeader } from './ModalHeader';
+import { FormError } from './FormError';
 
 interface DatePickerProps {
   value: Date | null;
@@ -128,7 +130,7 @@ export function DatePicker({
         <Text className="text-gray-400">📅</Text>
       </Pressable>
 
-      {error && <Text className="text-sm text-red-500">{error}</Text>}
+      <FormError message={error} />
 
       <Modal
         visible={open}
@@ -138,19 +140,7 @@ export function DatePicker({
         accessibilityViewIsModal
       >
         <SafeAreaView className="flex-1 bg-white dark:bg-gray-950">
-          <View className="flex-row items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-gray-800">
-            <Text className="text-lg font-semibold text-gray-900 dark:text-white">
-              {label ?? t('datePicker.selectDate')}
-            </Text>
-            <Pressable
-              onPress={() => setOpen(false)}
-              accessibilityRole="button"
-              accessibilityLabel={t('common.close')}
-              className="h-8 w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800"
-            >
-              <Text className="text-lg font-medium text-gray-700 dark:text-gray-300">×</Text>
-            </Pressable>
-          </View>
+          <ModalHeader title={label ?? t('datePicker.selectDate')} onClose={() => setOpen(false)} />
 
           <View className="flex-1 px-4 py-6 gap-4">
             <View className="flex-row gap-3">
@@ -195,9 +185,7 @@ export function DatePicker({
               </View>
             </View>
 
-            {localError && (
-              <Text className="text-sm text-red-500">{localError}</Text>
-            )}
+            <FormError message={localError} />
 
             <Button onPress={handleConfirm} variant="primary">
               {t('datePicker.confirm')}

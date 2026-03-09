@@ -1,5 +1,6 @@
 import { View, Text, Pressable } from 'react-native';
 import { cn } from '@/shared/lib/cn';
+import { FormError } from './FormError';
 
 export interface MultiSelectOption {
   label: string;
@@ -46,7 +47,7 @@ export function MultiSelect({
       )}
       <View
         accessible={true}
-        accessibilityLabel={accessibilityLabel}
+        accessibilityLabel={accessibilityLabel ?? label}
         className="flex-row flex-wrap gap-2"
       >
         {options.map((option) => {
@@ -84,7 +85,7 @@ export function MultiSelect({
           );
         })}
       </View>
-      {error && <Text className="text-sm text-red-500">{error}</Text>}
+      <FormError message={error} />
     </View>
   );
 }
