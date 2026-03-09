@@ -172,9 +172,25 @@
 | CR-CH15  | P2 Suggestion | formatRelativeTime should return i18n keys           | Pending | --       | --     |
 | CR-CH16  | P2 Suggestion | renderItem closure defeats useCallback               | Pending | --       | --     |
 
-**Total (all phases)**: 134 open | 0 resolved | 0 in progress
+## Phase 9 -- QrCodeSection (Save to Gallery + Scan Stats)
 
-**Blocker count**: 27 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 -- must fix before merge)
+| ID       | Severity      | Description                                          | Status  | Assignee | Sentry |
+|----------|---------------|------------------------------------------------------|---------|----------|--------|
+| CR-QR01  | P0 Critical   | Double-tap race condition on temp file save          | Pending | --       | --     |
+| CR-QR02  | P0 Critical   | handleCopyCode does not actually copy to clipboard   | Pending | --       | --     |
+| CR-QR03  | P1 Important  | Button size="sm" touch targets below 48dp            | Pending | --       | --     |
+| CR-QR04  | P1 Important  | Permission denial returns silently                   | Pending | --       | --     |
+| CR-QR05  | P1 Important  | Scan stats lack null guard                           | Pending | --       | --     |
+| CR-QR06  | P1 Important  | Unnecessary manual base64 decode                     | Pending | --       | --     |
+| CR-QR07  | P1 Important  | extractBase64Payload only matches PNG                | Pending | --       | --     |
+| CR-QR08  | P2 Suggestion | SVG fallback empty -- show placeholder               | Pending | --       | --     |
+| CR-QR09  | P2 Suggestion | Scan stats missing grouped a11y labels               | Pending | --       | --     |
+| CR-QR10  | P2 Suggestion | Extract SVG/URL safety utils to shared lib           | Pending | --       | --     |
+| CR-QR11  | P2 Suggestion | SvgXml missing accessibilityRole="image"             | Pending | --       | --     |
+
+**Total (all phases)**: 145 open | 0 resolved | 0 in progress
+
+**Blocker count**: 29 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 + 2 Phase 9 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).
 

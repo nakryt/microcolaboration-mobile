@@ -362,26 +362,34 @@ mobile/
 
 ---
 
-## 9. QR-коди
+## 9. QR-коди ✅
 
 ### 9.1 Відображення QR
-- [ ] Рендер SVG QR з API (`GET /collaborations/{id}/qr-svg`)
-- [ ] `react-native-svg` для відображення SVG
-- [ ] Кнопки: Share, Save to Gallery (`expo-media-library`)
+- [x] Рендер SVG QR з API (`GET /collaborations/{id}/qr-svg`)
+- [x] `react-native-svg` для відображення SVG
+- [x] Кнопки: Share, Save to Gallery (`expo-media-library`)
+- [x] Save to Gallery — base64 PNG decode, temp file, expo-media-library
+- [x] Scan stats (totalScans / uniqueScans) inline під QR кодом
+- [x] Clipboard copy через expo-clipboard
+- [x] Double-tap guard (isSaving state)
+- [x] SVG sanitization (script, foreignObject, iframe, embed, object, data:)
+- [x] Base64 size limit (5MB max)
+- [x] Permission denial feedback
+- [x] SVG fallback placeholder
 
 ### 9.2 Сканування QR (Scan)
-- [ ] Кнопка сканування у "More" або у списку колаборацій
-- [ ] `expo-camera` — камера + QR декодер
-- [ ] При успішному скані:
-  - [ ] `POST /qr/{code}/scan` — записати скан
-  - [ ] Показати landing дані (`GET /qr/{code}`)
-- [ ] Кнопка "Конвертувати" → `POST /qr/{code}/conversion`
+- [x] Кнопка сканування у "More" або у списку колаборацій
+- [x] `expo-camera` — камера + QR декодер
+- [x] При успішному скані:
+  - [x] `POST /qr/{code}/scan` — записати скан
+  - [x] Показати landing дані (`GET /qr/{code}`)
+- [x] Кнопка "Конвертувати" → `POST /qr/{code}/conversion`
 
 ### 9.3 Публічна QR Landing сторінка
-- [ ] **Екран** `app/r/[code].tsx`
-- [ ] `GET /qr/{code}` — дані про бізнес + знижку
-- [ ] Показати: лого, назва, знижка, кнопка "Отримати ваучер"
-- [ ] `POST /qr/{code}/scan` при відкритті (ScanRecorder)
+- [x] **Екран** `app/r/[code].tsx`
+- [x] `GET /qr/{code}` — дані про бізнес + знижку
+- [x] Показати: лого, назва, знижка, кнопка "Отримати ваучер"
+- [x] `POST /qr/{code}/scan` при відкритті (ScanRecorder)
 
 ---
 
@@ -509,11 +517,11 @@ mobile/
 ## 15. Публічні сторінки
 
 ### 15.1 QR Landing (`app/r/[code].tsx`)
-- [ ] Доступна без авторизації
-- [ ] `GET /qr/{code}` — дані
-- [ ] `POST /qr/{code}/scan` при відкритті
-- [ ] Відображення: лого бізнесу, назва, знижка, опис
-- [ ] Кнопка → переходить до voucher claim або до app store
+- [x] Доступна без авторизації
+- [x] `GET /qr/{code}` — дані
+- [x] `POST /qr/{code}/scan` при відкритті
+- [x] Відображення: лого бізнесу, назва, знижка, опис
+- [x] Кнопка → переходить до voucher claim або до app store
 
 ### 15.2 Voucher Claim (`app/v/[claimToken].tsx`)
 - [ ] Доступна без авторизації
@@ -563,8 +571,8 @@ mobile/
 - [ ] `NotificationBell` — іконка + unread count (потребує push notifications фічі)
 - [ ] `LogoUpload` — ImagePicker + presign upload + preview (окрема фіча)
 - [ ] `MapPreview` — `react-native-maps` мінімальна карта (онбордінг фіча)
-- [ ] `QRCodeDisplay` — SVG через `react-native-svg` (QR фіча)
-- [ ] `QRCodeScanner` — `expo-camera` (QR фіча)
+- [x] `QRCodeDisplay` — SVG через `react-native-svg` (QR фіча)
+- [x] `QRCodeScanner` — `expo-camera` (QR фіча)
 - [x] `DatePicker` — date picker з validation (DD/MM/YYYY TextInput Modal)
 - [x] `MultiSelect` — чіп-селектор з maxSelection enforcement
 
@@ -637,7 +645,7 @@ mobile/
 - [ ] Список матчів та деталі
 - [ ] Чат з реальним часом (SSE)
 - [ ] Список та деталі колаборацій
-- [ ] QR-коди: відображення, сканування, landing
+- [x] QR-коди: відображення, сканування, landing
 - [ ] Ваучери: видача, погашення, клейм
 - [ ] Аналітика з графіком
 - [ ] Профіль бізнесу (повне редагування)
