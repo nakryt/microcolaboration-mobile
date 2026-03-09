@@ -1,8 +1,8 @@
-# Implementation Plan: API Layer & useSSE Hook (Phase 7)
+# Implementation Plan: UI Kit Components (Phase 6)
 
 **Status:** Complete
 **Started:** 2026-03-09
-**Task:** Phase 7 -- API Layer & useSSE Hook
+**Task:** Phase 6 -- UI Kit Components
 **Branch:** main
 
 ---
@@ -18,27 +18,31 @@
 
 ## Existing Implementation Status
 
-The API layer and useSSE hook were fully implemented. Pre-existing code review findings CR-API01..15 assessed:
+The UI Kit is fully implemented. CR-UI01..16 assessed against actual code:
 
 ### Already resolved
-- [x] CR-API01: All API modules use `apiCallUnwrap` — consistent error contract
-- [x] CR-API02: `onUnauthorized: refreshSSEToken` in `createSSEConnection` — 401 refresh present
-- [x] CR-API04: `queryKeys.business.byId` has `'detail'` discriminator (`['business', 'detail', id]`)
-- [x] CR-API05: `collaborations.detail` and `vouchers.detail` both have `'detail'` segment
-- [x] CR-API06: `useCategories` already uses `queryKeys.business.categories()` — no separate onboarding key exists
-- [x] CR-API08: `uploadToS3` has 60s timeout via AbortController
-- [x] CR-API10: Error messages in `client.ts` are English (not Ukrainian)
+- [x] CR-UI01: DatePicker already uses `t('datePicker.invalidDate/tooEarly/tooLate/selectDate')` + keys exist in all 6 locales
+- [x] CR-UI02: DatePicker already uses `t('datePicker.day/month/year')` for accessibility labels
+- [x] CR-UI06: Toast already user-dismissible (Pressable + handleDismiss) + has enter/exit Reanimated animations
+- [x] CR-UI08: DatePicker already uses `normalizeDate()` before min/max comparison
+- [x] CR-UI09: Select option rows already use `accessibilityRole="button"` (not `menuitem`)
+- [x] CR-UI10: StatusBadge uses `StatusI18nKey` typed const map + `?? 'common.noData'` fallback
+- [x] CR-UI14: `useToastStore.dismiss` already calls `clearTimeout(handle)` before removing
 
 ### To fix in this phase
 
-#### P0 — Critical
-- [x] CR-API03: Misleading comment in `client.ts:176-177` says "use POST /auth/stream-ticket" but `useSSE` uses `Bearer` token — removed outdated comment, clarified Bearer header auth
-- [x] CR-API07: `enabled=false` test in `useSSE.test.ts:404-413` is a tautology (never renders hook) — replaced with `renderHook` test in `useSSE.hook.test.tsx` (jest-expo env)
-- [x] CR-API09: `as QueryParams` casts — `analytics.ts` uses local `QueryParams` variable; others get explanatory comments matching vouchers.ts CR-V13 pattern
-- [x] CR-API12: Added snapshot test covering all 23 key shapes in `queryKeys.test.ts`
-- [x] CR-API13: `createSSEConnection` now tracks `lastEventId` from `id:` fields and sends `Last-Event-ID` header on reconnect
-- [x] CR-API14: Removed no-op `refetchOnWindowFocus: true` from `useDashboardSummary.ts`
-- [x] CR-API15: Removed unnecessary `pageParam as number` cast from `useCandidates.ts`
+#### P1 — Important
+- [x] CR-UI03: `Switch.tsx` — `trackTrue='#3b82f6'` and `thumbColor='#ffffff'` same for both modes; use design-token-aligned dark variants
+- [x] CR-UI04: Close buttons in `DatePicker.tsx` (no hitSlop), `Modal.tsx` and `Select.tsx` — visual size `h-8 w-8` (32px); upgrade to `h-12 w-12` (48px) for all three
+- [x] CR-UI05: `Tabs.tsx` tab items — `py-3` gives ~40px; add `min-h-[48px]` to satisfy a11y minimum
+- [x] CR-UI07: `MultiSelect.tsx` — container `accessibilityLabel={accessibilityLabel}` doesn't fall back to `label`; fix to `accessibilityLabel ?? label`
+
+#### P2 — Suggestions
+- [x] CR-UI11: Extract shared `ModalHeader` subcomponent (used identically in Modal, Select, DatePicker)
+- [x] CR-UI12: Extract shared `FormError` subcomponent (error `<Text>` duplicated in 4+ components)
+- [x] CR-UI13: ToastStore ID — replace `Date.now() + random` with incrementing counter
+- [x] CR-UI15: Write tests for Toast, Divider, Switch, Modal, DatePicker (5 components currently untested)
+- [x] CR-UI16: Add disabled-state assertions to existing Checkbox and Select tests
 
 ---
 
@@ -46,13 +50,22 @@ The API layer and useSSE hook were fully implemented. Pre-existing code review f
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | CR-API03: misleading stream-ticket comment | client.ts:176-177 | Fixed |
-| P1 | CR-API07: tautology enabled=false test | useSSE.test.ts:404-413 | Fixed |
-| P1 | CR-API09: `as QueryParams` casts | chat.ts:31, collaborations.ts:92, notifications.ts:22, analytics.ts:49 | Fixed |
-| P2 | CR-API12: no snapshot test for queryKeys | queryKeys.test.ts | Fixed |
-| P2 | CR-API13: no Last-Event-ID on reconnect | useSSE.ts (createSSEConnection) | Fixed |
-| P2 | CR-API14: refetchOnWindowFocus no-op | useDashboardSummary.ts:12 | Fixed |
-| P2 | CR-API15: pageParam as number cast | useCandidates.ts:8 | Fixed |
+| P0 | CR-UI01: hardcoded English error strings | DatePicker.tsx:72,74,87,141 | Already fixed |
+| P0 | CR-UI02: hardcoded English a11y labels | DatePicker.tsx:165,178,191 | Already fixed |
+| P1 | CR-UI03: Switch hex colors no dark mode | Switch.tsx:22-24 | Done |
+| P1 | CR-UI04: close button 32x32 touch target | DatePicker.tsx:149, Modal.tsx:44, Select.tsx:97 | Done |
+| P1 | CR-UI05: Tabs touch target ~40px | Tabs.tsx:34 | Done |
+| P1 | CR-UI06: Toast not dismissible | Toast.tsx | Already fixed |
+| P1 | CR-UI07: MultiSelect accessibilityLabel | MultiSelect.tsx:49 | Done |
+| P1 | CR-UI08: min/max comparison with time | DatePicker.tsx:82-88 | Already fixed |
+| P1 | CR-UI09: Select menuitem role | Select.tsx:110 | Already fixed |
+| P1 | CR-UI10: StatusBadge unsafe assertion | StatusBadge.tsx:48 | Already fixed |
+| P2 | CR-UI11: ModalHeader DRY | Modal/Select/DatePicker | Done |
+| P2 | CR-UI12: FormError DRY | 4 components | Done |
+| P2 | CR-UI13: ToastStore ID counter | useToastStore.ts | Done |
+| P2 | CR-UI14: Timer cancellable on dismiss | useToastStore.ts | Already fixed |
+| P2 | CR-UI15: Missing tests (5 components) | __tests__/ | Done |
+| P2 | CR-UI16: Disabled-state test assertions | Checkbox/Select tests | Done |
 
 ---
 
@@ -60,26 +73,25 @@ The API layer and useSSE hook were fully implemented. Pre-existing code review f
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `src/shared/api/client.ts` | Modify | Done |
-| `src/shared/hooks/useSSE.ts` | Modify | Done |
-| `src/shared/hooks/__tests__/useSSE.test.ts` | Modify | Done |
-| `src/shared/hooks/__tests__/useSSE.hook.test.tsx` | Create | Done |
-| `src/shared/api/chat.ts` | Modify | Done |
-| `src/shared/api/collaborations.ts` | Modify | Done |
-| `src/shared/api/notifications.ts` | Modify | Done |
-| `src/shared/api/analytics.ts` | Modify | Done |
-| `src/shared/api/__tests__/queryKeys.test.ts` | Modify | Done |
-| `src/features/dashboard/queries/useDashboardSummary.ts` | Modify | Done |
-| `src/features/discover/queries/useCandidates.ts` | Modify | Done |
+| `src/components/ui/Switch.tsx` | Modify | Done |
+| `src/components/ui/DatePicker.tsx` | Modify | Done |
+| `src/components/ui/Modal.tsx` | Modify | Done |
+| `src/components/ui/Select.tsx` | Modify | Done |
+| `src/components/ui/Tabs.tsx` | Modify | Done |
+| `src/components/ui/MultiSelect.tsx` | Modify | Done |
+| `src/components/ui/__tests__/Switch.test.tsx` | Create | Done |
+| `src/components/ui/__tests__/Modal.test.tsx` | Create | Done |
+| `src/components/ui/__tests__/DatePicker.test.tsx` | Create | Done |
+| `src/components/ui/__tests__/Toast.test.tsx` | Create | Done |
+| `src/components/ui/__tests__/Divider.test.tsx` | Create | Done |
 
 ---
 
 ## Completion Checklist
 
-- [x] All CR-API fixes applied
+- [x] All CR-UI fixes applied
 - [x] TypeScript compiles clean (`npx tsc --noEmit`)
 - [x] No P0 issues
 - [x] P1 issues resolved
-- [x] Snapshot tests added for queryKeys
-- [x] Last-Event-ID support in SSE
-- [x] 64 tests passing
+- [x] Tests written and passing
+- [x] Accessibility verified
