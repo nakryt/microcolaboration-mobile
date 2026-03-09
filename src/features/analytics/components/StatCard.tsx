@@ -1,0 +1,39 @@
+import React from 'react';
+import { View, Text } from 'react-native';
+
+interface StatCardProps {
+  label: string;
+  value: string | number;
+  icon?: string;
+  suffix?: string;
+}
+
+export const StatCard = React.memo(function StatCard({
+  label,
+  value,
+  icon,
+  suffix,
+}: StatCardProps) {
+  return (
+    <View className="flex-1 rounded-xl bg-white p-4 dark:bg-gray-900">
+      {icon ? (
+        <Text className="mb-1 text-2xl" accessibilityElementsHidden>
+          {icon}
+        </Text>
+      ) : null}
+      <View className="flex-row items-baseline gap-1">
+        <Text className="text-2xl font-bold text-gray-900 dark:text-white">
+          {value}
+        </Text>
+        {suffix ? (
+          <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">
+            {suffix}
+          </Text>
+        ) : null}
+      </View>
+      <Text className="mt-1 text-xs text-gray-500 dark:text-gray-400" numberOfLines={2}>
+        {label}
+      </Text>
+    </View>
+  );
+});

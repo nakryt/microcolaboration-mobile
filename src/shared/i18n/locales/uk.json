@@ -473,5 +473,29 @@
     "sendMessage": "Надіслати повідомлення",
     "minutesSuffix": "хв",
     "hoursSuffix": "год"
+  },
+  "analytics": {
+    "title": "Аналітика",
+    "period30": "30 днів",
+    "period90": "90 днів",
+    "totalCollaborations": "Всього колаборацій",
+    "activeCollaborations": "Активні",
+    "totalPartners": "Партнери",
+    "incomingReferrals": "Вхідні реферали",
+    "outgoingReferrals": "Вихідні реферали",
+    "conversions": "Конверсії",
+    "conversionRate": "Конверсійна ставка",
+    "estimatedRevenue": "Орієнт. дохід",
+    "dailyChart": "Реферали по днях",
+    "chartAccessibility": "Графік рефералів за {{days}} днів",
+    "incoming": "Вхідні",
+    "outgoing": "Вихідні",
+    "topPartners": "Топ партнери",
+    "noPartners": "Немає даних про партнерів",
+    "noChartData": "Немає даних за цей період",
+    "noData": "Немає аналітичних даних",
+    "sentToYou": "Надіслано вам",
+    "youSent": "Ви надіслали",
+    "partnerStats": "{{name}}: {{sent}} надіслано вам, {{received}} ви надіслали, {{rate}}% конверсія"
   }
 }

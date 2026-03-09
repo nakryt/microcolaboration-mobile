@@ -54,8 +54,7 @@ export const queryKeys = {
 
   analytics: {
     all: () => ['analytics'] as const,
-    business: (period: string) => ['analytics', 'business', period] as const,
-    referrals: () => ['analytics', 'referrals'] as const,
+    dashboard: (days: number) => ['analytics', 'dashboard', days] as const,
   },
 
   notifications: {

@@ -473,5 +473,29 @@
     "sendMessage": "Invia messaggio",
     "minutesSuffix": "min",
     "hoursSuffix": "h"
+  },
+  "analytics": {
+    "title": "Analisi",
+    "period30": "30 giorni",
+    "period90": "90 giorni",
+    "totalCollaborations": "Totale collaborazioni",
+    "activeCollaborations": "Attive",
+    "totalPartners": "Partner",
+    "incomingReferrals": "Referral in entrata",
+    "outgoingReferrals": "Referral in uscita",
+    "conversions": "Conversioni",
+    "conversionRate": "Tasso di conversione",
+    "estimatedRevenue": "Ricavo stimato",
+    "dailyChart": "Referral giornalieri",
+    "chartAccessibility": "Grafico referral per {{days}} giorni",
+    "incoming": "In entrata",
+    "outgoing": "In uscita",
+    "topPartners": "Migliori partner",
+    "noPartners": "Nessun dato sui partner",
+    "noChartData": "Nessun dato per questo periodo",
+    "noData": "Nessun dato analitico",
+    "sentToYou": "Inviati a te",
+    "youSent": "Hai inviato",
+    "partnerStats": "{{name}}: {{sent}} inviati a te, {{received}} hai inviato, {{rate}}% conversione"
   }
 }

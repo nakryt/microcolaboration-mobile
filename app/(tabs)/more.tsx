@@ -68,6 +68,18 @@ export default function MoreScreen() {
             {t('settings.account')}
           </Text>
           <View className="overflow-hidden rounded-xl">
+            {/* Analytics */}
+            <Pressable
+              onPress={() => router.push('/analytics')}
+              accessibilityRole="button"
+              accessibilityLabel={t('analytics.title')}
+              className="flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800"
+            >
+              <Text className="text-base font-medium text-gray-900 dark:text-white">
+                {t('analytics.title')}
+              </Text>
+            </Pressable>
+
             {/* Vouchers */}
             <Pressable
               onPress={() => router.push('/vouchers')}

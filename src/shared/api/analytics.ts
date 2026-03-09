@@ -1,26 +1,42 @@
-import { apiCallUnwrap } from './client';
+import { apiCallUnwrap, type QueryParams } from './client';
 
-export interface BusinessStats {
-  totalMatches: number;
-  activeCollaborations: number;
-  totalVouchersIssued: number;
-  totalVouchersRedeemed: number;
-  referralConversions: number;
-  profileViews: number;
-  period: 'week' | 'month' | 'quarter';
-}
+// ─── Types ────────────────────────────────────────────────────────────────────
 
-export interface ReferralStats {
-  totalReferrals: number;
+export interface DailyDataPoint {
+  date: string;        // "2026-03-01"
+  incoming: number;
+  outgoing: number;
   conversions: number;
-  conversionRate: number;
-  topReferrers: Array<{ businessId: string; name: string; count: number }>;
+  revenue: number;
 }
+
+export interface TopPartner {
+  businessId: string;
+  businessName: string;
+  sentToYou: number;
+  youSent: number;
+  conversionRate: number; // percentage e.g. 12.5
+}
+
+export interface DashboardStats {
+  totalCollaborations: number;
+  activeCollaborations: number;
+  totalPartners: number;
+  incomingReferrals: number;
+  outgoingReferrals: number;
+  conversions: number;
+  conversionRate: number;     // percentage
+  estimatedRevenue: number;   // float
+  dailyStats: DailyDataPoint[];
+  topPartners: TopPartner[];
+}
+
+// ─── API module ───────────────────────────────────────────────────────────────
 
 export const analyticsApi = {
-  getBusinessStats: (period: 'week' | 'month' | 'quarter' = 'month'): Promise<BusinessStats> =>
-    apiCallUnwrap<BusinessStats>('/analytics/business', { query: { period } }),
-
-  getReferralStats: (): Promise<ReferralStats> =>
-    apiCallUnwrap<ReferralStats>('/analytics/referrals'),
+  /** GET /analytics?days=N — JWT required */
+  getDashboardStats: (days?: number): Promise<DashboardStats> =>
+    apiCallUnwrap<DashboardStats>('/analytics', {
+      query: { days } as QueryParams,
+    }),
 };

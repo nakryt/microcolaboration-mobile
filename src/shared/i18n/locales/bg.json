@@ -473,5 +473,29 @@
     "sendMessage": "Изпрати съобщение",
     "minutesSuffix": "мин",
     "hoursSuffix": "ч"
+  },
+  "analytics": {
+    "title": "Аналитика",
+    "period30": "30 дни",
+    "period90": "90 дни",
+    "totalCollaborations": "Общо колаборации",
+    "activeCollaborations": "Активни",
+    "totalPartners": "Партньори",
+    "incomingReferrals": "Входящи препоръчки",
+    "outgoingReferrals": "Изходящи препоръчки",
+    "conversions": "Конверсии",
+    "conversionRate": "Конверсионна ставка",
+    "estimatedRevenue": "Очакван приход",
+    "dailyChart": "Дневни препоръчки",
+    "chartAccessibility": "Графика на препоръчки за {{days}} дни",
+    "incoming": "Входящи",
+    "outgoing": "Изходящи",
+    "topPartners": "Топ партньори",
+    "noPartners": "Няма данни за партньори",
+    "noChartData": "Няма данни за този период",
+    "noData": "Няма аналитични данни",
+    "sentToYou": "Изпратени до вас",
+    "youSent": "Вие изпратихте",
+    "partnerStats": "{{name}}: {{sent}} изпратени до вас, {{received}} вие изпратихте, {{rate}}% конверсия"
   }
 }

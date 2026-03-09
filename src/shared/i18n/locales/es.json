@@ -473,5 +473,29 @@
     "sendMessage": "Enviar mensaje",
     "minutesSuffix": "m",
     "hoursSuffix": "h"
+  },
+  "analytics": {
+    "title": "Analíticas",
+    "period30": "30 días",
+    "period90": "90 días",
+    "totalCollaborations": "Total colaboraciones",
+    "activeCollaborations": "Activas",
+    "totalPartners": "Socios",
+    "incomingReferrals": "Referencias entrantes",
+    "outgoingReferrals": "Referencias salientes",
+    "conversions": "Conversiones",
+    "conversionRate": "Tasa de conversión",
+    "estimatedRevenue": "Ingreso est.",
+    "dailyChart": "Referencias diarias",
+    "chartAccessibility": "Gráfico de referencias de {{days}} días",
+    "incoming": "Entrantes",
+    "outgoing": "Salientes",
+    "topPartners": "Mejores socios",
+    "noPartners": "Sin datos de socios aún",
+    "noChartData": "Sin datos para este período",
+    "noData": "Sin datos analíticos aún",
+    "sentToYou": "Enviados a ti",
+    "youSent": "Tú enviaste",
+    "partnerStats": "{{name}}: {{sent}} enviados a ti, {{received}} tú enviaste, {{rate}}% conversión"
   }
 }
