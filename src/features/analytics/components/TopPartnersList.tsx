@@ -5,6 +5,7 @@ import type { TopPartner } from '@/shared/api/analytics';
 import { TopPartnerItem } from './TopPartnerItem';
 
 interface TopPartnersListProps {
+  /** Backend returns max 5 partners — .map() is safe without virtualization */
   partners: TopPartner[];
 }
 

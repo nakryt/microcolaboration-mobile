@@ -213,9 +213,29 @@
 | CR-V19  | P2 Suggestion | Stale validation data flash in redeem sheet          | Pending | --       | --     |
 | CR-V20  | P2 Suggestion | Unused queryKeys.vouchers.list definition            | Pending | --       | --     |
 
-**Total (all phases)**: 165 open | 0 resolved | 0 in progress
+## Phase 11 -- Analytics Feature
 
-**Blocker count**: 32 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 + 2 Phase 9 + 3 Phase 10 -- must fix before merge)
+| ID      | Severity      | Description                                          | Status  | Assignee | Sentry |
+|---------|---------------|------------------------------------------------------|---------|----------|--------|
+| CR-AN01 | P0 Critical   | Hardcoded hex colors in DailyChart (4 violations)    | Pending | --       | --     |
+| CR-AN02 | P0 Critical   | Revenue formatting ignores user locale + hardcoded $ | Pending | --       | --     |
+| CR-AN03 | P1 Important  | PeriodSelector touch targets below 48dp              | Pending | --       | --     |
+| CR-AN04 | P1 Important  | StatCard missing accessible + accessibilityLabel     | Pending | --       | --     |
+| CR-AN05 | P1 Important  | DailyChart a11y label has no data summary            | Pending | --       | --     |
+| CR-AN06 | P1 Important  | bg-indigo-* hardcoded (not from design token)        | Pending | --       | --     |
+| CR-AN07 | P1 Important  | Zero test files for analytics feature                | Pending | --       | --     |
+| CR-AN08 | P1 Important  | Numeric fields crash on null/undefined from API      | Pending | --       | --     |
+| CR-AN09 | P1 Important  | Inconsistent callback patterns in AnalyticsScreen    | Pending | --       | --     |
+| CR-AN10 | P2 Suggestion | PeriodSelector labels memoization                    | Pending | --       | --     |
+| CR-AN11 | P2 Suggestion | TopPartnersList .map() -- document max items         | Pending | --       | --     |
+| CR-AN12 | P2 Suggestion | Extract AnalyticsSkeleton to feature layer           | Pending | --       | --     |
+| CR-AN13 | P2 Suggestion | Increase staleTime to 5 minutes                      | Pending | --       | --     |
+| CR-AN14 | P2 Suggestion | StatCard icon prop: string -> ReactNode              | Pending | --       | --     |
+| CR-AN15 | P2 Suggestion | Add explicit gcTime to analytics query               | Pending | --       | --     |
+
+**Total (all phases)**: 180 open | 0 resolved | 0 in progress
+
+**Blocker count**: 34 total (5 Phase 1 + 4 Phase 2 + 3 Phase 3 + 3 Phase 4 + 3 Phase 5 + 2 Phase 6 + 3 Phase 7 + 4 Phase 8 + 2 Phase 9 + 3 Phase 10 + 2 Phase 11 -- must fix before merge)
 
 No related Sentry issues found (Sentry tools unavailable in this environment).
 

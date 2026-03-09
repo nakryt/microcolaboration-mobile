@@ -4,7 +4,7 @@ import { View, Text } from 'react-native';
 interface StatCardProps {
   label: string;
   value: string | number;
-  icon?: string;
+  icon?: React.ReactNode;
   suffix?: string;
 }
 

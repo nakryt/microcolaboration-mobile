@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { tabColors } from '@/shared/constants/colors';
 import type { TopPartner } from '@/shared/api/analytics';
 
 interface TopPartnerItemProps {
@@ -28,8 +29,11 @@ export const TopPartnerItem = React.memo(function TopPartnerItem({
       accessibilityLabel={accessibilityLabel}
     >
       {/* Rank */}
-      <View className="h-8 w-8 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900">
-        <Text className="text-sm font-bold text-indigo-600 dark:text-indigo-300">
+      <View
+        className="h-8 w-8 items-center justify-center rounded-full"
+        style={{ backgroundColor: `${tabColors.active}1A` }}
+      >
+        <Text className="text-sm font-bold" style={{ color: tabColors.active }}>
           {index + 1}
         </Text>
       </View>
@@ -58,7 +62,7 @@ export const TopPartnerItem = React.memo(function TopPartnerItem({
             </Text>
           </Text>
         </View>
-        <Text className="text-xs font-medium text-indigo-500 dark:text-indigo-400">
+        <Text className="text-xs font-medium" style={{ color: tabColors.active }}>
           {(partner.conversionRate ?? 0).toFixed(1)}% {t('analytics.conversionRate')}
         </Text>
       </View>

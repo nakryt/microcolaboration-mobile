@@ -6,6 +6,7 @@ export function useAnalytics(days: AnalyticsPeriod) {
   return useQuery({
     queryKey: queryKeys.analytics.dashboard(days),
     queryFn: () => analyticsApi.getDashboardStats(days),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,   // 5 minutes — analytics data doesn't change frequently
+    gcTime: 10 * 60_000,     // 10 minutes cache retention
   });
 }

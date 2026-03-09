@@ -1,6 +1,7 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { tabColors } from '@/shared/constants/colors';
 
 interface PeriodSelectorProps {
   value: 30 | 90;
@@ -19,10 +20,14 @@ export const PeriodSelector = React.memo(function PeriodSelector({
   const handlePress90 = useCallback(() => onChange(90), [onChange]);
   const handlers = { 30: handlePress30, 90: handlePress90 };
 
-  const labels: Record<30 | 90, string> = {
-    30: t('analytics.period30'),
-    90: t('analytics.period90'),
-  };
+  // CR-AN10: memoize labels
+  const labels = useMemo<Record<30 | 90, string>>(
+    () => ({
+      30: t('analytics.period30'),
+      90: t('analytics.period90'),
+    }),
+    [t],
+  );
 
   return (
     <View className="flex-row gap-2 px-4 py-3">
@@ -35,11 +40,10 @@ export const PeriodSelector = React.memo(function PeriodSelector({
             accessibilityRole="button"
             accessibilityLabel={labels[period]}
             accessibilityState={{ selected: isActive }}
+            style={isActive ? { backgroundColor: tabColors.active } : undefined}
             className={[
               'rounded-full px-5 py-3',
-              isActive
-                ? 'bg-indigo-500'
-                : 'bg-gray-200 dark:bg-gray-800',
+              isActive ? '' : 'bg-gray-200 dark:bg-gray-800',
             ].join(' ')}
           >
             <Text

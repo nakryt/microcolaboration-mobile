@@ -586,3 +586,87 @@
 
 - [ ] **[CR-V21]** `VoucherStats` interface and `getStats` API exist but no query hook -- confirm if planned for future screen
 - [ ] **[CR-V22]** VoucherRedeemSheet uses Modal but name suggests bottom sheet pattern -- clarify design intent
+
+---
+
+## Phase 11 -- Analytics Feature
+
+## P0 Critical
+
+- [ ] **[CR-AN01]** Replace hardcoded hex colors in DailyChart with design tokens from `@/shared/constants/colors`
+  - Location: `src/features/analytics/components/DailyChart.tsx:25-26,59,88`
+  - Four hex values (`#6b7280`, `#9ca3af`, `#1f2937`, `#f3f4f6`, `#3b82f6`) bypass the single-source-of-truth colors.ts
+  - colors.ts header comment: "All components must import from here -- no hardcoded hex values anywhere else."
+  - Fix: Add `chartColors` export to `src/shared/constants/colors.ts`, import in DailyChart
+  - Assignee: --
+  - Due: before merge
+
+- [ ] **[CR-AN02]** Fix hardcoded `toLocaleString('en-US')` and `$` currency symbol in StatsGrid
+  - Location: `src/features/analytics/components/StatsGrid.tsx:14,68`
+  - Revenue formatting ignores user locale, hardcodes USD symbol for all 6 locales
+  - Fix: Use `Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD' })`
+  - Assignee: --
+  - Due: before merge
+
+## P1 Important
+
+- [ ] **[CR-AN03]** Increase touch target size for PeriodSelector buttons to minimum 48x48dp
+  - Location: `src/features/analytics/components/PeriodSelector.tsx:39`
+  - Current `py-2` gives approx 30dp height, below WCAG 2.5.5 minimum
+  - Fix: Add `min-h-[48px] items-center justify-center`
+  - Assignee: --
+
+- [ ] **[CR-AN04]** Add `accessible` and `accessibilityLabel` to StatCard
+  - Location: `src/features/analytics/components/StatCard.tsx:17-37`
+  - Screen readers read icon, value, and label as separate unrelated elements
+  - Fix: Add `accessible accessibilityLabel={...}` to parent View
+  - Assignee: --
+
+- [ ] **[CR-AN05]** Provide data summary in DailyChart accessibility label
+  - Location: `src/features/analytics/components/DailyChart.tsx:47`
+  - Generic "Referral chart for 30 days" gives screen readers zero actual data
+  - Fix: Compute and append totals for incoming/outgoing
+  - Assignee: --
+
+- [ ] **[CR-AN06]** Replace hardcoded Tailwind `bg-indigo-*` classes with design token styles
+  - Location: `src/features/analytics/components/PeriodSelector.tsx:41`, `src/features/analytics/components/TopPartnerItem.tsx:31-33,61`
+  - Should derive from `tabColors.active` or a dedicated accent token
+  - Assignee: --
+
+- [ ] **[CR-AN07]** Add unit tests for analytics feature (zero test files exist)
+  - Location: `src/features/analytics/` (entire directory)
+  - Minimum: useAnalytics hook, StatsGrid formatting, PeriodSelector interaction, DailyChart empty state
+  - Assignee: --
+
+- [ ] **[CR-AN08]** Add defensive null guards for numeric fields in StatsGrid and TopPartnerItem
+  - Location: `src/features/analytics/components/StatsGrid.tsx:14,18`, `src/features/analytics/components/TopPartnerItem.tsx:21`
+  - `toLocaleString()` and `toFixed()` crash if API returns null/undefined
+  - Fix: Use `(value ?? 0)` pattern or add Zod validation at API layer
+  - Assignee: --
+
+- [ ] **[CR-AN09]** Fix inconsistent callback patterns in AnalyticsScreen
+  - Location: `app/analytics/index.tsx:58`
+  - ErrorState retry uses inline arrow while other callbacks use useCallback
+  - Fix: Pass `handleRefresh` directly to `onRetry`
+  - Assignee: --
+
+## P2 Suggestions
+
+- [ ] **[CR-AN10]** Consider memoizing labels in PeriodSelector (low priority)
+  - Location: `src/features/analytics/components/PeriodSelector.tsx:22-25`
+
+- [ ] **[CR-AN11]** Document or enforce TopPartnersList max items (`.map()` vs FlatList)
+  - Location: `src/features/analytics/components/TopPartnersList.tsx:31`
+
+- [ ] **[CR-AN12]** Extract AnalyticsSkeleton to feature components directory
+  - Location: `app/analytics/index.tsx:77-114`
+  - Move to `src/features/analytics/components/AnalyticsSkeleton.tsx`
+
+- [ ] **[CR-AN13]** Increase staleTime from 60s to 5 minutes
+  - Location: `src/features/analytics/queries/useAnalytics.ts:9`
+
+- [ ] **[CR-AN14]** Consider typing `icon` prop as `React.ReactNode` instead of `string`
+  - Location: `src/features/analytics/components/StatCard.tsx:8`
+
+- [ ] **[CR-AN15]** Add explicit `gcTime` to analytics query
+  - Location: `src/features/analytics/queries/useAnalytics.ts`

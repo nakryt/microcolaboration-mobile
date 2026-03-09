@@ -54,12 +54,8 @@ describe('queryKeys', () => {
       expect(Array.isArray(queryKeys.vouchers.detail('v-1'))).toBe(true);
     });
 
-    it('analytics.business returns an array', () => {
-      expect(Array.isArray(queryKeys.analytics.business('month'))).toBe(true);
-    });
-
-    it('analytics.referrals returns an array', () => {
-      expect(Array.isArray(queryKeys.analytics.referrals())).toBe(true);
+    it('analytics.dashboard returns an array', () => {
+      expect(Array.isArray(queryKeys.analytics.dashboard(30))).toBe(true);
     });
 
     it('notifications.list returns an array', () => {
@@ -92,7 +88,7 @@ describe('queryKeys', () => {
       queryKeys.chat.rooms()[0],
       queryKeys.collaborations.list()[0],
       queryKeys.vouchers.list()[0],
-      queryKeys.analytics.referrals()[0],
+      queryKeys.analytics.dashboard(30)[0],
       queryKeys.notifications.list()[0],
       queryKeys.dashboard.summary()[0],
     ];
@@ -129,9 +125,9 @@ describe('queryKeys', () => {
       expect(key).toContain('v-007');
     });
 
-    it('analytics.business includes the period', () => {
-      const key = queryKeys.analytics.business('quarter');
-      expect(key).toContain('quarter');
+    it('analytics.dashboard includes the days', () => {
+      const key = queryKeys.analytics.dashboard(90);
+      expect(key).toContain(90);
     });
   });
 
@@ -155,9 +151,9 @@ describe('queryKeys', () => {
       expect(keyA).not.toEqual(keyB);
     });
 
-    it('analytics.business("week") !== analytics.business("month")', () => {
-      const keyA = queryKeys.analytics.business('week');
-      const keyB = queryKeys.analytics.business('month');
+    it('analytics.dashboard(30) !== analytics.dashboard(90)', () => {
+      const keyA = queryKeys.analytics.dashboard(30);
+      const keyB = queryKeys.analytics.dashboard(90);
       expect(keyA).not.toEqual(keyB);
     });
 
@@ -205,10 +201,10 @@ describe('queryKeys', () => {
       expect(list.slice(0, all.length)).toEqual(all);
     });
 
-    it('analytics.all() is a prefix of analytics.referrals()', () => {
+    it('analytics.all() is a prefix of analytics.dashboard()', () => {
       const all = queryKeys.analytics.all();
-      const referrals = queryKeys.analytics.referrals();
-      expect(referrals.slice(0, all.length)).toEqual(all);
+      const dashboard = queryKeys.analytics.dashboard(30);
+      expect(dashboard.slice(0, all.length)).toEqual(all);
     });
 
     it('notifications.all() is a prefix of notifications.list()', () => {
