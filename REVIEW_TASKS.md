@@ -453,48 +453,17 @@
 
 ## P0 Critical
 
-- [ ] **[CR-QR01]** Concurrent `handleSaveToGallery` double-tap race condition on same temp file (`QrCodeSection.tsx:112-151`)
-  - Risk: File overwrite/deletion during concurrent `saveToLibraryAsync` calls
-  - Fix: Add `isSaving` state guard + pass `loading={isSaving}` to Button
-  - Assignee: --
-  - Due: before next deploy
-
-- [ ] **[CR-QR02]** `handleCopyCode` does NOT copy to clipboard -- only shows Alert (`QrCodeSection.tsx:108-110`)
-  - Risk: User-facing "copy" feature completely non-functional; no `expo-clipboard` in project
-  - Fix: Install `expo-clipboard`, use `Clipboard.setStringAsync(activeQr.code)`
-  - Assignee: --
-  - Due: before next deploy
-
-## P1 Important
-
-- [ ] **[CR-QR03]** Button `size="sm"` touch targets 36px, below 48dp WCAG minimum (`QrCodeSection.tsx:231, 241`)
-  - Fix: Change to `size="md"` (44px)
-  - Assignee: --
-
-- [ ] **[CR-QR04]** Permission denial silently returns with no user feedback (`QrCodeSection.tsx:127-129`)
-  - Risk: iOS prompts only once; users think feature is broken
-  - Fix: Show Alert explaining why permission is needed + add 2 translation keys to all 6 locales
-  - Assignee: --
-
-- [ ] **[CR-QR05]** Scan statistics lack null guard on `totalScans`/`uniqueScans` (`QrCodeSection.tsx:183, 190`)
-  - Fix: Add `?? 0` fallback
-  - Assignee: --
-
-- [ ] **[CR-QR06]** Manual `atob` + `charCodeAt` base64 decode is unnecessary (`QrCodeSection.tsx:47-54, 136`)
-  - `File.write()` accepts `string` + `{ encoding: EncodingType.Base64 }` natively
-  - Fix: Remove `base64ToUint8Array`; pass base64 string with encoding option
-  - Assignee: --
-
-- [ ] **[CR-QR07]** `extractBase64Payload` only matches `image/png` -- silently rejects JPEG/WebP (`QrCodeSection.tsx:42`)
-  - Fix: Broaden regex to accept `image/(png|jpeg|webp)` and derive file extension from MIME type
-  - Assignee: --
-
-## P2 Suggestions
-
-- [ ] **[CR-QR08]** SVG fallback renders nothing when API returns error -- show placeholder (`QrCodeSection.tsx:169-176`)
-- [ ] **[CR-QR09]** Scan stats lack grouped `accessibilityLabel` for screen readers (`QrCodeSection.tsx:180-197`)
-- [ ] **[CR-QR10]** Extract `DANGEROUS_SVG_PATTERNS` and `isSafeShareUrl` to shared utility (`QrCodeSection.tsx:14-38`)
-- [ ] **[CR-QR11]** `SvgXml` missing `accessibilityRole="image"` for proper screen reader semantics (`QrCodeSection.tsx:170-175`)
+- [x] **[CR-QR01]** Concurrent `handleSaveToGallery` double-tap race condition on same temp file (`QrCodeSection.tsx:112-151`)
+- [x] **[CR-QR02]** `handleCopyCode` does NOT copy to clipboard -- only shows Alert (`QrCodeSection.tsx:108-110`)
+- [x] **[CR-QR03]** Button `size="sm"` touch targets 36px, below 48dp WCAG minimum (`QrCodeSection.tsx:231, 241`)
+- [x] **[CR-QR04]** Permission denial silently returns with no user feedback (`QrCodeSection.tsx:127-129`)
+- [x] **[CR-QR05]** Scan statistics lack null guard on `totalScans`/`uniqueScans` (`QrCodeSection.tsx:183, 190`)
+- [x] **[CR-QR06]** Manual `atob` + `charCodeAt` base64 decode is unnecessary (`QrCodeSection.tsx:47-54, 136`)
+- [x] **[CR-QR07]** `extractBase64Payload` only matches `image/png` -- silently rejects JPEG/WebP (`QrCodeSection.tsx:42`)
+- [x] **[CR-QR08]** SVG fallback renders nothing when API returns error -- show placeholder (`QrCodeSection.tsx:169-176`)
+- [x] **[CR-QR09]** Scan stats lack grouped `accessibilityLabel` for screen readers (`QrCodeSection.tsx:180-197`)
+- [x] **[CR-QR10]** Extract `DANGEROUS_SVG_PATTERNS` and `isSafeShareUrl` to shared utility (`QrCodeSection.tsx:14-38`)
+- [x] **[CR-QR11]** `SvgXml` missing `accessibilityRole="image"` for proper screen reader semantics (`QrCodeSection.tsx:170-175`)
 
 ---
 
