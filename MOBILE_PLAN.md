@@ -437,23 +437,25 @@ mobile/
 
 ---
 
-## 11. Аналітика
+## 11. Аналітика ✅
 
-- [ ] **Екран** `app/analytics.tsx`
-- [ ] `GET /analytics?days=30` та `GET /analytics?days=90`
-- [ ] Period selector (30 / 90 днів)
-- [ ] **Stats Cards**:
-  - [ ] Всього колаборацій
-  - [ ] Активні
-  - [ ] Партнери
-  - [ ] Вхідні реферали
-  - [ ] Вихідні реферали
-  - [ ] Конверсії та конверсійна ставка
-  - [ ] Орієнтований дохід
-- [ ] **Daily Chart** — лінійний графік (incoming / outgoing по днях)
-  - [ ] `victory-native` або `react-native-chart-kit`
-- [ ] **Top Partners** — список з метриками (sent, received, conversion%)
-- [ ] Pull-to-refresh
+- [x] **Екран** `app/analytics/index.tsx` (з layout)
+- [x] `GET /analytics?days=30` та `GET /analytics?days=90`
+- [x] Period selector (30 / 90 днів) — PeriodSelector з runtime валідацією
+- [x] **Stats Cards** (StatsGrid — 7 карток):
+  - [x] Всього колаборацій
+  - [x] Активні
+  - [x] Партнери
+  - [x] Вхідні реферали
+  - [x] Вихідні реферали
+  - [x] Конверсії та конверсійна ставка
+  - [x] Орієнтований дохід
+- [x] **Daily Chart** — `victory-native` CartesianChart (incoming / outgoing)
+- [x] **Top Partners** — TopPartnersList з метриками (sent, received, conversion%)
+- [x] Pull-to-refresh (RefreshControl)
+- [x] Навігація: пункт "Analytics" в More tab
+- [x] i18n — всі 6 мов
+- [x] Accessibility — accessibilityLabel на всіх елементах
 
 ---
 
@@ -661,7 +663,7 @@ mobile/
 - [ ] Список та деталі колаборацій
 - [x] QR-коди: відображення, сканування, landing
 - [x] Ваучери: видача, погашення, клейм
-- [ ] Аналітика з графіком
+- [x] Аналітика з графіком
 - [ ] Профіль бізнесу (повне редагування)
 - [ ] Налаштування акаунту
 - [ ] In-app сповіщення (SSE)
