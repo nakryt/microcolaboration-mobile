@@ -382,61 +382,22 @@
 
 ## P0 Critical
 
-- [ ] **[CR-CH01]** FlashList missing `estimatedItemSize` -- disables recycling, falls back to ScrollView behavior
-  - Location: `app/(tabs)/chat.tsx:58`, `app/chat/[roomId].tsx:155`
-  - Fix: Add `estimatedItemSize={72}` on rooms list, `estimatedItemSize={56}` on messages list
-
-- [ ] **[CR-CH02]** Optimistic message + SSE race condition causes duplicate messages in cache
-  - Location: `src/features/chat/hooks/useSendMessage.ts:62-76`, `src/features/chat/hooks/useRealtimeChat.ts:30-44`
-  - `onSuccess` replaces optimistic msg with real msg, but SSE `handleMessage` may have already inserted the same real msg
-  - Fix: In `handleMessage`, add `if (allMessages.some(m => m.id === event.id)) return old;` before inserting
-
-- [ ] **[CR-CH03]** Hardcoded Ukrainian strings in 9+ locations bypass i18n system
-  - Locations: `ChatInput.tsx:33,38,48`, `ChatHeader.tsx:27,54,55`, `MessageBubble.tsx:14,45`, `ChatRoomItem.tsx:20`, `formatRelativeTime.ts:14,16,27`
-  - Fix: Use `t()` from `useTranslation` for all user-facing text
-
-- [ ] **[CR-CH04]** `onEndReached` fires at list bottom, not top -- pagination loads older messages in wrong direction
-  - Location: `app/chat/[roomId].tsx:161`
-  - Users scrolling up to read history never trigger pagination
-  - Fix: Use `inverted={true}` with newest-first data order (standard chat pattern)
-
-## P1 Important
-
-- [ ] **[CR-CH05]** `messages` array recreated with `.reverse()` every render -- triggers full FlashList diff
-  - Location: `app/chat/[roomId].tsx:78-80`
-  - Fix: Wrap in `useMemo(() => ..., [data])`
-
-- [ ] **[CR-CH06]** `ChatRoomItem` not wrapped in `React.memo`
-  - Location: `src/features/chat/components/ChatRoomItem.tsx`
-
-- [ ] **[CR-CH07]** `ChatHeader` back button touch target 44x44, below 48x48 a11y minimum
-  - Location: `src/features/chat/components/ChatHeader.tsx:28`
-  - Fix: Change to `min-h-[48px] min-w-[48px]`
-
-- [ ] **[CR-CH08]** `KeyboardAvoidingView` `behavior="height"` on Android causes clipping
-  - Location: `app/chat/[roomId].tsx:152`
-  - Fix: Use `behavior={Platform.OS === 'ios' ? 'padding' : undefined}` + `adjustResize`
-
-- [ ] **[CR-CH09]** `reconnect` setTimeout not cleaned up on unmount
-  - Location: `src/features/chat/hooks/useRealtimeChat.ts:59-62`
-  - Fix: Store timeout ID in ref, clear in useEffect cleanup
-
-- [ ] **[CR-CH10]** `MessagesPage` interface duplicated in `useRealtimeChat.ts` and `useSendMessage.ts`
-  - Fix: Extract to `src/shared/types/chat.ts`
-
-- [ ] **[CR-CH11]** `markRead` fires on every screen focus even when unreadCount is 0
-  - Location: `app/chat/[roomId].tsx:84-86`
-
-- [ ] **[CR-CH12]** Deep-link to chat shows empty partner name when rooms cache is cold
-  - Location: `app/chat/[roomId].tsx:60-62`
-  - Fix: Add fallback useQuery for room detail
-
-## P2 Suggestions
-
-- [ ] **[CR-CH13]** No test coverage for `useSendMessage`, `useRealtimeChat`, or `ChatRoomScreen`
-- [ ] **[CR-CH14]** `MessageBubble` not wrapped in `React.memo`
-- [ ] **[CR-CH15]** `formatRelativeTime` should return i18n keys instead of hardcoded strings
-- [ ] **[CR-CH16]** `renderItem` closure in chat.tsx defeats `useCallback` memoization
+- [x] **[CR-CH01]** FlashList missing `estimatedItemSize` -- disables recycling, falls back to ScrollView behavior
+- [x] **[CR-CH02]** Optimistic message + SSE race condition causes duplicate messages in cache
+- [x] **[CR-CH03]** Hardcoded Ukrainian strings in 9+ locations bypass i18n system
+- [x] **[CR-CH04]** `onEndReached` fires at list bottom, not top -- pagination loads older messages in wrong direction
+- [x] **[CR-CH05]** `messages` array recreated with `.reverse()` every render -- triggers full FlashList diff
+- [x] **[CR-CH06]** `ChatRoomItem` not wrapped in `React.memo`
+- [x] **[CR-CH07]** `ChatHeader` back button touch target 44x44, below 48x48 a11y minimum
+- [x] **[CR-CH08]** `KeyboardAvoidingView` `behavior="height"` on Android causes clipping
+- [x] **[CR-CH09]** `reconnect` setTimeout not cleaned up on unmount
+- [x] **[CR-CH10]** `MessagesPage` interface duplicated in `useRealtimeChat.ts` and `useSendMessage.ts`
+- [x] **[CR-CH11]** `markRead` fires on every screen focus even when unreadCount is 0
+- [x] **[CR-CH12]** Deep-link to chat shows empty partner name when rooms cache is cold
+- [x] **[CR-CH13]** No test coverage for `useSendMessage`, `useRealtimeChat`, or `ChatRoomScreen`
+- [x] **[CR-CH14]** `MessageBubble` not wrapped in `React.memo`
+- [x] **[CR-CH15]** `formatRelativeTime` should return i18n keys instead of hardcoded strings
+- [x] **[CR-CH16]** `renderItem` closure in chat.tsx defeats `useCallback` memoization
 
 ## Good Practices Observed
 - [x] Proper optimistic update with snapshot + rollback + replacement in `useSendMessage`
