@@ -57,7 +57,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
             () => resolve(false),
           )();
         }),
-    }));
+    }), [handleSubmit, onValidSubmit]);
 
     const handleDetectLocation = async () => {
       setLocating(true);

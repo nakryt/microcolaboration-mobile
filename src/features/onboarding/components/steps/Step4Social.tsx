@@ -42,7 +42,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
             () => resolve(false),
           )();
         }),
-    }));
+    }), [handleSubmit, onValidSubmit]);
 
     return (
       <View className="gap-5 px-4">

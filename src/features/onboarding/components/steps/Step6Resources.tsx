@@ -1,5 +1,6 @@
 import { forwardRef, useImperativeHandle, useState } from 'react';
-import { View, Text, Pressable, TextInput, LayoutAnimation } from 'react-native';
+import { View, Text, Pressable, TextInput } from 'react-native';
+import Reanimated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useForm, Controller, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { cn } from '@/shared/lib/cn';
@@ -36,8 +37,6 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
     const selectedIds = watch('resourceTypeIds');
 
     const toggleResource = (id: string, name: string) => {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-
       if (selectedIds.includes(id)) {
         const next = selectedIds.filter((s) => s !== id);
         setValue('resourceTypeIds', next, { shouldValidate: true });
@@ -57,7 +56,6 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
     };
 
     const toggleExpand = (id: string) => {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
       setExpandedIds((prev) => {
         const s = new Set(prev);
         if (s.has(id)) s.delete(id);
@@ -77,7 +75,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
             () => resolve(false),
           )();
         }),
-    }));
+    }), [handleSubmit, onValidSubmit]);
 
     return (
       <View className="gap-5 px-4">
@@ -172,7 +170,11 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
               </Pressable>
 
               {isExpanded && (
-                <View className="gap-3 p-4">
+                <Reanimated.View
+                  entering={FadeIn.duration(200)}
+                  exiting={FadeOut.duration(150)}
+                  className="gap-3 p-4"
+                >
                   <Controller
                     control={control}
                     name={`resources.${index}.title`}
@@ -265,7 +267,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                       )}
                     />
                   </View>
-                </View>
+                </Reanimated.View>
               )}
             </View>
           );

@@ -4,6 +4,7 @@ import {
   useState,
 } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, Modal } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/Input';
@@ -55,7 +56,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
             () => resolve(false),
           )();
         }),
-    }));
+    }), [handleSubmit, onValidSubmit]);
 
     return (
       <View className="gap-5 px-4">
@@ -159,7 +160,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
           presentationStyle="pageSheet"
           onRequestClose={() => setShowCategories(false)}
         >
-          <View className="flex-1 bg-white dark:bg-gray-950">
+          <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-white dark:bg-gray-950">
             <View className="flex-row items-center justify-between border-b border-gray-200 px-4 py-4 dark:border-gray-800">
               <Text className="text-lg font-semibold text-gray-900 dark:text-white">
                 {t('onboarding.step1.categoryPlaceholder')}
@@ -205,6 +206,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                     }}
                     accessibilityRole="button"
                     accessibilityLabel={cat.name}
+                    accessibilityState={{ selected: categoryId === cat.id }}
                     className={cn(
                       'border-b border-gray-100 px-4 py-4 dark:border-gray-800',
                       categoryId === cat.id && 'bg-blue-50 dark:bg-blue-950',
@@ -224,7 +226,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                 ))
               )}
             </ScrollView>
-          </View>
+          </SafeAreaView>
         </Modal>
       </View>
     );

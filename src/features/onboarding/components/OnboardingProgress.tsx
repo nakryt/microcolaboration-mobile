@@ -1,5 +1,5 @@
 import { View, Text } from 'react-native';
-import Reanimated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { cn } from '@/shared/lib/cn';
 import { ONBOARDING_TOTAL_STEPS } from '../constants';
 
@@ -9,9 +9,10 @@ interface OnboardingProgressProps {
 
 export function OnboardingProgress({ currentStep }: OnboardingProgressProps) {
   const progress = (currentStep - 1) / (ONBOARDING_TOTAL_STEPS - 1);
+  const containerWidth = useSharedValue(0);
 
   const animatedBarStyle = useAnimatedStyle(() => ({
-    transform: [{ scaleX: withTiming(progress, { duration: 300 }) }],
+    width: withTiming(containerWidth.value * progress, { duration: 300 }),
   }));
 
   return (
@@ -54,10 +55,13 @@ export function OnboardingProgress({ currentStep }: OnboardingProgressProps) {
         })}
       </View>
 
-      <View className="mx-4 h-1 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+      <View
+        className="mx-4 h-1 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"
+        onLayout={(e) => { containerWidth.value = e.nativeEvent.layout.width; }}
+      >
         <Reanimated.View
-          style={[{ transformOrigin: 'left' }, animatedBarStyle]}
-          className="h-full w-full rounded-full bg-blue-500"
+          style={animatedBarStyle}
+          className="h-full rounded-full bg-blue-500"
         />
       </View>
     </View>

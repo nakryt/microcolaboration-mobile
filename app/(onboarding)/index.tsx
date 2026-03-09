@@ -190,6 +190,7 @@ export default function OnboardingWizard() {
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}
       >
         <View className="py-4">
           <OnboardingProgress currentStep={currentStep} />

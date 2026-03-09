@@ -34,7 +34,7 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
 
     useImperativeHandle(ref, () => ({
       submit: () => Promise.resolve(true),
-    }));
+    }), []);
 
     const store = useOnboardingStore();
 

@@ -57,7 +57,7 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
             () => resolve(false),
           )();
         }),
-    }));
+    }), [handleSubmit, onValidSubmit]);
 
     return (
       <View className="gap-6 px-4">

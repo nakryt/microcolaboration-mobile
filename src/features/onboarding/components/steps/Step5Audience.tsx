@@ -50,7 +50,7 @@ export const Step5Audience = forwardRef<StepRef, Step5AudienceProps>(
             () => resolve(false),
           )();
         }),
-    }));
+    }), [handleSubmit, onValidSubmit]);
 
     return (
       <View className="gap-5 px-4">

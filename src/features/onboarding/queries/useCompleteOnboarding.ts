@@ -27,8 +27,9 @@ async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthU
 
   if (input.step1) {
     payload.name = input.step1.name;
-    payload.description = input.step1.description ?? undefined;
-    if (input.step1.categoryId !== undefined) payload.categoryId = input.step1.categoryId;
+    // Always include optional fields so the backend can clear them
+    payload.description = input.step1.description ?? null;
+    payload.categoryId = input.step1.categoryId ?? null;
   }
 
   if (input.step2) {
@@ -39,18 +40,17 @@ async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthU
   }
 
   if (input.step3) {
-    if (input.step3.priceRange) payload.priceRange = input.step3.priceRange;
-    if (input.step3.averageCheckCents !== undefined)
-      payload.averageCheckCents = input.step3.averageCheckCents;
-    if (input.step3.audienceSize) payload.audienceSize = input.step3.audienceSize;
+    // Use null (not undefined) so optional fields can be cleared on re-submission
+    payload.priceRange = input.step3.priceRange ?? null;
+    payload.averageCheckCents = input.step3.averageCheckCents ?? null;
+    payload.audienceSize = input.step3.audienceSize ?? null;
   }
 
   if (input.step4) {
-    payload.instagramHandle = input.step4.instagramHandle ?? undefined;
-    if (input.step4.instagramFollowers !== undefined)
-      payload.instagramFollowers = input.step4.instagramFollowers;
-    payload.website = input.step4.website ?? undefined;
-    payload.phone = input.step4.phone ?? undefined;
+    payload.instagramHandle = input.step4.instagramHandle ?? null;
+    payload.instagramFollowers = input.step4.instagramFollowers ?? null;
+    payload.website = input.step4.website ?? null;
+    payload.phone = input.step4.phone ?? null;
   }
 
   if (input.step5) {
