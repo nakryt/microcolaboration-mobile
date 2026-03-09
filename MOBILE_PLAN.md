@@ -393,33 +393,47 @@ mobile/
 
 ---
 
-## 10. Ваучери
+## 10. Ваучери ✅
 
 ### 10.1 Список ваучерів
-- [ ] **Екран** `app/vouchers/index.tsx`
-- [ ] Tabs: "Видані мною" / "Доступні для погашення"
-- [ ] `GET /vouchers/issued` — видані (з пагінацією)
-- [ ] `GET /vouchers/redeemable` — для погашення
-- [ ] `VoucherCard` — код, знижка, статус, expires
+- [x] **Екран** `app/vouchers/index.tsx`
+- [x] Tabs: "Видані мною" / "Доступні для погашення"
+- [x] `GET /vouchers/issued` — видані (з пагінацією)
+- [x] `GET /vouchers/redeemable` — для погашення
+- [x] `VoucherListItem` — код, знижка, статус, expires
 
 ### 10.2 Видача ваучера
-- [ ] **Екран/модальне** `app/campaigns/[id]/issue.tsx`
-- [ ] Поля: issuanceType, maxRedemptions, expiresAt (date picker)
-- [ ] `POST /vouchers/issue`
+- [x] `useIssueVoucher` mutation hook — `POST /vouchers/issue`
+- [x] Payload: collaborationId, issuanceType (qr_scan | manual)
 
 ### 10.3 Погашення ваучера
-- [ ] **Екран** `app/vouchers/redeem.tsx`
-- [ ] Ввести код вручну або відсканувати
-- [ ] `GET /vouchers/validate/{code}` — попередній перегляд
-- [ ] Показати: знижка, власник, статус
-- [ ] Кнопка "Погасити" → `POST /vouchers/{code}/redeem`
+- [x] `VoucherRedeemSheet` (Modal) — доступний з vouchers/index.tsx (FAB кнопка)
+- [x] Ввести код вручну (з SAFE_CODE_REGEX валідацією)
+- [x] `GET /vouchers/validate/{code}` — попередній перегляд (useValidateVoucher)
+- [x] Показати: знижка, власник, статус, redemptions
+- [x] Поле staffNote (optional, maxLength=500)
+- [x] Кнопка "Погасити" → `POST /vouchers/{code}/redeem` (useRedeemVoucher)
 
 ### 10.4 Клейм ваучера (публічний)
-- [ ] **Екран** `app/v/[claimToken].tsx`
-- [ ] `GET /vouchers/claim/{claimToken}` — деталі ваучера
-- [ ] Поля: email (optional), phone (optional)
-- [ ] `POST /vouchers/claim/{claimToken}` — клейм
-- [ ] Доступно без авторизації
+- [x] **Екран** `app/v/[claimToken].tsx`
+- [x] `GET /vouchers/claim/{claimToken}` — preview (useClaimPreview)
+- [x] Поля: email (optional, з валідацією), phone (optional)
+- [x] `POST /vouchers/claim/{claimToken}` — клейм (useClaimVoucher)
+- [x] Доступно без авторизації (skipAuth: true)
+- [x] Success state: VoucherCodeDisplay з кодом + copy
+- [x] Error states: expired, already claimed, not found
+
+### 10.5 Компоненти
+- [x] `VoucherStatusBadge` — кольорові бейджі для 5 статусів
+- [x] `VoucherCodeDisplay` — великий код з copy в clipboard
+- [x] `VoucherClaimCard` — публічний UI клейму
+- [x] Навігація: пункт "Ваучери" в More tab
+
+### 10.6 Безпека (review)
+- [x] CLAIM_TOKEN_REGEX валідація на всіх рівнях
+- [x] encodeURIComponent на всіх path params
+- [x] Input validation в mutations (token, code)
+- [x] i18n: всі 6 локалей (en, uk, bg, es, fr, it)
 
 ---
 
@@ -514,7 +528,7 @@ mobile/
 
 ---
 
-## 15. Публічні сторінки
+## 15. Публічні сторінки ✅
 
 ### 15.1 QR Landing (`app/r/[code].tsx`)
 - [x] Доступна без авторизації
@@ -523,12 +537,12 @@ mobile/
 - [x] Відображення: лого бізнесу, назва, знижка, опис
 - [x] Кнопка → переходить до voucher claim або до app store
 
-### 15.2 Voucher Claim (`app/v/[claimToken].tsx`)
-- [ ] Доступна без авторизації
-- [ ] `GET /vouchers/claim/{claimToken}` — preview
-- [ ] Поля: email, phone
-- [ ] `POST /vouchers/claim/{claimToken}` — підтвердити
-- [ ] Success state: код ваучера + деталі
+### 15.2 Voucher Claim (`app/v/[claimToken].tsx`) ✅
+- [x] Доступна без авторизації
+- [x] `GET /vouchers/claim/{claimToken}` — preview
+- [x] Поля: email, phone
+- [x] `POST /vouchers/claim/{claimToken}` — підтвердити
+- [x] Success state: код ваучера + деталі
 
 ---
 
@@ -646,13 +660,13 @@ mobile/
 - [ ] Чат з реальним часом (SSE)
 - [ ] Список та деталі колаборацій
 - [x] QR-коди: відображення, сканування, landing
-- [ ] Ваучери: видача, погашення, клейм
+- [x] Ваучери: видача, погашення, клейм
 - [ ] Аналітика з графіком
 - [ ] Профіль бізнесу (повне редагування)
 - [ ] Налаштування акаунту
 - [ ] In-app сповіщення (SSE)
 - [ ] Push сповіщення (Expo)
-- [ ] Публічні сторінки (r/[code], v/[claimToken])
+- [x] Публічні сторінки (r/[code], v/[claimToken])
 - [ ] Локалізація 6 мов
 
 ### Якість
