@@ -22,7 +22,9 @@ interface LanguageState {
 export const useLanguageStore = create<LanguageState>()(
   persist(
     (set) => ({
-      language: 'uk',
+      language: (SUPPORTED_LANGUAGES.map((l) => l.code) as string[]).includes(i18n.language)
+        ? (i18n.language as LanguageCode)
+        : 'en',
       setLanguage: async (code) => {
         await i18n.changeLanguage(code);
         set({ language: code });

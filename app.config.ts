@@ -13,6 +13,20 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.microcollab.app',
+    config: {
+      googleMapsApiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY,
+    },
+    infoPlist: {
+      // Allow plain HTTP to localhost in dev builds (iOS blocks HTTP by default).
+      NSAppTransportSecurity: {
+        NSExceptionDomains: {
+          localhost: {
+            NSTemporaryExceptionAllowsInsecureHTTPLoads: true,
+            NSIncludesSubdomains: false,
+          },
+        },
+      },
+    },
   },
   android: {
     adaptiveIcon: {
@@ -24,9 +38,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     package: 'com.microcollab.app',
+    // Allow plain HTTP in dev builds so the emulator can reach the local API.
+    // @ts-expect-error usesCleartextTraffic is valid in Expo but missing from typedefs
+    usesCleartextTraffic: true,
+    config: {
+      googleMaps: {
+        apiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY,
+      },
+    },
   },
   web: {
-    output: 'static',
+    output: 'single',
     favicon: './assets/images/favicon.png',
   },
   experiments: {
@@ -34,7 +56,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     reactCompiler: true,
   },
   extra: {
-    apiUrl: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3001',
+    apiUrl: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3002',
     eas: { projectId: process.env.EAS_PROJECT_ID },
   },
   plugins: [

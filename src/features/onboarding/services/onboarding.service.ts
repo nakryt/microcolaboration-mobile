@@ -8,12 +8,16 @@ export interface Category {
 
 export interface AudienceType {
   id: string;
-  name: string;
+  nameEn: string;
+  nameUk: string;
+  icon: string | null;
 }
 
 export interface ResourceType {
   id: string;
-  name: string;
+  nameEn: string;
+  nameUk: string;
+  icon: string | null;
 }
 
 export interface ResourcePayload {
@@ -54,13 +58,13 @@ async function getCategories(): Promise<Category[]> {
 }
 
 async function getAudienceTypes(): Promise<AudienceType[]> {
-  const result = await apiCall<AudienceType[]>('/audience-types');
+  const result = await apiCall<AudienceType[]>('/categories/audience-types');
   if (!result.ok) throw new Error(result.error);
   return result.data;
 }
 
 async function getResourceTypes(): Promise<ResourceType[]> {
-  const result = await apiCall<ResourceType[]>('/resource-types');
+  const result = await apiCall<ResourceType[]>('/categories/resource-types');
   if (!result.ok) throw new Error(result.error);
   return result.data;
 }

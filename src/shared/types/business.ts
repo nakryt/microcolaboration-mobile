@@ -49,12 +49,16 @@ export interface Category {
 
 export interface AudienceType {
   id: string;
-  name: string;
+  nameEn: string;
+  nameUk: string;
+  icon: string | null;
 }
 
 export interface ResourceType {
   id: string;
-  name: string;
+  nameEn: string;
+  nameUk: string;
+  icon: string | null;
 }
 
 export interface UpdateBusinessPayload {

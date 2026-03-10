@@ -12,10 +12,10 @@ export const businessApi = {
     apiCallUnwrap<Category[]>('/categories'),
 
   getAudienceTypes: (): Promise<AudienceType[]> =>
-    apiCallUnwrap<AudienceType[]>('/audience-types'),
+    apiCallUnwrap<AudienceType[]>('/categories/audience-types'),
 
   getResourceTypes: (): Promise<ResourceType[]> =>
-    apiCallUnwrap<ResourceType[]>('/resource-types'),
+    apiCallUnwrap<ResourceType[]>('/categories/resource-types'),
 
   getById: (id: string): Promise<Business> =>
     apiCallUnwrap<Business>(`/businesses/${id}`),

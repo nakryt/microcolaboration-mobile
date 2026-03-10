@@ -1,3 +1,7 @@
+if (__DEV__) {
+  require('../ReactotronConfig');
+}
+import 'react-native-gesture-handler';
 import '@/shared/i18n';
 import { Toast } from '@/components/ui';
 import '../global.css';

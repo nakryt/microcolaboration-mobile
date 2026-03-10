@@ -9,9 +9,9 @@ import es from './locales/es.json';
 import fr from './locales/fr.json';
 import bg from './locales/bg.json';
 
-const deviceLocale = Localization.getLocales()[0]?.languageCode ?? 'uk';
+const deviceLocale = Localization.getLocales()[0]?.languageCode ?? 'en';
 const supportedLocales = ['en', 'uk', 'it', 'es', 'fr', 'bg'];
-const lng = supportedLocales.includes(deviceLocale) ? deviceLocale : 'uk';
+const lng = supportedLocales.includes(deviceLocale) ? deviceLocale : 'en';
 
 void i18n.use(initReactI18next).init({
   resources: {
@@ -23,7 +23,7 @@ void i18n.use(initReactI18next).init({
     bg: { translation: bg },
   },
   lng,
-  fallbackLng: 'uk',
+  fallbackLng: 'en',
   interpolation: { escapeValue: false },
   compatibilityJSON: 'v4',
 });

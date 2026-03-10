@@ -8,6 +8,7 @@ import { Step5Schema, type Step5Data } from '../../utils/validation';
 import { useAudienceTypes } from '../../queries/useAudienceTypes';
 import type { StepRef } from './Step1BasicInfo';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import i18n from '@/shared/i18n';
 
 interface Step5AudienceProps {
   onValidSubmit: (data: Step5Data) => void;
@@ -92,20 +93,24 @@ export const Step5Audience = forwardRef<StepRef, Step5AudienceProps>(
                 <View className="flex-row flex-wrap gap-2">
                   {audienceTypes?.map((type) => {
                     const isSelected = selected.includes(type.id);
+                    const label = i18n.language === 'uk' ? type.nameUk : type.nameEn;
                     return (
                       <Pressable
                         key={type.id}
                         onPress={() => toggleId(type.id)}
                         accessibilityRole="checkbox"
-                        accessibilityLabel={type.name}
+                        accessibilityLabel={label}
                         accessibilityState={{ checked: isSelected }}
                         className={cn(
-                          'rounded-full border-2 px-4 py-2',
+                          'flex-row items-center gap-1.5 rounded-full border-2 px-4 py-2',
                           isSelected
                             ? 'border-blue-500 bg-blue-100 dark:border-blue-400 dark:bg-blue-900'
                             : 'border-gray-300 bg-gray-100 dark:border-gray-600 dark:bg-gray-800',
                         )}
                       >
+                        {type.icon ? (
+                          <Text className="text-base">{type.icon}</Text>
+                        ) : null}
                         <Text
                           className={cn(
                             'text-sm font-medium',
@@ -114,7 +119,7 @@ export const Step5Audience = forwardRef<StepRef, Step5AudienceProps>(
                               : 'text-gray-700 dark:text-gray-300',
                           )}
                         >
-                          {type.name}
+                          {label}
                         </Text>
                       </Pressable>
                     );
