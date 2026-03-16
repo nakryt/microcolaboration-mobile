@@ -620,5 +620,9 @@
     "step2Description": "Parcourez les profils des entreprises voisines et swipez à droite celles avec qui vous souhaitez collaborer.",
     "step3Title": "Lancez des campagnes",
     "step3Description": "Discutez, convenez des termes et lancez ensemble des promotions, des événements ou du cross-promo."
+  },
+  "notifications": {
+    "pushPermissionTitle": "Activer les notifications",
+    "pushPermissionMessage": "Recevez des notifications pour les nouveaux matchs, messages et collaborations"
   }
 }

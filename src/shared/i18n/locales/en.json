@@ -620,5 +620,9 @@
     "step2Description": "Browse nearby business profiles and swipe right on those you want to collaborate with.",
     "step3Title": "Launch campaigns",
     "step3Description": "Chat and agree on terms, then launch joint marketing promotions, events or cross-promo."
+  },
+  "notifications": {
+    "pushPermissionTitle": "Enable Notifications",
+    "pushPermissionMessage": "Get notified about new matches, messages, and collaborations"
   }
 }

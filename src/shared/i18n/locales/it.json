@@ -620,5 +620,9 @@
     "step2Description": "Sfoglia i profili delle attività vicine e scorri a destra quelle con cui vuoi collaborare.",
     "step3Title": "Lancia le campagne",
     "step3Description": "Chatta, raggiungete un accordo e lanciate insieme promozioni, eventi o cross-promo."
+  },
+  "notifications": {
+    "pushPermissionTitle": "Attiva le notifiche",
+    "pushPermissionMessage": "Ricevi notifiche su nuovi match, messaggi e collaborazioni"
   }
 }

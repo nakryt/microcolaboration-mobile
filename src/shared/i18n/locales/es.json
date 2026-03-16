@@ -620,5 +620,9 @@
     "step2Description": "Navega por los perfiles de negocios cercanos y desliza a la derecha aquellos con quienes quieras colaborar.",
     "step3Title": "Lanza campañas",
     "step3Description": "Chatea, llega a un acuerdo y lanza juntos promociones, eventos o cross-promo."
+  },
+  "notifications": {
+    "pushPermissionTitle": "Activar notificaciones",
+    "pushPermissionMessage": "Recibe notificaciones sobre nuevos matches, mensajes y colaboraciones"
   }
 }
