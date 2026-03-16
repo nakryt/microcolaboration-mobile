@@ -210,7 +210,7 @@ export async function discoverBusinesses(
   params: { limit?: number; offset?: number },
   token: string,
 ): Promise<ApiResult<DiscoverResult>> {
-  return apiCall<DiscoverResult>('/businesses/discover', {
+  return apiCall<DiscoverResult>('/discover', {
     token,
     query: params as Record<string, number>,
   });

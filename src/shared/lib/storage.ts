@@ -1,4 +1,3 @@
-import { createMMKV } from 'react-native-mmkv';
 import type { MMKV } from 'react-native-mmkv';
 import * as SecureStore from 'expo-secure-store';
 import type { StateStorage } from 'zustand/middleware';
@@ -8,18 +7,30 @@ const ENCRYPTION_KEY_STORAGE = 'mc_mmkv_enc_key';
 // Module-level singleton — null until initializeStorage() resolves.
 let _mmkv: MMKV | null = null;
 
+// Lazy-load react-native-mmkv so that a missing NitroModules binding
+// (Expo Go, pre-rebuild dev client) does NOT crash at module evaluation.
+// If the require fails, _createMMKV stays null and initializeStorage()
+// will throw, which AuthProvider catches and handles gracefully.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+let _createMMKV: ((opts: { id: string; encryptionKey?: string }) => MMKV) | null = null;
+try {
+  _createMMKV = (
+    require('react-native-mmkv') as {
+      createMMKV: (opts: { id: string; encryptionKey?: string }) => MMKV;
+    }
+  ).createMMKV;
+} catch {
+  // NitroModules unavailable — MMKV persistence disabled for this session.
+}
+
 /**
  * Generate a cryptographically secure hex-encoded random key.
  * Requires crypto.getRandomValues (available in Hermes since RN 0.71).
- * Throws if the API is unavailable rather than falling back to Math.random.
  */
 function generateRandomHex(bytes: number): string {
   const arr = new Uint8Array(bytes);
   if (typeof crypto === 'undefined' || !crypto.getRandomValues) {
-    throw new Error(
-      '[storage] crypto.getRandomValues is unavailable. ' +
-        'Cannot generate a secure encryption key.',
-    );
+    throw new Error('[storage] crypto.getRandomValues is unavailable.');
   }
   crypto.getRandomValues(arr);
   return Array.from(arr)
@@ -28,11 +39,19 @@ function generateRandomHex(bytes: number): string {
 }
 
 /**
- * Initialize MMKV with a randomly-generated encryption key that is persisted
- * in SecureStore (Keychain / Keystore). Must be awaited before any store
- * access. Called once from AuthProvider on app startup.
+ * Initialize MMKV with a randomly-generated encryption key persisted in
+ * SecureStore. Called once from AuthProvider on app startup. Throws if
+ * react-native-mmkv or SecureStore are unavailable — AuthProvider catches
+ * this and calls clearUser() so the splash screen is always dismissed.
  */
 export async function initializeStorage(): Promise<void> {
+  if (!_createMMKV) {
+    throw new Error(
+      '[storage] react-native-mmkv is not available. ' +
+        'Use a development build (not Expo Go) to enable MMKV storage.',
+    );
+  }
+
   let encryptionKey = await SecureStore.getItemAsync(ENCRYPTION_KEY_STORAGE);
 
   if (!encryptionKey) {
@@ -42,45 +61,36 @@ export async function initializeStorage(): Promise<void> {
     });
   }
 
-  _mmkv = createMMKV({ id: 'microcollab-storage', encryptionKey });
+  _mmkv = _createMMKV({ id: 'microcollab-storage', encryptionKey });
 }
 
 /**
- * Returns the initialized MMKV instance.
- * Throws if called before initializeStorage() has resolved — callers must
- * ensure AuthProvider awaits initializeStorage() before rendering children.
+ * Returns the initialized MMKV instance, or null if not yet ready.
  */
-export function getMMKV(): MMKV {
-  if (!_mmkv) {
-    throw new Error(
-      '[storage] getMMKV() called before initializeStorage() resolved. ' +
-        'Ensure AuthProvider awaits initializeStorage() before rendering children.',
-    );
-  }
+export function getMMKV(): MMKV | null {
   return _mmkv;
 }
 
 /**
- * A Proxy that forwards all MMKV method calls to the lazy singleton.
- * Zustand stores reference this object at module evaluation time (before
- * initializeStorage resolves), so we need a stable reference.
+ * A Proxy that forwards MMKV method calls to the lazy singleton.
+ * Returns undefined for any property access before initializeStorage()
+ * resolves — callers must guard against undefined return values.
  */
 export const mmkv = new Proxy({} as MMKV, {
   get(_target, prop: string) {
-    const instance = getMMKV();
-    const value = (instance as unknown as Record<string, unknown>)[prop];
-    return typeof value === 'function' ? value.bind(instance) : value;
+    if (!_mmkv) return undefined;
+    const value = (_mmkv as unknown as Record<string, unknown>)[prop];
+    return typeof value === 'function' ? value.bind(_mmkv) : value;
   },
 });
 
 /**
- * Zustand StateStorage adapter backed by the encrypted MMKV proxy.
- * react-native-mmkv v4 uses remove() instead of delete().
+ * Zustand StateStorage adapter backed by the encrypted MMKV singleton.
+ * All operations are silent no-ops before initializeStorage() resolves
+ * or when MMKV is unavailable — Zustand treats null getItem as "no value".
  */
 export const mmkvStorage: StateStorage = {
-  getItem: (key) => mmkv.getString(key) ?? null,
-  setItem: (key, value) => mmkv.set(key, value),
-  removeItem: (key) => {
-    mmkv.remove(key);
-  },
+  getItem: (key) => _mmkv?.getString(key) ?? null,
+  setItem: (key, value) => _mmkv?.set(key, value),
+  removeItem: (key) => _mmkv?.remove(key),
 };

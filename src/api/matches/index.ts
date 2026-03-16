@@ -28,7 +28,7 @@ export async function getDiscoveryCandidates(
   params: { limit?: number },
   token: string,
 ): Promise<ApiResult<unknown>> {
-  return apiCall<unknown>('/businesses/discover', {
+  return apiCall<unknown>('/discover', {
     token,
     query: params as Record<string, number>,
   });

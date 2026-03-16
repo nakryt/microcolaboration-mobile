@@ -113,15 +113,24 @@ export async function apiCall<T = unknown>(
     ...extraHeaders,
   };
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 30000);
+
   let res: Response;
   try {
     res = await fetch(url.toString(), {
       method,
       headers,
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+      signal: controller.signal,
     });
   } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      return { ok: false, error: 'Request timed out. Check your connection.', status: 503 };
+    }
     return { ok: false, error: err instanceof Error ? err.message : 'Network error', status: 503 };
+  } finally {
+    clearTimeout(timeoutId);
   }
 
   // Auto-refresh on 401

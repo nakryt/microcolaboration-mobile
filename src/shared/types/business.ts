@@ -1,5 +1,5 @@
 export type PriceRange = 'budget' | 'mid' | 'premium' | 'luxury';
-export type AudienceSize = 'micro' | 'small' | 'medium' | 'large' | 'enterprise';
+export type AudienceSize = '1-10' | '10-50' | '50-100' | '100-500' | '500-1000' | '1000+';
 export type CollabType =
   | 'co_marketing'
   | 'joint_venture'

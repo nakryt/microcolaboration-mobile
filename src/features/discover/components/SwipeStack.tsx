@@ -39,9 +39,9 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
   useEffect(() => {
     setQueue((prev) => {
       // Only fill slots up to STACK_VISIBLE; avoid removing cards in progress
-      const existing = prev.map((c) => c.id);
+      const existing = prev.filter(Boolean).map((c) => c.id);
       const toAdd = candidates.filter(
-        (c) => !existing.includes(c.id) && !swipedIds.current.has(c.id),
+        (c) => c != null && !existing.includes(c.id) && !swipedIds.current.has(c.id),
       );
       const merged = [...prev, ...toAdd].slice(0, STACK_VISIBLE);
       return merged;
@@ -73,7 +73,7 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
         const next = prev.slice(1);
         const queueIds = new Set(next.map((c) => c.id));
         const refill = candidates.find(
-          (c) => !queueIds.has(c.id) && !swipedIds.current.has(c.id),
+          (c) => c != null && !queueIds.has(c.id) && !swipedIds.current.has(c.id),
         );
         if (refill) return [...next, refill];
         return next;

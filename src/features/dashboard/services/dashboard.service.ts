@@ -24,10 +24,13 @@ const ActiveCollaborationSchema = z.object({
 
 const DashboardSummarySchema = z.object({
   stats: z.object({
-    activeCollaborations: z.number().int().min(0),
-    partners: z.number().int().min(0),
-    incomingReferrals: z.number().int().min(0),
-    conversions: z.number().int().min(0),
+    activeCollaborationsCount: z.number().int().min(0).optional(),
+    newMatchesThisWeek: z.number().int().min(0).optional(),
+    // forward-compat aliases
+    activeCollaborations: z.number().int().min(0).optional(),
+    partners: z.number().int().min(0).optional(),
+    incomingReferrals: z.number().int().min(0).optional(),
+    conversions: z.number().int().min(0).optional(),
   }),
   recentMatches: z.array(RecentMatchSchema),
   activeCollaborations: z.array(ActiveCollaborationSchema),
@@ -39,6 +42,16 @@ export const dashboardService = {
     if (!result.ok) {
       throw new Error(result.error);
     }
-    return DashboardSummarySchema.parse(result.data);
+    const parsed = DashboardSummarySchema.parse(result.data);
+    return {
+      stats: {
+        activeCollaborations: parsed.stats.activeCollaborations ?? parsed.stats.activeCollaborationsCount ?? 0,
+        partners: parsed.stats.partners ?? 0,
+        incomingReferrals: parsed.stats.incomingReferrals ?? 0,
+        conversions: parsed.stats.conversions ?? 0,
+      },
+      recentMatches: parsed.recentMatches,
+      activeCollaborations: parsed.activeCollaborations,
+    };
   },
 };
