@@ -21,6 +21,10 @@ const palette = {
   // Indigo
   indigo500: '#6366f1',
 
+  // Purple (upgrade / premium)
+  purple300: '#c084fc',  // dark-mode purple accent
+  purple600: '#9333ea',  // light-mode purple accent
+
   // Brand-specific
   googleBlue: '#4285F4',
   linkBlue: '#0a7ea4',
@@ -72,6 +76,14 @@ export const brandColors = {
   google: palette.googleBlue,
   link: palette.linkBlue,
   primary: palette.indigo500,
+} as const;
+
+/** Upgrade / premium gating colors */
+export const upgradeColors = {
+  /** Lock icon — light mode */
+  iconLight: palette.purple600,
+  /** Lock icon — dark mode */
+  iconDark: palette.purple300,
 } as const;
 
 /** Chart colors */

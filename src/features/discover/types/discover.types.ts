@@ -18,6 +18,7 @@ export interface SwipeResult {
   partnerName?: string;
   partnerLogo?: string | null;
   myLogo?: string | null;
+  swipesRemaining?: number;
 }
 
 export interface SwipePayload {

@@ -1,4 +1,4 @@
-import { apiCall } from '@/shared/api/client';
+import { apiCall, ApiCallError } from '@/shared/api/client';
 import type { DiscoverCandidate, SwipePayload, SwipeResult } from '../types/discover.types';
 
 export const discoverService = {
@@ -6,7 +6,7 @@ export const discoverService = {
     page: number = 1,
   ): Promise<{ candidates: DiscoverCandidate[]; hasMore: boolean }> {
     const result = await apiCall<{ candidates: DiscoverCandidate[]; hasMore: boolean }>(
-      '/businesses/discover',
+      '/discover',
       { query: { page, limit: 20 } },
     );
     if (!result.ok) throw new Error(result.error);
@@ -18,7 +18,10 @@ export const discoverService = {
       method: 'POST',
       body: payload,
     });
-    if (!result.ok) throw new Error(result.error);
+    if (!result.ok) {
+      // Surface 429 status so the screen can show a rate-limit message
+      throw new ApiCallError(result.error, result.status);
+    }
     return result.data;
   },
 };

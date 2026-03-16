@@ -3,13 +3,16 @@ import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { UpgradeModal } from '@/components/shared/UpgradeModal';
 import { useCandidates } from '@/features/discover/queries/useCandidates';
 import { useSwipe } from '@/features/discover/queries/useSwipe';
 import { DiscoverEmptyState } from '@/features/discover/components/DiscoverEmptyState';
 import { MatchModal } from '@/features/discover/components/MatchModal';
 import { SwipeActionButtons } from '@/features/discover/components/SwipeActionButtons';
 import { SwipeStack } from '@/features/discover/components/SwipeStack';
+import { useSubscriptionStore } from '@/stores/useSubscriptionStore';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { ApiCallError } from '@/shared/api/client';
 import type { DiscoverCandidate, SwipeDirection, SwipeResult } from '@/features/discover/types/discover.types';
 
 const BUSINESS_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
@@ -29,8 +32,14 @@ export default function DiscoverScreen() {
   const { data, isLoading, isError, fetchNextPage, hasNextPage, refetch } = useCandidates();
   const { mutate: swipeMutate, isPending: isSwipePending } = useSwipe();
 
+  const swipesRemaining = useSubscriptionStore((s) => s.swipesRemaining);
+  const swipesLimit = useSubscriptionStore((s) => s.swipesLimit);
+  const isFreePlan = useSubscriptionStore((s) => s.isFreePlan);
+
   const [matchModalData, setMatchModalData] = useState<SwipeResult | null>(null);
   const [swipeError, setSwipeError] = useState(false);
+  const [rateLimitError, setRateLimitError] = useState(false);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   // Tracks the card currently on top of the SwipeStack — kept in a ref so
   // action-button handlers always read the latest value without stale closure issues.
@@ -53,6 +62,12 @@ export default function DiscoverScreen() {
 
   const handleSwipe = useCallback(
     (candidate: DiscoverCandidate, direction: SwipeDirection) => {
+      // Swipe quota guard — show upgrade modal if no swipes remain
+      if (swipesRemaining === 0) {
+        setShowUpgradeModal(true);
+        return;
+      }
+
       // Rate-limit guard
       const now = Date.now();
       if (now - lastSwipeAt.current < SWIPE_COOLDOWN_MS) return;
@@ -72,15 +87,21 @@ export default function DiscoverScreen() {
               setMatchModalData(result);
             }
           },
-          onError: () => {
-            // Card was already removed from the queue — show a brief error banner
-            setSwipeError(true);
-            setTimeout(() => setSwipeError(false), 3000);
+          onError: (error) => {
+            const status = error instanceof ApiCallError ? error.status : 0;
+            if (status === 429) {
+              setRateLimitError(true);
+              setTimeout(() => setRateLimitError(false), 4000);
+            } else {
+              // Card was already removed from the queue — show a brief error banner
+              setSwipeError(true);
+              setTimeout(() => setSwipeError(false), 3000);
+            }
           },
         },
       );
     },
-    [swipeMutate, isSwipePending],
+    [swipeMutate, isSwipePending, swipesRemaining],
   );
 
   const handleTopCandidateChange = useCallback((candidate: DiscoverCandidate | null) => {
@@ -89,6 +110,12 @@ export default function DiscoverScreen() {
 
   const handleActionSwipe = useCallback(
     (direction: SwipeDirection) => {
+      // Swipe quota guard
+      if (swipesRemaining === 0) {
+        setShowUpgradeModal(true);
+        return;
+      }
+
       // Rate-limit guard
       const now = Date.now();
       if (now - lastSwipeAt.current < SWIPE_COOLDOWN_MS) return;
@@ -105,7 +132,7 @@ export default function DiscoverScreen() {
 
       handleSwipe(top, direction);
     },
-    [handleSwipe, isSwipePending],
+    [handleSwipe, isSwipePending, swipesRemaining],
   );
 
   const handleModalChat = useCallback(() => {
@@ -116,6 +143,9 @@ export default function DiscoverScreen() {
   const handleModalContinue = useCallback(() => {
     setMatchModalData(null);
   }, []);
+
+  const showSwipeCounter = swipesLimit !== null;
+  const swipesDepletd = swipesRemaining === 0;
 
   const renderContent = () => {
     if (isLoading) {
@@ -155,7 +185,7 @@ export default function DiscoverScreen() {
             onTopCandidateChange={handleTopCandidateChange}
           />
         </View>
-        <SwipeActionButtons onSwipe={handleActionSwipe} disabled={isSwipePending} />
+        <SwipeActionButtons onSwipe={handleActionSwipe} disabled={isSwipePending || swipesDepletd} />
       </>
     );
   };
@@ -164,8 +194,39 @@ export default function DiscoverScreen() {
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
       {/* Header */}
       <View className="px-4 py-3">
-        <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">{t('discover.header')}</Text>
+        <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
+          {t('discover.header')}
+        </Text>
       </View>
+
+      {/* Swipe counter pill — only visible when a quota is in effect */}
+      {showSwipeCounter && (
+        <View className="px-4 pb-2">
+          {swipesDepletd ? (
+            <View className="flex-row items-center justify-between rounded-xl bg-red-50 px-4 py-2 dark:bg-red-900/20">
+              <Text className="text-sm font-medium text-red-600 dark:text-red-400">
+                {t('discover.noSwipesLeft')}
+              </Text>
+              <Pressable
+                onPress={() => setShowUpgradeModal(true)}
+                accessibilityRole="button"
+                accessibilityLabel={t('discover.upgradeForMore')}
+                style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+              >
+                <Text className="text-sm font-semibold text-purple-600 dark:text-purple-400">
+                  {t('discover.upgradeForMore')}
+                </Text>
+              </Pressable>
+            </View>
+          ) : (
+            <View className="self-start rounded-full bg-gray-100 px-3 py-1 dark:bg-gray-800">
+              <Text className="text-xs font-medium text-gray-600 dark:text-gray-400">
+                {swipesRemaining}/{swipesLimit} {t('discover.swipesLeft')}
+              </Text>
+            </View>
+          )}
+        </View>
+      )}
 
       {renderContent()}
 
@@ -178,6 +239,15 @@ export default function DiscoverScreen() {
         </View>
       )}
 
+      {/* Rate limit banner */}
+      {rateLimitError && (
+        <View className="absolute left-4 right-4 top-4 rounded-xl bg-orange-500 px-4 py-2">
+          <Text className="text-center text-sm font-medium text-white">
+            {t('discover.errorRateLimit')}
+          </Text>
+        </View>
+      )}
+
       {/* Match modal */}
       <MatchModal
         visible={matchModalData !== null}
@@ -186,6 +256,14 @@ export default function DiscoverScreen() {
         myLogo={matchModalData?.myLogo ?? null}
         onChat={handleModalChat}
         onContinue={handleModalContinue}
+      />
+
+      {/* Upgrade modal */}
+      <UpgradeModal
+        visible={showUpgradeModal}
+        onDismiss={() => setShowUpgradeModal(false)}
+        title={isFreePlan ? t('discover.upgradeToContinue') : undefined}
+        description={isFreePlan ? t('discover.upgradeModalDesc') : undefined}
       />
     </SafeAreaView>
   );
