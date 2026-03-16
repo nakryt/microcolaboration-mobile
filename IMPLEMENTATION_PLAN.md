@@ -1,8 +1,8 @@
-# Implementation Plan: Web Parity — Freemium Gating + Settings
+# Implementation Plan: Push Notifications
 
 **Status:** In Progress
 **Started:** 2026-03-16
-**Task:** Implement subscription-based freemium gating on mobile to match web, fix review issues, add Settings screens (password change + profile edit)
+**Task:** Implement native push notifications — permission request, token registration, notification tap handling, background handling (WEB_PARITY_PLAN section 6)
 **Branch:** main
 
 ---
@@ -10,57 +10,78 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Freemium Gating Implementation [x]
-- Phase 2: Code Review + Security Audit [x]
-- Phase 3: P0 + P1 Fixes [x]
-- Phase 4: Settings Screens [ ]
+- Phase 1: Implementation [ ]
+- Phase 2: Code Review + Security Audit (parallel) [ ]
+- Phase 3: Fixes [ ]
 
 ---
 
-## Phase 1: Freemium Gating (DONE)
+## Context
 
-- [x] Subscription API layer (`src/api/subscriptions/`)
-- [x] Subscription store (`src/stores/useSubscriptionStore.ts`)
-- [x] UpgradeModal component (`src/components/shared/UpgradeModal.tsx`)
-- [x] Swipe quota enforcement in discover
-- [x] Matches plan-gating (blur + lock)
-- [x] i18n keys in all 6 locales
+- `expo-notifications` already installed and in `app.config.ts` plugins
+- SSE notifications already working (real-time via `useNotificationStore` + EventSource)
+- Backend has `GET /notifications`, `POST /notifications/read`, `GET /notifications/stream`
+- Backend does NOT have a push token registration endpoint — needs `POST /notifications/register-device`
+- Existing store: `useNotificationStore` with AppNotification type
+
+## Phase 1: Implementation Tasks
+
+### Backend (NestJS — separate repo `api/`)
+
+- [ ] Create `push_tokens` table (device_id, push_token, platform, business_id, created_at, updated_at)
+- [ ] Add `POST /notifications/register-device` endpoint — upsert push token by device_id
+- [ ] Add `DELETE /notifications/unregister-device` endpoint — remove token on logout
+- [ ] Integrate Expo Push API (`expo-server-sdk`) — send push when creating notification
+- [ ] Add push sending logic to existing notification creation flow (alongside SSE)
+
+### Mobile Setup & Permissions
+
+- [ ] Create `src/shared/services/pushNotifications.ts` — permission request, token retrieval, listeners
+- [ ] Request notification permission on first app launch (after auth)
+- [ ] Get Expo push token via `Notifications.getExpoPushTokenAsync()`
+- [ ] Register token with backend via `POST /notifications/register-device`
+- [ ] Re-register token on app foreground (token can rotate)
+
+### Notification Handling
+
+- [ ] Handle foreground notifications — show in-app (already handled by SSE, suppress duplicate)
+- [ ] Handle background/killed notification tap — deep link to relevant screen
+- [ ] Parse notification data payload for navigation: `{ type, entityId }` → route mapping
+- [ ] Route mapping: match → `/matches`, chat → `/chat/{id}`, collaboration → `/collaborations/{id}`
+
+### Lifecycle & Cleanup
+
+- [ ] Unregister push token on logout (`DELETE /notifications/unregister-device`)
+- [ ] Handle token refresh (Expo token can change)
+- [ ] Badge count management (set/clear)
+
+### Styling & Theme
+
+- [ ] No new UI components needed — push uses system notification tray
+- [ ] In-app notifications already styled via existing notification UI
+
+### Accessibility
+
+- [ ] Permission request uses clear explanatory text (i18n)
+- [ ] Deep-linked screens maintain existing accessibility
+
+### i18n
+
+- [ ] Add keys: `notifications.pushPermissionTitle`, `notifications.pushPermissionMessage` (6 locales)
+
+### Testing
+
+- [ ] Unit test: push token registration API call
+- [ ] Unit test: notification tap deep link routing logic
+- [ ] Manual test: receive push when app backgrounded
+
+---
 
 ## Phase 2: Review Findings
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | Open redirect in UpgradeModal | UpgradeModal.tsx:25 | Fixed — hostname validation |
-| P0 | Hardcoded color hex values | UpgradeModal.tsx, MatchCard.tsx | Fixed — `upgradeColors` constants |
-| P0 | No zod validation on subscription API | subscriptions/index.ts | Fixed — zod schema |
-| P1 | Screen reader leaks partner name (opacity-0) | MatchCard.tsx:70 | Fixed — text replaced + a11y hidden |
-| P1 | discover.service.ts coupled to store | discover.service.ts:2 | Fixed — moved to useSwipe onSuccess |
-| P1 | No language allowlist in UpgradeModal | UpgradeModal.tsx:26 | Fixed — SUPPORTED_LANGUAGES check |
-| P1 | setSwipesRemaining no bounds check | useSubscriptionStore.ts:38 | Fixed — range guard |
-| P1 | reactotron in prod dependencies | package.json:74 | Fixed — moved to devDependencies |
-
-## Phase 4: Settings Screens
-
-### 4.1 Password Change Screen
-- [ ] Create `app/settings/password.tsx`
-- [ ] Form: current password, new password, confirm password
-- [ ] Zod validation: currentPassword min 1, newPassword min 12 max 128
-- [ ] API call: `PATCH /users/settings/password`
-- [ ] Success/error feedback (Alert)
-- [ ] accessibilityRole + accessibilityLabel on all elements
-
-### 4.2 Profile Settings Screen
-- [ ] Create `app/settings/profile.tsx`
-- [ ] Form: name (editable), email (read-only)
-- [ ] Zod validation: name min 2 max 100
-- [ ] API call: `PATCH /users/settings/profile`
-- [ ] Success/error feedback
-
-### 4.3 Settings Navigation
-- [ ] Add "Change Password" and "Edit Profile" menu rows in `app/(tabs)/more.tsx`
-
-### 4.4 i18n Keys
-- [ ] Add settings.changePassword, settings.editProfile, settings.currentPassword, settings.newPassword, settings.confirmPassword, settings.passwordChanged, settings.profileUpdated, settings.passwordMinLength, settings.passwordsDoNotMatch to all 6 locale files
+| —        | —     | —         | —      |
 
 ---
 
@@ -68,33 +89,25 @@
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `src/api/subscriptions/index.ts` | Create | [x] |
-| `src/api/subscriptions/types.ts` | Create | [x] |
-| `src/stores/useSubscriptionStore.ts` | Create | [x] |
-| `src/components/shared/UpgradeModal.tsx` | Create | [x] |
-| `src/features/discover/types/discover.types.ts` | Modify | [x] |
-| `src/features/discover/services/discover.service.ts` | Modify | [x] |
-| `src/features/discover/queries/useSwipe.ts` | Modify | [x] |
-| `app/(tabs)/discover.tsx` | Modify | [x] |
-| `app/(tabs)/matches.tsx` | Modify | [x] |
-| `src/features/matches/components/MatchCard.tsx` | Modify | [x] |
-| `src/shared/i18n/locales/*.json` (6 files) | Modify | [x] |
-| `src/shared/constants/colors.ts` | Modify | [x] |
-| `app/_layout.tsx` | Modify | [x] |
-| `app/settings/password.tsx` | Create | [ ] |
-| `app/settings/profile.tsx` | Create | [ ] |
-| `app/(tabs)/more.tsx` | Modify | [ ] |
+| `api/src/notifications/notifications.controller.ts` | Modify — add register/unregister endpoints | — |
+| `api/src/notifications/notifications.service.ts` | Modify — add push sending logic | — |
+| `api/src/notifications/dto/register-device.dto.ts` | Create — DTO for push token registration | — |
+| `api/prisma/schema.prisma` (or equivalent) | Modify — add push_tokens table | — |
+| `src/shared/services/pushNotifications.ts` | Create — push notification service | — |
+| `src/shared/api/notifications.ts` | Modify — add registerDevice/unregisterDevice | — |
+| `src/shared/hooks/usePushNotifications.ts` | Create — hook for setup + listeners | — |
+| `app/_layout.tsx` | Modify — mount usePushNotifications | — |
+| `src/stores/useAuthStore.ts` | Modify — unregister on logout | — |
+| `src/i18n/locales/*.json` (x6) | Modify — add push permission keys | — |
+| `WEB_PARITY_PLAN.md` | Modify — mark section 6 done | — |
 
 ---
 
 ## Completion Checklist
 
-- [x] Freemium gating implemented
-- [x] TypeScript compiles clean (`npx tsc --noEmit`)
-- [x] No P0 issues
-- [x] P1 issues resolved
-- [x] Accessibility verified (locked cards)
-- [x] Dark mode verified (upgradeColors constants)
-- [x] i18n keys in all 6 locales
-- [ ] Settings screens implemented
-- [ ] Settings i18n keys added
+- [ ] All push notification infrastructure implemented
+- [ ] TypeScript compiles clean (`npx tsc --noEmit`)
+- [ ] No P0 issues
+- [ ] P1 issues resolved or accepted by user
+- [ ] Tests written and passing
+- [ ] Accessibility verified

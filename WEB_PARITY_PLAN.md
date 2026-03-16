@@ -110,10 +110,10 @@ Mobile has only language switcher. Web has password change + profile editing.
 Web uses SSE only. Mobile also uses SSE but should add native push.
 
 ### 6.1 Expo Push Notifications
-- [ ] Register for push notifications via `expo-notifications`
-- [ ] Send push token to backend (`POST /notifications/register-device`)
-- [ ] Handle notification tap (deep link to relevant screen)
-- [ ] Background notification handling
+- [x] Register for push notifications via `expo-notifications`
+- [x] Send push token to backend (`POST /notifications/register-device`)
+- [x] Handle notification tap (deep link to relevant screen)
+- [x] Background notification handling
 
 ---
 
