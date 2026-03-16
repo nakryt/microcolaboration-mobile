@@ -30,4 +30,16 @@ export const notificationsApi = {
 
   markAllRead: (): Promise<void> =>
     apiCallUnwrap<void>('/notifications/read-all', { method: 'POST' }),
+
+  registerDevice: (data: { token: string; deviceId: string; platform: string }): Promise<void> =>
+    apiCallUnwrap<void>('/notifications/register-device', {
+      method: 'POST',
+      body: data,
+    }),
+
+  unregisterDevice: (deviceId: string): Promise<void> =>
+    apiCallUnwrap<void>('/notifications/unregister-device', {
+      method: 'POST',
+      body: { deviceId },
+    }),
 };

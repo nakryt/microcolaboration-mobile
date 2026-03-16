@@ -17,6 +17,7 @@ import { useColorScheme } from 'react-native';
 import { QueryProvider } from '@/shared/providers/QueryProvider';
 import { AuthProvider } from '@/shared/providers/AuthProvider';
 import { AuthGate } from '@/shared/providers/AuthGate';
+import { usePushNotifications } from '@/shared/hooks/usePushNotifications';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -31,6 +32,7 @@ function LanguageInit() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  usePushNotifications();
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

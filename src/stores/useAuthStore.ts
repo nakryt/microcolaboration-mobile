@@ -3,6 +3,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { mmkvStorage } from '@/shared/lib/storage';
 import { clearTokens } from '@/shared/api/token';
 import type { AuthUser } from '@/shared/types/auth';
+import { notificationsApi } from '@/shared/api/notifications';
+import { getDeviceId } from '@/shared/services/pushNotifications';
 
 export type { AuthUser };
 
@@ -26,6 +28,11 @@ export const useAuthStore = create<AuthState>()(
       clearUser: () => set({ user: null, isAuthenticated: false, isLoading: false }),
       setLoading: (loading) => set({ isLoading: loading }),
       logout: async () => {
+        try {
+          await notificationsApi.unregisterDevice(getDeviceId());
+        } catch {
+          // Silent fail — token will expire server-side automatically.
+        }
         await clearTokens();
         set({ user: null, isAuthenticated: false, isLoading: false });
       },
