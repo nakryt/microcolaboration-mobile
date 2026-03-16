@@ -24,7 +24,7 @@ export default function SignUpScreen(): React.JSX.Element {
       {
         onSuccess: (result) => {
           if (result.ok) {
-            router.replace('/(auth)/verify-email');
+            router.replace(`/(auth)/verify-email?email=${encodeURIComponent(data.email)}`);
           }
         },
       },

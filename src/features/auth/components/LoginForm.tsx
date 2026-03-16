@@ -60,28 +60,25 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
         )}
       />
 
-      <View>
-        <Controller
-          control={control}
-          name="password"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <View className="relative">
-              <Input
-                label={t('auth.signIn.passwordLabel')}
-                placeholder={t('auth.signIn.passwordPlaceholder')}
-                secureTextEntry={!showPassword}
-                autoCapitalize="none"
-                autoComplete="password"
-                textContentType="password"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                error={errors.password?.message}
-                accessibilityLabel={t('auth.signIn.passwordLabel')}
-              />
+      <Controller
+        control={control}
+        name="password"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <Input
+            label={t('auth.signIn.passwordLabel')}
+            placeholder={t('auth.signIn.passwordPlaceholder')}
+            secureTextEntry={!showPassword}
+            autoCapitalize="none"
+            autoComplete="password"
+            textContentType="password"
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            error={errors.password?.message}
+            accessibilityLabel={t('auth.signIn.passwordLabel')}
+            rightElement={
               <Pressable
                 onPress={togglePasswordVisibility}
-                className="absolute bottom-3 right-3"
                 accessibilityRole="button"
                 accessibilityLabel={showPassword ? 'Приховати пароль' : 'Показати пароль'}
                 hitSlop={14}
@@ -92,10 +89,10 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
                   <Eye size={20} color={iconColors.muted} />
                 )}
               </Pressable>
-            </View>
-          )}
-        />
-      </View>
+            }
+          />
+        )}
+      />
 
       {apiError ? (
         <View

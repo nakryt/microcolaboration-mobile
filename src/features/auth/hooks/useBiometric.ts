@@ -62,7 +62,7 @@ export function useBiometric(): UseBiometricReturn {
 
         if (available) {
           const mmkv = getMMKV();
-          setIsEnabled(mmkv.getBoolean(BIOMETRIC_PREF_KEY) ?? false);
+          setIsEnabled(mmkv?.getBoolean(BIOMETRIC_PREF_KEY) ?? false);
         }
       } catch {
         // Biometrics unavailable — leave defaults (false, false)
@@ -93,8 +93,7 @@ export function useBiometric(): UseBiometricReturn {
   };
 
   const toggleBiometric = (enabled: boolean): void => {
-    const mmkv = getMMKV();
-    mmkv.set(BIOMETRIC_PREF_KEY, enabled);
+    getMMKV()?.set(BIOMETRIC_PREF_KEY, enabled);
     setIsEnabled(enabled);
   };
 

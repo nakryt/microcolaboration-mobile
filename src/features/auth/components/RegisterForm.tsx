@@ -140,61 +140,57 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
           control={control}
           name="password"
           render={({ field: { onChange, onBlur, value } }) => (
-            <View className="relative">
-              <Input
-                label={t('auth.signUp.passwordLabel')}
-                placeholder={t('auth.signUp.passwordPlaceholder')}
-                secureTextEntry={!showPassword}
-                autoCapitalize="none"
-                autoComplete="new-password"
-                textContentType="newPassword"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                error={errors.password?.message}
-                accessibilityLabel={t('auth.signUp.passwordLabel')}
-              />
-              <Pressable
-                onPress={togglePassword}
-                className="absolute bottom-3 right-3"
-                accessibilityRole="button"
-                accessibilityLabel={showPassword ? 'Приховати пароль' : 'Показати пароль'}
-                hitSlop={14}
-              >
-                {showPassword ? (
-                  <EyeOff size={20} color={iconColors.muted} />
-                ) : (
-                  <Eye size={20} color={iconColors.muted} />
-                )}
-              </Pressable>
-            </View>
+            <Input
+              label={t('auth.signUp.passwordLabel')}
+              placeholder={t('auth.signUp.passwordPlaceholder')}
+              secureTextEntry={!showPassword}
+              autoCapitalize="none"
+              autoComplete="new-password"
+              textContentType="newPassword"
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.password?.message}
+              accessibilityLabel={t('auth.signUp.passwordLabel')}
+              rightElement={
+                <Pressable
+                  onPress={togglePassword}
+                  accessibilityRole="button"
+                  accessibilityLabel={showPassword ? 'Приховати пароль' : 'Показати пароль'}
+                  hitSlop={14}
+                >
+                  {showPassword ? (
+                    <EyeOff size={20} color={iconColors.muted} />
+                  ) : (
+                    <Eye size={20} color={iconColors.muted} />
+                  )}
+                </Pressable>
+              }
+            />
           )}
         />
         <PasswordStrengthIndicator password={passwordValue} />
       </View>
 
-      <View>
-        <Controller
-          control={control}
-          name="confirmPassword"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <View className="relative">
-              <Input
-                label={t('auth.signUp.confirmPasswordLabel')}
-                placeholder={t('auth.signUp.confirmPasswordPlaceholder')}
-                secureTextEntry={!showConfirm}
-                autoCapitalize="none"
-                autoComplete="new-password"
-                textContentType="newPassword"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                error={errors.confirmPassword?.message}
-                accessibilityLabel={t('auth.signUp.confirmPasswordLabel')}
-              />
+      <Controller
+        control={control}
+        name="confirmPassword"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <Input
+            label={t('auth.signUp.confirmPasswordLabel')}
+            placeholder={t('auth.signUp.confirmPasswordPlaceholder')}
+            secureTextEntry={!showConfirm}
+            autoCapitalize="none"
+            autoComplete="new-password"
+            textContentType="newPassword"
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            error={errors.confirmPassword?.message}
+            accessibilityLabel={t('auth.signUp.confirmPasswordLabel')}
+            rightElement={
               <Pressable
                 onPress={toggleConfirm}
-                className="absolute bottom-3 right-3"
                 accessibilityRole="button"
                 accessibilityLabel={showConfirm ? 'Приховати підтвердження' : 'Показати підтвердження'}
                 hitSlop={14}
@@ -205,10 +201,10 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
                   <Eye size={20} color={iconColors.muted} />
                 )}
               </Pressable>
-            </View>
-          )}
-        />
-      </View>
+            }
+          />
+        )}
+      />
 
       {apiError ? (
         <View

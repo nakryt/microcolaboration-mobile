@@ -4,16 +4,16 @@ import { useAuthStore } from '@/stores/useAuthStore';
 export default function AuthLayout(): React.JSX.Element | null {
   const { isAuthenticated, isLoading } = useAuthStore();
 
-  // While auth state is hydrating, render nothing to avoid a flash of auth screens
-  if (isLoading) return null;
-
-  // Redirect authenticated users away from auth screens
-  if (isAuthenticated) {
+  // Don't redirect while auth state is still loading — the native splash screen
+  // covers the UI until AuthProvider calls SplashScreen.hideAsync().
+  // Returning null here would leave Expo Router without a Stack, breaking
+  // touch event delegation on Android.
+  if (!isLoading && isAuthenticated) {
     return <Redirect href="/" />;
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
+    <Stack screenOptions={{ headerShown: false, animation: 'none' }}>
       <Stack.Screen name="sign-in" />
       <Stack.Screen name="sign-up" />
       <Stack.Screen name="verify-email" />

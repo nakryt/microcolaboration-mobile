@@ -33,5 +33,7 @@ export interface UserProfileResponse {
   email: string;
   name: string | null;
   businessId: string | null;
-  isEmailVerified?: boolean;
+  hasCompletedOnboarding: boolean;
+  emailVerified?: boolean;
+  avatarUrl?: string | null;
 }
