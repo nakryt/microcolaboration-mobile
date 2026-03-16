@@ -1,12 +1,14 @@
 import { Tabs } from 'expo-router';
 import { useColorScheme } from 'react-native';
-import { Home, Compass, Users, MessageCircle, MoreHorizontal } from 'lucide-react-native';
+import { Home, Compass, Users, MessageCircle, TrendingUp, MoreHorizontal } from 'lucide-react-native';
 import { useNotificationStore } from '@/stores/useNotificationStore';
 import { tabColors } from '@/shared/constants/colors';
+import { useTranslation } from '@/shared/i18n/useTranslation';
 
 export default function TabsLayout() {
   const colorScheme = useColorScheme();
   const unreadCount = useNotificationStore((s) => s.unreadCount);
+  const { t } = useTranslation();
 
   const isDark = colorScheme === 'dark';
   const activeTint = tabColors.active;
@@ -25,39 +27,48 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="dashboard"
         options={{
-          title: 'Dashboard',
+          title: t('tabBar.dashboard'),
           tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="discover"
         options={{
-          title: 'Discover',
+          title: t('tabBar.discover'),
           tabBarIcon: ({ color, size }) => <Compass color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="matches"
         options={{
-          title: 'Matches',
+          title: t('tabBar.matches'),
           tabBarIcon: ({ color, size }) => <Users color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="chat"
         options={{
-          title: 'Chat',
+          title: t('tabBar.chat'),
           tabBarBadge: unreadCount > 0 ? unreadCount : undefined,
           tabBarIcon: ({ color, size }) => <MessageCircle color={color} size={size} />,
         }}
       />
       <Tabs.Screen
+        name="analytics"
+        options={{
+          title: t('tabBar.analytics'),
+          tabBarIcon: ({ color, size }) => <TrendingUp color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
         name="more"
         options={{
-          title: 'More',
+          title: t('tabBar.more'),
           tabBarIcon: ({ color, size }) => <MoreHorizontal color={color} size={size} />,
         }}
       />
+      <Tabs.Screen name="business" options={{ href: null }} />
+      <Tabs.Screen name="vouchers" options={{ href: null }} />
     </Tabs>
   );
 }

@@ -43,9 +43,11 @@ export default function RootLayout() {
               <Stack.Screen name="(auth)" />
               <Stack.Screen name="(onboarding)" />
               <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="analytics" />
-              <Stack.Screen name="vouchers" />
-              <Stack.Screen name="qr-scanner" options={{ headerShown: false }} />
+              <Stack.Screen name="campaigns" />
+              <Stack.Screen name="matches/[partnerId]" />
+              <Stack.Screen name="chat" />
+              <Stack.Screen name="how-it-works" />
+              <Stack.Screen name="qr-scanner" />
               <Stack.Screen name="qr-result" />
               <Stack.Screen name="r/[code]" />
               <Stack.Screen name="v/[claimToken]" />
