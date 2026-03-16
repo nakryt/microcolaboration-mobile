@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { apiCall } from '@/shared/api/client';
-import type { AuthUser } from '@/shared/types/auth';
+import type { AuthUser, UserProfileResponse } from '@/shared/types/auth';
 import type {
   Step1Data,
   Step2Data,
@@ -27,9 +27,8 @@ async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthU
 
   if (input.step1) {
     payload.name = input.step1.name;
-    // Always include optional fields so the backend can clear them
-    payload.description = input.step1.description ?? null;
-    payload.categoryId = input.step1.categoryId ?? null;
+    if (input.step1.description) payload.description = input.step1.description;
+    if (input.step1.categoryId) payload.categoryId = input.step1.categoryId;
   }
 
   if (input.step2) {
@@ -40,17 +39,16 @@ async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthU
   }
 
   if (input.step3) {
-    // Use null (not undefined) so optional fields can be cleared on re-submission
-    payload.priceRange = input.step3.priceRange ?? null;
-    payload.averageCheckCents = input.step3.averageCheckCents ?? null;
-    payload.audienceSize = input.step3.audienceSize ?? null;
+    if (input.step3.priceRange) payload.priceRange = input.step3.priceRange;
+    if (input.step3.averageCheckCents != null) payload.averageCheckCents = input.step3.averageCheckCents;
+    if (input.step3.audienceSize) payload.audienceSize = input.step3.audienceSize;
   }
 
   if (input.step4) {
-    payload.instagramHandle = input.step4.instagramHandle ?? null;
-    payload.instagramFollowers = input.step4.instagramFollowers ?? null;
-    payload.website = input.step4.website ?? null;
-    payload.phone = input.step4.phone ?? null;
+    if (input.step4.instagramHandle) payload.instagramHandle = input.step4.instagramHandle;
+    if (input.step4.instagramFollowers != null) payload.instagramFollowers = input.step4.instagramFollowers;
+    if (input.step4.website) payload.website = input.step4.website;
+    if (input.step4.phone) payload.phone = input.step4.phone;
   }
 
   if (input.step5) {
@@ -65,6 +63,15 @@ async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthU
     payload.placeId = input.step7.placeId;
   }
 
+  // Ensure business record exists before onboarding (409 = already exists, which is fine)
+  const createResult = await apiCall<void>('/businesses/me/create', {
+    method: 'POST',
+    body: { name: input.step1?.name ?? 'My Business' },
+  });
+  if (!createResult.ok && createResult.status !== 409) {
+    throw new Error(createResult.error);
+  }
+
   // Single atomic endpoint — backend applies all data in one transaction
   const result = await apiCall<void>('/businesses/me/onboarding', {
     method: 'POST',
@@ -72,11 +79,17 @@ async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthU
   });
   if (!result.ok) throw new Error(result.error);
 
-  // Refresh user profile to get updated businessId + hasCompletedOnboarding
-  const profileResult = await apiCall<{ user: AuthUser }>('/users/profile');
+  // Refresh user profile to get updated businessId
+  const profileResult = await apiCall<UserProfileResponse>('/users/me');
   if (!profileResult.ok) throw new Error(profileResult.error);
 
-  const updatedUser = profileResult.data.user;
+  const updatedUser: AuthUser = {
+    id: profileResult.data.id,
+    email: profileResult.data.email,
+    name: profileResult.data.name,
+    businessId: profileResult.data.businessId,
+    hasCompletedOnboarding: profileResult.data.hasCompletedOnboarding,
+  };
   useAuthStore.getState().setUser(updatedUser);
 
   return updatedUser;

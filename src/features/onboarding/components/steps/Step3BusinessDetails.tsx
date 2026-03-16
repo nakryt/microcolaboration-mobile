@@ -22,11 +22,12 @@ const priceRanges: { value: PriceRange; label: string; emoji: string }[] = [
 ];
 
 const audienceSizes: { value: AudienceSize; label: string; sub: string }[] = [
-  { value: 'micro', label: 'Мікро', sub: '< 1K' },
-  { value: 'small', label: 'Малий', sub: '1K–10K' },
-  { value: 'medium', label: 'Середній', sub: '10K–100K' },
-  { value: 'large', label: 'Великий', sub: '100K–1M' },
-  { value: 'enterprise', label: 'Корпорація', sub: '> 1M' },
+  { value: '1-10', label: 'Мікро', sub: '1–10' },
+  { value: '10-50', label: 'Малий', sub: '10–50' },
+  { value: '50-100', label: 'Середній', sub: '50–100' },
+  { value: '100-500', label: 'Великий', sub: '100–500' },
+  { value: '500-1000', label: 'Великий+', sub: '500–1000' },
+  { value: '1000+', label: 'Корпорація', sub: '1000+' },
 ];
 
 export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProps>(

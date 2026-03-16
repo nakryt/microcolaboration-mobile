@@ -19,7 +19,7 @@ export const Step2Schema = z.object({
 export const Step3Schema = z.object({
   priceRange: z.enum(['budget', 'mid', 'premium', 'luxury']).optional(),
   averageCheckCents: z.number().min(0).max(10_000_000).optional(),
-  audienceSize: z.enum(['micro', 'small', 'medium', 'large', 'enterprise']).optional(),
+  audienceSize: z.enum(['1-10', '10-50', '50-100', '100-500', '500-1000', '1000+']).optional(),
 });
 
 const instagramRegex = /^@?[a-zA-Z0-9_.]{1,30}$/;
