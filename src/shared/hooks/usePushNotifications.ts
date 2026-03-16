@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { AppState, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
@@ -43,33 +43,33 @@ function navigateFromNotification(
 export function usePushNotifications(): void {
   const router = useRouter();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  // Tracks whether the current session has already registered a token.
-  // Reset to false when app comes to foreground so we re-register on token rotation.
-  const registeredRef = useRef(false);
+  const registeringRef = useRef(false);
 
-  // Register push token when the user becomes authenticated.
-  useEffect(() => {
-    if (!isAuthenticated || registeredRef.current) return;
-
-    const register = async () => {
+  const registerToken = useCallback(async () => {
+    if (registeringRef.current) return;
+    registeringRef.current = true;
+    try {
       const token = await registerForPushNotifications();
       if (!token) return;
 
-      const deviceId = getDeviceId();
-      try {
-        await notificationsApi.registerDevice({
-          token,
-          deviceId,
-          platform: Platform.OS,
-        });
-        registeredRef.current = true;
-      } catch {
-        // Silent fail — will retry on next foreground transition.
-      }
-    };
+      const deviceId = await getDeviceId();
+      await notificationsApi.registerDevice({
+        token,
+        deviceId,
+        platform: Platform.OS,
+      });
+    } catch {
+      // Silent fail — will retry on next foreground transition.
+    } finally {
+      registeringRef.current = false;
+    }
+  }, []);
 
-    void register();
-  }, [isAuthenticated]);
+  // Register push token when the user becomes authenticated.
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    void registerToken();
+  }, [isAuthenticated, registerToken]);
 
   // Re-register on app foreground so rotated tokens are always up-to-date.
   useEffect(() => {
@@ -77,12 +77,12 @@ export function usePushNotifications(): void {
 
     const subscription = AppState.addEventListener('change', (nextState) => {
       if (nextState === 'active') {
-        registeredRef.current = false;
+        void registerToken();
       }
     });
 
     return () => subscription.remove();
-  }, [isAuthenticated]);
+  }, [isAuthenticated, registerToken]);
 
   // Handle notification taps when the app transitions from background/killed state.
   useEffect(() => {

@@ -29,7 +29,8 @@ export const useAuthStore = create<AuthState>()(
       setLoading: (loading) => set({ isLoading: loading }),
       logout: async () => {
         try {
-          await notificationsApi.unregisterDevice(getDeviceId());
+          const deviceId = await getDeviceId();
+          await notificationsApi.unregisterDevice(deviceId);
         } catch {
           // Silent fail — token will expire server-side automatically.
         }

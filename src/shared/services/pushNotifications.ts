@@ -1,3 +1,4 @@
+import * as Application from 'expo-application';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
@@ -52,13 +53,24 @@ export async function registerForPushNotifications(): Promise<string | null> {
 }
 
 /**
- * Returns a stable device identifier composed of platform, model name and
- * installation ID. Used to associate / remove push tokens server-side.
+ * Returns a stable device identifier. Uses Application.androidId on Android
+ * and Application.getIosIdForVendorAsync on iOS (cached after first call).
+ * Falls back to a deterministic string if unavailable.
  */
-export function getDeviceId(): string {
-  const model = Device.modelName ?? 'unknown';
-  const installId = Constants.installationId ?? String(Date.now());
-  return `${Platform.OS}-${model}-${installId}`;
+let cachedDeviceId: string | null = null;
+
+export async function getDeviceId(): Promise<string> {
+  if (cachedDeviceId) return cachedDeviceId;
+
+  let installId: string | null = null;
+  if (Platform.OS === 'android') {
+    installId = Application.androidId;
+  } else {
+    installId = await Application.getIosIdForVendorAsync();
+  }
+
+  cachedDeviceId = `${Platform.OS}-${installId ?? 'unknown'}`;
+  return cachedDeviceId;
 }
 
 // Re-export notificationsApi so callers that only import from this module
