@@ -18,7 +18,12 @@
     "optional": "opcional",
     "loadError": "Error al cargar",
     "refreshing": "Actualizando...",
-    "update": "Actualizar"
+    "update": "Actualizar",
+    "upgradeTitle": "Actualiza tu plan",
+    "upgradeDesc": "Desbloquea todas las funciones actualizando al plan Pro o Business.",
+    "upgradeNow": "Actualizar ahora",
+    "maybeLater": "Quizás después",
+    "genericError": "Algo salió mal. Inténtalo de nuevo."
   },
   "auth": {
     "signIn": {
@@ -104,6 +109,7 @@
       "locationPermissionDenied": "Acceso a ubicación denegado",
       "searchError": "Error al buscar la dirección",
       "confirmLocation": "Confirmar ubicación",
+      "mapUnavailable": "Mapa no disponible — requiere una versión de desarrollo",
       "dragToAdjust": "Arrastra el marcador para ajustar la posición"
     },
     "step3": {
@@ -226,7 +232,15 @@
     "loadError": "Error de carga",
     "swipeError": "Error al guardar el swipe. Inténtalo de nuevo.",
     "retry": "Intentar de nuevo",
-    "loading": "Cargando candidatos..."
+    "loading": "Cargando candidatos...",
+    "swipesLeft": "deslizamientos restantes",
+    "noSwipesLeft": "Sin deslizamientos hoy",
+    "upgradeForMore": "Actualiza para más",
+    "upgradeToContinue": "Actualiza para continuar",
+    "upgradeModalDesc": "Actualiza tu plan para obtener deslizamientos ilimitados y descubrir más empresas.",
+    "upgradeNow": "Actualizar ahora",
+    "maybeLater": "Quizás después",
+    "errorRateLimit": "Demasiados deslizamientos. Inténtalo más tarde."
   },
   "matches": {
     "header": "Coincidencias",
@@ -238,6 +252,8 @@
     "retry": "Intentar de nuevo",
     "matchWith": "Coincidencia con {{name}}",
     "scoreLabel": "{{score}}% compatibilidad",
+    "partnerAvatar": "Avatar de {{name}}",
+    "lockedAvatar": "Avatar de coincidencia bloqueado",
     "detail": {
       "loadError": "Error de carga",
       "invalidId": "Identificador no válido",
@@ -267,7 +283,11 @@
       "submitting": "Enviando...",
       "submitError": "Error al crear la colaboración. Inténtalo de nuevo.",
       "loadTemplatesError": "Error al cargar las plantillas"
-    }
+    },
+    "upgradeToSeeMatches": "Actualiza para ver coincidencias",
+    "upgradeMatchesDesc": "Actualiza tu plan para ver detalles, iniciar conversaciones y colaborar.",
+    "upgradeNow": "Actualizar ahora",
+    "maybeLater": "Quizás después"
   },
   "settings": {
     "title": "Configuración",
@@ -282,7 +302,20 @@
     "notifications": "Notificaciones",
     "support": "Soporte",
     "privacyPolicy": "Política de privacidad",
-    "terms": "Términos de uso"
+    "terms": "Términos de uso",
+    "changePassword": "Cambiar contraseña",
+    "editProfile": "Editar perfil",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "passwordChanged": "Contraseña cambiada con éxito",
+    "profileUpdated": "Perfil actualizado con éxito",
+    "passwordMinLength": "La contraseña debe tener al menos 12 caracteres",
+    "passwordsDoNotMatch": "Las contraseñas no coinciden",
+    "wrongCurrentPassword": "La contraseña actual es incorrecta",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "save": "Guardar"
   },
   "status": {
     "active": "Activa",
@@ -569,5 +602,23 @@
       "instagramInvalid": "Introduce un usuario de Instagram valido",
       "followersPositive": "Los seguidores deben ser un numero positivo"
     }
+  },
+  "tabBar": {
+    "dashboard": "Inicio",
+    "discover": "Descubrir",
+    "matches": "Matches",
+    "chat": "Chat",
+    "analytics": "Analíticas",
+    "more": "Más"
+  },
+  "howItWorks": {
+    "label": "Cómo funciona",
+    "title": "Tres pasos hasta tu primera colaboración",
+    "step1Title": "Registra tu negocio",
+    "step1Description": "Completa tu perfil, indica tu ubicación y los tipos de colaboraciones que te interesan.",
+    "step2Title": "Desliza socios",
+    "step2Description": "Navega por los perfiles de negocios cercanos y desliza a la derecha aquellos con quienes quieras colaborar.",
+    "step3Title": "Lanza campañas",
+    "step3Description": "Chatea, llega a un acuerdo y lanza juntos promociones, eventos o cross-promo."
   }
 }

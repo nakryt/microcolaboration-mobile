@@ -18,7 +18,12 @@
     "optional": "optional",
     "loadError": "Failed to load",
     "refreshing": "Refreshing...",
-    "update": "Refresh"
+    "update": "Refresh",
+    "upgradeTitle": "Upgrade your plan",
+    "upgradeDesc": "Unlock all features by upgrading to Pro or Business plan.",
+    "upgradeNow": "Upgrade Now",
+    "maybeLater": "Maybe Later",
+    "genericError": "Something went wrong. Please try again."
   },
   "auth": {
     "signIn": {
@@ -104,6 +109,7 @@
       "locationPermissionDenied": "Location access denied",
       "searchError": "Address search error",
       "confirmLocation": "Confirm location",
+      "mapUnavailable": "Map unavailable — requires a development build",
       "dragToAdjust": "Drag marker to adjust position"
     },
     "step3": {
@@ -226,7 +232,15 @@
     "loadError": "Loading error",
     "swipeError": "Failed to save swipe. Please try again.",
     "retry": "Try again",
-    "loading": "Loading candidates..."
+    "loading": "Loading candidates...",
+    "swipesLeft": "swipes left",
+    "noSwipesLeft": "No swipes left today",
+    "upgradeForMore": "Upgrade for more",
+    "upgradeToContinue": "Upgrade to continue",
+    "upgradeModalDesc": "Upgrade your plan to get unlimited swipes and discover more businesses.",
+    "upgradeNow": "Upgrade Now",
+    "maybeLater": "Maybe Later",
+    "errorRateLimit": "Too many swipes. Try again later."
   },
   "matches": {
     "header": "Matches",
@@ -238,6 +252,8 @@
     "retry": "Try again",
     "matchWith": "Match with {{name}}",
     "scoreLabel": "{{score}}% compatibility",
+    "partnerAvatar": "{{name}} avatar",
+    "lockedAvatar": "Locked match avatar",
     "detail": {
       "loadError": "Loading error",
       "invalidId": "Invalid identifier",
@@ -267,7 +283,11 @@
       "submitting": "Sending...",
       "submitError": "Failed to create collaboration. Please try again.",
       "loadTemplatesError": "Failed to load templates"
-    }
+    },
+    "upgradeToSeeMatches": "Upgrade to see matches",
+    "upgradeMatchesDesc": "Upgrade your plan to view match details, start conversations, and collaborate.",
+    "upgradeNow": "Upgrade Now",
+    "maybeLater": "Maybe Later"
   },
   "settings": {
     "title": "Settings",
@@ -282,7 +302,20 @@
     "notifications": "Notifications",
     "support": "Support",
     "privacyPolicy": "Privacy Policy",
-    "terms": "Terms of Use"
+    "terms": "Terms of Use",
+    "changePassword": "Change Password",
+    "editProfile": "Edit Profile",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "passwordChanged": "Password changed successfully",
+    "profileUpdated": "Profile updated successfully",
+    "passwordMinLength": "Password must be at least 12 characters",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "wrongCurrentPassword": "Current password is incorrect",
+    "name": "Name",
+    "email": "Email",
+    "save": "Save"
   },
   "status": {
     "active": "Active",
@@ -569,5 +602,23 @@
       "instagramInvalid": "Enter a valid Instagram handle",
       "followersPositive": "Followers must be a positive number"
     }
+  },
+  "tabBar": {
+    "dashboard": "Home",
+    "discover": "Discover",
+    "matches": "Matches",
+    "chat": "Chat",
+    "analytics": "Analytics",
+    "more": "More"
+  },
+  "howItWorks": {
+    "label": "How it works",
+    "title": "Three steps to your first collaboration",
+    "step1Title": "Register your business",
+    "step1Description": "Complete your profile, specify your location and the types of collaborations you are interested in.",
+    "step2Title": "Swipe partners",
+    "step2Description": "Browse nearby business profiles and swipe right on those you want to collaborate with.",
+    "step3Title": "Launch campaigns",
+    "step3Description": "Chat and agree on terms, then launch joint marketing promotions, events or cross-promo."
   }
 }

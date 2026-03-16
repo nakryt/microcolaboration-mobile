@@ -18,7 +18,12 @@
     "optional": "optionnel",
     "loadError": "Échec du chargement",
     "refreshing": "Actualisation...",
-    "update": "Actualiser"
+    "update": "Actualiser",
+    "upgradeTitle": "Mettez à niveau votre forfait",
+    "upgradeDesc": "Débloquez toutes les fonctionnalités en passant au forfait Pro ou Business.",
+    "upgradeNow": "Mettre à niveau",
+    "maybeLater": "Plus tard",
+    "genericError": "Une erreur est survenue. Veuillez réessayer."
   },
   "auth": {
     "signIn": {
@@ -104,6 +109,7 @@
       "locationPermissionDenied": "Accès à la localisation refusé",
       "searchError": "Erreur lors de la recherche d'adresse",
       "confirmLocation": "Confirmer la localisation",
+      "mapUnavailable": "Carte indisponible — nécessite une version de développement",
       "dragToAdjust": "Faites glisser le marqueur pour ajuster la position"
     },
     "step3": {
@@ -226,7 +232,15 @@
     "loadError": "Erreur de chargement",
     "swipeError": "Impossible d'enregistrer le swipe. Veuillez réessayer.",
     "retry": "Réessayer",
-    "loading": "Chargement des candidats..."
+    "loading": "Chargement des candidats...",
+    "swipesLeft": "swipes restants",
+    "noSwipesLeft": "Plus de swipes aujourd'hui",
+    "upgradeForMore": "Passer à la version supérieure",
+    "upgradeToContinue": "Mettre à niveau pour continuer",
+    "upgradeModalDesc": "Mettez à niveau votre forfait pour des swipes illimités et découvrez plus d'entreprises.",
+    "upgradeNow": "Mettre à niveau",
+    "maybeLater": "Plus tard",
+    "errorRateLimit": "Trop de swipes. Réessayez plus tard."
   },
   "matches": {
     "header": "Correspondances",
@@ -238,6 +252,8 @@
     "retry": "Réessayer",
     "matchWith": "Correspondance avec {{name}}",
     "scoreLabel": "{{score}}% compatibilité",
+    "partnerAvatar": "Avatar de {{name}}",
+    "lockedAvatar": "Avatar de correspondance verrouillé",
     "detail": {
       "loadError": "Erreur de chargement",
       "invalidId": "Identifiant invalide",
@@ -267,7 +283,11 @@
       "submitting": "Envoi en cours...",
       "submitError": "Impossible de créer la collaboration. Veuillez réessayer.",
       "loadTemplatesError": "Impossible de charger les modèles"
-    }
+    },
+    "upgradeToSeeMatches": "Mettez à niveau pour voir les correspondances",
+    "upgradeMatchesDesc": "Mettez à niveau votre forfait pour voir les détails, démarrer des conversations et collaborer.",
+    "upgradeNow": "Mettre à niveau",
+    "maybeLater": "Plus tard"
   },
   "settings": {
     "title": "Paramètres",
@@ -282,7 +302,20 @@
     "notifications": "Notifications",
     "support": "Assistance",
     "privacyPolicy": "Politique de confidentialité",
-    "terms": "Conditions d'utilisation"
+    "terms": "Conditions d'utilisation",
+    "changePassword": "Changer le mot de passe",
+    "editProfile": "Modifier le profil",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "passwordChanged": "Mot de passe modifié avec succès",
+    "profileUpdated": "Profil mis à jour avec succès",
+    "passwordMinLength": "Le mot de passe doit comporter au moins 12 caractères",
+    "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+    "wrongCurrentPassword": "Le mot de passe actuel est incorrect",
+    "name": "Nom",
+    "email": "E-mail",
+    "save": "Enregistrer"
   },
   "status": {
     "active": "Active",
@@ -569,5 +602,23 @@
       "instagramInvalid": "Entrez un identifiant Instagram valide",
       "followersPositive": "Les abonnes doivent etre un nombre positif"
     }
+  },
+  "tabBar": {
+    "dashboard": "Accueil",
+    "discover": "Découvrir",
+    "matches": "Correspondances",
+    "chat": "Chat",
+    "analytics": "Analyses",
+    "more": "Plus"
+  },
+  "howItWorks": {
+    "label": "Comment ça marche",
+    "title": "Trois étapes vers votre première collaboration",
+    "step1Title": "Enregistrez votre entreprise",
+    "step1Description": "Complétez votre profil, indiquez votre localisation et les types de collaborations qui vous intéressent.",
+    "step2Title": "Swipez les partenaires",
+    "step2Description": "Parcourez les profils des entreprises voisines et swipez à droite celles avec qui vous souhaitez collaborer.",
+    "step3Title": "Lancez des campagnes",
+    "step3Description": "Discutez, convenez des termes et lancez ensemble des promotions, des événements ou du cross-promo."
   }
 }

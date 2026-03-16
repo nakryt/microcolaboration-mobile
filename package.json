@@ -5,8 +5,9 @@
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "echo \"sdk.dir=$HOME/Library/Android/sdk\" > android/local.properties && expo run:android",
+    "ios": "expo run:ios",
+    "prebuild:clean": "expo prebuild --clean && echo \"sdk.dir=$HOME/Library/Android/sdk\" > android/local.properties",
     "web": "expo start --web",
     "lint": "expo lint",
     "format": "biome format --write .",
@@ -78,6 +79,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.4",
+    "reactotron-react-native": "^5.1.18",
     "@testing-library/react-native": "^13.3.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.3.3",

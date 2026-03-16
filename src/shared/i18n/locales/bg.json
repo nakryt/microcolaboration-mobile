@@ -18,7 +18,12 @@
     "optional": "незадължително",
     "loadError": "Неуспешно зареждане",
     "refreshing": "Обновяване...",
-    "update": "Обнови"
+    "update": "Обнови",
+    "upgradeTitle": "Надградете плана си",
+    "upgradeDesc": "Отключете всички функции, като надградите до план Pro или Business.",
+    "upgradeNow": "Надградете сега",
+    "maybeLater": "Може би по-късно",
+    "genericError": "Нещо се обърка. Моля, опитайте отново."
   },
   "auth": {
     "signIn": {
@@ -104,6 +109,7 @@
       "locationPermissionDenied": "Достъпът до местоположение е отказан",
       "searchError": "Грешка при търсене на адрес",
       "confirmLocation": "Потвърди местоположението",
+      "mapUnavailable": "Картата не е налична — изисква версия за разработчици",
       "dragToAdjust": "Плъзнете маркера за прецизна настройка"
     },
     "step3": {
@@ -226,7 +232,15 @@
     "loadError": "Грешка при зареждане",
     "swipeError": "Неуспешно записване на swipe. Опитайте отново.",
     "retry": "Опитай отново",
-    "loading": "Зареждане на кандидати..."
+    "loading": "Зареждане на кандидати...",
+    "swipesLeft": "свайпа останали",
+    "noSwipesLeft": "Няма повече свайпове днес",
+    "upgradeForMore": "Надградете за повече",
+    "upgradeToContinue": "Надградете за продължение",
+    "upgradeModalDesc": "Надградете плана си за неограничени свайпове и намирайте нови бизнеси.",
+    "upgradeNow": "Надградете сега",
+    "maybeLater": "Може би по-късно",
+    "errorRateLimit": "Прекалено много свайпове. Опитайте по-късно."
   },
   "matches": {
     "header": "Съвпадения",
@@ -238,6 +252,8 @@
     "retry": "Опитай отново",
     "matchWith": "Съвпадение с {{name}}",
     "scoreLabel": "{{score}}% съвместимост",
+    "partnerAvatar": "Аватар на {{name}}",
+    "lockedAvatar": "Заключен аватар на съвпадение",
     "detail": {
       "loadError": "Грешка при зареждане",
       "invalidId": "Невалиден идентификатор",
@@ -267,7 +283,11 @@
       "submitting": "Изпращане...",
       "submitError": "Неуспешно създаване на колаборация. Опитайте отново.",
       "loadTemplatesError": "Неуспешно зареждане на шаблоните"
-    }
+    },
+    "upgradeToSeeMatches": "Надградете за преглед на съвпадения",
+    "upgradeMatchesDesc": "Надградете плана си, за да виждате детайли, стартирате разговори и да сътрудничите.",
+    "upgradeNow": "Надградете сега",
+    "maybeLater": "Може би по-късно"
   },
   "settings": {
     "title": "Настройки",
@@ -282,7 +302,20 @@
     "notifications": "Известия",
     "support": "Поддръжка",
     "privacyPolicy": "Политика за поверителност",
-    "terms": "Условия за ползване"
+    "terms": "Условия за ползване",
+    "changePassword": "Промяна на парола",
+    "editProfile": "Редактиране на профил",
+    "currentPassword": "Текуща парола",
+    "newPassword": "Нова парола",
+    "confirmPassword": "Потвърдете паролата",
+    "passwordChanged": "Паролата е променена успешно",
+    "profileUpdated": "Профилът е актуализиран успешно",
+    "passwordMinLength": "Паролата трябва да е поне 12 символа",
+    "passwordsDoNotMatch": "Паролите не съвпадат",
+    "wrongCurrentPassword": "Текущата парола е грешна",
+    "name": "Име",
+    "email": "Имейл",
+    "save": "Запази"
   },
   "status": {
     "active": "Активна",
@@ -569,5 +602,23 @@
       "instagramInvalid": "Vuvedete validen Instagram potrebitel",
       "followersPositive": "Posledovatelite tryabva da sa polozhitelno chislo"
     }
+  },
+  "tabBar": {
+    "dashboard": "Начало",
+    "discover": "Открий",
+    "matches": "Съвпадения",
+    "chat": "Чат",
+    "analytics": "Анализи",
+    "more": "Още"
+  },
+  "howItWorks": {
+    "label": "Как работи",
+    "title": "Три стъпки до първата ти колаборация",
+    "step1Title": "Регистрирай бизнеса си",
+    "step1Description": "Попълни профила си, посочи локацията и видовете колаборации, които те интересуват.",
+    "step2Title": "Свайпвай партньори",
+    "step2Description": "Разглеждай профили на съседни бизнеси и свайпвай надясно тези, с които искаш да работиш.",
+    "step3Title": "Стартирай кампании",
+    "step3Description": "Чатете, договорете условия и стартирайте заедно промоции, събития или cross-promo."
   }
 }

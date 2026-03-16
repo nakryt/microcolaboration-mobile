@@ -19,7 +19,7 @@ function MenuRow({
   accessibilityLabel,
   label,
   labelClassName = 'text-base font-medium text-gray-900 dark:text-white',
-  className = 'flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800',
+  className = 'min-h-[48px] flex-row items-center gap-3 border-b border-gray-100 bg-white px-4 py-4 active:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:active:bg-gray-800',
 }: MenuRowProps) {
   return (
     <Pressable
@@ -115,6 +115,21 @@ export default function MoreScreen() {
               onPress={() => router.push('/qr-scanner')}
               accessibilityLabel={t('qr.scanner.title')}
               label={t('qr.scanner.title')}
+            />
+            <MenuRow
+              onPress={() => router.push('/how-it-works')}
+              accessibilityLabel={t('howItWorks.label')}
+              label={t('howItWorks.label')}
+            />
+            <MenuRow
+              onPress={() => router.push('/settings/password')}
+              accessibilityLabel={t('settings.changePassword')}
+              label={t('settings.changePassword')}
+            />
+            <MenuRow
+              onPress={() => router.push('/settings/profile')}
+              accessibilityLabel={t('settings.editProfile')}
+              label={t('settings.editProfile')}
             />
             <MenuRow
               onPress={handleLogout}

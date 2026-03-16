@@ -18,7 +18,12 @@
     "optional": "opzionale",
     "loadError": "Caricamento fallito",
     "refreshing": "Aggiornamento...",
-    "update": "Aggiorna"
+    "update": "Aggiorna",
+    "upgradeTitle": "Aggiorna il tuo piano",
+    "upgradeDesc": "Sblocca tutte le funzionalità aggiornando al piano Pro o Business.",
+    "upgradeNow": "Aggiorna ora",
+    "maybeLater": "Forse dopo",
+    "genericError": "Qualcosa è andato storto. Riprova."
   },
   "auth": {
     "signIn": {
@@ -104,6 +109,7 @@
       "locationPermissionDenied": "Accesso alla posizione negato",
       "searchError": "Errore nella ricerca dell'indirizzo",
       "confirmLocation": "Conferma posizione",
+      "mapUnavailable": "Mappa non disponibile — richiede una build di sviluppo",
       "dragToAdjust": "Trascina il marker per regolare la posizione"
     },
     "step3": {
@@ -226,7 +232,15 @@
     "loadError": "Errore di caricamento",
     "swipeError": "Impossibile salvare lo swipe. Riprova.",
     "retry": "Riprova",
-    "loading": "Caricamento candidati..."
+    "loading": "Caricamento candidati...",
+    "swipesLeft": "swipe rimasti",
+    "noSwipesLeft": "Nessuno swipe rimasto oggi",
+    "upgradeForMore": "Aggiorna per altri",
+    "upgradeToContinue": "Aggiorna per continuare",
+    "upgradeModalDesc": "Aggiorna il tuo piano per swipe illimitati e scoprire nuove aziende.",
+    "upgradeNow": "Aggiorna ora",
+    "maybeLater": "Forse dopo",
+    "errorRateLimit": "Troppi swipe. Riprova più tardi."
   },
   "matches": {
     "header": "Match",
@@ -238,6 +252,8 @@
     "retry": "Riprova",
     "matchWith": "Match con {{name}}",
     "scoreLabel": "{{score}}% compatibilità",
+    "partnerAvatar": "Avatar di {{name}}",
+    "lockedAvatar": "Avatar del match bloccato",
     "detail": {
       "loadError": "Errore di caricamento",
       "invalidId": "Identificatore non valido",
@@ -267,7 +283,11 @@
       "submitting": "Invio in corso...",
       "submitError": "Impossibile creare la collaborazione. Riprova.",
       "loadTemplatesError": "Impossibile caricare i modelli"
-    }
+    },
+    "upgradeToSeeMatches": "Aggiorna per vedere i match",
+    "upgradeMatchesDesc": "Aggiorna il piano per visualizzare i dettagli, avviare conversazioni e collaborare.",
+    "upgradeNow": "Aggiorna ora",
+    "maybeLater": "Forse dopo"
   },
   "settings": {
     "title": "Impostazioni",
@@ -282,7 +302,20 @@
     "notifications": "Notifiche",
     "support": "Supporto",
     "privacyPolicy": "Informativa sulla privacy",
-    "terms": "Termini di utilizzo"
+    "terms": "Termini di utilizzo",
+    "changePassword": "Cambia password",
+    "editProfile": "Modifica profilo",
+    "currentPassword": "Password attuale",
+    "newPassword": "Nuova password",
+    "confirmPassword": "Conferma password",
+    "passwordChanged": "Password modificata con successo",
+    "profileUpdated": "Profilo aggiornato con successo",
+    "passwordMinLength": "La password deve contenere almeno 12 caratteri",
+    "passwordsDoNotMatch": "Le password non corrispondono",
+    "wrongCurrentPassword": "La password attuale non è corretta",
+    "name": "Nome",
+    "email": "Email",
+    "save": "Salva"
   },
   "status": {
     "active": "Attiva",
@@ -569,5 +602,23 @@
       "instagramInvalid": "Inserisci un handle Instagram valido",
       "followersPositive": "I follower devono essere un numero positivo"
     }
+  },
+  "tabBar": {
+    "dashboard": "Home",
+    "discover": "Scopri",
+    "matches": "Match",
+    "chat": "Chat",
+    "analytics": "Analisi",
+    "more": "Altro"
+  },
+  "howItWorks": {
+    "label": "Come funziona",
+    "title": "Tre passi verso la prima collaborazione",
+    "step1Title": "Registra la tua attività",
+    "step1Description": "Completa il profilo, indica la posizione e i tipi di collaborazioni che ti interessano.",
+    "step2Title": "Scorri i partner",
+    "step2Description": "Sfoglia i profili delle attività vicine e scorri a destra quelle con cui vuoi collaborare.",
+    "step3Title": "Lancia le campagne",
+    "step3Description": "Chatta, raggiungete un accordo e lanciate insieme promozioni, eventi o cross-promo."
   }
 }
