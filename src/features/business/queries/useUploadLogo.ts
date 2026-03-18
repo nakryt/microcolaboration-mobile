@@ -16,11 +16,8 @@ interface UploadLogoInput {
 async function performLogoUpload(input: UploadLogoInput): Promise<string> {
   const { uri, fileName, mimeType } = input;
 
-  // Fetch the image as a blob and upload to server
-  // Server handles AVIF conversion and B2 upload
-  const response = await fetch(uri);
-  const blob = await response.blob();
-  const result = await uploadApi.uploadLogo(blob, fileName, mimeType);
+  // Pass local file URI directly — RN FormData handles file:// URIs natively
+  const result = await uploadApi.uploadLogo(uri, fileName, mimeType);
 
   return result.publicUrl;
 }

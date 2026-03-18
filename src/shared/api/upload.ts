@@ -12,14 +12,14 @@ export const uploadApi = {
    * The server handles AVIF conversion and B2 upload.
    * Uses direct fetch (not apiCall) because FormData needs multipart encoding.
    */
-  uploadLogo: async (file: Blob, fileName: string, contentType: string): Promise<UploadLogoResponse> => {
+  uploadLogo: async (uri: string, fileName: string, contentType: string): Promise<UploadLogoResponse> => {
     const token = await getToken();
     if (!token) throw new Error('Not authenticated');
 
     const formData = new FormData();
     // React Native FormData accepts { uri, name, type } objects
     formData.append('file', {
-      uri: URL.createObjectURL(file),
+      uri,
       name: fileName,
       type: contentType,
     } as unknown as Blob);
@@ -55,16 +55,24 @@ export const uploadApi = {
     const token = await getToken();
     if (!token) throw new Error('Not authenticated');
 
-    const res = await fetch(`${ENV.API_URL}/upload/logo`, {
-      method: 'DELETE',
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30_000);
 
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({ message: 'Delete failed' }));
-      throw new Error(body.message ?? 'Delete failed');
+    try {
+      const res = await fetch(`${ENV.API_URL}/upload/logo`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        signal: controller.signal,
+      });
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({ message: 'Delete failed' }));
+        throw new Error(body.message ?? 'Delete failed');
+      }
+    } finally {
+      clearTimeout(timeout);
     }
   },
 };
