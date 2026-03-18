@@ -1,77 +1,70 @@
-import { apiCallUnwrap } from './client';
+import { ENV } from '@/shared/config/env';
+import { getToken } from '@/shared/api/token';
 
-export interface PresignedUrlResponse {
-  uploadUrl: string;
+export interface UploadLogoResponse {
   publicUrl: string;
-  key: string;
-  expiresAt: string;
-}
-
-export interface UploadLogoPayload {
-  fileName: string;
-  contentType: string;
-  size: number;
-}
-
-/**
- * Validates that a given URL is a legitimate AWS S3 HTTPS URL.
- * Prevents SSRF by rejecting any URL that does not meet the expected S3 pattern.
- *
- * P1-2: narrowed from `hostname.endsWith('.amazonaws.com')` (too broad) to explicit
- * S3-specific patterns only — plain *.amazonaws.com would allow non-S3 AWS services.
- */
-function validateS3Url(url: string): void {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    throw new Error('Invalid upload URL: must be a valid S3 HTTPS URL');
-  }
-
-  if (parsed.protocol !== 'https:') {
-    throw new Error('Invalid upload URL: must be a valid S3 HTTPS URL');
-  }
-
-  const hostname = parsed.hostname.toLowerCase();
-
-  // Allowed S3 hostname patterns:
-  //   Virtual-hosted path-style: <bucket>.s3.<region>.amazonaws.com
-  //   Regional path-style:       s3.<region>.amazonaws.com
-  //   Global path-style:         s3.amazonaws.com
-  //   Legacy virtual-hosted:     <bucket>.s3.amazonaws.com
-  const isValidS3Host =
-    /^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]\.s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname) ||
-    /^s3\.[a-z0-9-]+\.amazonaws\.com$/.test(hostname) ||
-    hostname === 's3.amazonaws.com' ||
-    /^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]\.s3\.amazonaws\.com$/.test(hostname);
-
-  if (!isValidS3Host) {
-    throw new Error('Invalid upload URL: must be a valid S3 HTTPS URL');
-  }
+  thumbnailUrl: string;
 }
 
 export const uploadApi = {
-  getPresignedUrl: (payload: UploadLogoPayload): Promise<PresignedUrlResponse> =>
-    apiCallUnwrap<PresignedUrlResponse>('/upload/presign', { method: 'POST', body: payload }),
+  /**
+   * Upload a logo image to the server.
+   * The server handles AVIF conversion and B2 upload.
+   * Uses direct fetch (not apiCall) because FormData needs multipart encoding.
+   */
+  uploadLogo: async (file: Blob, fileName: string, contentType: string): Promise<UploadLogoResponse> => {
+    const token = await getToken();
+    if (!token) throw new Error('Not authenticated');
 
-  uploadToS3: async (uploadUrl: string, file: Blob, contentType: string): Promise<void> => {
-    validateS3Url(uploadUrl);
+    const formData = new FormData();
+    // React Native FormData accepts { uri, name, type } objects
+    formData.append('file', {
+      uri: URL.createObjectURL(file),
+      name: fileName,
+      type: contentType,
+    } as unknown as Blob);
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 60_000);
+
     try {
-      const res = await fetch(uploadUrl, {
-        method: 'PUT',
-        headers: { 'Content-Type': contentType },
-        body: file,
+      const res = await fetch(`${ENV.API_URL}/upload/logo`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
         signal: controller.signal,
       });
-      if (!res.ok) throw new Error('File upload failed. Please try again.');
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({ message: 'Upload failed' }));
+        throw new Error(body.message ?? 'Upload failed');
+      }
+
+      return await res.json() as UploadLogoResponse;
     } finally {
       clearTimeout(timeout);
     }
   },
 
-  updateLogo: (publicUrl: string): Promise<void> =>
-    apiCallUnwrap<void>('/businesses/me/logo', { method: 'PATCH', body: { logoUrl: publicUrl } }),
+  /**
+   * Delete the current business logo.
+   */
+  deleteLogo: async (): Promise<void> => {
+    const token = await getToken();
+    if (!token) throw new Error('Not authenticated');
+
+    const res = await fetch(`${ENV.API_URL}/upload/logo`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({ message: 'Delete failed' }));
+      throw new Error(body.message ?? 'Delete failed');
+    }
+  },
 };

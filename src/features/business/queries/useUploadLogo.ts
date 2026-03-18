@@ -14,24 +14,15 @@ interface UploadLogoInput {
 }
 
 async function performLogoUpload(input: UploadLogoInput): Promise<string> {
-  const { uri, fileName, mimeType, fileSize } = input;
+  const { uri, fileName, mimeType } = input;
 
-  // Step 1: Get presigned URL from backend
-  const { uploadUrl, publicUrl } = await uploadApi.getPresignedUrl({
-    fileName,
-    contentType: mimeType,
-    size: fileSize,
-  });
-
-  // Step 2: Fetch the image as a blob and upload to S3
+  // Fetch the image as a blob and upload to server
+  // Server handles AVIF conversion and B2 upload
   const response = await fetch(uri);
   const blob = await response.blob();
-  await uploadApi.uploadToS3(uploadUrl, blob, mimeType);
+  const result = await uploadApi.uploadLogo(blob, fileName, mimeType);
 
-  // Step 3: Register the public URL with the backend
-  await uploadApi.updateLogo(publicUrl);
-
-  return publicUrl;
+  return result.publicUrl;
 }
 
 export function useUploadLogo() {
@@ -68,12 +59,12 @@ export function usePickAndUploadLogo() {
     const fileSize = asset.fileSize ?? 0;
     const fileName = asset.fileName ?? `logo_${Date.now()}.jpg`;
 
-    // CR-B04: Validate MIME type
+    // Validate MIME type
     if (!ALLOWED_MIME_TYPES.includes(mimeType as (typeof ALLOWED_MIME_TYPES)[number])) {
       throw new Error('Only JPEG, PNG, and WebP images are allowed.');
     }
 
-    // CR-B04: Validate file size
+    // Validate file size
     if (fileSize <= 0 || fileSize > MAX_LOGO_SIZE_BYTES) {
       throw new Error('Image must be between 1 byte and 5 MB.');
     }
