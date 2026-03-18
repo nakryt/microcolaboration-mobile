@@ -466,6 +466,16 @@
       "notFound": "Buono non trovato",
       "error": "Impossibile richiedere il buono"
     },
+    "issue": {
+      "title": "Emetti buono",
+      "button": "Emetti buono",
+      "issuing": "Emissione...",
+      "scanInstruction": "Il cliente scansiona questo QR per ottenere lo sconto",
+      "expiresIn": "Scade tra",
+      "issueAnother": "Emetti un altro",
+      "discountOffer": "-{{percent}}% da {{business}}",
+      "error": "Impossibile emettere il buono"
+    },
     "redeem": {
       "title": "Utilizza buono",
       "enterCode": "Inserisci il codice del buono",
@@ -479,7 +489,10 @@
       "success": "Buono utilizzato con successo!",
       "issuedBy": "Emesso da {{business}}",
       "redemptions": "{{used}}/{{max}} utilizzi",
-      "error": "Impossibile utilizzare il buono"
+      "error": "Impossibile utilizzare il buono",
+      "redemptionsLabel": "Utilizzi",
+      "expiresLabel": "Scadenza",
+      "redeemAnother": "Utilizza un altro"
     },
     "code": {
       "copy": "Copia codice",
@@ -624,5 +637,13 @@
   "notifications": {
     "pushPermissionTitle": "Attiva le notifiche",
     "pushPermissionMessage": "Ricevi notifiche su nuovi match, messaggi e collaborazioni"
+  },
+  "collaborationTypes": {
+    "co_marketing": "Co-Marketing",
+    "joint_venture": "Joint Venture",
+    "strategic_partnership": "Partnership Strategica",
+    "content_collaboration": "Collaborazione di Contenuti",
+    "event_partnership": "Partnership per Eventi",
+    "referral_program": "Programma Referral"
   }
 }

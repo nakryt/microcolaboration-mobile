@@ -466,6 +466,16 @@
       "notFound": "Ваучерът не е намерен",
       "error": "Неуспешно получаване на ваучер"
     },
+    "issue": {
+      "title": "Издаване на ваучер",
+      "button": "Издай ваучер",
+      "issuing": "Издаване...",
+      "scanInstruction": "Клиентът сканира този QR, за да получи отстъпката",
+      "expiresIn": "Изтича след",
+      "issueAnother": "Издай друг",
+      "discountOffer": "-{{percent}}% в {{business}}",
+      "error": "Неуспешно издаване на ваучер"
+    },
     "redeem": {
       "title": "Използване на ваучер",
       "enterCode": "Въведете код на ваучер",
@@ -479,7 +489,10 @@
       "success": "Ваучерът е използван!",
       "issuedBy": "Издаден от {{business}}",
       "redemptions": "{{used}}/{{max}} използвания",
-      "error": "Неуспешно използване на ваучер"
+      "error": "Неуспешно използване на ваучер",
+      "redemptionsLabel": "Използвания",
+      "expiresLabel": "Изтича",
+      "redeemAnother": "Използвай друг"
     },
     "code": {
       "copy": "Копирай код",
@@ -624,5 +637,13 @@
   "notifications": {
     "pushPermissionTitle": "Включване на известия",
     "pushPermissionMessage": "Получавайте известия за нови съвпадения, съобщения и сътрудничества"
+  },
+  "collaborationTypes": {
+    "co_marketing": "Ко-маркетинг",
+    "joint_venture": "Съвместно предприятие",
+    "strategic_partnership": "Стратегическо партньорство",
+    "content_collaboration": "Съдържателно сътрудничество",
+    "event_partnership": "Събитийно партньорство",
+    "referral_program": "Реферална програма"
   }
 }

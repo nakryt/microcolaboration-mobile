@@ -466,6 +466,16 @@
       "notFound": "Voucher not found",
       "error": "Failed to claim voucher"
     },
+    "issue": {
+      "title": "Issue Voucher",
+      "button": "Issue Voucher",
+      "issuing": "Issuing...",
+      "scanInstruction": "Customer scans this QR to claim the discount",
+      "expiresIn": "Expires in",
+      "issueAnother": "Issue Another",
+      "discountOffer": "-{{percent}}% at {{business}}",
+      "error": "Failed to issue voucher"
+    },
     "redeem": {
       "title": "Redeem Voucher",
       "enterCode": "Enter voucher code",
@@ -479,6 +489,9 @@
       "success": "Voucher redeemed successfully!",
       "issuedBy": "Issued by {{business}}",
       "redemptions": "{{used}}/{{max}} redemptions",
+      "redemptionsLabel": "Redemptions",
+      "expiresLabel": "Expires",
+      "redeemAnother": "Redeem Another",
       "error": "Failed to redeem voucher"
     },
     "code": {
@@ -624,5 +637,13 @@
   "notifications": {
     "pushPermissionTitle": "Enable Notifications",
     "pushPermissionMessage": "Get notified about new matches, messages, and collaborations"
+  },
+  "collaborationTypes": {
+    "co_marketing": "Co-Marketing",
+    "joint_venture": "Joint Venture",
+    "strategic_partnership": "Strategic Partnership",
+    "content_collaboration": "Content Collaboration",
+    "event_partnership": "Event Partnership",
+    "referral_program": "Referral Program"
   }
 }

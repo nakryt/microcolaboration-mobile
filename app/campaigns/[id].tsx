@@ -12,6 +12,7 @@ import { Card } from '@/components/ui/Card';
 import { CollaborationActions } from '@/features/collaborations/components/CollaborationActions';
 import { QrCodeSection } from '@/features/collaborations/components/QrCodeSection';
 import { VoucherStatsCard } from '@/features/collaborations/components/VoucherStatsCard';
+import { VoucherIssueSheet } from '@/features/vouchers/components/VoucherIssueSheet';
 import { EditTermsSheet } from '@/features/collaborations/components/EditTermsSheet';
 import { useCollaborationDetail } from '@/features/collaborations/hooks/useCollaborationDetail';
 import { toStatusType } from '@/features/collaborations/utils/statusMapping';
@@ -147,6 +148,7 @@ export default function CollaborationDetailScreen() {
   const { data, isLoading, isError, refetch, isRefetching } = useCollaborationDetail(safeId);
   const editTermsRef = useRef<BottomSheet>(null);
   const [showEditTerms, setShowEditTerms] = useState(false);
+  const [showIssueVoucher, setShowIssueVoucher] = useState(false);
 
   const handleRefresh = useCallback(() => {
     void refetch();
@@ -301,6 +303,17 @@ export default function CollaborationDetailScreen() {
           {data.qrCodes.length > 0 ? (
             <VoucherStatsCard collaborationId={data.id} qrCodes={data.qrCodes} />
           ) : null}
+
+          {/* Issue Voucher button — only for active collaborations with terms */}
+          {data.status === 'active' && data.terms?.discountPercent ? (
+            <Button
+              onPress={() => setShowIssueVoucher(true)}
+              size="lg"
+              accessibilityLabel={t('vouchers.issue.button')}
+            >
+              {t('vouchers.issue.button')}
+            </Button>
+          ) : null}
         </View>
       </ScrollView>
 
@@ -314,6 +327,15 @@ export default function CollaborationDetailScreen() {
           onSuccess={() => void refetch()}
         />
       ) : null}
+
+      {/* Issue Voucher Sheet */}
+      <VoucherIssueSheet
+        visible={showIssueVoucher}
+        onClose={() => setShowIssueVoucher(false)}
+        collaborationId={data.id}
+        discountPercent={data.terms?.discountPercent ?? 0}
+        partnerName={partnerName}
+      />
     </SafeAreaView>
   );
 }

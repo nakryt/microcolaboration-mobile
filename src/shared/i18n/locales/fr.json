@@ -466,6 +466,16 @@
       "notFound": "Bon introuvable",
       "error": "Erreur lors de la réclamation"
     },
+    "issue": {
+      "title": "Emettre un bon",
+      "button": "Emettre un bon",
+      "issuing": "Emission...",
+      "scanInstruction": "Le client scanne ce QR pour obtenir la remise",
+      "expiresIn": "Expire dans",
+      "issueAnother": "Emettre un autre",
+      "discountOffer": "-{{percent}}% chez {{business}}",
+      "error": "Echec de l'emission du bon"
+    },
     "redeem": {
       "title": "Utiliser un bon",
       "enterCode": "Entrez le code du bon",
@@ -479,7 +489,10 @@
       "success": "Bon utilisé avec succès !",
       "issuedBy": "Émis par {{business}}",
       "redemptions": "{{used}}/{{max}} utilisations",
-      "error": "Erreur lors de l'utilisation du bon"
+      "error": "Erreur lors de l'utilisation du bon",
+      "redemptionsLabel": "Utilisations",
+      "expiresLabel": "Expire",
+      "redeemAnother": "Utiliser un autre"
     },
     "code": {
       "copy": "Copier le code",
@@ -624,5 +637,13 @@
   "notifications": {
     "pushPermissionTitle": "Activer les notifications",
     "pushPermissionMessage": "Recevez des notifications pour les nouveaux matchs, messages et collaborations"
+  },
+  "collaborationTypes": {
+    "co_marketing": "Co-Marketing",
+    "joint_venture": "Coentreprise",
+    "strategic_partnership": "Partenariat Stratégique",
+    "content_collaboration": "Collaboration de Contenu",
+    "event_partnership": "Partenariat Événementiel",
+    "referral_program": "Programme de Parrainage"
   }
 }

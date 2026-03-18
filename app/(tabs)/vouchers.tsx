@@ -11,7 +11,6 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { VoucherListItem } from '@/features/vouchers/components/VoucherListItem';
-import { VoucherRedeemSheet } from '@/features/vouchers/components/VoucherRedeemSheet';
 import { useIssuedVouchers } from '@/features/vouchers/queries/useIssuedVouchers';
 import { useRedeemableVouchers } from '@/features/vouchers/queries/useRedeemableVouchers';
 import type { Voucher } from '@/shared/api/vouchers';
@@ -23,7 +22,6 @@ export default function VouchersScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = useState<TabKey>('issued');
-  const [redeemSheetVisible, setRedeemSheetVisible] = useState(false);
 
   const tabs: TabItem[] = [
     { key: 'issued', label: t('vouchers.issuedTab') },
@@ -122,9 +120,9 @@ export default function VouchersScreen() {
         showsVerticalScrollIndicator={false}
       />
 
-      {/* Floating Redeem Button */}
+      {/* Floating Redeem Button — navigates to full-page redeem */}
       <Pressable
-        onPress={() => setRedeemSheetVisible(true)}
+        onPress={() => router.push('/vouchers/redeem')}
         accessibilityRole="button"
         accessibilityLabel={t('vouchers.redeem.title')}
         style={[styles.fab, { bottom: Math.max(insets.bottom, 16) + 8 }]}
@@ -132,12 +130,6 @@ export default function VouchersScreen() {
       >
         <Text className="text-sm font-bold text-white">{t('vouchers.redeem.title')}</Text>
       </Pressable>
-
-      {/* Redeem modal */}
-      <VoucherRedeemSheet
-        visible={redeemSheetVisible}
-        onClose={() => setRedeemSheetVisible(false)}
-      />
     </SafeAreaView>
   );
 }

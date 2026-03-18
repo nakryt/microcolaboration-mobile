@@ -466,6 +466,16 @@
       "notFound": "Ваучер не знайдено",
       "error": "Не вдалося отримати ваучер"
     },
+    "issue": {
+      "title": "Видати ваучер",
+      "button": "Видати ваучер",
+      "issuing": "Видача...",
+      "scanInstruction": "Клієнт сканує цей QR щоб отримати знижку",
+      "expiresIn": "Спливає через",
+      "issueAnother": "Видати ще один",
+      "discountOffer": "-{{percent}}% у {{business}}",
+      "error": "Не вдалося видати ваучер"
+    },
     "redeem": {
       "title": "Використати ваучер",
       "enterCode": "Введіть код ваучера",
@@ -479,6 +489,9 @@
       "success": "Ваучер використано!",
       "issuedBy": "Видано: {{business}}",
       "redemptions": "{{used}}/{{max}} використань",
+      "redemptionsLabel": "Використання",
+      "expiresLabel": "Спливає",
+      "redeemAnother": "Використати ще один",
       "error": "Не вдалося використати ваучер"
     },
     "code": {
@@ -624,5 +637,13 @@
   "notifications": {
     "pushPermissionTitle": "Увімкнути сповіщення",
     "pushPermissionMessage": "Отримуйте сповіщення про нові матчі, повідомлення та співпраці"
+  },
+  "collaborationTypes": {
+    "co_marketing": "Ко-маркетинг",
+    "joint_venture": "Спільне підприємство",
+    "strategic_partnership": "Стратегічне партнерство",
+    "content_collaboration": "Контентна колаборація",
+    "event_partnership": "Подійне партнерство",
+    "referral_program": "Реферальна програма"
   }
 }

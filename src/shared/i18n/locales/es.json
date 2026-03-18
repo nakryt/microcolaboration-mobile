@@ -466,6 +466,16 @@
       "notFound": "Vale no encontrado",
       "error": "Error al reclamar el vale"
     },
+    "issue": {
+      "title": "Emitir vale",
+      "button": "Emitir vale",
+      "issuing": "Emitiendo...",
+      "scanInstruction": "El cliente escanea este QR para reclamar el descuento",
+      "expiresIn": "Expira en",
+      "issueAnother": "Emitir otro",
+      "discountOffer": "-{{percent}}% en {{business}}",
+      "error": "Error al emitir el vale"
+    },
     "redeem": {
       "title": "Canjear vale",
       "enterCode": "Introduce el código del vale",
@@ -479,7 +489,10 @@
       "success": "¡Vale canjeado con éxito!",
       "issuedBy": "Emitido por {{business}}",
       "redemptions": "{{used}}/{{max}} canjes",
-      "error": "Error al canjear el vale"
+      "error": "Error al canjear el vale",
+      "redemptionsLabel": "Canjes",
+      "expiresLabel": "Expira",
+      "redeemAnother": "Canjear otro"
     },
     "code": {
       "copy": "Copiar código",
@@ -624,5 +637,13 @@
   "notifications": {
     "pushPermissionTitle": "Activar notificaciones",
     "pushPermissionMessage": "Recibe notificaciones sobre nuevos matches, mensajes y colaboraciones"
+  },
+  "collaborationTypes": {
+    "co_marketing": "Co-Marketing",
+    "joint_venture": "Empresa Conjunta",
+    "strategic_partnership": "Alianza Estratégica",
+    "content_collaboration": "Colaboración de Contenido",
+    "event_partnership": "Asociación de Eventos",
+    "referral_program": "Programa de Referidos"
   }
 }
