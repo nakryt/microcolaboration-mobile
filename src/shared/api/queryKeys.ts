@@ -68,7 +68,6 @@ export const queryKeys = {
 
   qr: {
     landing: (code: string) => ['qr', 'landing', code] as const,
-    scanResult: (code: string) => ['qr', 'scanResult', code] as const,
   },
 
 } as const;

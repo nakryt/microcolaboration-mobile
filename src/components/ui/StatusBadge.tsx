@@ -60,6 +60,8 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
 
   return (
     <View
+      accessibilityRole="text"
+      accessibilityLabel={t(labelKey)}
       className={cn(
         'items-center justify-center rounded-full px-2 py-0.5',
         classes.container,

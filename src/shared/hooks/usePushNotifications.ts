@@ -44,8 +44,12 @@ export function usePushNotifications(): void {
   const router = useRouter();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const registeringRef = useRef(false);
+  const lastProcessedNotificationRef = useRef<string | null>(null);
 
   const registerToken = useCallback(async () => {
+    // PN-06: Only register on native mobile platforms.
+    if (Platform.OS !== 'ios' && Platform.OS !== 'android') return;
+
     if (registeringRef.current) return;
     registeringRef.current = true;
     try {
@@ -71,13 +75,14 @@ export function usePushNotifications(): void {
     void registerToken();
   }, [isAuthenticated, registerToken]);
 
-  // Re-register on app foreground so rotated tokens are always up-to-date.
+  // PN-08: Single AppState listener for both re-registering token and clearing badge.
   useEffect(() => {
     if (!isAuthenticated) return;
 
     const subscription = AppState.addEventListener('change', (nextState) => {
       if (nextState === 'active') {
         void registerToken();
+        void Notifications.setBadgeCountAsync(0);
       }
     });
 
@@ -95,24 +100,17 @@ export function usePushNotifications(): void {
     return () => subscription.remove();
   }, [router]);
 
-  // Handle the initial notification when the app was opened from a killed state.
+  // PN-12: Handle the initial notification when the app was opened from a killed state.
+  // Track the last processed identifier to avoid duplicate navigation.
   useEffect(() => {
     void Notifications.getLastNotificationResponseAsync().then((response) => {
       if (!response) return;
+      const identifier = response.notification.request.identifier;
+      if (lastProcessedNotificationRef.current === identifier) return;
+      lastProcessedNotificationRef.current = identifier;
       const data = response.notification.request.content.data as NotificationData | undefined;
       if (!data?.type) return;
       navigateFromNotification(router, data);
     });
   }, [router]);
-
-  // Clear badge count whenever the app comes to the foreground.
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', (nextState) => {
-      if (nextState === 'active') {
-        void Notifications.setBadgeCountAsync(0);
-      }
-    });
-
-    return () => subscription.remove();
-  }, []);
 }

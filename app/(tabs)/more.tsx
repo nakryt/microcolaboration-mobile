@@ -136,7 +136,7 @@ export default function MoreScreen() {
               accessibilityLabel={t('settings.logout')}
               label={t('settings.logout')}
               labelClassName="text-base font-medium text-red-500"
-              className="flex-row items-center gap-3 bg-white px-4 py-4 active:bg-gray-50 dark:bg-gray-900 dark:active:bg-gray-800"
+              className="min-h-[48px] flex-row items-center gap-3 bg-white px-4 py-4 active:bg-gray-50 dark:bg-gray-900 dark:active:bg-gray-800"
             />
           </View>
         </View>

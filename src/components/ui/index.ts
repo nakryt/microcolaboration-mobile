@@ -21,3 +21,4 @@ export { Modal } from './Modal';
 export { DatePicker } from './DatePicker';
 export { MultiSelect } from './MultiSelect';
 export type { MultiSelectOption } from './MultiSelect';
+export { SettingsLayout } from './SettingsLayout';
