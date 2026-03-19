@@ -16,5 +16,9 @@ export function useRecordScan() {
       }
       return qrApi.recordScan(code, fp);
     },
+    onError: (error) => {
+      // Scan recording is best-effort — don't block the user, just log
+      console.warn('[useRecordScan] Failed to record scan:', error.message);
+    },
   });
 }

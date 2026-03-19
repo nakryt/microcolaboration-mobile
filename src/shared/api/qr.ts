@@ -86,6 +86,10 @@ async function apiCallPublic<T = unknown>(
     throw new Error('Invalid JSON response');
   }
 
+  if (res.status === 429) {
+    throw new Error('Too many requests. Please try again later.');
+  }
+
   if (!res.ok) {
     const err = data as { message?: string | string[] };
     const rawMsg = Array.isArray(err?.message)

@@ -170,7 +170,7 @@ export default function QrResultScreen() {
                 <View className="flex-row items-center gap-2">
                   <View className="rounded-full bg-indigo-100 px-3 py-1 dark:bg-indigo-900">
                     <Text className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
-                      {landing.collaborationType}
+                      {t(`collaborationTypes.${landing.collaborationType}`, { defaultValue: landing.collaborationType })}
                     </Text>
                   </View>
                 </View>
@@ -197,10 +197,10 @@ export default function QrResultScreen() {
               <View className="gap-2 rounded-xl bg-white px-4 py-3 dark:bg-gray-900">
                 {landing.business.instagramHandle ? (
                   <Pressable
-                    onPress={() => handleOpenInstagram(landing.business.instagramHandle!)}
+                    onPress={() => landing.business.instagramHandle && handleOpenInstagram(landing.business.instagramHandle)}
                     accessibilityRole="link"
                     accessibilityLabel={`Instagram: ${landing.business.instagramHandle}`}
-                    className="active:opacity-70"
+                    className="min-h-[48px] justify-center active:opacity-70"
                   >
                     <Text className="text-sm text-indigo-500 dark:text-indigo-400">
                       Instagram: {landing.business.instagramHandle}
@@ -209,10 +209,10 @@ export default function QrResultScreen() {
                 ) : null}
                 {landing.business.websiteUrl ? (
                   <Pressable
-                    onPress={() => handleOpenWebsite(landing.business.websiteUrl!)}
+                    onPress={() => landing.business.websiteUrl && handleOpenWebsite(landing.business.websiteUrl)}
                     accessibilityRole="link"
                     accessibilityLabel={landing.business.websiteUrl}
-                    className="active:opacity-70"
+                    className="min-h-[48px] justify-center active:opacity-70"
                   >
                     <Text className="text-sm text-indigo-500 dark:text-indigo-400" numberOfLines={1}>
                       {landing.business.websiteUrl}

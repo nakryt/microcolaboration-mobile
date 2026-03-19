@@ -6,6 +6,8 @@ const WINDOW_SIZE = 250;
 const CORNER_SIZE = 24;
 const CORNER_THICKNESS = 4;
 const CORNER_RADIUS = 6;
+const OVERLAY_COLOR = 'rgba(0, 0, 0, 0.65)';
+const MARKER_COLOR = '#FFFFFF';
 
 function CornerMarker({ position }: { position: 'tl' | 'tr' | 'bl' | 'br' }) {
   const isTop = position === 'tl' || position === 'tr';
@@ -21,7 +23,7 @@ function CornerMarker({ position }: { position: 'tl' | 'tr' | 'bl' | 'br' }) {
         bottom: isTop ? undefined : 0,
         left: isLeft ? 0 : undefined,
         right: isLeft ? undefined : 0,
-        borderColor: '#FFFFFF',
+        borderColor: MARKER_COLOR,
         borderTopWidth: isTop ? CORNER_THICKNESS : 0,
         borderBottomWidth: isTop ? 0 : CORNER_THICKNESS,
         borderLeftWidth: isLeft ? CORNER_THICKNESS : 0,
@@ -39,7 +41,7 @@ export function ScannerOverlay() {
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
 
-  const overlayColor = 'rgba(0, 0, 0, 0.65)';
+  const overlayColor = OVERLAY_COLOR;
 
   // Window position — centered horizontally, slightly above center vertically
   const windowTop = (height - WINDOW_SIZE) / 2 - 30;
@@ -122,13 +124,7 @@ export function ScannerOverlay() {
         }}
       >
         <Text
-          style={{
-            color: '#FFFFFF',
-            fontSize: 14,
-            textAlign: 'center',
-            paddingHorizontal: 32,
-            opacity: 0.9,
-          }}
+          className="text-sm text-white text-center px-8 opacity-90"
         >
           {t('qr.scanner.scanHint')}
         </Text>

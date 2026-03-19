@@ -172,7 +172,7 @@ export default function PublicQrLandingScreen() {
                 <View className="flex-row items-center gap-2">
                   <View className="rounded-full bg-indigo-100 px-3 py-1 dark:bg-indigo-900">
                     <Text className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
-                      {landing.collaborationType}
+                      {t(`collaborationTypes.${landing.collaborationType}`, { defaultValue: landing.collaborationType })}
                     </Text>
                   </View>
                 </View>
@@ -208,7 +208,7 @@ export default function PublicQrLandingScreen() {
               </Pressable>
             ) : landing.business.websiteUrl ? (
               <Pressable
-                onPress={() => handleOpenWebsite(landing.business.websiteUrl!)}
+                onPress={() => landing.business.websiteUrl && handleOpenWebsite(landing.business.websiteUrl)}
                 accessibilityRole="link"
                 accessibilityLabel={t('qr.landing.visitWebsite')}
                 className="items-center rounded-2xl bg-indigo-600 py-5 active:bg-indigo-700 dark:bg-indigo-500 dark:active:bg-indigo-600"
@@ -222,7 +222,7 @@ export default function PublicQrLandingScreen() {
             {/* Instagram */}
             {landing.business.instagramHandle ? (
               <Pressable
-                onPress={() => handleOpenInstagram(landing.business.instagramHandle!)}
+                onPress={() => landing.business.instagramHandle && handleOpenInstagram(landing.business.instagramHandle)}
                 accessibilityRole="link"
                 accessibilityLabel={`Instagram: ${landing.business.instagramHandle}`}
                 className="items-center rounded-xl border border-gray-200 bg-white py-4 active:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:active:bg-gray-800"
