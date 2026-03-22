@@ -111,6 +111,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
             onBlur={onBlur}
             error={errors.name?.message}
             accessibilityLabel="Імʼя"
+            testID="input-name"
           />
         )}
       />
@@ -131,6 +132,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
             onBlur={onBlur}
             error={errors.email?.message}
             accessibilityLabel={t('auth.signUp.emailLabel')}
+            testID="input-email"
           />
         )}
       />
@@ -152,6 +154,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
               onBlur={onBlur}
               error={errors.password?.message}
               accessibilityLabel={t('auth.signUp.passwordLabel')}
+              testID="input-password"
               rightElement={
                 <Pressable
                   onPress={togglePassword}
@@ -188,6 +191,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
             onBlur={onBlur}
             error={errors.confirmPassword?.message}
             accessibilityLabel={t('auth.signUp.confirmPasswordLabel')}
+            testID="input-confirm-password"
             rightElement={
               <Pressable
                 onPress={toggleConfirm}
@@ -210,6 +214,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
         <View
           className="rounded-xl bg-red-50 px-4 py-3 dark:bg-red-950"
           accessibilityRole="alert"
+          testID="text-api-error"
         >
           <Text className="text-sm text-red-600 dark:text-red-400">{apiError}</Text>
         </View>
@@ -222,6 +227,7 @@ export function RegisterForm({ onSubmit, apiError, isLoading }: RegisterFormProp
         variant="primary"
         size="lg"
         accessibilityLabel={t('auth.signUp.submitButton')}
+        testID="button-submit"
       >
         {t('auth.signUp.submitButton')}
       </Button>

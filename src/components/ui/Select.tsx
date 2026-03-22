@@ -20,6 +20,7 @@ interface SelectProps {
   disabled?: boolean;
   className?: string;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 export function Select({
@@ -32,6 +33,7 @@ export function Select({
   disabled = false,
   className,
   accessibilityLabel,
+  testID,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
 
@@ -43,9 +45,14 @@ export function Select({
   }
 
   return (
-    <View className="gap-1.5">
+    <View className="gap-1.5" testID={testID}>
       {label && (
-        <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</Text>
+        <Text
+          className="text-sm font-medium text-gray-700 dark:text-gray-300"
+          testID={testID ? `${testID}-label` : undefined}
+        >
+          {label}
+        </Text>
       )}
 
       <Pressable
@@ -53,6 +60,7 @@ export function Select({
         accessibilityRole="combobox"
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityState={{ disabled, expanded: open }}
+        testID={testID ? `${testID}-trigger` : 'select-trigger'}
         className={cn(
           'h-12 flex-row items-center justify-between rounded-xl border px-4',
           error
@@ -97,6 +105,7 @@ export function Select({
                   onPress={() => handleSelect(item.value)}
                   accessibilityRole="button"
                   accessibilityState={{ selected: isSelected }}
+                  testID={testID ? `${testID}-option-${item.value}` : `select-option-${item.value}`}
                   className="flex-row items-center justify-between border-b border-gray-100 px-4 py-3.5 active:bg-gray-50 dark:border-gray-800 dark:active:bg-gray-900"
                 >
                   <Text className="text-base text-gray-900 dark:text-white">{item.label}</Text>

@@ -76,6 +76,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
                   autoCapitalize="none"
                   autoCorrect={false}
                   accessibilityLabel="Instagram handle"
+                  testID="input-instagram-handle"
                   className={cn(
                     'h-12 flex-1 rounded-r-xl border px-4 text-base text-gray-900 dark:text-white',
                     errors.instagramHandle
@@ -110,6 +111,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
                 placeholder={t('onboarding.step4.followersPlaceholder')}
                 placeholderTextColor={placeholderColor}
                 accessibilityLabel={t('onboarding.step4.followersLabel')}
+                testID="input-instagram-followers"
                 className={cn(
                   'h-12 rounded-xl border px-4 text-base text-gray-900 dark:text-white',
                   errors.instagramFollowers
@@ -139,6 +141,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
               autoCapitalize="none"
               autoCorrect={false}
               accessibilityLabel={t('onboarding.step4.websiteLabel')}
+              testID="input-website"
             />
           )}
         />
@@ -156,6 +159,7 @@ export const Step4Social = forwardRef<StepRef, Step4SocialProps>(
               placeholder={t('onboarding.step4.phonePlaceholder')}
               keyboardType="phone-pad"
               accessibilityLabel={t('onboarding.step4.phoneLabel')}
+              testID="input-phone"
             />
           )}
         />

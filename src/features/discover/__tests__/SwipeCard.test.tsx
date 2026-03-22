@@ -27,29 +27,36 @@ const mockCandidate: DiscoverCandidate = {
 };
 
 describe('SwipeCard', () => {
-  it('renders the candidate name', () => {
+  it('renders the swipe card container', () => {
     render(<SwipeCard candidate={mockCandidate} onSwipe={jest.fn()} isTop />);
-    expect(screen.getByText('Test Biz')).toBeTruthy();
+    expect(screen.getByTestId('card-swipe')).toBeTruthy();
   });
 
-  it('renders the MATCH overlay label', () => {
+  it('renders the candidate name via BusinessCard', () => {
     render(<SwipeCard candidate={mockCandidate} onSwipe={jest.fn()} isTop />);
-    expect(screen.getByText('МАТЧ ❤️')).toBeTruthy();
+    expect(screen.getByTestId('text-business-name')).toBeTruthy();
   });
 
-  it('renders the SKIP overlay label', () => {
+  it('renders the MATCH overlay', () => {
     render(<SwipeCard candidate={mockCandidate} onSwipe={jest.fn()} isTop />);
-    expect(screen.getByText('ПРОПУСТИТИ ✕')).toBeTruthy();
+    expect(screen.getByTestId('overlay-swipe-right')).toBeTruthy();
+    expect(screen.getByTestId('text-overlay-match')).toBeTruthy();
   });
 
-  it('renders the SUPER overlay label', () => {
+  it('renders the SKIP overlay', () => {
     render(<SwipeCard candidate={mockCandidate} onSwipe={jest.fn()} isTop />);
-    expect(screen.getByText('СУПЕР ★')).toBeTruthy();
+    expect(screen.getByTestId('overlay-swipe-left')).toBeTruthy();
+    expect(screen.getByTestId('text-overlay-skip')).toBeTruthy();
+  });
+
+  it('renders the SUPER overlay', () => {
+    render(<SwipeCard candidate={mockCandidate} onSwipe={jest.fn()} isTop />);
+    expect(screen.getByTestId('overlay-swipe-super')).toBeTruthy();
+    expect(screen.getByTestId('text-overlay-super')).toBeTruthy();
   });
 
   it('renders without GestureDetector when isTop=false', () => {
-    // Should render the card but without gesture wrapping — no crash
     render(<SwipeCard candidate={mockCandidate} onSwipe={jest.fn()} isTop={false} />);
-    expect(screen.getByText('Test Biz')).toBeTruthy();
+    expect(screen.getByTestId('card-swipe')).toBeTruthy();
   });
 });

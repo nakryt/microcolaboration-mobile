@@ -19,19 +19,20 @@ describe('Step3BusinessDetails', () => {
 
   it('renders all four price range options', () => {
     renderStep();
-    expect(screen.getByLabelText('Бюджет')).toBeTruthy();
-    expect(screen.getByLabelText('Середній')).toBeTruthy();
-    expect(screen.getByLabelText('Преміум')).toBeTruthy();
-    expect(screen.getByLabelText('Люкс')).toBeTruthy();
+    expect(screen.getByTestId('button-price-range-budget')).toBeTruthy();
+    expect(screen.getByTestId('button-price-range-mid')).toBeTruthy();
+    expect(screen.getByTestId('button-price-range-premium')).toBeTruthy();
+    expect(screen.getByTestId('button-price-range-luxury')).toBeTruthy();
   });
 
-  it('renders all five audience size options', () => {
+  it('renders all six audience size options', () => {
     renderStep();
-    expect(screen.getByLabelText('Мікро: < 1K')).toBeTruthy();
-    expect(screen.getByLabelText('Малий: 1K–10K')).toBeTruthy();
-    expect(screen.getByLabelText('Середній: 10K–100K')).toBeTruthy();
-    expect(screen.getByLabelText('Великий: 100K–1M')).toBeTruthy();
-    expect(screen.getByLabelText('Корпорація: > 1M')).toBeTruthy();
+    expect(screen.getByTestId('button-audience-size-1-10')).toBeTruthy();
+    expect(screen.getByTestId('button-audience-size-10-50')).toBeTruthy();
+    expect(screen.getByTestId('button-audience-size-50-100')).toBeTruthy();
+    expect(screen.getByTestId('button-audience-size-100-500')).toBeTruthy();
+    expect(screen.getByTestId('button-audience-size-500-1000')).toBeTruthy();
+    expect(screen.getByTestId('button-audience-size-1000+')).toBeTruthy();
   });
 
   it('returns true from submit with no fields filled (all optional)', async () => {
@@ -46,7 +47,7 @@ describe('Step3BusinessDetails', () => {
 
   it('calls onValidSubmit with priceRange when selected', async () => {
     const { ref } = renderStep();
-    fireEvent.press(screen.getByLabelText('Преміум'));
+    fireEvent.press(screen.getByTestId('button-price-range-premium'));
 
     await act(async () => {
       await ref.current?.submit();
@@ -60,14 +61,13 @@ describe('Step3BusinessDetails', () => {
 
   it('pressing selected price range deselects it', async () => {
     const { ref } = renderStep();
-    fireEvent.press(screen.getByLabelText('Бюджет'));
-    fireEvent.press(screen.getByLabelText('Бюджет')); // deselect
+    fireEvent.press(screen.getByTestId('button-price-range-budget'));
+    fireEvent.press(screen.getByTestId('button-price-range-budget')); // deselect
 
     await act(async () => {
       await ref.current?.submit();
     });
     await waitFor(() => {
-      // priceRange should be undefined (not included in the call)
       expect(mockOnValidSubmit).toHaveBeenCalledWith(
         expect.not.objectContaining({ priceRange: 'budget' }),
       );
@@ -76,21 +76,19 @@ describe('Step3BusinessDetails', () => {
 
   it('prefills defaultValues — selected price range button is visible', () => {
     renderStep({ priceRange: 'luxury' });
-    // The 'Люкс' button exists and has selected styling (blue vs gray)
-    // We verify the correct button is rendered
-    expect(screen.getByLabelText('Люкс')).toBeTruthy();
+    expect(screen.getByTestId('button-price-range-luxury')).toBeTruthy();
   });
 
   it('calls onValidSubmit with audienceSize when selected', async () => {
     const { ref } = renderStep();
-    fireEvent.press(screen.getByLabelText('Малий: 1K–10K'));
+    fireEvent.press(screen.getByTestId('button-audience-size-10-50'));
 
     await act(async () => {
       await ref.current?.submit();
     });
     await waitFor(() => {
       expect(mockOnValidSubmit).toHaveBeenCalledWith(
-        expect.objectContaining({ audienceSize: 'small' }),
+        expect.objectContaining({ audienceSize: '10-50' }),
       );
     });
   });

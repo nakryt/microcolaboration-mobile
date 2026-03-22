@@ -50,6 +50,7 @@ interface ButtonProps extends VariantProps<typeof buttonVariants> {
   disabled?: boolean;
   className?: string;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 export function Button({
@@ -61,6 +62,7 @@ export function Button({
   disabled = false,
   className,
   accessibilityLabel,
+  testID,
 }: ButtonProps) {
   return (
     <Pressable
@@ -70,14 +72,21 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? (typeof children === 'string' ? children : undefined)}
       accessibilityState={{ disabled: disabled || loading }}
+      testID={testID}
     >
       {loading ? (
         <ActivityIndicator
           color={variant === 'secondary' ? buttonColors.secondaryText : buttonColors.primaryText}
           size="small"
+          testID={testID ? `${testID}-loading-indicator` : 'button-loading-indicator'}
         />
       ) : (
-        <Text className={textVariants({ variant, size })}>{children}</Text>
+        <Text
+          className={textVariants({ variant, size })}
+          testID={testID ? `${testID}-label` : undefined}
+        >
+          {children}
+        </Text>
       )}
     </Pressable>
   );

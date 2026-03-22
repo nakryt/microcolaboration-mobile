@@ -97,34 +97,37 @@ export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) 
     });
 
   const card = (
-    <Animated.View className="flex-1" style={[style, cardAnimatedStyle]}>
+    <Animated.View testID="card-swipe" className="flex-1" style={[style, cardAnimatedStyle]}>
       <BusinessCard candidate={candidate} />
 
       {/* RIGHT swipe overlay */}
       <Animated.View
+        testID="overlay-swipe-right"
         className="absolute inset-0 items-center justify-center rounded-3xl bg-green-500/40"
         style={rightOverlayStyle}
         pointerEvents="none"
       >
-        <Animated.Text className="text-5xl font-black text-white">{t('discover.matchLabel')}</Animated.Text>
+        <Animated.Text testID="text-overlay-match" className="text-5xl font-black text-white">{t('discover.matchLabel')}</Animated.Text>
       </Animated.View>
 
       {/* LEFT swipe overlay */}
       <Animated.View
+        testID="overlay-swipe-left"
         className="absolute inset-0 items-center justify-center rounded-3xl bg-red-500/40"
         style={leftOverlayStyle}
         pointerEvents="none"
       >
-        <Animated.Text className="text-5xl font-black text-white">{t('discover.skipLabel')}</Animated.Text>
+        <Animated.Text testID="text-overlay-skip" className="text-5xl font-black text-white">{t('discover.skipLabel')}</Animated.Text>
       </Animated.View>
 
       {/* SUPER swipe overlay */}
       <Animated.View
+        testID="overlay-swipe-super"
         className="absolute inset-0 items-center justify-center rounded-3xl bg-yellow-400/40"
         style={superOverlayStyle}
         pointerEvents="none"
       >
-        <Animated.Text className="text-5xl font-black text-white">{t('discover.superLabel')}</Animated.Text>
+        <Animated.Text testID="text-overlay-super" className="text-5xl font-black text-white">{t('discover.superLabel')}</Animated.Text>
       </Animated.View>
     </Animated.View>
   );

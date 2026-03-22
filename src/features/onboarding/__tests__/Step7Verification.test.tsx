@@ -56,24 +56,23 @@ describe('Step7Verification', () => {
 
   it('renders the search input', () => {
     renderStep();
-    // The accessibilityLabel on the TextInput is t('onboarding.step7.searchPlaceholder')
-    expect(screen.getByLabelText('Пошук вашого бізнесу в Google...')).toBeTruthy();
+    expect(screen.getByTestId('input-place-search')).toBeTruthy();
   });
 
   it('renders the skip button', () => {
     renderStep();
-    expect(screen.getByLabelText('Пропустити')).toBeTruthy();
+    expect(screen.getByTestId('button-skip')).toBeTruthy();
   });
 
   it('calls onSkip when skip button is pressed', () => {
     renderStep();
-    fireEvent.press(screen.getByLabelText('Пропустити'));
+    fireEvent.press(screen.getByTestId('button-skip'));
     expect(defaultProps.onSkip).toHaveBeenCalledTimes(1);
   });
 
   it('shows search results when query has 2+ chars', async () => {
     renderStep();
-    fireEvent.changeText(screen.getByLabelText('Пошук вашого бізнесу в Google...'), 'Ка');
+    fireEvent.changeText(screen.getByTestId('input-place-search'), 'Ка');
     await waitFor(() => {
       expect(screen.getByLabelText('Кафе Аромат, вул. Хрещатик 1, Київ')).toBeTruthy();
     });
@@ -81,7 +80,7 @@ describe('Step7Verification', () => {
 
   it('shows confirmation card when place is selected', async () => {
     renderStep();
-    fireEvent.changeText(screen.getByLabelText('Пошук вашого бізнесу в Google...'), 'Ка');
+    fireEvent.changeText(screen.getByTestId('input-place-search'), 'Ка');
     await waitFor(() => screen.getByLabelText('Кафе Аромат, вул. Хрещатик 1, Київ'));
     fireEvent.press(screen.getByLabelText('Кафе Аромат, вул. Хрещатик 1, Київ'));
     await waitFor(() => {
@@ -91,11 +90,11 @@ describe('Step7Verification', () => {
 
   it('saves placeId to store on confirm', async () => {
     renderStep();
-    fireEvent.changeText(screen.getByLabelText('Пошук вашого бізнесу в Google...'), 'Ка');
+    fireEvent.changeText(screen.getByTestId('input-place-search'), 'Ка');
     await waitFor(() => screen.getByLabelText('Кафе Аромат, вул. Хрещатик 1, Київ'));
     fireEvent.press(screen.getByLabelText('Кафе Аромат, вул. Хрещатик 1, Київ'));
-    await waitFor(() => screen.getByLabelText('Підтвердити місце'));
-    fireEvent.press(screen.getByLabelText('Підтвердити місце'));
+    await waitFor(() => screen.getByTestId('button-confirm-place'));
+    fireEvent.press(screen.getByTestId('button-confirm-place'));
     expect(mockSetStepData).toHaveBeenCalledWith(7, { placeId: 'place-1' });
     expect(defaultProps.onVerified).toHaveBeenCalledTimes(1);
   });

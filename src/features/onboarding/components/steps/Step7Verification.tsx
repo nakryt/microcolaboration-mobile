@@ -85,6 +85,7 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
                   placeholder={t('onboarding.step7.searchPlaceholder')}
                   placeholderTextColor={placeholderColor}
                   accessibilityLabel={t('onboarding.step7.searchPlaceholder')}
+                  testID="input-place-search"
                   className="flex-1 text-base text-gray-900 dark:text-white"
                 />
                 {isFetching && <ActivityIndicator color={iconColors.primaryLight} size="small" />}
@@ -135,6 +136,7 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
                   onPress={handleConfirmPlace}
                   accessibilityRole="button"
                   accessibilityLabel={t('onboarding.step7.confirmPlace')}
+                  testID="button-confirm-place"
                   className="items-center rounded-xl bg-blue-500 py-3"
                 >
                   <Text className="text-base font-semibold text-white">
@@ -161,6 +163,7 @@ export const Step7Verification = forwardRef<StepRef, Step7VerificationProps>(
           onPress={onSkip}
           accessibilityRole="button"
           accessibilityLabel={t('onboarding.nav.skip')}
+          testID="button-skip"
           className="items-center py-3"
         >
           <Text className="text-base text-gray-500 underline dark:text-gray-400">

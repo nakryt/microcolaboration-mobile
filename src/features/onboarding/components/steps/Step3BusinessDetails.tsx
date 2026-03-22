@@ -85,6 +85,7 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
                 accessibilityRole="button"
                 accessibilityLabel={item.label}
                 accessibilityState={{ selected: priceRange === item.value }}
+                testID={`button-price-range-${item.value}`}
                 className={cn(
                   'flex-1 basis-[45%] items-center rounded-xl border-2 py-4',
                   priceRange === item.value
@@ -130,6 +131,7 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
                 placeholder={t('onboarding.step3.averageCheckPlaceholder')}
                 placeholderTextColor={placeholderColor}
                 accessibilityLabel={t('onboarding.step3.averageCheckLabel')}
+                testID="input-average-check"
                 className={cn(
                   'h-12 rounded-xl border px-4 text-base text-gray-900 dark:text-white',
                   errors.averageCheckCents
@@ -158,6 +160,7 @@ export const Step3BusinessDetails = forwardRef<StepRef, Step3BusinessDetailsProp
                 accessibilityRole="button"
                 accessibilityLabel={`${item.label}: ${item.sub}`}
                 accessibilityState={{ selected: audienceSize === item.value }}
+                testID={`button-audience-size-${item.value}`}
                 className={cn(
                   'items-center rounded-xl border-2 px-3 py-2',
                   audienceSize === item.value

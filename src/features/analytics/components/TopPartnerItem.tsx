@@ -24,6 +24,7 @@ export const TopPartnerItem = React.memo(function TopPartnerItem({
 
   return (
     <View
+      testID="item-partner"
       className="flex-row items-center gap-3 border-b border-gray-100 px-4 py-3 dark:border-gray-800"
       accessible
       accessibilityLabel={accessibilityLabel}
@@ -33,13 +34,14 @@ export const TopPartnerItem = React.memo(function TopPartnerItem({
         className="h-8 w-8 items-center justify-center rounded-full"
         style={{ backgroundColor: `${tabColors.active}1A` }}
       >
-        <Text className="text-sm font-bold" style={{ color: tabColors.active }}>
+        <Text testID="text-partner-rank" className="text-sm font-bold" style={{ color: tabColors.active }}>
           {index + 1}
         </Text>
       </View>
 
       {/* Name */}
       <Text
+        testID="text-partner-name"
         className="flex-1 text-sm font-semibold text-gray-900 dark:text-white"
         numberOfLines={1}
       >

@@ -10,13 +10,13 @@ describe('LoginForm', () => {
 
   it('renders email and password fields', () => {
     render(<LoginForm {...defaultProps} />);
-    expect(screen.getByPlaceholderText('your@email.com')).toBeTruthy();
-    expect(screen.getByPlaceholderText('••••••••')).toBeTruthy();
+    expect(screen.getByTestId('input-email')).toBeTruthy();
+    expect(screen.getByTestId('input-password')).toBeTruthy();
   });
 
   it('shows validation errors on empty submit', async () => {
     render(<LoginForm {...defaultProps} />);
-    await act(async () => { fireEvent.press(screen.getByRole('button', { name: 'Увійти' })); });
+    await act(async () => { fireEvent.press(screen.getByTestId('button-submit')); });
     await waitFor(() => {
       expect(screen.getByText(/email обовʼязковий/i)).toBeTruthy();
     });
@@ -24,9 +24,9 @@ describe('LoginForm', () => {
 
   it('shows password error for short password', async () => {
     render(<LoginForm {...defaultProps} />);
-    fireEvent.changeText(screen.getByPlaceholderText('your@email.com'), 'test@example.com');
-    fireEvent.changeText(screen.getByPlaceholderText('••••••••'), '123');
-    await act(async () => { fireEvent.press(screen.getByRole('button', { name: 'Увійти' })); });
+    fireEvent.changeText(screen.getByTestId('input-email'), 'test@example.com');
+    fireEvent.changeText(screen.getByTestId('input-password'), '123');
+    await act(async () => { fireEvent.press(screen.getByTestId('button-submit')); });
     await waitFor(() => {
       expect(screen.getByText(/мінімум 8/i)).toBeTruthy();
     });
@@ -34,21 +34,22 @@ describe('LoginForm', () => {
 
   it('calls onSubmit with valid credentials', async () => {
     render(<LoginForm {...defaultProps} />);
-    fireEvent.changeText(screen.getByPlaceholderText('your@email.com'), 'test@example.com');
-    fireEvent.changeText(screen.getByPlaceholderText('••••••••'), 'Password1');
-    await act(async () => { fireEvent.press(screen.getByRole('button', { name: 'Увійти' })); });
+    fireEvent.changeText(screen.getByTestId('input-email'), 'test@example.com');
+    fireEvent.changeText(screen.getByTestId('input-password'), 'Password1');
+    await act(async () => { fireEvent.press(screen.getByTestId('button-submit')); });
     expect(mockOnSubmit).toHaveBeenCalled();
     expect(mockOnSubmit.mock.calls[0][0]).toEqual({ email: 'test@example.com', password: 'Password1' });
   });
 
   it('displays apiError when provided', () => {
     render(<LoginForm {...defaultProps} apiError="Невірний email або пароль" />);
+    expect(screen.getByTestId('text-api-error')).toBeTruthy();
     expect(screen.getByText('Невірний email або пароль')).toBeTruthy();
   });
 
   it('disables the submit button while loading', () => {
     render(<LoginForm {...defaultProps} isLoading={true} />);
-    const button = screen.getByRole('button', { name: 'Увійти' });
+    const button = screen.getByTestId('button-submit');
     expect(button.props.accessibilityState?.disabled).toBe(true);
   });
 });

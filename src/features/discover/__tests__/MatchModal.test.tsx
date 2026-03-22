@@ -19,40 +19,45 @@ describe('MatchModal', () => {
 
   beforeEach(() => jest.clearAllMocks());
 
+  it('renders the modal container when visible', () => {
+    render(<MatchModal {...baseProps} />);
+    expect(screen.getByTestId('modal-match')).toBeTruthy();
+  });
+
   it('renders the match title when visible', () => {
     render(<MatchModal {...baseProps} />);
-    expect(screen.getByText('🎉 Взаємний матч!')).toBeTruthy();
+    expect(screen.getByTestId('text-match-title')).toBeTruthy();
   });
 
   it('renders the partner name', () => {
     render(<MatchModal {...baseProps} />);
-    expect(screen.getByText('Café Aroma')).toBeTruthy();
+    expect(screen.getByTestId('text-match-partner-name')).toBeTruthy();
   });
 
-  it('renders the "Написати" chat button', () => {
+  it('renders the chat button', () => {
     render(<MatchModal {...baseProps} />);
-    expect(screen.getByText('Написати')).toBeTruthy();
+    expect(screen.getByTestId('button-match-chat')).toBeTruthy();
   });
 
-  it('renders the "Продовжити" continue button', () => {
+  it('renders the continue button', () => {
     render(<MatchModal {...baseProps} />);
-    expect(screen.getByText('Продовжити')).toBeTruthy();
+    expect(screen.getByTestId('button-match-continue')).toBeTruthy();
   });
 
   it('calls onChat when chat button is pressed', () => {
     render(<MatchModal {...baseProps} />);
-    fireEvent.press(screen.getByText('Написати'));
+    fireEvent.press(screen.getByTestId('button-match-chat'));
     expect(baseProps.onChat).toHaveBeenCalledTimes(1);
   });
 
   it('calls onContinue when continue button is pressed', () => {
     render(<MatchModal {...baseProps} />);
-    fireEvent.press(screen.getByText('Продовжити'));
+    fireEvent.press(screen.getByTestId('button-match-continue'));
     expect(baseProps.onContinue).toHaveBeenCalledTimes(1);
   });
 
   it('does not render modal content when visible=false', () => {
     render(<MatchModal {...baseProps} visible={false} />);
-    expect(screen.queryByText('🎉 Взаємний матч!')).toBeNull();
+    expect(screen.queryByTestId('modal-match')).toBeNull();
   });
 });

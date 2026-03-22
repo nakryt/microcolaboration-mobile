@@ -4,7 +4,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 
 export const AnalyticsSkeleton = React.memo(function AnalyticsSkeleton() {
   return (
-    <View className="gap-6">
+    <View testID="skeleton-analytics" className="gap-6">
       {/* Stats grid skeleton */}
       <View className="gap-3 px-4">
         <View className="flex-row gap-3">

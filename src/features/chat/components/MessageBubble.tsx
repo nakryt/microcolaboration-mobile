@@ -21,6 +21,7 @@ export const MessageBubble = memo(function MessageBubble({ message, isOwn, showT
       className={`mb-1 ${isOwn ? 'items-end' : 'items-start'}`}
       accessibilityRole="text"
       accessibilityLabel={accessLabel}
+      testID="bubble-message"
     >
       <View
         className={`max-w-[80%] rounded-2xl px-4 py-2 ${
@@ -33,6 +34,7 @@ export const MessageBubble = memo(function MessageBubble({ message, isOwn, showT
           className={`text-sm leading-5 ${
             isOwn ? 'text-white' : 'text-gray-900 dark:text-white'
           }`}
+          testID="text-message"
         >
           {message.content}
         </Text>
@@ -40,7 +42,7 @@ export const MessageBubble = memo(function MessageBubble({ message, isOwn, showT
 
       {showTimestamp && (
         <View className="mt-1 flex-row items-center gap-1 px-1">
-          <Text className="text-[10px] text-gray-400 dark:text-gray-500">{time}</Text>
+          <Text className="text-[10px] text-gray-400 dark:text-gray-500" testID="text-timestamp">{time}</Text>
           {isOwn && (
             <Text
               className="text-[10px] text-gray-400 dark:text-gray-500"

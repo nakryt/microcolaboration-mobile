@@ -15,12 +15,13 @@ export function RecentMatchesSection({ matches, loading }: RecentMatchesSectionP
   const { t } = useTranslation();
 
   return (
-    <View className="gap-3">
+    <View testID="section-recent-matches" className="gap-3">
       <View className="flex-row items-center justify-between px-4">
-        <Text className="text-lg font-bold text-gray-900 dark:text-white">
+        <Text testID="text-recent-matches-title" className="text-lg font-bold text-gray-900 dark:text-white">
           {t('dashboard.recentMatches.title')}
         </Text>
         <Pressable
+          testID="button-recent-matches-see-all"
           onPress={() => router.push('/(tabs)/matches')}
           accessibilityRole="button"
           accessibilityLabel={t('dashboard.recentMatches.seeAll')}
@@ -32,6 +33,7 @@ export function RecentMatchesSection({ matches, loading }: RecentMatchesSectionP
 
       {loading ? (
         <ScrollView
+          testID="skeleton-recent-matches"
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 16 }}
@@ -45,7 +47,7 @@ export function RecentMatchesSection({ matches, loading }: RecentMatchesSectionP
           </View>
         </ScrollView>
       ) : matches.length === 0 ? (
-        <View className="items-center py-6">
+        <View testID="empty-state-recent-matches" className="items-center py-6">
           <Text className="text-sm text-gray-400 dark:text-gray-500">{t('dashboard.recentMatches.empty')}</Text>
         </View>
       ) : (

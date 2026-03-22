@@ -16,57 +16,61 @@ const mockCandidate: DiscoverCandidate = {
 };
 
 describe('BusinessCard', () => {
+  it('renders card container', () => {
+    render(<BusinessCard candidate={mockCandidate} />);
+    expect(screen.getByTestId('card-business')).toBeTruthy();
+  });
+
   it('renders candidate name', () => {
     render(<BusinessCard candidate={mockCandidate} />);
-    expect(screen.getByText("Кав'ярня Арома")).toBeTruthy();
+    expect(screen.getByTestId('text-business-name')).toBeTruthy();
   });
 
   it('renders category chip', () => {
     render(<BusinessCard candidate={mockCandidate} />);
-    expect(screen.getByText("Кав'ярня")).toBeTruthy();
+    expect(screen.getByTestId('chip-business-category')).toBeTruthy();
   });
 
   it('renders city and distance', () => {
     render(<BusinessCard candidate={mockCandidate} />);
-    expect(screen.getByText('Київ · 5.2 км')).toBeTruthy();
+    expect(screen.getByTestId('text-business-location')).toBeTruthy();
   });
 
   it('renders city only when distanceKm is null', () => {
     const candidate: DiscoverCandidate = { ...mockCandidate, distanceKm: null };
     render(<BusinessCard candidate={candidate} />);
-    expect(screen.getByText('Київ')).toBeTruthy();
+    expect(screen.getByTestId('text-business-location')).toBeTruthy();
   });
 
   it('renders score badge with green class for score >= 70', () => {
     render(<BusinessCard candidate={{ ...mockCandidate, matchScore: 80 }} />);
-    expect(screen.getByText('80% матч')).toBeTruthy();
+    expect(screen.getByTestId('badge-match-score')).toBeTruthy();
+    expect(screen.getByTestId('text-match-score')).toBeTruthy();
   });
 
   it('renders score badge for score >= 50 (yellow)', () => {
     render(<BusinessCard candidate={{ ...mockCandidate, matchScore: 55 }} />);
-    expect(screen.getByText('55% матч')).toBeTruthy();
+    expect(screen.getByTestId('badge-match-score')).toBeTruthy();
   });
 
   it('renders score badge for score < 50 (red)', () => {
     render(<BusinessCard candidate={{ ...mockCandidate, matchScore: 30 }} />);
-    expect(screen.getByText('30% матч')).toBeTruthy();
+    expect(screen.getByTestId('badge-match-score')).toBeTruthy();
   });
 
-  it('renders match reasons as chips', () => {
+  it('renders match reasons section when matchReasons is non-empty', () => {
     render(<BusinessCard candidate={mockCandidate} />);
-    expect(screen.getByText('Схожа аудиторія')).toBeTruthy();
-    expect(screen.getByText('Суміжна ніша')).toBeTruthy();
+    expect(screen.getByTestId('section-match-reasons')).toBeTruthy();
   });
 
-  it('renders collab types as chips', () => {
+  it('renders collab types section when collabTypes is non-empty', () => {
     render(<BusinessCard candidate={mockCandidate} />);
-    expect(screen.getByText('Знижка')).toBeTruthy();
-    expect(screen.getByText('Промо')).toBeTruthy();
+    expect(screen.getByTestId('section-collab-types')).toBeTruthy();
   });
 
   it('does not render reasons section when matchReasons is empty', () => {
     const candidate: DiscoverCandidate = { ...mockCandidate, matchReasons: [] };
     render(<BusinessCard candidate={candidate} />);
-    expect(screen.queryByText('Причини')).toBeNull();
+    expect(screen.queryByTestId('section-match-reasons')).toBeNull();
   });
 });

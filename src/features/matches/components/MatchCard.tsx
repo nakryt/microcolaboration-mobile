@@ -39,8 +39,9 @@ function MatchCardInner({ match, locked = false, onLockedPress }: MatchCardProps
   }, [match.partnerId, router, locked, onLockedPress]);
 
   return (
-    <View className="overflow-hidden rounded-2xl">
+    <View testID="card-match" className="overflow-hidden rounded-2xl">
       <Pressable
+        testID="button-match-open"
         onPress={handlePress}
         accessibilityRole="button"
         accessibilityLabel={
@@ -68,6 +69,7 @@ function MatchCardInner({ match, locked = false, onLockedPress }: MatchCardProps
         {/* Info */}
         <View className="flex-1">
           <Text
+            testID="text-match-partner-name"
             className="font-semibold text-gray-900 dark:text-white"
             numberOfLines={1}
             accessibilityElementsHidden={locked}
@@ -75,19 +77,19 @@ function MatchCardInner({ match, locked = false, onLockedPress }: MatchCardProps
           >
             {locked ? '••••••••' : match.partnerName}
           </Text>
-          <Text className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+          <Text testID="text-match-date" className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
             {locked ? '••••••••' : formatDate(match.matchedAt)}
           </Text>
         </View>
 
         {/* Score badge or lock icon */}
         {locked ? (
-          <View className="h-8 w-8 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900/30">
+          <View testID="badge-match-locked" className="h-8 w-8 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900/30">
             <Ionicons name="lock-closed" size={16} color={lockIconColor} />
           </View>
         ) : (
-          <View className={cn('rounded-full px-3 py-1', getScoreClass(match.score))}>
-            <Text className="text-xs font-bold text-white">{match.score}%</Text>
+          <View testID="badge-match-score" className={cn('rounded-full px-3 py-1', getScoreClass(match.score))}>
+            <Text testID="text-match-score" className="text-xs font-bold text-white">{match.score}%</Text>
           </View>
         )}
       </Pressable>

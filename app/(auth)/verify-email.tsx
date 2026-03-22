@@ -134,6 +134,7 @@ export default function VerifyEmailScreen(): React.JSX.Element {
             variant="primary"
             size="lg"
             accessibilityLabel={t('auth.verifyEmail.updateStatus')}
+            testID="button-check-status"
           >
             {t('auth.verifyEmail.updateStatus')}
           </Button>
@@ -145,6 +146,7 @@ export default function VerifyEmailScreen(): React.JSX.Element {
             variant="outline"
             size="lg"
             accessibilityLabel={resendLabel}
+            testID="button-resend"
           >
             {resendLabel}
           </Button>

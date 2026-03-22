@@ -148,7 +148,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
         )}
 
         {errors.resourceTypeIds && (
-          <Text className="text-sm text-red-500">{errors.resourceTypeIds.message}</Text>
+          <Text testID="text-error-resources" className="text-sm text-red-500">{errors.resourceTypeIds.message}</Text>
         )}
 
         {fields.map((field, index) => {
@@ -197,6 +197,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                           placeholder={typeName}
                           placeholderTextColor={placeholderColor}
                           accessibilityLabel={t('onboarding.step6.resourceNameLabel')}
+                          testID={`input-resource-${index}-title`}
                           className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                         />
                       </View>
@@ -220,6 +221,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                           placeholder={t('onboarding.step6.resourceDescPlaceholder')}
                           placeholderTextColor={placeholderColor}
                           accessibilityLabel={t('onboarding.step6.resourceDescLabel')}
+                          testID={`input-resource-${index}-description`}
                           textAlignVertical="top"
                           className="min-h-[72px] rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                         />
@@ -247,6 +249,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                             placeholder={t('onboarding.step6.quantityPlaceholder')}
                             placeholderTextColor={placeholderColor}
                             accessibilityLabel={t('onboarding.step6.quantityLabel')}
+                            testID={`input-resource-${index}-quantity`}
                             className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                           />
                         </View>
@@ -268,6 +271,7 @@ export const Step6Resources = forwardRef<StepRef, Step6ResourcesProps>(
                             placeholder={t('onboarding.step6.unitPlaceholder')}
                             placeholderTextColor={placeholderColor}
                             accessibilityLabel={t('onboarding.step6.unitLabel')}
+                            testID={`input-resource-${index}-unit`}
                             className="h-10 rounded-lg border border-gray-200 px-3 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
                           />
                         </View>

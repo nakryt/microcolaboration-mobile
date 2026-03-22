@@ -17,6 +17,7 @@ interface MultiSelectProps {
   disabled?: boolean;
   className?: string;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 export function MultiSelect({
@@ -29,6 +30,7 @@ export function MultiSelect({
   disabled = false,
   className,
   accessibilityLabel,
+  testID,
 }: MultiSelectProps) {
   function handleToggle(optionValue: string) {
     const isSelected = value.includes(optionValue);
@@ -41,14 +43,20 @@ export function MultiSelect({
   }
 
   return (
-    <View className={cn('gap-1.5', className)}>
+    <View className={cn('gap-1.5', className)} testID={testID}>
       {label && (
-        <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</Text>
+        <Text
+          className="text-sm font-medium text-gray-700 dark:text-gray-300"
+          testID={testID ? `${testID}-label` : undefined}
+        >
+          {label}
+        </Text>
       )}
       <View
         accessible={true}
         accessibilityLabel={accessibilityLabel ?? label}
         className="flex-row flex-wrap gap-2"
+        testID={testID ? `${testID}-options` : undefined}
       >
         {options.map((option) => {
           const isSelected = value.includes(option.value);
@@ -63,6 +71,7 @@ export function MultiSelect({
               accessibilityRole="checkbox"
               accessibilityLabel={option.label}
               accessibilityState={{ checked: isSelected, disabled: isDisabled }}
+              testID={testID ? `${testID}-option-${option.value}` : `multiselect-option-${option.value}`}
               className={cn(
                 'rounded-full border px-3 py-1.5',
                 isSelected

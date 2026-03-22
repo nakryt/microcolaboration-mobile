@@ -81,43 +81,47 @@ const defaultProps = {
 describe('StartCollaborationModal', () => {
   beforeEach(() => jest.clearAllMocks());
 
+  it('renders the modal container', () => {
+    render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
+    expect(screen.getByTestId('modal-collaboration')).toBeTruthy();
+  });
+
   it('renders the form title', () => {
     render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
-    expect(screen.getByText('Запропонувати колаборацію')).toBeTruthy();
+    expect(screen.getByTestId('text-collaboration-title')).toBeTruthy();
   });
 
   it('renders template chips from useCollabTemplates', () => {
     render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
-    expect(screen.getByText('Знижка')).toBeTruthy();
-    expect(screen.getByText('Промо')).toBeTruthy();
+    expect(screen.getByTestId('button-template-tpl-1')).toBeTruthy();
+    expect(screen.getByTestId('button-template-tpl-2')).toBeTruthy();
   });
 
   it('renders the title text input', () => {
     render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
-    expect(screen.getByPlaceholderText('Назва')).toBeTruthy();
+    expect(screen.getByTestId('input-collaboration-title')).toBeTruthy();
   });
 
   it('renders DatePicker for start date', () => {
     render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
-    expect(screen.getByLabelText('Дата початку')).toBeTruthy();
+    expect(screen.getByLabelText('matches.collab.startDateLabel')).toBeTruthy();
   });
 
   it('renders DatePicker for end date', () => {
     render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
-    expect(screen.getByLabelText('Дата закінчення (необов\'язково)')).toBeTruthy();
+    expect(screen.getByLabelText('matches.collab.endDateLabel')).toBeTruthy();
   });
 
   it('renders the submit button', () => {
     render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
-    expect(screen.getByLabelText('Запропонувати')).toBeTruthy();
+    expect(screen.getByTestId('button-collaboration-submit')).toBeTruthy();
   });
 
   it('shows validation error when submit is pressed with empty title', async () => {
     render(<StartCollaborationModal {...defaultProps} />, { wrapper: Wrapper });
-    fireEvent.press(screen.getByLabelText('Запропонувати'));
+    fireEvent.press(screen.getByTestId('button-collaboration-submit'));
     await waitFor(() => {
-      // At least one of the validation errors should appear
-      expect(screen.getByText('Оберіть шаблон')).toBeTruthy();
+      expect(screen.getByTestId('error-template')).toBeTruthy();
     });
   });
 
@@ -128,8 +132,8 @@ describe('StartCollaborationModal', () => {
       { wrapper: Wrapper },
     );
     // Fill in title to pass form validation
-    fireEvent.changeText(screen.getByPlaceholderText('Назва'), 'Test Collab');
-    fireEvent.press(screen.getByLabelText('Запропонувати'));
+    fireEvent.changeText(screen.getByTestId('input-collaboration-title'), 'Test Collab');
+    fireEvent.press(screen.getByTestId('button-collaboration-submit'));
     await waitFor(() => expect(mockCreateCollaboration).not.toHaveBeenCalled());
   });
 });

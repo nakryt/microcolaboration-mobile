@@ -5,40 +5,40 @@ import { Modal } from '../Modal';
 
 describe('Modal', () => {
   it('renders children when visible', () => {
-    const { getByText } = render(
-      <Modal visible={true} onClose={jest.fn()}>
+    const { getByTestId } = render(
+      <Modal testID="modal" visible={true} onClose={jest.fn()}>
         <Text>Modal content</Text>
       </Modal>,
     );
-    expect(getByText('Modal content')).toBeTruthy();
+    expect(getByTestId('modal-content')).toBeTruthy();
   });
 
   it('renders title when provided', () => {
-    const { getByText } = render(
-      <Modal visible={true} onClose={jest.fn()} title="My Modal">
+    const { getByTestId } = render(
+      <Modal testID="modal" visible={true} onClose={jest.fn()} title="My Modal">
         <Text>Content</Text>
       </Modal>,
     );
-    expect(getByText('My Modal')).toBeTruthy();
+    expect(getByTestId('modal-header-title')).toBeTruthy();
   });
 
   it('calls onClose when close button pressed', () => {
     const onClose = jest.fn();
-    const { getByRole } = render(
-      <Modal visible={true} onClose={onClose} title="My Modal">
+    const { getByTestId } = render(
+      <Modal testID="modal" visible={true} onClose={onClose} title="My Modal">
         <Text>Content</Text>
       </Modal>,
     );
-    fireEvent.press(getByRole('button'));
+    fireEvent.press(getByTestId('modal-header-close-button'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('does not render children when not visible', () => {
-    const { queryByText } = render(
-      <Modal visible={false} onClose={jest.fn()}>
+    const { queryByTestId } = render(
+      <Modal testID="modal" visible={false} onClose={jest.fn()}>
         <Text>Hidden content</Text>
       </Modal>,
     );
-    expect(queryByText('Hidden content')).toBeNull();
+    expect(queryByTestId('modal-content')).toBeNull();
   });
 });

@@ -33,8 +33,8 @@ describe('VerifyEmailScreen', () => {
 
   it('renders check status and resend buttons', () => {
     render(<VerifyEmailScreen />);
-    expect(screen.getByRole('button', { name: /оновити статус/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /надіслати повторно/i })).toBeTruthy();
+    expect(screen.getByTestId('button-check-status')).toBeTruthy();
+    expect(screen.getByTestId('button-resend')).toBeTruthy();
   });
 
   it('shows email from store', () => {
@@ -49,7 +49,7 @@ describe('VerifyEmailScreen', () => {
     });
     render(<VerifyEmailScreen />);
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: /оновити статус/i }));
+      fireEvent.press(screen.getByTestId('button-check-status'));
     });
 
     await waitFor(() => {
@@ -62,7 +62,7 @@ describe('VerifyEmailScreen', () => {
     mockResend.mockResolvedValue({ ok: true });
     render(<VerifyEmailScreen />);
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: /надіслати повторно/i }));
+      fireEvent.press(screen.getByTestId('button-resend'));
     });
     await waitFor(() => {
       expect(mockResend).toHaveBeenCalledWith('user@test.com');

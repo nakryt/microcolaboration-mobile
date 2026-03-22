@@ -51,9 +51,10 @@ const FALLBACK_CLASSES = {
 interface StatusBadgeProps {
   status: StatusType;
   className?: string;
+  testID?: string;
 }
 
-export function StatusBadge({ status, className }: StatusBadgeProps) {
+export function StatusBadge({ status, className, testID }: StatusBadgeProps) {
   const { t } = useTranslation();
   const classes = STATUS_CLASSES[status] ?? FALLBACK_CLASSES;
   const labelKey: StatusI18nKey = STATUS_I18N_KEYS[status] ?? 'common.noData';
@@ -67,8 +68,12 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
         classes.container,
         className,
       )}
+      testID={testID ?? `status-badge-${status}`}
     >
-      <Text className={cn('text-xs font-medium', classes.text)}>
+      <Text
+        className={cn('text-xs font-medium', classes.text)}
+        testID={testID ? `${testID}-text` : `status-badge-${status}-text`}
+      >
         {t(labelKey)}
       </Text>
     </View>

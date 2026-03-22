@@ -8,6 +8,7 @@ interface CheckboxProps {
   disabled?: boolean;
   className?: string;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 export function Checkbox({
@@ -17,6 +18,7 @@ export function Checkbox({
   disabled = false,
   className,
   accessibilityLabel,
+  testID,
 }: CheckboxProps) {
   return (
     <Pressable
@@ -25,6 +27,7 @@ export function Checkbox({
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ checked: value, disabled }}
       hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+      testID={testID}
       className={cn('flex-row items-center gap-3', disabled && 'opacity-50', className)}
     >
       <View

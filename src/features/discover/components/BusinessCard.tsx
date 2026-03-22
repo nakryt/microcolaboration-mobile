@@ -23,6 +23,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
 
   return (
     <View
+      testID="card-business"
       className="flex-1 overflow-hidden rounded-3xl bg-white dark:bg-gray-900"
       style={style}
     >
@@ -42,6 +43,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
 
         {/* Name */}
         <Text
+          testID="text-business-name"
           className="mt-4 text-center text-2xl font-bold text-gray-900 dark:text-white"
           numberOfLines={2}
         >
@@ -50,7 +52,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
 
         {/* Category chip */}
         <View className="mt-2 flex-row justify-center">
-          <View className="rounded-full bg-indigo-100 px-3 py-1 dark:bg-indigo-900">
+          <View testID="chip-business-category" className="rounded-full bg-indigo-100 px-3 py-1 dark:bg-indigo-900">
             <Text className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
               {candidate.category}
             </Text>
@@ -58,14 +60,14 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
         </View>
 
         {/* City + distance */}
-        <Text className="mt-2 text-center text-sm text-gray-500 dark:text-gray-400">
+        <Text testID="text-business-location" className="mt-2 text-center text-sm text-gray-500 dark:text-gray-400">
           {distanceLabel}
         </Text>
 
         {/* Match score badge */}
         <View className="mt-3 flex-row justify-center">
-          <View className={cn('rounded-full px-4 py-1', getScoreClass(candidate.matchScore))}>
-            <Text className="text-sm font-bold text-white">
+          <View testID="badge-match-score" className={cn('rounded-full px-4 py-1', getScoreClass(candidate.matchScore))}>
+            <Text testID="text-match-score" className="text-sm font-bold text-white">
               {t('discover.score', { score: candidate.matchScore })}
             </Text>
           </View>
@@ -73,7 +75,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
 
         {/* Match reasons */}
         {candidate.matchReasons.length > 0 && (
-          <View className="mt-4">
+          <View testID="section-match-reasons" className="mt-4">
             <Text className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
               Причини
             </Text>
@@ -98,7 +100,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
 
       {/* Collab type chips at the bottom of the card */}
       {candidate.collabTypes.length > 0 && (
-        <View className="rounded-b-3xl bg-black/30 px-3 py-2">
+        <View testID="section-collab-types" className="rounded-b-3xl bg-black/30 px-3 py-2">
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}

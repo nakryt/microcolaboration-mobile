@@ -9,33 +9,29 @@ const TABS = [
 ];
 
 describe('Tabs', () => {
-  it('renders all tab labels', () => {
-    const { getByText } = render(
-      <Tabs tabs={TABS} activeKey="all" onTabChange={jest.fn()} />,
+  it('renders all tabs', () => {
+    const { getByTestId } = render(
+      <Tabs testID="tabs" tabs={TABS} activeKey="all" onTabChange={jest.fn()} />,
     );
-    expect(getByText('All')).toBeTruthy();
-    expect(getByText('Active')).toBeTruthy();
-    expect(getByText('Done')).toBeTruthy();
+    expect(getByTestId('tabs-tab-all')).toBeTruthy();
+    expect(getByTestId('tabs-tab-active')).toBeTruthy();
+    expect(getByTestId('tabs-tab-done')).toBeTruthy();
   });
 
   it('marks active tab as selected', () => {
-    const { getAllByRole } = render(
-      <Tabs tabs={TABS} activeKey="active" onTabChange={jest.fn()} />,
+    const { getByTestId } = render(
+      <Tabs testID="tabs" tabs={TABS} activeKey="active" onTabChange={jest.fn()} />,
     );
-    const tabElements = getAllByRole('tab');
-    const activeTab = tabElements.find(
-      (el) => el.props.accessibilityState?.selected === true,
-    );
-    expect(activeTab).toBeTruthy();
-    expect(activeTab?.props.accessibilityLabel).toBe('Active');
+    expect(getByTestId('tabs-tab-active').props.accessibilityState.selected).toBe(true);
+    expect(getByTestId('tabs-tab-all').props.accessibilityState.selected).toBe(false);
   });
 
   it('calls onTabChange with correct key when pressed', () => {
     const onTabChange = jest.fn();
-    const { getByText } = render(
-      <Tabs tabs={TABS} activeKey="all" onTabChange={onTabChange} />,
+    const { getByTestId } = render(
+      <Tabs testID="tabs" tabs={TABS} activeKey="all" onTabChange={onTabChange} />,
     );
-    fireEvent.press(getByText('Done'));
+    fireEvent.press(getByTestId('tabs-tab-done'));
     expect(onTabChange).toHaveBeenCalledWith('done');
   });
 });

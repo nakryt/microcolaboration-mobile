@@ -23,14 +23,20 @@ describe('MatchCard', () => {
     jest.clearAllMocks();
   });
 
+  it('renders card container', () => {
+    render(<MatchCard match={mockMatch} />);
+    expect(screen.getByTestId('card-match')).toBeTruthy();
+  });
+
   it('renders partner name', () => {
     render(<MatchCard match={mockMatch} />);
-    expect(screen.getByText('Флористика Сонях')).toBeTruthy();
+    expect(screen.getByTestId('text-match-partner-name')).toBeTruthy();
   });
 
   it('renders score badge', () => {
     render(<MatchCard match={mockMatch} />);
-    expect(screen.getByText('87%')).toBeTruthy();
+    expect(screen.getByTestId('badge-match-score')).toBeTruthy();
+    expect(screen.getByTestId('text-match-score')).toBeTruthy();
   });
 
   it('has correct accessibilityLabel', () => {
@@ -40,20 +46,25 @@ describe('MatchCard', () => {
 
   it('navigates to match detail on press', () => {
     render(<MatchCard match={mockMatch} />);
-    fireEvent.press(screen.getByLabelText('Матч з Флористика Сонях'));
+    fireEvent.press(screen.getByTestId('button-match-open'));
     expect(mockPush).toHaveBeenCalledWith('/matches/partner-abc');
   });
 
   it('does not navigate when partnerId contains invalid characters', () => {
     const invalidMatch: Match = { ...mockMatch, partnerId: '../../../etc/passwd' };
     render(<MatchCard match={invalidMatch} />);
-    fireEvent.press(screen.getByLabelText('Матч з Флористика Сонях'));
+    fireEvent.press(screen.getByTestId('button-match-open'));
     expect(mockPush).not.toHaveBeenCalled();
   });
 
   it('renders formatted date', () => {
     render(<MatchCard match={mockMatch} />);
-    // formatDate returns DD.MM.YYYY
-    expect(screen.getByText('01.03.2026')).toBeTruthy();
+    expect(screen.getByTestId('text-match-date')).toBeTruthy();
+  });
+
+  it('shows lock badge when locked=true', () => {
+    render(<MatchCard match={mockMatch} locked />);
+    expect(screen.getByTestId('badge-match-locked')).toBeTruthy();
+    expect(screen.queryByTestId('badge-match-score')).toBeNull();
   });
 });

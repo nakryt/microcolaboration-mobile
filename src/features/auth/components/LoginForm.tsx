@@ -56,6 +56,7 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
             onBlur={onBlur}
             error={errors.email?.message}
             accessibilityLabel={t('auth.signIn.emailLabel')}
+            testID="input-email"
           />
         )}
       />
@@ -76,6 +77,7 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
             onBlur={onBlur}
             error={errors.password?.message}
             accessibilityLabel={t('auth.signIn.passwordLabel')}
+            testID="input-password"
             rightElement={
               <Pressable
                 onPress={togglePasswordVisibility}
@@ -98,6 +100,7 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
         <View
           className="rounded-xl bg-red-50 px-4 py-3 dark:bg-red-950"
           accessibilityRole="alert"
+          testID="text-api-error"
         >
           <Text className="text-sm text-red-600 dark:text-red-400">{apiError}</Text>
         </View>
@@ -110,6 +113,7 @@ export function LoginForm({ onSubmit, apiError, isLoading }: LoginFormProps): Re
         variant="primary"
         size="lg"
         accessibilityLabel={t('auth.signIn.submitButton')}
+        testID="button-submit"
       >
         {t('auth.signIn.submitButton')}
       </Button>

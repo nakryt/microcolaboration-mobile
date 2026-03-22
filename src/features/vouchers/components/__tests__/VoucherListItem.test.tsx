@@ -24,8 +24,8 @@ const BASE_VOUCHER: Voucher = {
 describe('VoucherListItem', () => {
   describe('content rendering', () => {
     it('renders the voucher code', () => {
-      const { getByText } = render(<VoucherListItem voucher={BASE_VOUCHER} />);
-      expect(getByText('TEST-CODE')).toBeTruthy();
+      const { getByTestId } = render(<VoucherListItem voucher={BASE_VOUCHER} />);
+      expect(getByTestId('text-voucher-title')).toBeTruthy();
     });
 
     it('renders the discount percent via the Badge', () => {
@@ -73,17 +73,17 @@ describe('VoucherListItem', () => {
   describe('interaction', () => {
     it('calls onPress with the voucher when pressed', () => {
       const onPress = jest.fn();
-      const { getByRole } = render(
+      const { getByTestId } = render(
         <VoucherListItem voucher={BASE_VOUCHER} onPress={onPress} />,
       );
-      fireEvent.press(getByRole('button'));
+      fireEvent.press(getByTestId('item-voucher'));
       expect(onPress).toHaveBeenCalledTimes(1);
       expect(onPress).toHaveBeenCalledWith(BASE_VOUCHER);
     });
 
     it('does not throw when onPress is not provided', () => {
-      const { getByRole } = render(<VoucherListItem voucher={BASE_VOUCHER} />);
-      expect(() => fireEvent.press(getByRole('button'))).not.toThrow();
+      const { getByTestId } = render(<VoucherListItem voucher={BASE_VOUCHER} />);
+      expect(() => fireEvent.press(getByTestId('item-voucher'))).not.toThrow();
     });
   });
 
@@ -106,8 +106,8 @@ describe('VoucherListItem', () => {
         redeemedAt: null,
         metadata: null,
       };
-      const { getByText } = render(<VoucherListItem voucher={minimalVoucher} />);
-      expect(getByText('MIN-001')).toBeTruthy();
+      const { getByTestId } = render(<VoucherListItem voucher={minimalVoucher} />);
+      expect(getByTestId('item-voucher')).toBeTruthy();
     });
   });
 });

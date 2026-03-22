@@ -169,8 +169,8 @@ describe('QrCodeSection', () => {
   describe('SVG display', () => {
     it('shows skeleton while SVG is loading', () => {
       mockUseQrSvg.mockReturnValue({ data: undefined, isLoading: true });
-      const { getByLabelText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
-      expect(getByLabelText('qr.display.svgLoading')).toBeTruthy();
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      expect(getByTestId('loading-qr')).toBeTruthy();
     });
 
     it('renders SvgXml when safe SVG is available', () => {
@@ -222,17 +222,17 @@ describe('QrCodeSection', () => {
 
   describe('copy code', () => {
     it('copies code to clipboard when code box is pressed', async () => {
-      const { getByText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
       await act(async () => {
-        fireEvent.press(getByText('COLLAB-2024'));
+        fireEvent.press(getByTestId('button-copy-qr-code'));
       });
       expect(Clipboard.setStringAsync).toHaveBeenCalledWith('COLLAB-2024');
     });
 
     it('shows alert after copying', async () => {
-      const { getByText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
       await act(async () => {
-        fireEvent.press(getByText('COLLAB-2024'));
+        fireEvent.press(getByTestId('button-copy-qr-code'));
       });
       expect(Alert.alert).toHaveBeenCalledWith(
         'collaborations.detail.copied',
@@ -245,9 +245,9 @@ describe('QrCodeSection', () => {
 
   describe('share', () => {
     it('calls Share.share with title and code', async () => {
-      const { getByText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
       await act(async () => {
-        fireEvent.press(getByText('collaborations.detail.qrShare'));
+        fireEvent.press(getByTestId('button-share-qr'));
       });
       expect(Share.share).toHaveBeenCalledWith(
         expect.objectContaining({ message: 'Coffee & Bakery Deal — COLLAB-2024' }),
@@ -255,9 +255,9 @@ describe('QrCodeSection', () => {
     });
 
     it('includes URL in share when landing URL is safe https', async () => {
-      const { getByText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
       await act(async () => {
-        fireEvent.press(getByText('collaborations.detail.qrShare'));
+        fireEvent.press(getByTestId('button-share-qr'));
       });
       expect(Share.share).toHaveBeenCalledWith(
         expect.objectContaining({ url: 'https://example.com/qr/COLLAB-2024' }),
@@ -265,11 +265,11 @@ describe('QrCodeSection', () => {
     });
 
     it('shares only code when no collaborationTitle', async () => {
-      const { getByText } = render(
+      const { getByTestId } = render(
         <QrCodeSection {...DEFAULT_PROPS} collaborationTitle={null} />,
       );
       await act(async () => {
-        fireEvent.press(getByText('collaborations.detail.qrShare'));
+        fireEvent.press(getByTestId('button-share-qr'));
       });
       expect(Share.share).toHaveBeenCalledWith(
         expect.objectContaining({ message: 'COLLAB-2024' }),
@@ -278,11 +278,11 @@ describe('QrCodeSection', () => {
 
     it('excludes http URL from share (unsafe scheme)', async () => {
       const qrCodes = [makeQrCode({ landingUrl: 'http://insecure.example.com' })];
-      const { getByText } = render(
+      const { getByTestId } = render(
         <QrCodeSection {...DEFAULT_PROPS} qrCodes={qrCodes} />,
       );
       await act(async () => {
-        fireEvent.press(getByText('collaborations.detail.qrShare'));
+        fireEvent.press(getByTestId('button-share-qr'));
       });
       const call = (Share.share as jest.Mock).mock.calls[0][0] as { url?: string };
       expect(call.url).toBeUndefined();
@@ -299,9 +299,9 @@ describe('QrCodeSection', () => {
     });
 
     it('saves QR PNG to gallery and shows success alert', async () => {
-      const { getByText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
       await act(async () => {
-        fireEvent.press(getByText('qr.display.saveToGallery'));
+        fireEvent.press(getByTestId('button-save-qr'));
       });
       await waitFor(() => {
         expect(mockFileWrite).toHaveBeenCalled();
@@ -312,11 +312,11 @@ describe('QrCodeSection', () => {
 
     it('shows error alert when qrDataUrl is null', async () => {
       const qrCodes = [makeQrCode({ qrDataUrl: null })];
-      const { getByText } = render(
+      const { getByTestId } = render(
         <QrCodeSection {...DEFAULT_PROPS} qrCodes={qrCodes} />,
       );
       await act(async () => {
-        fireEvent.press(getByText('qr.display.saveToGallery'));
+        fireEvent.press(getByTestId('button-save-qr'));
       });
       expect(Alert.alert).toHaveBeenCalledWith('qr.display.saveError');
       expect(mockFileWrite).not.toHaveBeenCalled();
@@ -324,11 +324,11 @@ describe('QrCodeSection', () => {
 
     it('shows error alert when qrDataUrl has unsupported MIME type', async () => {
       const qrCodes = [makeQrCode({ qrDataUrl: 'data:image/gif;base64,abc' })];
-      const { getByText } = render(
+      const { getByTestId } = render(
         <QrCodeSection {...DEFAULT_PROPS} qrCodes={qrCodes} />,
       );
       await act(async () => {
-        fireEvent.press(getByText('qr.display.saveToGallery'));
+        fireEvent.press(getByTestId('button-save-qr'));
       });
       expect(Alert.alert).toHaveBeenCalledWith('qr.display.saveError');
     });
@@ -337,9 +337,9 @@ describe('QrCodeSection', () => {
       (MediaLibrary.requestPermissionsAsync as jest.Mock).mockResolvedValue({
         status: MediaLibrary.PermissionStatus.DENIED,
       });
-      const { getByText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
       await act(async () => {
-        fireEvent.press(getByText('qr.display.saveToGallery'));
+        fireEvent.press(getByTestId('button-save-qr'));
       });
       expect(Alert.alert).toHaveBeenCalledWith('qr.display.permissionDenied');
       expect(mockFileWrite).not.toHaveBeenCalled();
@@ -350,11 +350,11 @@ describe('QrCodeSection', () => {
       const qrCodes = [
         makeQrCode({ qrDataUrl: `data:image/jpeg;base64,${VALID_PNG_B64}` }),
       ];
-      const { getByText } = render(
+      const { getByTestId } = render(
         <QrCodeSection {...DEFAULT_PROPS} qrCodes={qrCodes} />,
       );
       await act(async () => {
-        fireEvent.press(getByText('qr.display.saveToGallery'));
+        fireEvent.press(getByTestId('button-save-qr'));
       });
       await waitFor(() => {
         const constructorCalls = (File as jest.Mock).mock.calls;
@@ -368,11 +368,11 @@ describe('QrCodeSection', () => {
       const qrCodes = [
         makeQrCode({ qrDataUrl: `data:image/webp;base64,${VALID_PNG_B64}` }),
       ];
-      const { getByText } = render(
+      const { getByTestId } = render(
         <QrCodeSection {...DEFAULT_PROPS} qrCodes={qrCodes} />,
       );
       await act(async () => {
-        fireEvent.press(getByText('qr.display.saveToGallery'));
+        fireEvent.press(getByTestId('button-save-qr'));
       });
       await waitFor(() => {
         const constructorCalls = (File as jest.Mock).mock.calls;
@@ -388,8 +388,8 @@ describe('QrCodeSection', () => {
         new Promise<void>((resolve) => { resolveFirst = resolve; }),
       );
 
-      const { getByText } = render(<QrCodeSection {...DEFAULT_PROPS} />);
-      const button = getByText('qr.display.saveToGallery');
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      const button = getByTestId('button-save-qr');
 
       fireEvent.press(button);
       fireEvent.press(button);
@@ -410,8 +410,8 @@ describe('QrCodeSection', () => {
     });
 
     it('code pressable has accessibilityRole button', () => {
-      const { getByRole } = render(<QrCodeSection {...DEFAULT_PROPS} />);
-      expect(getByRole('button', { name: /COLLAB-2024/ })).toBeTruthy();
+      const { getByTestId } = render(<QrCodeSection {...DEFAULT_PROPS} />);
+      expect(getByTestId('button-copy-qr-code').props.accessibilityRole).toBe('button');
     });
   });
 });

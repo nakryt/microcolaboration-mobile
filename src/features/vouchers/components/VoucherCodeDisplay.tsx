@@ -55,6 +55,7 @@ export function VoucherCodeDisplay({
           <Text
             className="text-center font-mono text-2xl font-bold tracking-widest text-gray-900 dark:text-white"
             accessibilityElementsHidden
+            testID="text-voucher-code"
           >
             {code}
           </Text>
@@ -67,6 +68,7 @@ export function VoucherCodeDisplay({
         accessibilityRole="button"
         accessibilityLabel={copied ? t('vouchers.code.copied') : t('vouchers.code.copy')}
         className="w-full items-center rounded-xl bg-gray-100 px-4 py-3 active:opacity-75 dark:bg-gray-800"
+        testID="button-copy-code"
       >
         <Text className="text-sm font-semibold text-gray-700 dark:text-gray-300">
           {copied ? t('vouchers.code.copied') : t('vouchers.code.copy')}

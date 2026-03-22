@@ -10,17 +10,19 @@ describe('RegisterForm', () => {
 
   it('renders name, email, password, confirmPassword fields', () => {
     render(<RegisterForm {...defaultProps} />);
-    expect(screen.getByLabelText('Імʼя')).toBeTruthy();
-    expect(screen.getByLabelText('Email')).toBeTruthy();
+    expect(screen.getByTestId('input-name')).toBeTruthy();
+    expect(screen.getByTestId('input-email')).toBeTruthy();
+    expect(screen.getByTestId('input-password')).toBeTruthy();
+    expect(screen.getByTestId('input-confirm-password')).toBeTruthy();
   });
 
   it('shows error when passwords do not match', async () => {
     render(<RegisterForm {...defaultProps} />);
-    fireEvent.changeText(screen.getByLabelText('Email'), 'user@test.com');
-    fireEvent.changeText(screen.getByLabelText('Пароль'), 'Password1');
-    fireEvent.changeText(screen.getByLabelText('Підтвердіть пароль'), 'Password2');
+    fireEvent.changeText(screen.getByTestId('input-email'), 'user@test.com');
+    fireEvent.changeText(screen.getByTestId('input-password'), 'Password1');
+    fireEvent.changeText(screen.getByTestId('input-confirm-password'), 'Password2');
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Зареєструватись' }));
+      fireEvent.press(screen.getByTestId('button-submit'));
     });
     await waitFor(() => {
       expect(screen.getByText(/Паролі не збігаються/i)).toBeTruthy();
@@ -29,11 +31,11 @@ describe('RegisterForm', () => {
 
   it('calls onSubmit with valid data', async () => {
     render(<RegisterForm {...defaultProps} />);
-    fireEvent.changeText(screen.getByLabelText('Email'), 'user@test.com');
-    fireEvent.changeText(screen.getByLabelText('Пароль'), 'Password1');
-    fireEvent.changeText(screen.getByLabelText('Підтвердіть пароль'), 'Password1');
+    fireEvent.changeText(screen.getByTestId('input-email'), 'user@test.com');
+    fireEvent.changeText(screen.getByTestId('input-password'), 'Password1');
+    fireEvent.changeText(screen.getByTestId('input-confirm-password'), 'Password1');
     await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Зареєструватись' }));
+      fireEvent.press(screen.getByTestId('button-submit'));
     });
     await waitFor(() => {
       expect(mockOnSubmit).toHaveBeenCalled();
@@ -46,18 +48,19 @@ describe('RegisterForm', () => {
 
   it('displays apiError when provided', () => {
     render(<RegisterForm {...defaultProps} apiError="Email вже використовується" />);
+    expect(screen.getByTestId('text-api-error')).toBeTruthy();
     expect(screen.getByText('Email вже використовується')).toBeTruthy();
   });
 
   it('disables submit button while loading', () => {
     render(<RegisterForm {...defaultProps} isLoading={true} />);
-    const btn = screen.getByRole('button', { name: 'Зареєструватись' });
+    const btn = screen.getByTestId('button-submit');
     expect(btn.props.accessibilityState?.disabled).toBe(true);
   });
 
   it('shows password strength indicator when password typed', async () => {
     render(<RegisterForm {...defaultProps} />);
-    fireEvent.changeText(screen.getByLabelText('Пароль'), 'weak');
+    fireEvent.changeText(screen.getByTestId('input-password'), 'weak');
     await waitFor(() => {
       expect(screen.getByText(/слабкий пароль/i)).toBeTruthy();
     });

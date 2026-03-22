@@ -15,12 +15,13 @@ export function ActiveCollabsSection({ collabs, loading }: ActiveCollabsSectionP
   const { t } = useTranslation();
 
   return (
-    <View className="gap-3 px-4">
+    <View testID="section-active-collabs" className="gap-3 px-4">
       <View className="flex-row items-center justify-between">
-        <Text className="text-lg font-bold text-gray-900 dark:text-white">
+        <Text testID="text-active-collabs-title" className="text-lg font-bold text-gray-900 dark:text-white">
           {t('dashboard.activeCollabs.title')}
         </Text>
         <Pressable
+          testID="button-active-collabs-see-all"
           // typed-routes: /campaigns exists at app/campaigns/index.tsx — cast needed until .expo/types is regenerated
           onPress={() => router.push('/campaigns' as never)}
           accessibilityRole="button"
@@ -32,12 +33,12 @@ export function ActiveCollabsSection({ collabs, loading }: ActiveCollabsSectionP
       </View>
 
       {loading ? (
-        <View className="gap-3">
+        <View testID="skeleton-active-collabs" className="gap-3">
           <Skeleton className="h-20 w-full" rounded="lg" />
           <Skeleton className="h-20 w-full" rounded="lg" />
         </View>
       ) : collabs.length === 0 ? (
-        <View className="items-center py-6">
+        <View testID="empty-state-active-collabs" className="items-center py-6">
           <Text className="text-sm text-gray-400 dark:text-gray-500">
             {t('dashboard.activeCollabs.empty')}
           </Text>

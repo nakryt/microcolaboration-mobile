@@ -43,11 +43,8 @@ describe('VoucherCodeDisplay', () => {
 
   describe('code accessibility group', () => {
     it('renders the code text inside the component', () => {
-      // The code <Text> has accessibilityElementsHidden={true} to prevent VoiceOver
-      // from reading it character-by-character. UNSAFE_getByProps bypasses the
-      // accessibility filter so we can still assert the text node exists.
-      const { UNSAFE_getByProps } = render(<VoucherCodeDisplay {...BASE_PROPS} />);
-      const codeText = UNSAFE_getByProps({ accessibilityElementsHidden: true });
+      const { getByTestId } = render(<VoucherCodeDisplay {...BASE_PROPS} />);
+      const codeText = getByTestId('text-voucher-code');
       expect(codeText).toBeTruthy();
       expect(codeText.props.children).toBe('SAVE20-XYZ');
     });
@@ -87,8 +84,8 @@ describe('VoucherCodeDisplay', () => {
 
   describe('copy button', () => {
     it('calls Clipboard.setStringAsync with the voucher code when pressed', async () => {
-      const { getByRole } = render(<VoucherCodeDisplay {...BASE_PROPS} />);
-      const copyButton = getByRole('button');
+      const { getByTestId } = render(<VoucherCodeDisplay {...BASE_PROPS} />);
+      const copyButton = getByTestId('button-copy-code');
 
       await act(async () => {
         fireEvent.press(copyButton);
@@ -101,8 +98,8 @@ describe('VoucherCodeDisplay', () => {
     it('shows "copied" label immediately after press and reverts after timeout', async () => {
       jest.useFakeTimers();
       try {
-        const { getByRole } = render(<VoucherCodeDisplay {...BASE_PROPS} />);
-        const copyButton = getByRole('button');
+        const { getByTestId } = render(<VoucherCodeDisplay {...BASE_PROPS} />);
+        const copyButton = getByTestId('button-copy-code');
 
         // Initial state: copy label (uk.json: "Копіювати код")
         expect(copyButton.props.accessibilityLabel).toBe('Копіювати код');
@@ -112,7 +109,7 @@ describe('VoucherCodeDisplay', () => {
         });
 
         // After press: copied label (uk.json: "Код скопійовано!")
-        expect(getByRole('button').props.accessibilityLabel).toBe('Код скопійовано!');
+        expect(getByTestId('button-copy-code').props.accessibilityLabel).toBe('Код скопійовано!');
 
         // Advance past the 2000ms reset timer
         act(() => {
@@ -120,7 +117,7 @@ describe('VoucherCodeDisplay', () => {
         });
 
         // Back to copy label
-        expect(getByRole('button').props.accessibilityLabel).toBe('Копіювати код');
+        expect(getByTestId('button-copy-code').props.accessibilityLabel).toBe('Копіювати код');
       } finally {
         jest.useRealTimers();
       }

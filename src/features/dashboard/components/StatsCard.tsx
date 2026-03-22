@@ -35,6 +35,7 @@ export function StatsCard({ label, value, icon, trend, loading = false }: StatsC
   if (loading) {
     return (
       <View
+        testID="skeleton-stats-card"
         className="rounded-2xl bg-white p-4 dark:bg-gray-900"
         style={{ minWidth: 140, ...CARD_SHADOW }}
         accessibilityLabel={label}
@@ -48,20 +49,21 @@ export function StatsCard({ label, value, icon, trend, loading = false }: StatsC
 
   return (
     <View
+      testID="card-stats"
       className="rounded-2xl bg-white p-4 dark:bg-gray-900"
       style={{ minWidth: 140, ...CARD_SHADOW }}
       accessibilityLabel={`${label}: ${value}`}
     >
       {icon != null && <View className="mb-2">{icon}</View>}
       <View className="flex-row items-end gap-1">
-        <Text className="text-3xl font-bold text-gray-900 dark:text-white">{value}</Text>
+        <Text testID="text-stats-value" className="text-3xl font-bold text-gray-900 dark:text-white">{value}</Text>
         {trend != null && (
-          <Text className={cn('mb-1 text-sm font-semibold', trendColor[trend])}>
+          <Text testID="text-stats-trend" className={cn('mb-1 text-sm font-semibold', trendColor[trend])}>
             {trendSymbol[trend]}
           </Text>
         )}
       </View>
-      <Text className="mt-1 text-xs text-gray-500 dark:text-gray-400">{label}</Text>
+      <Text testID="text-stats-label" className="mt-1 text-xs text-gray-500 dark:text-gray-400">{label}</Text>
     </View>
   );
 }

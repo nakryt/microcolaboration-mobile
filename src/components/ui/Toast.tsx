@@ -56,8 +56,8 @@ function ToastRow({ toast, onDismiss }: ToastRowProps) {
   }));
 
   return (
-    <Animated.View style={style}>
-      <Pressable onPress={handleDismiss}>
+    <Animated.View style={style} testID={`toast-row-${toast.id}`}>
+      <Pressable onPress={handleDismiss} testID={`toast-dismiss-${toast.id}`}>
         <View
           className={cn(
             'mb-2 rounded-xl px-4 py-3 shadow-md',
@@ -65,8 +65,11 @@ function ToastRow({ toast, onDismiss }: ToastRowProps) {
           )}
           accessibilityRole="alert"
           accessibilityLiveRegion="polite"
+          testID={`toast-${toast.id}`}
         >
-          <Text className="text-sm font-medium text-white">{toast.message}</Text>
+          <Text className="text-sm font-medium text-white" testID={`toast-message-${toast.id}`}>
+            {toast.message}
+          </Text>
         </View>
       </Pressable>
     </Animated.View>
@@ -85,6 +88,7 @@ export function Toast() {
       className="absolute inset-x-0 px-4"
       style={{ bottom: insets.bottom + 16 }}
       pointerEvents="box-none"
+      testID="toast-container"
     >
       {toasts.map((toast) => (
         <ToastRow key={toast.id} toast={toast} onDismiss={dismiss} />

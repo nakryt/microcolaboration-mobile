@@ -132,8 +132,8 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
       onClose={onClose}
       enablePanDownToClose
     >
-      <BottomSheetView className="flex-1 px-5 pb-8">
-        <Text className="mb-5 text-xl font-bold text-gray-900 dark:text-white">
+      <BottomSheetView testID="modal-collaboration" className="flex-1 px-5 pb-8">
+        <Text testID="text-collaboration-title" className="mb-5 text-xl font-bold text-gray-900 dark:text-white">
           {t('matches.collab.title')}
         </Text>
 
@@ -142,12 +142,13 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
           {t('matches.collab.templateLabel')} *
         </Text>
         {templatesLoading ? (
-          <ActivityIndicator size="small" />
+          <ActivityIndicator testID="skeleton-templates" size="small" />
         ) : (
-          <View className="mb-1 flex-row flex-wrap gap-2">
+          <View testID="section-templates" className="mb-1 flex-row flex-wrap gap-2">
             {templates.map((tpl) => (
               <Pressable
                 key={tpl.id}
+                testID={`button-template-${tpl.id}`}
                 onPress={() => setValue('templateId', tpl.id, { shouldValidate: true })}
                 accessibilityRole="button"
                 accessibilityLabel={`${t('matches.collab.templateLabel')} ${tpl.name}`}
@@ -174,7 +175,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
           </View>
         )}
         {errors.templateId && (
-          <Text className="mb-2 text-xs text-red-500">{errors.templateId.message}</Text>
+          <Text testID="error-template" className="mb-2 text-xs text-red-500">{errors.templateId.message}</Text>
         )}
 
         {/* Title */}
@@ -186,6 +187,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
           name="title"
           render={({ field: { onChange, onBlur, value } }) => (
             <BottomSheetTextInput
+              testID="input-collaboration-title"
               value={value}
               onChangeText={onChange}
               onBlur={onBlur}
@@ -197,7 +199,7 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
           )}
         />
         {errors.title && (
-          <Text className="mb-2 text-xs text-red-500">{errors.title.message}</Text>
+          <Text testID="error-collaboration-title" className="mb-2 text-xs text-red-500">{errors.title.message}</Text>
         )}
 
         {/* Start date */}
@@ -233,11 +235,12 @@ export const StartCollaborationModal = forwardRef<BottomSheet, StartCollaboratio
 
         {/* Server error */}
         {mutationError && (
-          <Text className="mb-3 text-sm text-red-500">{mutationError.message}</Text>
+          <Text testID="error-server" className="mb-3 text-sm text-red-500">{mutationError.message}</Text>
         )}
 
         {/* Submit */}
         <Pressable
+          testID="button-collaboration-submit"
           onPress={() => void handleSubmit(onSubmit)()}
           disabled={isPending}
           accessibilityRole="button"

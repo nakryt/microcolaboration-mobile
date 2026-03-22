@@ -22,7 +22,7 @@ export const StatsGrid = React.memo(function StatsGrid({ stats }: StatsGridProps
   const conversionRateSuffix = `${conversionRate.toFixed(1)}%`;
 
   return (
-    <View className="gap-3 px-4">
+    <View testID="grid-stats" className="gap-3 px-4">
       {/* Row 1 */}
       <View className="flex-row gap-3">
         <StatCard

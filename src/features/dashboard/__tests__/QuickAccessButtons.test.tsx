@@ -26,26 +26,26 @@ describe('QuickAccessButtons', () => {
 
   it('renders all three quick access buttons', () => {
     render(<QuickAccessButtons />);
-    expect(screen.getByLabelText('dashboard.quickAccess.discover')).toBeTruthy();
-    expect(screen.getByLabelText('dashboard.quickAccess.chat')).toBeTruthy();
-    expect(screen.getByLabelText('dashboard.quickAccess.campaigns')).toBeTruthy();
+    expect(screen.getByTestId('button-quick-discover')).toBeTruthy();
+    expect(screen.getByTestId('button-quick-chat')).toBeTruthy();
+    expect(screen.getByTestId('button-quick-campaigns')).toBeTruthy();
   });
 
   it('navigates to discover tab when Discover button is pressed', () => {
     render(<QuickAccessButtons />);
-    fireEvent.press(screen.getByLabelText('dashboard.quickAccess.discover'));
+    fireEvent.press(screen.getByTestId('button-quick-discover'));
     expect(mockPush).toHaveBeenCalledWith('/(tabs)/discover');
   });
 
   it('navigates to chat tab when Chat button is pressed', () => {
     render(<QuickAccessButtons />);
-    fireEvent.press(screen.getByLabelText('dashboard.quickAccess.chat'));
+    fireEvent.press(screen.getByTestId('button-quick-chat'));
     expect(mockPush).toHaveBeenCalledWith('/(tabs)/chat');
   });
 
   it('navigates to campaigns when Campaigns button is pressed', () => {
     render(<QuickAccessButtons />);
-    fireEvent.press(screen.getByLabelText('dashboard.quickAccess.campaigns'));
+    fireEvent.press(screen.getByTestId('button-quick-campaigns'));
     expect(mockPush).toHaveBeenCalledWith('/campaigns');
   });
 });

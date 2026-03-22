@@ -52,8 +52,9 @@ export function VoucherStatusBadge({ status, className }: VoucherStatusBadgeProp
     <View
       className={cn('rounded-full px-2.5 py-0.5', styles.container, className)}
       accessibilityRole="text"
+      testID="badge-voucher-status"
     >
-      <Text className={cn('text-xs font-semibold', styles.text)}>
+      <Text className={cn('text-xs font-semibold', styles.text)} testID="text-status-label">
         {STATUS_LABELS[status]}
       </Text>
     </View>

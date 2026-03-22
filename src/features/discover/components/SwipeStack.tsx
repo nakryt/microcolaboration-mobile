@@ -88,7 +88,7 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
   const visible = queue.slice(0, STACK_VISIBLE);
 
   return (
-    <View style={{ height: CARD_HEIGHT, position: 'relative' }}>
+    <View testID="stack-swipe" style={{ height: CARD_HEIGHT, position: 'relative' }}>
       {visible
         .slice()
         .reverse()

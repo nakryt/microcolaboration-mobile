@@ -42,6 +42,7 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
         style={{ textAlignVertical: 'center' }}
         onSubmitEditing={handleSend}
         blurOnSubmit={false}
+        testID="input-message"
       />
       <Pressable
         onPress={handleSend}
@@ -52,6 +53,7 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
         className={`min-h-[48px] min-w-[48px] items-center justify-center rounded-full ${
           canSend ? 'bg-blue-500' : 'bg-gray-200 dark:bg-gray-700'
         }`}
+        testID="button-send"
       >
         <ArrowUp
           size={20}

@@ -16,6 +16,7 @@ interface TextAreaProps {
   disabled?: boolean;
   className?: string;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 export function TextArea({
@@ -31,13 +32,19 @@ export function TextArea({
   disabled = false,
   className,
   accessibilityLabel,
+  testID,
 }: TextAreaProps) {
   const minHeight = rows * 24;
 
   return (
-    <View className="gap-1.5">
+    <View className="gap-1.5" testID={testID}>
       {label && (
-        <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</Text>
+        <Text
+          className="text-sm font-medium text-gray-700 dark:text-gray-300"
+          testID={testID ? `${testID}-label` : undefined}
+        >
+          {label}
+        </Text>
       )}
       <TextInput
         value={value}
@@ -50,6 +57,7 @@ export function TextArea({
         editable={!disabled}
         textAlignVertical="top"
         style={{ minHeight }}
+        testID={testID ? `${testID}-input` : 'textarea-input'}
         className={cn(
           'rounded-xl border px-4 py-3 text-base text-gray-900 dark:text-white',
           error

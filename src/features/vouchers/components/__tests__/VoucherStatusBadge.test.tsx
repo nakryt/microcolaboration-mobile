@@ -32,49 +32,42 @@ const ALL_STATUSES: VoucherStatus[] = [
 describe('VoucherStatusBadge', () => {
   describe('label rendering', () => {
     it.each(ALL_STATUSES)('renders correct label for status "%s"', (status) => {
-      const { getByText } = render(<VoucherStatusBadge status={status} />);
-      expect(getByText(STATUS_LABELS[status])).toBeTruthy();
+      const { getByTestId } = render(<VoucherStatusBadge status={status} />);
+      expect(getByTestId('text-status-label').props.children).toBe(STATUS_LABELS[status]);
     });
   });
 
   describe('accessibility', () => {
     it('has accessibilityRole="text" on the container View', () => {
-      const { getByRole } = render(<VoucherStatusBadge status="active" />);
-      expect(getByRole('text')).toBeTruthy();
+      const { getByTestId } = render(<VoucherStatusBadge status="active" />);
+      expect(getByTestId('badge-voucher-status').props.accessibilityRole).toBe('text');
     });
   });
 
   describe('CSS class variants', () => {
-    // getByRole('text') resolves to the inner <Text> element in RNTL because React Native
-    // maps accessibilityRole="text" on a View to the text role. We use UNSAFE_getAllByProps
-    // to target the outer container View directly by its accessibilityRole prop.
     it.each(ALL_STATUSES)(
       'applies correct background class for status "%s"',
       (status) => {
-        const { UNSAFE_getAllByProps } = render(<VoucherStatusBadge status={status} />);
-        // The outer View has accessibilityRole="text" and carries the bg class
-        const containers = UNSAFE_getAllByProps({ accessibilityRole: 'text' });
-        const outerContainer = containers[0];
-        expect(outerContainer).toBeTruthy();
-        expect(outerContainer.props.className).toContain(STATUS_BG_CLASSES[status]);
+        const { getByTestId } = render(<VoucherStatusBadge status={status} />);
+        const container = getByTestId('badge-voucher-status');
+        expect(container.props.className).toContain(STATUS_BG_CLASSES[status]);
       },
     );
   });
 
   describe('className prop', () => {
     it('appends custom className to the container', () => {
-      const { UNSAFE_getAllByProps } = render(
+      const { getByTestId } = render(
         <VoucherStatusBadge status="active" className="mt-2 custom-class" />,
       );
-      const containers = UNSAFE_getAllByProps({ accessibilityRole: 'text' });
-      const outerContainer = containers[0];
-      expect(outerContainer.props.className).toContain('mt-2');
-      expect(outerContainer.props.className).toContain('custom-class');
+      const container = getByTestId('badge-voucher-status');
+      expect(container.props.className).toContain('mt-2');
+      expect(container.props.className).toContain('custom-class');
     });
 
     it('renders without error when className is omitted', () => {
-      const { getByRole } = render(<VoucherStatusBadge status="expired" />);
-      expect(getByRole('text')).toBeTruthy();
+      const { getByTestId } = render(<VoucherStatusBadge status="expired" />);
+      expect(getByTestId('badge-voucher-status')).toBeTruthy();
     });
   });
 });

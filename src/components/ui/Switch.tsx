@@ -8,6 +8,7 @@ interface SwitchProps {
   disabled?: boolean;
   className?: string;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 export function Switch({
@@ -17,6 +18,7 @@ export function Switch({
   disabled = false,
   className,
   accessibilityLabel,
+  testID,
 }: SwitchProps) {
   const colorScheme = useColorScheme();
   const trackFalse = colorScheme === 'dark' ? '#4b5563' : '#d1d5db';
@@ -24,9 +26,14 @@ export function Switch({
   const thumbColor = '#ffffff';
 
   return (
-    <View className={cn('flex-row items-center justify-between gap-3', className)}>
+    <View className={cn('flex-row items-center justify-between gap-3', className)} testID={testID}>
       {label && (
-        <Text className="flex-1 text-base text-gray-900 dark:text-white">{label}</Text>
+        <Text
+          className="flex-1 text-base text-gray-900 dark:text-white"
+          testID={testID ? `${testID}-label` : undefined}
+        >
+          {label}
+        </Text>
       )}
       <RNSwitch
         value={value}
@@ -38,6 +45,7 @@ export function Switch({
         accessibilityRole="switch"
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityState={{ checked: value, disabled }}
+        testID={testID ? `${testID}-switch` : undefined}
       />
     </View>
   );

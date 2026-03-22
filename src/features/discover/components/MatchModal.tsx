@@ -53,13 +53,14 @@ export function MatchModal({
       onRequestClose={onContinue}
       accessibilityViewIsModal
     >
-      <View className="flex-1 items-center justify-center bg-black/70 px-6">
+      <View testID="modal-match-backdrop" className="flex-1 items-center justify-center bg-black/70 px-6">
         <Animated.View
+          testID="modal-match"
           className="w-full rounded-3xl bg-white p-8 dark:bg-gray-900"
           style={cardStyle}
         >
           {/* Title */}
-          <Text className="text-center text-2xl font-bold text-gray-900 dark:text-white">
+          <Text testID="text-match-title" className="text-center text-2xl font-bold text-gray-900 dark:text-white">
             {t('discover.matchModal.title')}
           </Text>
 
@@ -85,12 +86,13 @@ export function MatchModal({
           </View>
 
           {/* Partner name */}
-          <Text className="mt-4 text-center text-lg font-semibold text-gray-800 dark:text-gray-200">
+          <Text testID="text-match-partner-name" className="mt-4 text-center text-lg font-semibold text-gray-800 dark:text-gray-200">
             {partnerName}
           </Text>
 
           {/* Write button */}
           <Pressable
+            testID="button-match-chat"
             onPress={onChat}
             accessibilityRole="button"
             accessibilityLabel={t('discover.matchModal.chat')}
@@ -102,6 +104,7 @@ export function MatchModal({
 
           {/* Continue button */}
           <Pressable
+            testID="button-match-continue"
             onPress={onContinue}
             accessibilityRole="button"
             accessibilityLabel={t('discover.matchModal.continue')}

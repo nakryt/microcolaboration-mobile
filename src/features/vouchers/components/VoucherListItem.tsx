@@ -28,11 +28,12 @@ export const VoucherListItem = React.memo(function VoucherListItem({
       accessibilityRole="button"
       accessibilityLabel={`${voucher.code} ${voucher.discountPercent}% ${t('vouchers.discount', { percent: voucher.discountPercent })}`}
       className="active:opacity-75"
+      testID="item-voucher"
     >
       <Card className="gap-2">
         {/* Top row: code + discount badge */}
         <View className="flex-row items-center justify-between">
-          <Text className="font-mono text-base font-bold tracking-widest text-gray-900 dark:text-white">
+          <Text className="font-mono text-base font-bold tracking-widest text-gray-900 dark:text-white" testID="text-voucher-title">
             {voucher.code}
           </Text>
           <Badge

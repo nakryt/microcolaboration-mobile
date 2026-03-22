@@ -21,10 +21,10 @@ export const TopPartnersList = React.memo(function TopPartnersList({
         {t('analytics.topPartners')}
       </Text>
 
-      <View className="overflow-hidden rounded-xl bg-white dark:bg-gray-900">
+      <View testID="list-partners" className="overflow-hidden rounded-xl bg-white dark:bg-gray-900">
         {partners.length === 0 ? (
           <View className="items-center px-4 py-10">
-            <Text className="text-sm text-gray-500 dark:text-gray-400">
+            <Text testID="text-empty-partners" className="text-sm text-gray-500 dark:text-gray-400">
               {t('analytics.noPartners')}
             </Text>
           </View>

@@ -267,6 +267,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
           accessibilityRole="button"
           accessibilityLabel={t('onboarding.step2.useMyLocation')}
           accessibilityState={{ busy: locating }}
+          testID="button-detect-location"
           className="flex-row items-center justify-center gap-2 rounded-xl border border-blue-500 bg-blue-50 py-3 dark:bg-blue-950"
         >
           {locating ? (
@@ -314,6 +315,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
               error={errors.city?.message}
               placeholder="Київ"
               accessibilityLabel="Місто"
+              testID="input-city"
             />
           )}
         />
@@ -330,6 +332,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
               error={errors.location?.message}
               placeholder={t('onboarding.step2.searchPlaceholder')}
               accessibilityLabel="Адреса бізнесу"
+              testID="input-location"
               rightElement={
                 searching ? <ActivityIndicator size="small" color={iconColors.primaryLight} /> : undefined
               }

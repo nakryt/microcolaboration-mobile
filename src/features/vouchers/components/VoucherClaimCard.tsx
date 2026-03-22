@@ -66,7 +66,7 @@ export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
       >
         {/* Offer card */}
         <View className="items-center gap-2 rounded-2xl bg-white p-6 shadow-sm dark:bg-gray-900">
-          <Text className="text-6xl font-extrabold text-indigo-500">
+          <Text className="text-6xl font-extrabold text-indigo-500" testID="text-voucher-title">
             {preview.discountPercent}%
           </Text>
           <Text className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -94,6 +94,7 @@ export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
             autoCorrect={false}
             textContentType="emailAddress"
             accessibilityLabel={t('vouchers.claim.emailLabel')}
+            testID="input-customer-email"
           />
           {isEmailInvalid ? (
             <Text className="text-sm text-red-500">
@@ -108,6 +109,7 @@ export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
             keyboardType="phone-pad"
             textContentType="telephoneNumber"
             accessibilityLabel={t('vouchers.claim.phoneLabel')}
+            testID="input-customer-phone"
           />
         </View>
 
@@ -126,6 +128,7 @@ export function VoucherClaimCard({ preview }: VoucherClaimCardProps) {
           size="lg"
           accessibilityLabel={t('vouchers.claim.claimButton')}
           className="w-full"
+          testID="button-claim"
         >
           {isPending ? t('vouchers.claim.claiming') : t('vouchers.claim.claimButton')}
         </Button>

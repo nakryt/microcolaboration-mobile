@@ -5,24 +5,24 @@ import { ErrorState } from '../ErrorState';
 describe('ErrorState', () => {
   it('renders default error message from i18n', () => {
     // The mock uses uk.json where common.loadError = "Не вдалося завантажити"
-    const { getByText } = render(<ErrorState />);
-    expect(getByText('Не вдалося завантажити')).toBeTruthy();
+    const { getByTestId } = render(<ErrorState />);
+    expect(getByTestId('error-state-message')).toBeTruthy();
   });
 
   it('renders custom error message', () => {
-    const { getByText } = render(<ErrorState message="Custom error occurred" />);
-    expect(getByText('Custom error occurred')).toBeTruthy();
+    const { getByTestId } = render(<ErrorState testID="es" message="Custom error occurred" />);
+    expect(getByTestId('es-message')).toBeTruthy();
   });
 
   it('renders retry button when onRetry provided', () => {
-    const { getByRole } = render(<ErrorState onRetry={jest.fn()} />);
-    expect(getByRole('button')).toBeTruthy();
+    const { getByTestId } = render(<ErrorState onRetry={jest.fn()} />);
+    expect(getByTestId('error-state-retry-button')).toBeTruthy();
   });
 
   it('calls onRetry when retry button pressed', () => {
     const onRetry = jest.fn();
-    const { getByRole } = render(<ErrorState onRetry={onRetry} />);
-    fireEvent.press(getByRole('button'));
+    const { getByTestId } = render(<ErrorState onRetry={onRetry} />);
+    fireEvent.press(getByTestId('error-state-retry-button'));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

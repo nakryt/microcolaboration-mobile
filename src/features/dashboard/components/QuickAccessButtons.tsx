@@ -8,12 +8,14 @@ interface QuickAccessButtonProps {
   icon: React.ReactNode;
   label: string;
   accessibilityLabel: string;
+  testID: string;
   onPress: () => void;
 }
 
-function QuickAccessButton({ icon, label, accessibilityLabel, onPress }: QuickAccessButtonProps) {
+function QuickAccessButton({ icon, label, accessibilityLabel, testID, onPress }: QuickAccessButtonProps) {
   return (
     <Pressable
+      testID={testID}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
@@ -33,20 +35,23 @@ export function QuickAccessButtons() {
   const iconColor = colorScheme === 'dark' ? iconColors.primaryDark : iconColors.primaryLight;
 
   return (
-    <View className="flex-row justify-around px-4">
+    <View testID="section-quick-access" className="flex-row justify-around px-4">
       <QuickAccessButton
+        testID="button-quick-discover"
         icon={<Ionicons name="search-outline" size={28} color={iconColor} />}
         label={t('dashboard.quickAccess.discover')}
         accessibilityLabel={t('dashboard.quickAccess.discover')}
         onPress={() => router.push('/(tabs)/discover')}
       />
       <QuickAccessButton
+        testID="button-quick-chat"
         icon={<Ionicons name="chatbubbles-outline" size={28} color={iconColor} />}
         label={t('dashboard.quickAccess.chat')}
         accessibilityLabel={t('dashboard.quickAccess.chat')}
         onPress={() => router.push('/(tabs)/chat')}
       />
       <QuickAccessButton
+        testID="button-quick-campaigns"
         icon={<Ionicons name="megaphone-outline" size={28} color={iconColor} />}
         label={t('dashboard.quickAccess.campaigns')}
         accessibilityLabel={t('dashboard.quickAccess.campaigns')}

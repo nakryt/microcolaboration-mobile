@@ -11,9 +11,10 @@ interface TabsProps {
   activeKey: string;
   onTabChange: (key: string) => void;
   className?: string;
+  testID?: string;
 }
 
-export function Tabs({ tabs, activeKey, onTabChange, className }: TabsProps) {
+export function Tabs({ tabs, activeKey, onTabChange, className, testID }: TabsProps) {
   return (
     <ScrollView
       horizontal
@@ -21,6 +22,7 @@ export function Tabs({ tabs, activeKey, onTabChange, className }: TabsProps) {
       className={cn('flex-grow-0', className)}
       contentContainerClassName="px-4 gap-1"
       accessibilityRole="tablist"
+      testID={testID ?? 'tabs-container'}
     >
       {tabs.map((tab) => {
         const isActive = tab.key === activeKey;
@@ -31,6 +33,7 @@ export function Tabs({ tabs, activeKey, onTabChange, className }: TabsProps) {
             accessibilityRole="tab"
             accessibilityLabel={tab.label}
             accessibilityState={{ selected: isActive }}
+            testID={testID ? `${testID}-tab-${tab.key}` : `tab-${tab.key}`}
             className="min-h-[48px] items-center justify-center px-4 py-3"
           >
             <Text

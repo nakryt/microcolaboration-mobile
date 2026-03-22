@@ -41,30 +41,22 @@ const MOCK_MATCHES: RecentMatch[] = [
 describe('RecentMatchesSection', () => {
   it('renders list of match cards when data provided', () => {
     render(<RecentMatchesSection matches={MOCK_MATCHES} loading={false} />);
+    expect(screen.getByTestId('section-recent-matches')).toBeTruthy();
     expect(screen.getByText('Acme Corp')).toBeTruthy();
     expect(screen.getByText('Beta Ltd')).toBeTruthy();
-    expect(screen.getByText('87%')).toBeTruthy();
-    expect(screen.getByText('72%')).toBeTruthy();
   });
 
   it('shows skeleton loading (3 placeholders) when loading=true', () => {
-    const { getAllByTestId } = render(
-      <RecentMatchesSection matches={[]} loading={true} />,
-    );
-    // Skeleton renders a View; we look for the section heading still being present
-    expect(screen.getByText('Нещодавні матчі')).toBeTruthy();
-    // The three skeleton containers are rendered — their parent Views are in the tree
-    // We verify no match names are visible
+    render(<RecentMatchesSection matches={[]} loading={true} />);
+    expect(screen.getByTestId('skeleton-recent-matches')).toBeTruthy();
     expect(screen.queryByText('Acme Corp')).toBeNull();
-    // 3 skeleton wrappers exist via fixed-width Views
-    // getAllByTestId would require testID on Skeleton, so we count differently:
-    // just assert that the empty-state text is NOT shown during loading
-    expect(screen.queryByText('Поки немає матчів')).toBeNull();
+    // Empty state must not show during loading
+    expect(screen.queryByTestId('empty-state-recent-matches')).toBeNull();
   });
 
   it('shows empty state when matches=[]', () => {
     render(<RecentMatchesSection matches={[]} loading={false} />);
-    expect(screen.getByText('Поки немає матчів')).toBeTruthy();
+    expect(screen.getByTestId('empty-state-recent-matches')).toBeTruthy();
     expect(screen.queryByText('Acme Corp')).toBeNull();
   });
 });

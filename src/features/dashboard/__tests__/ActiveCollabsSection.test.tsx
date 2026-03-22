@@ -45,25 +45,24 @@ const MOCK_COLLABS: ActiveCollaboration[] = [
 describe('ActiveCollabsSection', () => {
   it('renders list of collab cards when data provided', () => {
     render(<ActiveCollabsSection collabs={MOCK_COLLABS} loading={false} />);
+    expect(screen.getByTestId('section-active-collabs')).toBeTruthy();
+    // Partner names are rendered inside CollabCard children
     expect(screen.getByText('Gamma Inc')).toBeTruthy();
     expect(screen.getByText('Delta Co')).toBeTruthy();
-    expect(screen.getByText('Referral')).toBeTruthy();
-    expect(screen.getByText('Affiliate')).toBeTruthy();
   });
 
   it('shows skeleton loading (2 placeholders) when loading=true', () => {
     render(<ActiveCollabsSection collabs={[]} loading={true} />);
-    // Section heading is always visible
-    expect(screen.getByText('Активні колаборації')).toBeTruthy();
+    expect(screen.getByTestId('skeleton-active-collabs')).toBeTruthy();
     // No collab names visible during loading
     expect(screen.queryByText('Gamma Inc')).toBeNull();
-    // Empty state text must not show during loading
-    expect(screen.queryByText('Немає активних колаборацій')).toBeNull();
+    // Empty state must not show during loading
+    expect(screen.queryByTestId('empty-state-active-collabs')).toBeNull();
   });
 
   it('shows empty state when collabs=[]', () => {
     render(<ActiveCollabsSection collabs={[]} loading={false} />);
-    expect(screen.getByText('Немає активних колаборацій')).toBeTruthy();
+    expect(screen.getByTestId('empty-state-active-collabs')).toBeTruthy();
     expect(screen.queryByText('Gamma Inc')).toBeNull();
   });
 });

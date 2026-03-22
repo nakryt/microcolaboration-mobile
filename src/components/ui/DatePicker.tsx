@@ -19,6 +19,7 @@ interface DatePickerProps {
   disabled?: boolean;
   className?: string;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 function pad(n: number): string {
@@ -44,6 +45,7 @@ export function DatePicker({
   disabled = false,
   className,
   accessibilityLabel,
+  testID,
 }: DatePickerProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -100,9 +102,14 @@ export function DatePicker({
     'h-12 flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 text-center text-base text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white';
 
   return (
-    <View className="gap-1.5">
+    <View className="gap-1.5" testID={testID}>
       {label && (
-        <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</Text>
+        <Text
+          className="text-sm font-medium text-gray-700 dark:text-gray-300"
+          testID={testID ? `${testID}-label` : undefined}
+        >
+          {label}
+        </Text>
       )}
 
       <Pressable
@@ -110,6 +117,7 @@ export function DatePicker({
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? label}
         accessibilityState={{ disabled }}
+        testID={testID ? `${testID}-trigger` : 'date-picker-trigger'}
         className={cn(
           'h-12 flex-row items-center rounded-xl border px-4',
           error
@@ -155,6 +163,7 @@ export function DatePicker({
                   maxLength={2}
                   className={inputClass}
                   accessibilityLabel={t('datePicker.day')}
+                  testID={testID ? `${testID}-input-day` : 'date-picker-input-day'}
                 />
               </View>
               <View className="flex-1 gap-1">
@@ -168,6 +177,7 @@ export function DatePicker({
                   maxLength={2}
                   className={inputClass}
                   accessibilityLabel={t('datePicker.month')}
+                  testID={testID ? `${testID}-input-month` : 'date-picker-input-month'}
                 />
               </View>
               <View className="flex-1 gap-1">
@@ -181,13 +191,18 @@ export function DatePicker({
                   maxLength={4}
                   className={inputClass}
                   accessibilityLabel={t('datePicker.year')}
+                  testID={testID ? `${testID}-input-year` : 'date-picker-input-year'}
                 />
               </View>
             </View>
 
             <FormError message={localError} />
 
-            <Button onPress={handleConfirm} variant="primary">
+            <Button
+              onPress={handleConfirm}
+              variant="primary"
+              testID={testID ? `${testID}-confirm-button` : 'date-picker-confirm-button'}
+            >
               {t('datePicker.confirm')}
             </Button>
           </View>

@@ -61,7 +61,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
     return (
       <View className="gap-5 px-4">
         <View>
-          <Text className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
+          <Text testID="text-title" className="mb-1 text-2xl font-bold text-gray-900 dark:text-white">
             {t('onboarding.step1.title')}
           </Text>
           <Text className="text-base text-gray-500 dark:text-gray-400">
@@ -83,6 +83,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                 maxLength={200}
                 placeholder={t('onboarding.step1.namePlaceholder')}
                 accessibilityLabel={t('onboarding.step1.nameLabel')}
+                testID="input-name"
               />
               <Text className="text-right text-xs text-gray-400">
                 {(value ?? '').length}/200
@@ -109,6 +110,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                 placeholder={t('onboarding.step1.descriptionPlaceholder')}
                 placeholderTextColor={placeholderColor}
                 accessibilityLabel={t('onboarding.step1.descriptionLabel')}
+                testID="input-description"
                 className={cn(
                   'min-h-[96px] rounded-xl border px-4 py-3 text-base text-gray-900 dark:text-white',
                   errors.description
@@ -135,6 +137,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
             onPress={() => setShowCategories(true)}
             accessibilityRole="button"
             accessibilityLabel={t('onboarding.step1.categoryPlaceholder')}
+            testID="button-category-picker"
             className={cn(
               'h-12 flex-row items-center justify-between rounded-xl border px-4',
               'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',

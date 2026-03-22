@@ -4,49 +4,50 @@ import { Checkbox } from '../Checkbox';
 
 describe('Checkbox', () => {
   it('renders unchecked by default', () => {
-    const { getByRole } = render(
-      <Checkbox value={false} onValueChange={jest.fn()} accessibilityLabel="Accept terms" />,
+    const { getByTestId } = render(
+      <Checkbox testID="cb" value={false} onValueChange={jest.fn()} accessibilityLabel="Accept terms" />,
     );
-    const checkbox = getByRole('checkbox');
-    expect(checkbox.props.accessibilityState.checked).toBe(false);
+    expect(getByTestId('cb').props.accessibilityState.checked).toBe(false);
   });
 
   it('calls onValueChange with true when pressed while unchecked', () => {
     const onValueChange = jest.fn();
-    const { getByRole } = render(
-      <Checkbox value={false} onValueChange={onValueChange} accessibilityLabel="Accept terms" />,
+    const { getByTestId } = render(
+      <Checkbox testID="cb" value={false} onValueChange={onValueChange} accessibilityLabel="Accept terms" />,
     );
-    fireEvent.press(getByRole('checkbox'));
+    fireEvent.press(getByTestId('cb'));
     expect(onValueChange).toHaveBeenCalledWith(true);
   });
 
   it('renders with label', () => {
     const { getByText } = render(
-      <Checkbox value={false} onValueChange={jest.fn()} label="Accept terms" />,
+      <Checkbox testID="cb" value={false} onValueChange={jest.fn()} label="Accept terms" />,
     );
+    // Label text is a content assertion — acceptable use of getByText
     expect(getByText('Accept terms')).toBeTruthy();
   });
 
   it('has correct accessibilityRole', () => {
     const { getByRole } = render(
-      <Checkbox value={true} onValueChange={jest.fn()} accessibilityLabel="Option" />,
+      <Checkbox testID="cb" value={true} onValueChange={jest.fn()} accessibilityLabel="Option" />,
     );
+    // Keeping getByRole for semantic role assertion
     expect(getByRole('checkbox')).toBeTruthy();
   });
 
   it('does not call onValueChange when disabled', () => {
     const onValueChange = jest.fn();
-    const { getByRole } = render(
-      <Checkbox value={false} onValueChange={onValueChange} accessibilityLabel="Accept" disabled />,
+    const { getByTestId } = render(
+      <Checkbox testID="cb" value={false} onValueChange={onValueChange} accessibilityLabel="Accept" disabled />,
     );
-    fireEvent.press(getByRole('checkbox'));
+    fireEvent.press(getByTestId('cb'));
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
   it('reflects disabled in accessibilityState', () => {
-    const { getByRole } = render(
-      <Checkbox value={false} onValueChange={jest.fn()} accessibilityLabel="Accept" disabled />,
+    const { getByTestId } = render(
+      <Checkbox testID="cb" value={false} onValueChange={jest.fn()} accessibilityLabel="Accept" disabled />,
     );
-    expect(getByRole('checkbox').props.accessibilityState.disabled).toBe(true);
+    expect(getByTestId('cb').props.accessibilityState.disabled).toBe(true);
   });
 });

@@ -28,8 +28,8 @@ describe('Step1BasicInfo', () => {
 
   it('renders name and description fields', () => {
     renderStep();
-    expect(screen.getByPlaceholderText("Кав'ярня 'Смородина'")).toBeTruthy();
-    expect(screen.getByPlaceholderText('Коротко про ваш бізнес...')).toBeTruthy();
+    expect(screen.getByTestId('input-name')).toBeTruthy();
+    expect(screen.getByTestId('input-description')).toBeTruthy();
   });
 
   it('shows char count for name field', () => {
@@ -39,8 +39,7 @@ describe('Step1BasicInfo', () => {
 
   it('updates char count as user types name', async () => {
     renderStep();
-    const nameInput = screen.getByPlaceholderText("Кав'ярня 'Смородина'");
-    fireEvent.changeText(nameInput, 'My Shop');
+    fireEvent.changeText(screen.getByTestId('input-name'), 'My Shop');
     await waitFor(() => {
       expect(screen.getByText('7/200')).toBeTruthy();
     });
@@ -68,8 +67,7 @@ describe('Step1BasicInfo', () => {
 
   it('calls onValidSubmit with correct data when name is provided', async () => {
     const { ref } = renderStep();
-    const nameInput = screen.getByPlaceholderText("Кав'ярня 'Смородина'");
-    fireEvent.changeText(nameInput, "Моя кав'ярня");
+    fireEvent.changeText(screen.getByTestId('input-name'), "Моя кав'ярня");
 
     await act(async () => {
       await ref.current?.submit();
@@ -95,13 +93,12 @@ describe('Step1BasicInfo', () => {
 
   it('renders category selector button', () => {
     renderStep();
-    expect(screen.getByRole('button', { name: 'Оберіть категорію' })).toBeTruthy();
+    expect(screen.getByTestId('button-category-picker')).toBeTruthy();
   });
 
   it('returns true from submit with valid data', async () => {
     const { ref } = renderStep();
-    const nameInput = screen.getByPlaceholderText("Кав'ярня 'Смородина'");
-    fireEvent.changeText(nameInput, 'Valid Name');
+    fireEvent.changeText(screen.getByTestId('input-name'), 'Valid Name');
 
     let result: boolean | undefined;
     await act(async () => {

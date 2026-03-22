@@ -35,8 +35,8 @@ describe('Step2Location', () => {
 
   it('renders location and city inputs', () => {
     renderStep();
-    expect(screen.getByLabelText('Адреса бізнесу')).toBeTruthy();
-    expect(screen.getByLabelText('Місто')).toBeTruthy();
+    expect(screen.getByTestId('input-location')).toBeTruthy();
+    expect(screen.getByTestId('input-city')).toBeTruthy();
   });
 
   it('renders the map view', () => {
@@ -46,8 +46,7 @@ describe('Step2Location', () => {
 
   it('renders the use-my-location button', () => {
     renderStep();
-    // t('onboarding.step2.useMyLocation') = 'Використати моє місцезнаходження'
-    expect(screen.getByLabelText('Використати моє місцезнаходження')).toBeTruthy();
+    expect(screen.getByTestId('button-detect-location')).toBeTruthy();
   });
 
   it('returns false from submit when location is empty', async () => {
@@ -62,8 +61,8 @@ describe('Step2Location', () => {
 
   it('returns true and calls onValidSubmit with valid data', async () => {
     const { ref } = renderStep();
-    fireEvent.changeText(screen.getByLabelText('Адреса бізнесу'), 'вул. Хрещатик 1');
-    fireEvent.changeText(screen.getByLabelText('Місто'), 'Київ');
+    fireEvent.changeText(screen.getByTestId('input-location'), 'вул. Хрещатик 1');
+    fireEvent.changeText(screen.getByTestId('input-city'), 'Київ');
 
     let result: boolean | undefined;
     await act(async () => {

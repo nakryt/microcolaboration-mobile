@@ -31,6 +31,18 @@ describe('SwipeStack', () => {
 
   beforeEach(() => jest.clearAllMocks());
 
+  it('renders the swipe stack container', () => {
+    const candidates = [makeCandidate('a'), makeCandidate('b'), makeCandidate('c')];
+    render(
+      <SwipeStack
+        candidates={candidates}
+        onSwipe={onSwipe}
+        onNeedMore={onNeedMore}
+      />,
+    );
+    expect(screen.getByTestId('stack-swipe')).toBeTruthy();
+  });
+
   it('renders top candidate name', () => {
     const candidates = [makeCandidate('a'), makeCandidate('b'), makeCandidate('c')];
     render(
@@ -71,7 +83,7 @@ describe('SwipeStack', () => {
         onNeedMore={onNeedMore}
       />,
     );
-    // No candidate names should appear
+    expect(screen.getByTestId('stack-swipe')).toBeTruthy();
     expect(screen.queryByText(/Business/)).toBeNull();
   });
 

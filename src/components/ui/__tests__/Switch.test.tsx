@@ -4,56 +4,56 @@ import { Switch } from '../Switch';
 
 describe('Switch', () => {
   it('renders with correct initial value (off)', () => {
-    const { getByRole } = render(
-      <Switch value={false} onValueChange={jest.fn()} accessibilityLabel="Enable notifications" />,
+    const { getByTestId } = render(
+      <Switch testID="sw" value={false} onValueChange={jest.fn()} accessibilityLabel="Enable notifications" />,
     );
-    const sw = getByRole('switch');
-    expect(sw.props.accessibilityState.checked).toBe(false);
+    expect(getByTestId('sw-switch').props.accessibilityState.checked).toBe(false);
   });
 
   it('renders with correct initial value (on)', () => {
-    const { getByRole } = render(
-      <Switch value={true} onValueChange={jest.fn()} accessibilityLabel="Enable notifications" />,
+    const { getByTestId } = render(
+      <Switch testID="sw" value={true} onValueChange={jest.fn()} accessibilityLabel="Enable notifications" />,
     );
-    const sw = getByRole('switch');
-    expect(sw.props.accessibilityState.checked).toBe(true);
+    expect(getByTestId('sw-switch').props.accessibilityState.checked).toBe(true);
   });
 
   it('renders label text when provided', () => {
-    const { getByText } = render(
-      <Switch value={false} onValueChange={jest.fn()} label="Dark mode" />,
+    const { getByTestId } = render(
+      <Switch testID="sw-label-test" value={false} onValueChange={jest.fn()} label="Dark mode" />,
     );
-    expect(getByText('Dark mode')).toBeTruthy();
+    expect(getByTestId('sw-label-test-label')).toBeTruthy();
   });
 
   it('uses label as accessibilityLabel fallback', () => {
-    const { getByRole } = render(
-      <Switch value={false} onValueChange={jest.fn()} label="Notifications" />,
+    const { getByTestId } = render(
+      <Switch testID="sw-fallback" value={false} onValueChange={jest.fn()} label="Notifications" />,
     );
-    expect(getByRole('switch').props.accessibilityLabel).toBe('Notifications');
+    expect(getByTestId('sw-fallback-switch').props.accessibilityLabel).toBe('Notifications');
   });
 
   it('explicit accessibilityLabel overrides label', () => {
-    const { getByRole } = render(
+    const { getByTestId } = render(
       <Switch
+        testID="sw-override"
         value={false}
         onValueChange={jest.fn()}
         label="Dark mode"
         accessibilityLabel="Toggle dark mode"
       />,
     );
-    expect(getByRole('switch').props.accessibilityLabel).toBe('Toggle dark mode');
+    expect(getByTestId('sw-override-switch').props.accessibilityLabel).toBe('Toggle dark mode');
   });
 
   it('disabled state is reflected in accessibilityState', () => {
-    const { getByRole } = render(
+    const { getByTestId } = render(
       <Switch
+        testID="sw-disabled"
         value={false}
         onValueChange={jest.fn()}
         accessibilityLabel="Toggle"
         disabled
       />,
     );
-    expect(getByRole('switch').props.accessibilityState.disabled).toBe(true);
+    expect(getByTestId('sw-disabled-switch').props.accessibilityState.disabled).toBe(true);
   });
 });

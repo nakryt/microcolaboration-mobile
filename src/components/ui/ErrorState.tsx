@@ -12,18 +12,25 @@ interface ErrorStateProps {
   onRetry?: () => void;
   retryLabel?: string;
   className?: string;
+  testID?: string;
 }
 
-export function ErrorState({ message, onRetry, retryLabel, className }: ErrorStateProps) {
+export function ErrorState({ message, onRetry, retryLabel, className, testID }: ErrorStateProps) {
   const { t } = useTranslation();
   const safeMessage = message ? message.slice(0, 300) : t('common.loadError');
 
   return (
-    <View className={cn('flex-1 items-center justify-center gap-4 px-8 py-12', className)}>
+    <View
+      className={cn('flex-1 items-center justify-center gap-4 px-8 py-12', className)}
+      testID={testID ?? 'error-state'}
+    >
       <Text className="text-5xl" accessibilityElementsHidden>
         ⚠️
       </Text>
-      <Text className="text-center text-base text-gray-700 dark:text-gray-300">
+      <Text
+        className="text-center text-base text-gray-700 dark:text-gray-300"
+        testID={testID ? `${testID}-message` : 'error-state-message'}
+      >
         {safeMessage}
       </Text>
       {onRetry && (
@@ -31,6 +38,7 @@ export function ErrorState({ message, onRetry, retryLabel, className }: ErrorSta
           onPress={onRetry}
           variant="outline"
           accessibilityLabel={retryLabel ?? t('common.retry')}
+          testID={testID ? `${testID}-retry-button` : 'error-state-retry-button'}
         >
           {retryLabel ?? t('common.retry')}
         </Button>

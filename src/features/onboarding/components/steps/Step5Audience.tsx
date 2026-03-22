@@ -128,7 +128,7 @@ export const Step5Audience = forwardRef<StepRef, Step5AudienceProps>(
               )}
 
               {errors.audienceTypeIds && (
-                <Text className="text-sm text-red-500">
+                <Text testID="text-error-audience" className="text-sm text-red-500">
                   {errors.audienceTypeIds.message}
                 </Text>
               )}

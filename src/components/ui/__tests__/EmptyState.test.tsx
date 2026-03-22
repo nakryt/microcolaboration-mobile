@@ -4,37 +4,40 @@ import { EmptyState } from '../EmptyState';
 
 describe('EmptyState', () => {
   it('renders title and subtitle', () => {
-    const { getByText } = render(
+    const { getByTestId } = render(
       <EmptyState
+        testID="es"
         title="Nothing here"
         subtitle="Start by adding something"
       />,
     );
-    expect(getByText('Nothing here')).toBeTruthy();
-    expect(getByText('Start by adding something')).toBeTruthy();
+    expect(getByTestId('es-title')).toBeTruthy();
+    expect(getByTestId('es-subtitle')).toBeTruthy();
   });
 
   it('renders action button when actionLabel provided', () => {
-    const { getByText } = render(
+    const { getByTestId } = render(
       <EmptyState
+        testID="es"
         title="Nothing here"
         actionLabel="Add item"
         onAction={jest.fn()}
       />,
     );
-    expect(getByText('Add item')).toBeTruthy();
+    expect(getByTestId('es-action-button')).toBeTruthy();
   });
 
   it('calls onAction when button pressed', () => {
     const onAction = jest.fn();
-    const { getByText } = render(
+    const { getByTestId } = render(
       <EmptyState
+        testID="es"
         title="Nothing here"
         actionLabel="Add item"
         onAction={onAction}
       />,
     );
-    fireEvent.press(getByText('Add item'));
+    fireEvent.press(getByTestId('es-action-button'));
     expect(onAction).toHaveBeenCalledTimes(1);
   });
 });

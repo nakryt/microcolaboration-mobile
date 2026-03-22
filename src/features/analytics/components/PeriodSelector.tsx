@@ -36,6 +36,7 @@ export const PeriodSelector = React.memo(function PeriodSelector({
         return (
           <Pressable
             key={period}
+            testID={`button-period-${period}`}
             onPress={handlers[period]}
             accessibilityRole="button"
             accessibilityLabel={labels[period]}

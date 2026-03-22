@@ -148,11 +148,12 @@ export function QrCodeSection({
       </Text>
 
       {/* QR SVG display */}
-      <View className="items-center">
+      <View className="items-center" testID="container-qr">
         {isSvgLoading ? (
           <View
             accessibilityLabel={t('qr.display.svgLoading')}
             accessibilityRole="none"
+            testID="loading-qr"
           >
             <Skeleton className="h-52 w-52" rounded="md" />
           </View>
@@ -203,6 +204,7 @@ export function QrCodeSection({
         accessibilityRole="button"
         accessibilityLabel={`${t('collaborations.detail.qrCode')} ${activeQr.code}`}
         className="rounded-xl bg-gray-100 px-4 py-3 dark:bg-gray-800"
+        testID="button-copy-qr-code"
       >
         <Text className="text-center font-mono text-sm font-semibold tracking-widest text-gray-800 dark:text-gray-200">
           {activeQr.code}
@@ -231,6 +233,7 @@ export function QrCodeSection({
             variant="outline"
             size="md"
             accessibilityLabel={t('collaborations.detail.qrShare')}
+            testID="button-share-qr"
           >
             {t('collaborations.detail.qrShare')}
           </Button>
@@ -242,6 +245,7 @@ export function QrCodeSection({
             size="md"
             loading={isSaving}
             accessibilityLabel={t('qr.display.saveToGallery')}
+            testID="button-save-qr"
           >
             {t('qr.display.saveToGallery')}
           </Button>

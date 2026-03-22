@@ -11,26 +11,25 @@ describe('ChatInput', () => {
   it('send button is disabled when input is empty', () => {
     const onSend = jest.fn();
     render(<ChatInput onSend={onSend} />);
-    const sendButton = screen.getByRole('button', { name: 'Надіслати повідомлення' });
+    const sendButton = screen.getByTestId('button-send');
     expect(sendButton.props.accessibilityState?.disabled).toBe(true);
   });
 
   it('send button is enabled when input has text', () => {
     const onSend = jest.fn();
     render(<ChatInput onSend={onSend} />);
-    const input = screen.getByLabelText('Поле повідомлення');
+    const input = screen.getByTestId('input-message');
     fireEvent.changeText(input, 'Hello');
-    const sendButton = screen.getByRole('button', { name: 'Надіслати повідомлення' });
+    const sendButton = screen.getByTestId('button-send');
     expect(sendButton.props.accessibilityState?.disabled).toBe(false);
   });
 
   it('calls onSend with trimmed text and clears input', () => {
     const onSend = jest.fn();
     render(<ChatInput onSend={onSend} />);
-    const input = screen.getByLabelText('Поле повідомлення');
+    const input = screen.getByTestId('input-message');
     fireEvent.changeText(input, '  Hello world  ');
-    const sendButton = screen.getByRole('button', { name: 'Надіслати повідомлення' });
-    fireEvent.press(sendButton);
+    fireEvent.press(screen.getByTestId('button-send'));
     expect(onSend).toHaveBeenCalledWith('Hello world');
     expect(input.props.value).toBe('');
   });
@@ -38,17 +37,16 @@ describe('ChatInput', () => {
   it('does not call onSend when input is empty', () => {
     const onSend = jest.fn();
     render(<ChatInput onSend={onSend} />);
-    const sendButton = screen.getByRole('button', { name: 'Надіслати повідомлення' });
-    fireEvent.press(sendButton);
+    fireEvent.press(screen.getByTestId('button-send'));
     expect(onSend).not.toHaveBeenCalled();
   });
 
   it('send button is disabled when disabled prop is true', () => {
     const onSend = jest.fn();
     render(<ChatInput onSend={onSend} disabled />);
-    const input = screen.getByLabelText('Поле повідомлення');
+    const input = screen.getByTestId('input-message');
     fireEvent.changeText(input, 'Hello');
-    const sendButton = screen.getByRole('button', { name: 'Надіслати повідомлення' });
+    const sendButton = screen.getByTestId('button-send');
     expect(sendButton.props.accessibilityState?.disabled).toBe(true);
   });
 });
