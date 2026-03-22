@@ -10,12 +10,10 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "biz.collaborations",
-      "googleServicesFile": "./GoogleService-Info.plist"
+      "bundleIdentifier": "biz.collaborations"
     },
     "android": {
       "package": "biz.collaborations",
-      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -30,7 +28,6 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "@react-native-google-signin/google-signin",
       "expo-router",
       [
         "expo-splash-screen",
