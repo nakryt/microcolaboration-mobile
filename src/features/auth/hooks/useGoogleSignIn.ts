@@ -1,5 +1,4 @@
-import { useCallback, useState } from 'react';
-import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import { useCallback, useRef, useState } from 'react';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useToastStore } from '@/stores/useToastStore';
 import { setToken } from '@/shared/api/token';
@@ -8,19 +7,28 @@ import { authService } from '../services/auth.service';
 import type { UserProfileResponse } from '@/shared/types/auth';
 
 // webClientId — OAuth 2.0 Web client ID from Google Cloud Console.
-// This is the server-side client ID used to validate the idToken on the backend.
 const WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '';
-
-GoogleSignin.configure({ webClientId: WEB_CLIENT_ID });
 
 export function useGoogleSignIn() {
   const [isLoading, setIsLoading] = useState(false);
   const { setUser } = useAuthStore();
   const show = useToastStore((s) => s.show);
+  const configured = useRef(false);
 
   const signIn = useCallback(async (): Promise<void> => {
     setIsLoading(true);
     try {
+      // Lazy import — native module is only resolved when actually called,
+      // so a missing native build won't crash the app on startup.
+      const { GoogleSignin, statusCodes } = await import(
+        '@react-native-google-signin/google-signin'
+      );
+
+      if (!configured.current) {
+        GoogleSignin.configure({ webClientId: WEB_CLIENT_ID });
+        configured.current = true;
+      }
+
       await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
       const response = await GoogleSignin.signIn();
 
@@ -54,8 +62,9 @@ export function useGoogleSignIn() {
       }
     } catch (error: unknown) {
       if (isGoogleSignInError(error)) {
-        if (error.code === statusCodes.SIGN_IN_CANCELLED) return; // user dismissed
-        if (error.code === statusCodes.IN_PROGRESS) return; // already in progress
+        const { statusCodes } = await import('@react-native-google-signin/google-signin');
+        if (error.code === statusCodes.SIGN_IN_CANCELLED) return;
+        if (error.code === statusCodes.IN_PROGRESS) return;
         if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
           show('Google Play Services недоступні.', 'error');
           return;
