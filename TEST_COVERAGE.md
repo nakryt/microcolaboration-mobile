@@ -12,7 +12,7 @@
 | UI компоненти | 15 | 15 | ✅ 100%
 | Auth | 7 | 7 | ✅ 100%
 | Onboarding | 9 | 9 | ✅ 100%
-| Dashboard | 6 | 6 | ✅ 100%
+| Dashboard | 7 | 7 | ✅ 100%
 | Discover | 9 | 9 | ✅ 100%
 | Chat | 8 | 8 | ✅ 100%
 | Matches | 5 | 5 | ✅ 100%
@@ -21,8 +21,8 @@
 | Analytics | 8 | 8 | ✅ 100%
 | Business | 7 | 7 | ✅ 100%
 | Stores | 5 | 5 | ✅ 100%
-| Shared lib | 5 | 6 | 🟡 83%
-| Shared hooks | 3 | 4 | 🟡 75%
+| Shared lib | 6 | 6 | ✅ 100%
+| Shared hooks | 4 | 4 | ✅ 100%
 | Shared API | 2 | 2 | ✅ 100%
 | Screens (integration) | 0 | 15 | 🔴 0%
 | E2E (Maestro) | 9 | 9 | ✅ 100%
@@ -92,7 +92,7 @@
 - [x] `CollabCard.test.tsx`
 - [x] `RecentMatchCard.test.tsx`
 - [x] `StatsRow.test.tsx`
-- [ ] `useDashboardSummary.test.tsx`
+- [x] `useDashboardSummary.test.tsx`
 
 ---
 
@@ -200,7 +200,7 @@
 - [x] `errors.test.ts` — ApiError, parseApiError
 - [x] `format.test.ts` — formatDate
 - [x] `cn.test.ts` — className merge util
-- [ ] `mmkv-persister.test.ts`
+- [x] `mmkv-persister.test.ts` — restoreQueryCache, saveQueryCache, auth exclusion
 
 ---
 
@@ -209,7 +209,7 @@
 - [x] `useSSE.test.ts`
 - [x] `useSSE.hook.test.tsx`
 - [x] `useDebounce.test.tsx`
-- [ ] `usePushNotifications.test.tsx`
+- [x] `usePushNotifications.test.tsx` — token registration, AppState, notification tap navigation
 
 ---
 
@@ -223,7 +223,7 @@
 ## Settings / QR / Notifications (`src/features/`)
 
 - [x] `settings/LanguageSwitcher.test.tsx`
-- [ ] `qr/ScannerOverlay.test.tsx`
+- [x] `qr/ScannerOverlay.test.tsx`
 - [ ] `notifications/` _(немає компонентів для тестування)_
 
 ---

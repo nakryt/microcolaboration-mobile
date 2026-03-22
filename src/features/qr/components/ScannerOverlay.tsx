@@ -124,6 +124,7 @@ export function ScannerOverlay() {
         }}
       >
         <Text
+          testID="text-scan-hint"
           className="text-sm text-white text-center px-8 opacity-90"
         >
           {t('qr.scanner.scanHint')}
