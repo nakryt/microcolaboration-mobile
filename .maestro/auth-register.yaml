@@ -1,0 +1,47 @@
+appId: com.microcollab.app
+---
+# Auth — Registration flow
+# Verifies that a new user can fill all sign-up fields and land on
+# the verify-email confirmation screen.
+
+- launchApp
+- waitForAnimationToEnd
+
+# Navigate from sign-in to sign-up
+# The link/button to sign-up typically reads "Sign up" or "Register"
+- tapOn:
+    text: "Sign up"
+- waitForAnimationToEnd
+
+# Fill display name
+- tapOn:
+    id: "input-name"
+- inputText: "Test User"
+
+# Fill email
+- tapOn:
+    id: "input-email"
+- inputText: "newuser@microcollab.com"
+
+# Fill password
+- tapOn:
+    id: "input-password"
+- inputText: "Password123!"
+
+# Fill confirm password
+- tapOn:
+    id: "input-confirm-password"
+- inputText: "Password123!"
+
+- hideKeyboard
+
+# Submit registration form
+- tapOn:
+    id: "button-submit"
+
+- waitForAnimationToEnd
+
+# After successful registration the app must show the verify-email screen.
+# The screen title is the most reliable indicator since there is no dedicated testID listed.
+- assertVisible:
+    text: "Verify"

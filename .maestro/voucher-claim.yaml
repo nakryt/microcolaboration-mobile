@@ -1,0 +1,43 @@
+appId: com.microcollab.app
+---
+# Vouchers — Claim flow
+# Verifies that the voucher code and copy button are visible after
+# opening a voucher item.  Assumes user is logged in and at least one
+# voucher is available.
+
+- launchApp
+- waitForAnimationToEnd
+
+# Navigate to the vouchers section.
+# Vouchers may live under Matches or a dedicated tab; adapt the tap target
+# to the actual tab label in the bottom bar.
+- tapOn:
+    text: "Matches"
+- waitForAnimationToEnd
+
+# Scroll down until a voucher list item appears in case it is below the fold
+- scrollUntilVisible:
+    id: "item-voucher"
+
+# Open the first voucher
+- tapOn:
+    id: "item-voucher"
+- waitForAnimationToEnd
+
+# The voucher code text must be present
+- assertVisible:
+    id: "text-voucher-code"
+
+# The copy-to-clipboard button must be present
+- assertVisible:
+    id: "button-copy-code"
+
+# Exercise the copy button (no assertion possible on clipboard contents in Maestro,
+# but we verify it does not crash the screen)
+- tapOn:
+    id: "button-copy-code"
+- waitForAnimationToEnd
+
+# The voucher screen must still be visible after copying
+- assertVisible:
+    id: "text-voucher-code"

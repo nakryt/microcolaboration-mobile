@@ -21,12 +21,13 @@ export function BiometricButton({ onSuccess }: BiometricButtonProps): React.JSX.
 
   return (
     <Pressable
+      testID="button-biometric"
       onPress={() => void handlePress()}
       className="h-14 items-center justify-center rounded-xl border border-gray-200 bg-white active:opacity-75 dark:border-gray-700 dark:bg-gray-800"
       accessibilityRole="button"
       accessibilityLabel={t('auth.signIn.biometricButton')}
     >
-      <Text className="text-2xl">🔐</Text>
+      <Text testID="icon-biometric" className="text-2xl">🔐</Text>
     </Pressable>
   );
 }

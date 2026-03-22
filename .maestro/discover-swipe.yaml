@@ -1,0 +1,44 @@
+appId: com.microcollab.app
+---
+# Discover — Swipe flow
+# Assumes the user is already logged in and onboarding is complete.
+# Verifies that a right-swipe (like) works and that a match modal,
+# if triggered, can be dismissed to continue.
+
+- launchApp
+- waitForAnimationToEnd
+
+# Navigate to the Discover tab
+- tapOn:
+    text: "Discover"
+- waitForAnimationToEnd
+
+# The swipeable card deck must be present before we interact with it
+- assertVisible:
+    id: "card-swipe"
+
+# Option A — use the dedicated like button (more reliable than a raw swipe gesture)
+- tapOn:
+    id: "button-swipe-like"
+- waitForAnimationToEnd
+
+# Option B — raw swipe gesture as fallback (left edge → right edge at mid-height)
+# Uncomment if button-swipe-like is not reliably visible:
+# - swipe:
+#     start: "20%, 50%"
+#     end: "80%, 50%"
+#     direction: RIGHT
+# - waitForAnimationToEnd
+
+# If a match modal appears, assert it and dismiss it.
+# The modal is conditional so we use runFlow with an onlyIf guard.
+- runFlow:
+    when:
+      visible:
+        id: "modal-match"
+    file: ./_match-modal-dismiss.yaml
+
+# After swiping, the next card or an empty state must be visible —
+# the match modal itself must be gone.
+- assertNotVisible:
+    id: "modal-match"

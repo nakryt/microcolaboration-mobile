@@ -17,6 +17,7 @@ export function OnboardingProgress({ currentStep }: OnboardingProgressProps) {
 
   return (
     <View
+      testID="progress-container"
       accessibilityLabel={`Крок ${currentStep} з ${ONBOARDING_TOTAL_STEPS}`}
       accessibilityRole="progressbar"
     >
@@ -29,6 +30,7 @@ export function OnboardingProgress({ currentStep }: OnboardingProgressProps) {
           return (
             <View
               key={step}
+              testID={`step-indicator-${step}`}
               className={cn(
                 'h-7 w-7 items-center justify-center rounded-full border-2',
                 isCompleted
@@ -56,10 +58,12 @@ export function OnboardingProgress({ currentStep }: OnboardingProgressProps) {
       </View>
 
       <View
+        testID="progress-bar-track"
         className="mx-4 h-1 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"
         onLayout={(e) => { containerWidth.value = e.nativeEvent.layout.width; }}
       >
         <Reanimated.View
+          testID="progress-bar-fill"
           style={animatedBarStyle}
           className="h-full rounded-full bg-blue-500"
         />

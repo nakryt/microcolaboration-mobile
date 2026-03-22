@@ -9,13 +9,14 @@ import type { QrCode } from '@/shared/api/collaborations';
 interface StatRowProps {
   label: string;
   value: number;
+  testID?: string;
 }
 
-function StatRow({ label, value }: StatRowProps) {
+function StatRow({ label, value, testID }: StatRowProps) {
   return (
     <View className="flex-row items-center justify-between py-2">
       <Text className="text-sm text-gray-600 dark:text-gray-400">{label}</Text>
-      <Text className="text-sm font-semibold text-gray-900 dark:text-white">
+      <Text testID={testID} className="text-sm font-semibold text-gray-900 dark:text-white">
         {value.toLocaleString()}
       </Text>
     </View>
@@ -35,7 +36,7 @@ export function VoucherStatsCard({ collaborationId, qrCodes }: VoucherStatsCardP
   const uniqueScans = qrCodes.reduce((sum, qr) => sum + qr.uniqueScans, 0);
 
   return (
-    <Card className="gap-2">
+    <Card testID="card-voucher-stats" className="gap-2">
       <Text className="text-base font-semibold text-gray-900 dark:text-white">
         {t('collaborations.detail.voucherStats')}
       </Text>
@@ -53,9 +54,9 @@ export function VoucherStatsCard({ collaborationId, qrCodes }: VoucherStatsCardP
         </View>
       ) : stats ? (
         <View className="gap-0 border-t border-gray-100 dark:border-gray-800">
-          <StatRow label={t('vouchers.issued')} value={stats.totalIssued} />
+          <StatRow label={t('vouchers.issued')} value={stats.totalIssued} testID="text-issued-count" />
           <View className="h-px bg-gray-100 dark:bg-gray-800" />
-          <StatRow label={t('vouchers.redeemed')} value={stats.totalRedeemed} />
+          <StatRow label={t('vouchers.redeemed')} value={stats.totalRedeemed} testID="text-redeemed-count" />
         </View>
       ) : null}
     </Card>

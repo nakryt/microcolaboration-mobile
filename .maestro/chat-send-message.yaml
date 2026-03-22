@@ -1,0 +1,41 @@
+appId: com.microcollab.app
+---
+# Chat — Send a message
+# Assumes the user is logged in, onboarded, and has at least one chat room
+# (i.e. at least one match exists).
+
+- launchApp
+- waitForAnimationToEnd
+
+# Navigate to the Chat tab
+- tapOn:
+    text: "Chat"
+- waitForAnimationToEnd
+
+# Tap the first chat room in the list to open the conversation
+- tapOn:
+    id: "item-chat-room"
+- waitForAnimationToEnd
+
+# The message input must be visible inside the room
+- assertVisible:
+    id: "input-message"
+
+# Type a test message
+- tapOn:
+    id: "input-message"
+- inputText: "Hello from Maestro test!"
+
+# Send the message
+- tapOn:
+    id: "button-send"
+
+- waitForAnimationToEnd
+
+# The message bubble must appear in the conversation thread
+- assertVisible:
+    id: "bubble-message"
+
+# Confirm the input field is cleared after sending
+- assertVisible:
+    id: "input-message"

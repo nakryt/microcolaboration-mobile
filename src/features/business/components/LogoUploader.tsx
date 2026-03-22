@@ -24,10 +24,11 @@ export function LogoUploader({ currentLogoUrl, businessName }: LogoUploaderProps
   };
 
   return (
-    <View className="items-center gap-3">
+    <View testID="uploader-logo" className="items-center gap-3">
       {/* CR-B20: combined the two separate Pressables (avatar + text label) into one
           touchable so there is a single tap target and a single accessibility entry */}
       <Pressable
+        testID="button-upload-logo"
         onPress={handlePress}
         disabled={isUploading}
         accessibilityRole="button"
@@ -57,7 +58,7 @@ export function LogoUploader({ currentLogoUrl, businessName }: LogoUploaderProps
           {/* Upload overlay badge */}
           <View className="absolute bottom-0 right-0 h-8 w-8 items-center justify-center rounded-full bg-indigo-500">
             {isUploading ? (
-              <ActivityIndicator color="white" size="small" />
+              <ActivityIndicator testID="loading-upload" color="white" size="small" />
             ) : (
               <Text className="text-xs font-bold text-white">+</Text>
             )}

@@ -29,12 +29,14 @@ export const RecentMatchCard = React.memo(function RecentMatchCard({ match }: Re
   }, [match.partnerId, router]);
 
   return (
+    <View testID="card-recent-match">
     <Pressable
       onPress={handlePress}
       accessibilityRole="button"
       accessibilityLabel={`Матч з ${match.partnerName}, рейтинг ${match.score}`}
       className="rounded-2xl bg-white p-3 dark:bg-gray-900"
       style={{ width: 160, ...CARD_SHADOW }}
+      testID="button-view-match"
     >
       <Image
         source={isSafeImageUrl(match.partnerLogo) ? match.partnerLogo : undefined}
@@ -46,6 +48,7 @@ export const RecentMatchCard = React.memo(function RecentMatchCard({ match }: Re
       <Text
         className="mt-2 text-center text-sm font-semibold text-gray-900 dark:text-white"
         numberOfLines={1}
+        testID="text-match-name"
       >
         {match.partnerName}
       </Text>
@@ -55,5 +58,6 @@ export const RecentMatchCard = React.memo(function RecentMatchCard({ match }: Re
         </Text>
       </View>
     </Pressable>
+    </View>
   );
 });

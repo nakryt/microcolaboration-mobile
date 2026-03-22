@@ -226,13 +226,14 @@ export function BusinessProfileForm({
   };
 
   return (
-    <View className="gap-5">
+    <View testID="form-business-profile" className="gap-5">
       {/* Name */}
       <Controller
         control={control}
         name="name"
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
+            testID="input-business-name"
             label={`${t('businessProfile.nameLabel')} *`}
             value={value}
             onChangeText={onChange}
@@ -251,6 +252,7 @@ export function BusinessProfileForm({
         name="description"
         render={({ field: { onChange, onBlur, value } }) => (
           <TextArea
+            testID="input-business-description"
             label={`${t('businessProfile.descriptionLabel')} (${t('common.optional')})`}
             value={value ?? ''}
             onChangeText={onChange}
@@ -486,10 +488,12 @@ export function BusinessProfileForm({
           onPress={onCancel}
           className="flex-1"
           accessibilityLabel={t('businessProfile.cancelButton')}
+          testID="button-cancel-profile"
         >
           {t('businessProfile.cancelButton')}
         </Button>
         <Button
+          testID="button-save-profile"
           variant="primary"
           onPress={() => void handleSubmit(onSubmit)()}
           loading={updateMutation.isPending}

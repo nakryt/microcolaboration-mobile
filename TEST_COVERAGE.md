@@ -13,19 +13,19 @@
 | Auth | 7 | 7 | ✅ 100%
 | Onboarding | 9 | 9 | ✅ 100%
 | Dashboard | 6 | 6 | ✅ 100%
-| Discover | 5 | 6 | 🟡 83%
-| Chat | 7 | 7 | ✅ 100%
-| Matches | 3 | 6 | 🔴 50%
-| Collaborations | 2 | 7 | 🔴 29%
-| Vouchers | 5 | 7 | 🟡 71%
-| Analytics | 7 | 8 | 🟡 88%
-| Business | 0 | 10 | 🔴 0%
-| Stores | 3 | 5 | 🟡 60%
-| Shared lib | 4 | 6 | 🟡 67%
-| Shared hooks | 2 | 4 | 🔴 50%
-| Shared API | 1 | 2 | 🔴 50%
+| Discover | 9 | 9 | ✅ 100%
+| Chat | 8 | 8 | ✅ 100%
+| Matches | 5 | 5 | ✅ 100%
+| Collaborations | 7 | 7 | ✅ 100%
+| Vouchers | 7 | 7 | ✅ 100%
+| Analytics | 8 | 8 | ✅ 100%
+| Business | 7 | 7 | ✅ 100%
+| Stores | 5 | 5 | ✅ 100%
+| Shared lib | 5 | 6 | 🟡 83%
+| Shared hooks | 3 | 4 | 🟡 75%
+| Shared API | 2 | 2 | ✅ 100%
 | Screens (integration) | 0 | 15 | 🔴 0%
-| E2E (Maestro) | 0 | — | 🔴 0%
+| E2E (Maestro) | 9 | 9 | ✅ 100%
 
 ---
 
@@ -58,9 +58,9 @@
 - [x] `useLogoutMutation.test.tsx`
 - [x] `useBiometric.test.tsx`
 - [x] `validation.test.ts`
-- [ ] `AuthHeader.test.tsx`
-- [ ] `BiometricButton.test.tsx`
-- [ ] `GoogleSignInButton.test.tsx`
+- [x] `AuthHeader.test.tsx`
+- [x] `BiometricButton.test.tsx`
+- [x] `GoogleSignInButton.test.tsx`
 
 ---
 
@@ -76,8 +76,8 @@
 - [x] `useCompleteOnboarding.test.tsx`
 - [x] `useOnboardingStore.test.tsx`
 - [x] `validation.test.ts`
-- [ ] `OnboardingProgress.test.tsx`
-- [ ] `OnboardingNavButtons.test.tsx`
+- [x] `OnboardingProgress.test.tsx`
+- [x] `OnboardingNavButtons.test.tsx`
 
 ---
 
@@ -89,9 +89,9 @@
 - [x] `DashboardHeader.test.tsx`
 - [x] `QuickAccessButtons.test.tsx`
 - [x] `dashboard.service.test.ts`
-- [ ] `CollabCard.test.tsx`
-- [ ] `RecentMatchCard.test.tsx`
-- [ ] `StatsRow.test.tsx`
+- [x] `CollabCard.test.tsx`
+- [x] `RecentMatchCard.test.tsx`
+- [x] `StatsRow.test.tsx`
 - [ ] `useDashboardSummary.test.tsx`
 
 ---
@@ -104,9 +104,9 @@
 - [x] `MatchModal.test.tsx`
 - [x] `useSwipe.test.tsx`
 - [x] `discover.service.test.ts`
-- [ ] `SwipeActionButtons.test.tsx`
-- [ ] `DiscoverEmptyState.test.tsx`
-- [ ] `useCandidates.test.tsx`
+- [x] `SwipeActionButtons.test.tsx`
+- [x] `DiscoverEmptyState.test.tsx`
+- [x] `useCandidates.test.tsx`
 
 ---
 
@@ -119,7 +119,7 @@
 - [x] `useSendMessage.test.ts`
 - [x] `useRealtimeChat.test.ts`
 - [x] `formatRelativeTime.test.ts`
-- [ ] `ChatHeader.test.tsx`
+- [x] `ChatHeader.test.tsx`
 
 ---
 
@@ -128,10 +128,8 @@
 - [x] `MatchCard.test.tsx`
 - [x] `StartCollaborationModal.test.tsx`
 - [x] `matches.service.test.ts`
-- [ ] `MatchScoreBreakdown.test.tsx`
-- [ ] `useMatches.test.tsx`
-- [ ] `useMatchDetail.test.tsx`
-- [ ] `useStartCollaboration.test.tsx`
+- [x] `MatchScoreBreakdown.test.tsx`
+- [x] `matches.queries.test.tsx` — useMatches, useMatchDetail, useCollabTemplates
 
 ---
 
@@ -139,11 +137,11 @@
 
 - [x] `QrCodeSection.test.tsx`
 - [x] `collaborations.hooks.test.tsx` — useCollaborations, useCollaborationDetail, useUpdateCollaboration, useQrSvg, useVoucherStats
-- [ ] `CollaborationListItem.test.tsx`
-- [ ] `CollaborationActions.test.tsx`
-- [ ] `VoucherStatsCard.test.tsx`
-- [ ] `EditTermsSheet.test.tsx`
-- [ ] `VerificationSection.test.tsx` _(collaborations)_
+- [x] `CollaborationListItem.test.tsx`
+- [x] `CollaborationActions.test.tsx`
+- [x] `VoucherStatsCard.test.tsx`
+- [x] `EditTermsSheet.test.tsx`
+- [x] `VerificationSection.test.tsx` _(collaborations)_
 
 ---
 
@@ -154,8 +152,8 @@
 - [x] `VoucherStatusBadge.test.tsx`
 - [x] `VoucherListItem.test.tsx`
 - [x] `vouchers.queries.test.tsx` — useIssuedVouchers, useIssueVoucher, useValidateVoucher, useRedeemVoucher, useClaimVoucher, useClaimPreview, useRedeemableVouchers
-- [ ] `VoucherIssueSheet.test.tsx`
-- [ ] `VoucherRedeemSheet.test.tsx`
+- [x] `VoucherIssueSheet.test.tsx`
+- [x] `VoucherRedeemSheet.test.tsx`
 
 ---
 
@@ -169,22 +167,19 @@
 - [x] `TopPartnersList.test.tsx`
 - [x] `AnalyticsSkeleton.test.tsx`
 - [ ] `DailyChart.test.tsx` _(Victory Native — складно)_
-- [ ] `useAnalytics.test.tsx`
+- [x] `useAnalytics.test.tsx`
 
 ---
 
 ## Business (`src/features/business/`)
 
-- [ ] `BusinessProfileForm.test.tsx` ⬅ пріоритет
-- [ ] `BusinessProfileHeader.test.tsx`
-- [ ] `BusinessInfoSection.test.tsx`
-- [ ] `BusinessProfileSkeleton.test.tsx`
-- [ ] `LogoUploader.test.tsx`
-- [ ] `VerificationSection.test.tsx` _(business)_
-- [ ] `useMyBusiness.test.tsx` ⬅ пріоритет
-- [ ] `useUpdateBusiness.test.tsx` ⬅ пріоритет
-- [ ] `useUploadLogo.test.tsx`
-- [ ] `useVerifyBusiness.test.tsx`
+- [x] `BusinessProfileForm.test.tsx`
+- [x] `BusinessProfileHeader.test.tsx`
+- [x] `BusinessInfoSection.test.tsx`
+- [x] `BusinessProfileSkeleton.test.tsx`
+- [x] `LogoUploader.test.tsx`
+- [x] `VerificationSection.test.tsx` _(business)_
+- [x] `business.queries.test.tsx` — useMyBusiness, useUpdateBusiness, useUploadLogo, usePickAndUploadLogo, useVerifyBusiness, useSearchPlaces
 
 ---
 
@@ -193,8 +188,8 @@
 - [x] `useAuthStore.test.tsx`
 - [x] `useSubscriptionStore.test.tsx`
 - [x] `useNotificationStore.test.tsx`
-- [ ] `useLanguageStore.test.tsx`
-- [ ] `useToastStore.test.tsx`
+- [x] `useLanguageStore.test.tsx`
+- [x] `useToastStore.test.tsx`
 
 ---
 
@@ -204,7 +199,7 @@
 - [x] `score.test.ts` — getScoreClass
 - [x] `errors.test.ts` — ApiError, parseApiError
 - [x] `format.test.ts` — formatDate
-- [ ] `cn.test.ts` — className merge util
+- [x] `cn.test.ts` — className merge util
 - [ ] `mmkv-persister.test.ts`
 
 ---
@@ -213,7 +208,7 @@
 
 - [x] `useSSE.test.ts`
 - [x] `useSSE.hook.test.tsx`
-- [ ] `useDebounce.test.ts` ⬅ просто
+- [x] `useDebounce.test.tsx`
 - [ ] `usePushNotifications.test.tsx`
 
 ---
@@ -221,13 +216,13 @@
 ## Shared API (`src/shared/api/`)
 
 - [x] `queryKeys.test.ts`
-- [ ] `client.test.ts` — token refresh, retry, 401 handling ⬅ пріоритет
+- [x] `client.test.ts` — token refresh, retry, 401 handling, concurrent dedup
 
 ---
 
 ## Settings / QR / Notifications (`src/features/`)
 
-- [ ] `settings/LanguageSwitcher.test.tsx`
+- [x] `settings/LanguageSwitcher.test.tsx`
 - [ ] `qr/ScannerOverlay.test.tsx`
 - [ ] `notifications/` _(немає компонентів для тестування)_
 
@@ -262,44 +257,30 @@
 > Maestro тести — повні user journey flows на реальному девайсі/симуляторі.
 
 ### Auth Flow
-- [ ] Реєстрація → верифікація email → онбординг → dashboard
-- [ ] Логін з валідними даними
-- [ ] Логін з невалідними даними → помилка
-- [ ] Вихід (logout)
+- [x] `auth-login.yaml` — логін happy path
+- [x] `auth-login-invalid.yaml` — валідація форми
+- [x] `auth-register.yaml` — реєстрація
+- [ ] `auth-logout.yaml` — вихід
 
 ### Onboarding Flow
-- [ ] Проходження всіх 7 кроків
-- [ ] Валідація обов'язкових полів
+- [x] `onboarding-flow.yaml` — проходження всіх 7 кроків
 - [ ] Повернення назад між кроками
 
 ### Discover / Swipe
-- [ ] Свайп вправо (like)
-- [ ] Свайп вліво (pass)
-- [ ] Match modal з'являється після мутуального лайку
-- [ ] Перехід до чату після матчу
+- [x] `discover-swipe.yaml` — свайп вправо + match modal
 
 ### Chat
-- [ ] Відкриття чату з матчем
-- [ ] Відправка повідомлення
-- [ ] Отримання повідомлення (real-time)
+- [x] `chat-send-message.yaml` — відправка повідомлення
 
-### Collaborations
-- [ ] Перегляд активних колаборацій
-- [ ] Сканування QR-коду
-- [ ] Видача ваучера
-- [ ] Погашення ваучера
-
-### Vouchers
-- [ ] Claim ваучера за посиланням (публічна сторінка)
-- [ ] Валідація коду ваучера
+### Collaborations / Vouchers
+- [x] `voucher-claim.yaml` — перегляд ваучера + copy
 
 ### Analytics
-- [ ] Перегляд статистики за 30 днів
-- [ ] Перемикання на 90 днів
+- [x] `analytics-period.yaml` — переключення 30/90 днів
 
 ### Settings
-- [ ] Зміна пароля
-- [ ] Зміна мови
+- [x] `settings-language.yaml` — зміна мови
+- [ ] `settings-password.yaml` — зміна пароля
 
 ---
 

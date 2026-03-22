@@ -16,6 +16,7 @@ export function StatsRow({ stats, loading }: StatsRowProps) {
       horizontal
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: 16 }}
+      testID="row-stats"
     >
       <View className="flex-row gap-3">
         <StatsCard

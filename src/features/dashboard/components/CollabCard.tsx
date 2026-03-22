@@ -26,21 +26,21 @@ function StatusBadge({ status }: StatusBadgeProps) {
   if (status === 'active') {
     return (
       <View className="rounded-full bg-green-100 px-2 py-0.5 dark:bg-green-900">
-        <Text className="text-[11px] font-medium text-green-700 dark:text-green-300">{status}</Text>
+        <Text testID="text-collab-status" className="text-[11px] font-medium text-green-700 dark:text-green-300">{status}</Text>
       </View>
     );
   }
   if (status === 'completed') {
     return (
       <View className="rounded-full bg-gray-100 px-2 py-0.5 dark:bg-gray-800">
-        <Text className="text-[11px] font-medium text-gray-600 dark:text-gray-400">{status}</Text>
+        <Text testID="text-collab-status" className="text-[11px] font-medium text-gray-600 dark:text-gray-400">{status}</Text>
       </View>
     );
   }
   // pending / default
   return (
     <View className="rounded-full bg-yellow-100 px-2 py-0.5 dark:bg-yellow-900">
-      <Text className="text-[11px] font-medium text-yellow-700 dark:text-yellow-300">{status}</Text>
+      <Text testID="text-collab-status" className="text-[11px] font-medium text-yellow-700 dark:text-yellow-300">{status}</Text>
     </View>
   );
 }
@@ -53,6 +53,7 @@ export const CollabCard = React.memo(function CollabCard({ collab }: CollabCardP
   const router = useRouter();
 
   return (
+    <View testID="card-collab">
     <Pressable
       onPress={() => {
         if (!SAFE_ID_REGEX.test(collab.id)) return;
@@ -63,6 +64,7 @@ export const CollabCard = React.memo(function CollabCard({ collab }: CollabCardP
       accessibilityLabel={`Колаборація з ${collab.partnerName}`}
       className="flex-row items-center gap-3 rounded-2xl bg-white p-4 dark:bg-gray-900"
       style={CARD_SHADOW}
+      testID="button-collab-open"
     >
       <Image
         source={isSafeImageUrl(collab.partnerLogo) ? collab.partnerLogo : undefined}
@@ -76,6 +78,7 @@ export const CollabCard = React.memo(function CollabCard({ collab }: CollabCardP
         <Text
           className="text-sm font-semibold text-gray-900 dark:text-white"
           numberOfLines={1}
+          testID="text-collab-partner"
         >
           {collab.partnerName}
         </Text>
@@ -102,5 +105,6 @@ export const CollabCard = React.memo(function CollabCard({ collab }: CollabCardP
         </Text>
       </View>
     </Pressable>
+    </View>
   );
 });

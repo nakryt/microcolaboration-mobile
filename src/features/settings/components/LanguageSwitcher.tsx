@@ -65,6 +65,7 @@ export function LanguageSwitcher() {
 
           {/* Language list */}
           <FlatList
+            testID="list-languages"
             data={SUPPORTED_LANGUAGES}
             keyExtractor={(item) => item.code}
             contentContainerClassName="p-4 gap-2"
@@ -72,6 +73,7 @@ export function LanguageSwitcher() {
               const isSelected = item.code === language;
               return (
                 <Pressable
+                  testID={`item-language-${item.code}`}
                   onPress={() => void handleSelect(item.code)}
                   accessibilityRole="radio"
                   accessibilityLabel={item.label}
@@ -97,7 +99,7 @@ export function LanguageSwitcher() {
                     </Text>
                   </View>
                   {isSelected && (
-                    <Text className="text-lg text-blue-500">✓</Text>
+                    <Text testID={`icon-check-${item.code}`} className="text-lg text-blue-500">✓</Text>
                   )}
                 </Pressable>
               );

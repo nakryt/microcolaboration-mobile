@@ -40,8 +40,9 @@ export function CollaborationActions({
   if (status === 'proposed') {
     if (isBusinessB) {
       return (
-        <View className="flex-row gap-3">
+        <View testID="section-actions" className="flex-row gap-3">
           <Button
+            testID="button-action-accept"
             onPress={() => confirmAndUpdate(t('collaborations.actions.confirmAccept'), 'active')}
             variant="primary"
             size="md"
@@ -52,6 +53,7 @@ export function CollaborationActions({
             {t('collaborations.actions.accept')}
           </Button>
           <Button
+            testID="button-action-reject"
             onPress={() => confirmAndUpdate(t('collaborations.actions.confirmReject'), 'rejected')}
             variant="danger"
             size="md"
@@ -67,15 +69,18 @@ export function CollaborationActions({
 
     if (isBusinessA) {
       return (
-        <Button
-          onPress={() => confirmAndUpdate(t('collaborations.actions.confirmCancel'), 'cancelled')}
-          variant="danger"
-          size="md"
-          loading={isPending}
-          accessibilityLabel={t('collaborations.actions.cancel')}
-        >
-          {t('collaborations.actions.cancel')}
-        </Button>
+        <View testID="section-actions">
+          <Button
+            testID="button-action-cancel"
+            onPress={() => confirmAndUpdate(t('collaborations.actions.confirmCancel'), 'cancelled')}
+            variant="danger"
+            size="md"
+            loading={isPending}
+            accessibilityLabel={t('collaborations.actions.cancel')}
+          >
+            {t('collaborations.actions.cancel')}
+          </Button>
+        </View>
       );
     }
 
@@ -84,8 +89,9 @@ export function CollaborationActions({
 
   if (status === 'active' && isParticipant) {
     return (
-      <View className="flex-row gap-3">
+      <View testID="section-actions" className="flex-row gap-3">
         <Button
+          testID="button-action-pause"
           onPress={() => confirmAndUpdate(t('collaborations.actions.confirmPause'), 'paused')}
           variant="secondary"
           size="md"
@@ -96,6 +102,7 @@ export function CollaborationActions({
           {t('collaborations.actions.pause')}
         </Button>
         <Button
+          testID="button-action-complete"
           onPress={() => confirmAndUpdate(t('collaborations.actions.confirmComplete'), 'completed')}
           variant="primary"
           size="md"
@@ -111,8 +118,9 @@ export function CollaborationActions({
 
   if (status === 'paused' && isParticipant) {
     return (
-      <View className="flex-row gap-3">
+      <View testID="section-actions" className="flex-row gap-3">
         <Button
+          testID="button-action-resume"
           onPress={() => confirmAndUpdate(t('collaborations.actions.confirmResume'), 'active')}
           variant="primary"
           size="md"
@@ -123,6 +131,7 @@ export function CollaborationActions({
           {t('collaborations.actions.resume')}
         </Button>
         <Button
+          testID="button-action-cancel"
           onPress={() => confirmAndUpdate(t('collaborations.actions.confirmCancel'), 'cancelled')}
           variant="danger"
           size="md"

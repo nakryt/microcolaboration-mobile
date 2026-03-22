@@ -9,13 +9,15 @@ interface InfoRowProps {
   value: string | null | undefined;
   fallback: string;
   isLast?: boolean;
+  testID?: string;
 }
 
-function InfoRow({ label, value, fallback, isLast = false }: InfoRowProps) {
+function InfoRow({ label, value, fallback, isLast = false, testID }: InfoRowProps) {
   const hasValue = value != null && value !== '';
   return (
     // CR-B17: `last:border-b-0` is not reliable in NativeWind on RN — use explicit `isLast` prop
     <View
+      testID={testID}
       className={[
         'gap-0.5 py-3',
         isLast ? '' : 'border-b border-gray-100 dark:border-gray-800',
@@ -73,28 +75,33 @@ export function BusinessInfoSection({ business, category }: BusinessInfoSectionP
       label: t('businessProfile.descriptionLabel'),
       value: business.description,
       fallback: t('businessProfile.noDescription'),
+      testID: 'row-info-description',
     },
     {
       label: t('businessProfile.categoryLabel'),
       value: category?.name ?? null,
       fallback: t('businessProfile.categoryPlaceholder'),
+      testID: 'row-info-category',
     },
     {
       label: t('businessProfile.locationLabel'),
       value: business.city ?? business.location,
       fallback: t('businessProfile.noLocation'),
+      testID: 'row-info-location',
     },
     {
       label: t('businessProfile.priceRangeLabel'),
       value: priceRangeLabel,
       fallback: t('businessProfile.priceRangePlaceholder'),
+      testID: 'row-info-priceRange',
     },
     {
       label: t('businessProfile.audienceSizeLabel'),
       value: audienceSizeLabel,
       fallback: t('businessProfile.audienceLabel'),
+      testID: 'row-info-audienceSize',
     },
-  ] as const;
+  ];
 
   const socialRows = [
     {
@@ -103,6 +110,7 @@ export function BusinessInfoSection({ business, category }: BusinessInfoSectionP
         ? `@${business.instagramHandle.replace(/^@/, '')}`
         : null,
       fallback: t('businessProfile.noInstagram'),
+      testID: 'row-info-instagram',
     },
     // CR-B22: pass the app's current locale to toLocaleString for consistent formatting
     ...(business.instagramFollowers != null
@@ -111,6 +119,7 @@ export function BusinessInfoSection({ business, category }: BusinessInfoSectionP
             label: t('businessProfile.followersLabel'),
             value: business.instagramFollowers.toLocaleString(i18n.language),
             fallback: '',
+            testID: 'row-info-followers',
           },
         ]
       : []),
@@ -118,16 +127,18 @@ export function BusinessInfoSection({ business, category }: BusinessInfoSectionP
       label: t('businessProfile.websiteLabel'),
       value: business.website,
       fallback: t('businessProfile.noWebsite'),
+      testID: 'row-info-website',
     },
     {
       label: t('businessProfile.phoneLabel'),
       value: business.phone,
       fallback: t('businessProfile.noPhone'),
+      testID: 'row-info-phone',
     },
-  ] as const;
+  ];
 
   return (
-    <View className="gap-4">
+    <View testID="section-business-info" className="gap-4">
       {/* Business Information */}
       <View className="mx-4 overflow-hidden rounded-xl bg-white px-4 dark:bg-gray-900">
         <Text className="pb-1 pt-4 text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
@@ -141,6 +152,7 @@ export function BusinessInfoSection({ business, category }: BusinessInfoSectionP
             value={row.value}
             fallback={row.fallback}
             isLast={index === infoRows.length - 1}
+            testID={row.testID}
           />
         ))}
       </View>
@@ -158,6 +170,7 @@ export function BusinessInfoSection({ business, category }: BusinessInfoSectionP
             value={row.value}
             fallback={row.fallback}
             isLast={index === socialRows.length - 1}
+            testID={row.testID}
           />
         ))}
       </View>

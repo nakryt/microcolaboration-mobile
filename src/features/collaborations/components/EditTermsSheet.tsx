@@ -84,6 +84,7 @@ export const EditTermsSheet = forwardRef<BottomSheet, EditTermsSheetProps>(
         snapPoints={SNAP_POINTS}
         onClose={onClose}
         enablePanDownToClose
+        testID="sheet-edit-terms"
       >
         <BottomSheetScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}>
           <Text className="mb-5 text-xl font-bold text-gray-900 dark:text-white">
@@ -190,6 +191,7 @@ export const EditTermsSheet = forwardRef<BottomSheet, EditTermsSheetProps>(
 
           {/* Submit */}
           <Button
+            testID="button-save-terms"
             onPress={() => void handleSubmit(onSubmit)()}
             loading={isPending}
             variant="primary"

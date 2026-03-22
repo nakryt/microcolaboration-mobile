@@ -1,0 +1,35 @@
+appId: com.microcollab.app
+---
+# Analytics — Period switcher
+# Verifies that switching between 30-day and 90-day periods keeps stat
+# cards visible and does not crash or empty the screen.
+
+- launchApp
+- waitForAnimationToEnd
+
+# Navigate to the Analytics tab
+- tapOn:
+    text: "Analytics"
+- waitForAnimationToEnd
+
+# Default view must show at least one stat card
+- assertVisible:
+    id: "card-stat"
+
+# Switch to 90-day period
+- tapOn:
+    id: "button-period-90"
+- waitForAnimationToEnd
+
+# Stats must still be rendered after the period change
+- assertVisible:
+    id: "card-stat"
+
+# Switch back to 30-day period
+- tapOn:
+    id: "button-period-30"
+- waitForAnimationToEnd
+
+# Stats must still be rendered after switching back
+- assertVisible:
+    id: "card-stat"

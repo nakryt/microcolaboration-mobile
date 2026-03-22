@@ -21,6 +21,7 @@ export function SwipeActionButtons({ onSwipe, disabled = false }: SwipeActionBut
         accessibilityLabel={t('discover.actions.skip')}
         className="h-[60px] w-[60px] items-center justify-center rounded-full border-2 border-red-400 bg-red-100 dark:bg-red-950"
         style={({ pressed }) => ({ opacity: pressed || disabled ? 0.5 : 1 })}
+        testID="button-swipe-pass"
       >
         <Ionicons name="close" size={28} color="#ef4444" />
       </Pressable>
@@ -33,6 +34,7 @@ export function SwipeActionButtons({ onSwipe, disabled = false }: SwipeActionBut
         accessibilityLabel={t('discover.actions.superLike')}
         className="h-[60px] w-[60px] items-center justify-center rounded-full border-2 border-yellow-400 bg-yellow-100 dark:bg-yellow-950"
         style={({ pressed }) => ({ opacity: pressed || disabled ? 0.5 : 1 })}
+        testID="button-swipe-super"
       >
         <Ionicons name="star" size={28} color="#eab308" />
       </Pressable>
@@ -45,6 +47,7 @@ export function SwipeActionButtons({ onSwipe, disabled = false }: SwipeActionBut
         accessibilityLabel={t('discover.actions.like')}
         className="h-[60px] w-[60px] items-center justify-center rounded-full border-2 border-green-400 bg-green-100 dark:bg-green-950"
         style={({ pressed }) => ({ opacity: pressed || disabled ? 0.5 : 1 })}
+        testID="button-swipe-like"
       >
         <Ionicons name="heart" size={28} color="#22c55e" />
       </Pressable>

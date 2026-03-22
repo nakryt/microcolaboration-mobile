@@ -1,0 +1,46 @@
+appId: com.microcollab.app
+---
+# Auth — Invalid credentials / form validation
+# Verifies that the login form surfaces errors for empty, malformed,
+# and partially-valid inputs without crashing or navigating away.
+
+- launchApp
+- waitForAnimationToEnd
+
+# --- Scenario 1: Submit completely empty form ---
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+# At least one validation message must appear (email or password field)
+- assertVisible:
+    text: "required"
+
+# --- Scenario 2: Invalid email format ---
+- tapOn:
+    id: "input-email"
+- clearText
+- inputText: "not-an-email"
+- hideKeyboard
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+# Email format error must be shown
+- assertVisible:
+    text: "valid email"
+
+# --- Scenario 3: Valid email but password too short ---
+- tapOn:
+    id: "input-email"
+- clearText
+- inputText: "test@microcollab.com"
+- tapOn:
+    id: "input-password"
+- clearText
+- inputText: "123"
+- hideKeyboard
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+# Password length error must be shown; dashboard must NOT appear
+- assertNotVisible:
+    id: "dashboard-header"

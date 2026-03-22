@@ -9,9 +9,9 @@ export function DiscoverEmptyState({ onRefresh }: DiscoverEmptyStateProps) {
   const { t } = useTranslation();
 
   return (
-    <View className="flex-1 items-center justify-center gap-4 px-8">
+    <View testID="empty-state-discover" className="flex-1 items-center justify-center gap-4 px-8">
       <Text className="text-6xl">🔍</Text>
-      <Text className="text-center text-xl font-semibold text-gray-800 dark:text-gray-200">
+      <Text testID="text-empty-title" className="text-center text-xl font-semibold text-gray-800 dark:text-gray-200">
         {t('discover.empty.title')}
       </Text>
       <Pressable
@@ -20,6 +20,7 @@ export function DiscoverEmptyState({ onRefresh }: DiscoverEmptyStateProps) {
         accessibilityLabel={t('discover.empty.refresh')}
         className="mt-2 rounded-xl bg-blue-500 px-8 py-3"
         style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
+        testID="button-retry"
       >
         <Text className="text-base font-semibold text-white">{t('discover.empty.refresh')}</Text>
       </Pressable>

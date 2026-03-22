@@ -45,6 +45,7 @@ export const CollaborationListItem = React.memo(function CollaborationListItem({
 
   return (
     <Pressable
+      testID="item-collaboration"
       onPress={handlePress}
       accessibilityRole="button"
       accessibilityLabel={
@@ -65,6 +66,7 @@ export const CollaborationListItem = React.memo(function CollaborationListItem({
 
       <View className="flex-1 gap-1">
         <Text
+          testID="text-partner-name"
           className="text-sm font-semibold text-gray-900 dark:text-white"
           numberOfLines={1}
         >
@@ -84,10 +86,10 @@ export const CollaborationListItem = React.memo(function CollaborationListItem({
           {collaboration.type ? (
             <Badge label={collaboration.type} variant="default" />
           ) : null}
-          <StatusBadge status={statusType} />
+          <StatusBadge status={statusType} testID="badge-status" />
         </View>
 
-        <Text className="text-[11px] text-gray-400 dark:text-gray-500">
+        <Text testID="text-date" className="text-[11px] text-gray-400 dark:text-gray-500">
           {collaboration.startDate ? formatDate(collaboration.startDate) : '—'}
           {collaboration.endDate
             ? ` – ${formatDate(collaboration.endDate)}`

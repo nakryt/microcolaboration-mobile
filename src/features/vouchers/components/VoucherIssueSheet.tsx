@@ -87,7 +87,7 @@ export function VoucherIssueSheet({
   const claimUrl = voucher?.claimUrl ?? '';
 
   return (
-    <Modal visible={visible} onClose={handleClose} title={t('vouchers.issue.title')}>
+    <Modal visible={visible} onClose={handleClose} title={t('vouchers.issue.title')} testID="sheet-issue-voucher">
       {voucher ? (
         /* ── Success: QR code + countdown ── */
         <View className="items-center gap-6 py-4">
@@ -163,6 +163,7 @@ export function VoucherIssueSheet({
             loading={isPending}
             disabled={isPending}
             size="lg"
+            testID="button-issue-submit"
           >
             {isPending ? t('vouchers.issue.issuing') : t('vouchers.issue.button')}
           </Button>

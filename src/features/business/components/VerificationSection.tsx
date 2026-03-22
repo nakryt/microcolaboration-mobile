@@ -76,7 +76,7 @@ export function VerificationSection({ isVerified }: VerificationSectionProps) {
   const showVerifiedBadge = isVerified || isJustVerified;
 
   return (
-    <View className="gap-3">
+    <View testID="section-business-verification" className="gap-3">
       <Text className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
         {t('businessProfile.verificationSection')}
       </Text>
@@ -84,7 +84,7 @@ export function VerificationSection({ isVerified }: VerificationSectionProps) {
       {showVerifiedBadge ? (
         <View className="flex-row items-center gap-2">
           <Badge variant="success" label={t('businessProfile.verified')} />
-          <Text className="text-sm text-green-700 dark:text-green-400">
+          <Text testID="text-verification-status" className="text-sm text-green-700 dark:text-green-400">
             {t('businessProfile.verified')}
           </Text>
         </View>
@@ -92,6 +92,7 @@ export function VerificationSection({ isVerified }: VerificationSectionProps) {
         <View className="gap-3">
           {!isExpanded ? (
             <Button
+              testID="button-start-verification"
               variant="outline"
               onPress={handleExpand}
               accessibilityLabel={t('businessProfile.verifyButton')}

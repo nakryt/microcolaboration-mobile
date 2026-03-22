@@ -14,6 +14,7 @@ export function GoogleSignInButton({ onPress, loading = false, mode = 'signIn' }
 
   return (
     <Pressable
+      testID="button-google-signin"
       onPress={onPress}
       disabled={loading}
       className="h-14 flex-row items-center justify-center rounded-xl border border-gray-200 bg-white active:opacity-75 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800"
@@ -31,7 +32,7 @@ export function GoogleSignInButton({ onPress, loading = false, mode = 'signIn' }
               G
             </Text>
           </View>
-          <Text className="text-base font-semibold text-gray-700 dark:text-gray-200">
+          <Text testID="text-google-label" className="text-base font-semibold text-gray-700 dark:text-gray-200">
             {label}
           </Text>
         </View>

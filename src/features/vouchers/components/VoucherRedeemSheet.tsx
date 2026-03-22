@@ -67,7 +67,7 @@ export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps
   }
 
   return (
-    <Modal visible={visible} onClose={handleClose} title={t('vouchers.redeem.title')}>
+    <Modal visible={visible} onClose={handleClose} title={t('vouchers.redeem.title')} testID="sheet-redeem-voucher">
       {redeemSuccess ? (
         /* ── Success state ── */
         <View className="flex-1 items-center justify-center gap-4 py-12">
@@ -93,6 +93,7 @@ export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps
               label={t('vouchers.redeem.enterCode')}
               placeholder={t('vouchers.redeem.codePlaceholder')}
               value={codeInput}
+              testID="input-redeem-code"
               onChangeText={(text) => {
                 setCodeInput(text);
                 // CR-V19: clear stale validation data immediately when code changes
@@ -174,11 +175,13 @@ export function VoucherRedeemSheet({ visible, onClose }: VoucherRedeemSheetProps
                 disabled={isRedeeming || voucherData.status !== 'active'}
                 size="lg"
                 accessibilityLabel={t('vouchers.redeem.redeemButton')}
+                testID="button-redeem-submit"
               >
                 {isRedeeming
                   ? t('vouchers.redeem.redeeming')
                   : t('vouchers.redeem.redeemButton')}
               </Button>
+
 
               {/* Redeem error */}
               {redeemError ? (

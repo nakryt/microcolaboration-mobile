@@ -1,0 +1,31 @@
+appId: com.microcollab.app
+---
+# Auth — Happy path login
+# Verifies that a user with valid credentials can reach the dashboard.
+
+- launchApp
+
+# Wait for the auth screen to settle before interacting
+- waitForAnimationToEnd
+
+# Enter email
+- tapOn:
+    id: "input-email"
+- inputText: "test@microcollab.com"
+
+# Enter password
+- tapOn:
+    id: "input-password"
+- inputText: "Password123!"
+
+- hideKeyboard
+
+# Submit the form
+- tapOn:
+    id: "button-submit"
+
+- waitForAnimationToEnd
+
+# Confirm we reached the dashboard
+- assertVisible:
+    id: "dashboard-header"

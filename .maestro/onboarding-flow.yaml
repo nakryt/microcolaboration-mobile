@@ -1,0 +1,71 @@
+appId: com.microcollab.app
+---
+# Onboarding — Complete 7-step flow
+# Assumes the app is launched for a freshly-authenticated account that has
+# not yet completed onboarding.  Each step requires minimal valid input
+# before pressing the Next / Submit button.
+
+- launchApp
+- waitForAnimationToEnd
+
+# Step 1 — Business / profile name
+- assertVisible:
+    id: "text-title"
+- tapOn:
+    id: "input-name"
+- inputText: "My Business"
+- hideKeyboard
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+
+# Step 2 — Category / industry selection
+# Most selection steps present tappable option cards rather than text inputs.
+# Tap the first visible option then advance.
+- assertVisible:
+    id: "text-title"
+- tapOn:
+    index: 0
+    text: "Category"
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+
+# Step 3
+- assertVisible:
+    id: "text-title"
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+
+# Step 4
+- assertVisible:
+    id: "text-title"
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+
+# Step 5
+- assertVisible:
+    id: "text-title"
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+
+# Step 6
+- assertVisible:
+    id: "text-title"
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+
+# Step 7 — Final step; pressing submit transitions to the main app
+- assertVisible:
+    id: "text-title"
+- tapOn:
+    id: "button-submit"
+- waitForAnimationToEnd
+
+# Onboarding complete — dashboard must be visible
+- assertVisible:
+    id: "dashboard-header"

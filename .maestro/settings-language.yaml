@@ -1,0 +1,39 @@
+appId: com.microcollab.app
+---
+# Settings — Language switch
+# Navigates to the language settings screen via the "More" tab and
+# selects English, asserting the selection is reflected in the UI.
+
+- launchApp
+- waitForAnimationToEnd
+
+# Open the More / Profile tab (last item in the bottom tab bar)
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd
+
+# Navigate into Settings from the More screen
+- tapOn:
+    text: "Settings"
+- waitForAnimationToEnd
+
+# Scroll until the language section is visible in case the screen is long
+- scrollUntilVisible:
+    id: "item-language-en"
+
+# Tap the English language option
+- tapOn:
+    id: "item-language-en"
+- waitForAnimationToEnd
+
+# After selecting English the UI should reflect the choice.
+# We re-assert the English option is still visible (i.e. the screen did not
+# crash and the selection persisted).
+- assertVisible:
+    id: "item-language-en"
+
+# Optionally verify we can also reach the Ukrainian option without crashing
+- scrollUntilVisible:
+    id: "item-language-uk"
+- assertVisible:
+    id: "item-language-uk"

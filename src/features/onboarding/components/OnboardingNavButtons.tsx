@@ -22,10 +22,11 @@ export function OnboardingNavButtons({
   const { t } = useTranslation();
 
   return (
-    <View className="flex-row gap-3 px-4 pb-4 pt-2">
+    <View testID="nav-buttons-container" className="flex-row gap-3 px-4 pb-4 pt-2">
       {!isBackDisabled && (
         <View className="flex-1">
           <Button
+            testID="button-back"
             variant="ghost"
             size="lg"
             onPress={onBack}
@@ -39,6 +40,7 @@ export function OnboardingNavButtons({
 
       <View className={isBackDisabled ? 'flex-1' : 'flex-[2]'}>
         <Button
+          testID={isLastStep ? 'button-finish' : 'button-next'}
           variant="primary"
           size="lg"
           onPress={isLastStep ? onFinish : onNext}

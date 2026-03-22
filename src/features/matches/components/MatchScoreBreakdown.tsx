@@ -23,10 +23,11 @@ export function MatchScoreBreakdown({ score, reasons }: MatchScoreBreakdownProps
   const { t } = useTranslation();
 
   return (
-    <View className="gap-4">
+    <View testID="section-score-breakdown" className="gap-4">
       {/* Score circle */}
       <View className="items-center">
         <View
+          testID="bar-score"
           className={cn(
             'h-24 w-24 items-center justify-center rounded-full border-4',
             getBorderClass(score),
@@ -44,7 +45,7 @@ export function MatchScoreBreakdown({ score, reasons }: MatchScoreBreakdownProps
             Чому ви підходите:
           </Text>
           {reasons.map((reason, idx) => (
-            <View key={idx} className="flex-row items-start gap-2">
+            <View key={idx} testID={`item-score-${idx}`} className="flex-row items-start gap-2">
               <Text className="text-green-500">✓</Text>
               <Text className="flex-1 text-sm text-gray-600 dark:text-gray-400">{reason}</Text>
             </View>

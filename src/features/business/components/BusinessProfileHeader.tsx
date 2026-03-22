@@ -25,7 +25,7 @@ export function BusinessProfileHeader({
   const safeLogoUrl = isSafeImageUrl(business.logo) ? business.logo : null;
 
   return (
-    <View className="items-center gap-3 px-4 py-6">
+    <View testID="header-business-profile" className="items-center gap-3 px-4 py-6">
       {isEditMode ? (
         <LogoUploader
           currentLogoUrl={business.logo}
@@ -35,6 +35,7 @@ export function BusinessProfileHeader({
         <View className="h-24 w-24 overflow-hidden rounded-full bg-indigo-100 dark:bg-indigo-900">
           {safeLogoUrl ? (
             <Image
+              testID="image-business-logo"
               source={{ uri: safeLogoUrl }}
               style={{ width: 96, height: 96 }}
               contentFit="cover"
@@ -56,7 +57,7 @@ export function BusinessProfileHeader({
         </View>
       )}
 
-      <Text className="text-center text-2xl font-bold text-gray-900 dark:text-white">
+      <Text testID="text-business-name" className="text-center text-2xl font-bold text-gray-900 dark:text-white">
         {business.name}
       </Text>
 

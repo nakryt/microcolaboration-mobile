@@ -20,7 +20,7 @@ export function ChatHeader({ partner, isConnected, onBack }: ChatHeaderProps) {
   const avatarSrc = isSafeImageUrl(partner.logoUrl) ? partner.logoUrl : null;
 
   return (
-    <View className="flex-row items-center gap-2 bg-white px-2 py-3 dark:bg-gray-900">
+    <View testID="header-chat" className="flex-row items-center gap-2 bg-white px-2 py-3 dark:bg-gray-900">
       {/* Back button */}
       <Pressable
         onPress={onBack}
@@ -28,6 +28,7 @@ export function ChatHeader({ partner, isConnected, onBack }: ChatHeaderProps) {
         accessibilityLabel={t('common.back')}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
         className="min-h-[48px] min-w-[48px] items-center justify-center rounded-full"
+        testID="button-back"
       >
         <ChevronLeft size={24} color={isDark ? '#ffffff' : '#111827'} />
       </Pressable>
@@ -47,6 +48,7 @@ export function ChatHeader({ partner, isConnected, onBack }: ChatHeaderProps) {
         <Text
           className="text-base font-semibold text-gray-900 dark:text-white"
           numberOfLines={1}
+          testID="text-partner-name"
         >
           {partner.name}
         </Text>

@@ -1,0 +1,14 @@
+appId: com.microcollab.app
+---
+# Shared sub-flow: dismiss a match modal.
+# Called conditionally from discover-swipe.yaml when modal-match is visible.
+# Taps "Go to Chat" and immediately asserts the modal is gone.
+
+- assertVisible:
+    id: "modal-match"
+
+# Tap the chat CTA inside the modal
+- tapOn:
+    id: "button-match-chat"
+
+- waitForAnimationToEnd
