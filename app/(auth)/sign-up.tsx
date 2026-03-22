@@ -1,4 +1,4 @@
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AuthHeader } from '@/features/auth/components/AuthHeader';
@@ -7,6 +7,7 @@ import { GoogleSignInButton } from '@/features/auth/components/GoogleSignInButto
 import { AuthDivider } from '@/features/auth/components/AuthDivider';
 import { AuthFooter } from '@/features/auth/components/AuthFooter';
 import { useRegisterMutation } from '@/features/auth/queries/useRegisterMutation';
+import { useGoogleSignIn } from '@/features/auth/hooks/useGoogleSignIn';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { RegisterInput } from '@/features/auth/utils/validation';
 
@@ -14,6 +15,7 @@ export default function SignUpScreen(): React.JSX.Element {
   const router = useRouter();
   const { t } = useTranslation();
   const { mutate: register, isPending, data: mutationResult } = useRegisterMutation();
+  const { signIn: googleSignIn, isLoading: isGoogleLoading } = useGoogleSignIn();
 
   const apiError =
     mutationResult && !mutationResult.ok ? mutationResult.error : undefined;
@@ -29,10 +31,6 @@ export default function SignUpScreen(): React.JSX.Element {
         },
       },
     );
-  };
-
-  const handleGooglePress = (): void => {
-    Alert.alert('Незабаром', 'Google автентифікація буде доступна в наступному оновленні.');
   };
 
   return (
@@ -62,7 +60,7 @@ export default function SignUpScreen(): React.JSX.Element {
 
             <AuthDivider label={t('auth.signUp.orDivider')} />
 
-            <GoogleSignInButton onPress={handleGooglePress} />
+            <GoogleSignInButton onPress={() => void googleSignIn()} loading={isGoogleLoading} mode="signUp" />
 
             <AuthFooter
               prompt={t('auth.signUp.hasAccount')}
