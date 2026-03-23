@@ -289,12 +289,14 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
         {mapUrl ? (
           <View className="overflow-hidden rounded-xl">
             <Image
+              key={mapUrl}
               source={{ uri: mapUrl }}
               className="h-[180px] w-full"
               resizeMode="cover"
               accessibilityLabel="Карта розташування"
               onLoadStart={() => setMapLoading(true)}
               onLoadEnd={() => setMapLoading(false)}
+              onError={() => setMapLoading(false)}
             />
             {(mapLoading || searching || locating) && (
               <View className="absolute inset-0 items-center justify-center bg-gray-900/40">
