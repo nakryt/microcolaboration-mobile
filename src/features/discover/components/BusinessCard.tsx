@@ -74,7 +74,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
         </View>
 
         {/* Match reasons */}
-        {candidate.matchReasons.length > 0 && (
+        {(candidate.matchReasons?.length ?? 0) > 0 && (
           <View testID="section-match-reasons" className="mt-4">
             <Text className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
               Причини
@@ -85,7 +85,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
               className="flex-row"
               contentContainerStyle={{ gap: 6 }}
             >
-              {candidate.matchReasons.map((reason, idx) => (
+              {candidate.matchReasons!.map((reason, idx) => (
                 <View
                   key={idx}
                   className="rounded-full bg-gray-100 px-3 py-1 dark:bg-gray-800"
@@ -99,14 +99,14 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
       </View>
 
       {/* Collab type chips at the bottom of the card */}
-      {candidate.collabTypes.length > 0 && (
+      {(candidate.collabTypes?.length ?? 0) > 0 && (
         <View testID="section-collab-types" className="rounded-b-3xl bg-black/30 px-3 py-2">
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ gap: 6 }}
           >
-            {candidate.collabTypes.map((type, idx) => (
+            {candidate.collabTypes!.map((type, idx) => (
               <View
                 key={idx}
                 className="rounded-full bg-blue-50 px-3 py-1 dark:bg-blue-950"

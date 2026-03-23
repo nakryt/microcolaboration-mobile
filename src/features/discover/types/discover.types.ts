@@ -8,8 +8,8 @@ export interface DiscoverCandidate {
   city: string;
   distanceKm: number | null;
   matchScore: number;
-  matchReasons: string[];
-  collabTypes: string[];
+  matchReasons: string[] | null;
+  collabTypes: string[] | null;
 }
 
 export interface SwipeResult {
