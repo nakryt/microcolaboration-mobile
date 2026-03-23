@@ -18,7 +18,7 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
   const logoSrc = isSafeImageUrl(candidate.logo) ? candidate.logo : null;
   const distanceLabel =
     candidate.distanceKm !== null
-      ? t('discover.cityDistance', { city: candidate.city, km: candidate.distanceKm.toFixed(1) })
+      ? t('discover.cityDistance', { city: candidate.city ?? '', km: candidate.distanceKm.toFixed(1) })
       : candidate.city;
 
   return (
@@ -51,13 +51,15 @@ function BusinessCardInner({ candidate, style }: BusinessCardProps) {
         </Text>
 
         {/* Category chip */}
-        <View className="mt-2 flex-row justify-center">
-          <View testID="chip-business-category" className="rounded-full bg-indigo-100 px-3 py-1 dark:bg-indigo-900">
-            <Text className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
-              {candidate.category}
-            </Text>
+        {candidate.category && (
+          <View className="mt-2 flex-row justify-center">
+            <View testID="chip-business-category" className="rounded-full bg-indigo-100 px-3 py-1 dark:bg-indigo-900">
+              <Text className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                {candidate.category.name}
+              </Text>
+            </View>
           </View>
-        </View>
+        )}
 
         {/* City + distance */}
         <Text testID="text-business-location" className="mt-2 text-center text-sm text-gray-500 dark:text-gray-400">

@@ -18,7 +18,7 @@ const mockCandidate: DiscoverCandidate = {
   id: 'c1',
   name: 'Test Biz',
   logo: null,
-  category: 'Food',
+  category: { name: 'Food', icon: null, color: null },
   city: 'Kyiv',
   distanceKm: 2.5,
   matchScore: 80,

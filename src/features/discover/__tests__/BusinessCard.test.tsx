@@ -7,7 +7,7 @@ const mockCandidate: DiscoverCandidate = {
   id: 'biz-001',
   name: "Кав'ярня Арома",
   logo: null,
-  category: "Кав'ярня",
+  category: { name: "Кав'ярня", icon: null, color: null },
   city: 'Київ',
   distanceKm: 5.2,
   matchScore: 80,

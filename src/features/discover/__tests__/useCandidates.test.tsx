@@ -44,7 +44,7 @@ const CANDIDATE = {
   id: 'biz-1',
   name: 'Bakery Co',
   logo: 'https://example.com/logo.png',
-  category: 'food',
+  category: { name: 'food', icon: null, color: null },
   city: 'Kyiv',
   distanceKm: 2.5,
   matchScore: 88,

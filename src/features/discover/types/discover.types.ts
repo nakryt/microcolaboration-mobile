@@ -1,11 +1,17 @@
 export type SwipeDirection = 'LEFT' | 'RIGHT' | 'SUPER';
 
+export interface DiscoverCandidateCategory {
+  name: string;
+  icon: string | null;
+  color: string | null;
+}
+
 export interface DiscoverCandidate {
   id: string;
   name: string;
   logo: string | null;
-  category: string;
-  city: string;
+  category: DiscoverCandidateCategory | null;
+  city: string | null;
   distanceKm: number | null;
   matchScore: number;
   matchReasons: string[] | null;

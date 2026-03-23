@@ -17,7 +17,7 @@ const makeCandidate = (id: string): DiscoverCandidate => ({
   id,
   name: `Business ${id}`,
   logo: null,
-  category: 'Café',
+  category: { name: 'Café', icon: null, color: null },
   city: 'Kyiv',
   distanceKm: 1.0,
   matchScore: 75,
