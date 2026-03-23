@@ -1,5 +1,5 @@
-import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AuthHeader } from '@/features/auth/components/AuthHeader';
 import { RegisterForm } from '@/features/auth/components/RegisterForm';
@@ -16,7 +16,6 @@ export default function SignUpScreen(): React.JSX.Element {
   const { t } = useTranslation();
   const { mutate: register, isPending, data: mutationResult } = useRegisterMutation();
   const { signIn: googleSignIn, isLoading: isGoogleLoading } = useGoogleSignIn();
-  const insets = useSafeAreaInsets();
 
   const apiError =
     mutationResult && !mutationResult.ok ? mutationResult.error : undefined;
@@ -35,11 +34,11 @@ export default function SignUpScreen(): React.JSX.Element {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['top', 'bottom']}>
+    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['bottom']}>
       <KeyboardAvoidingView
         className="flex-1"
-        behavior="padding"
-        keyboardVerticalOffset={insets.top}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        enabled={Platform.OS === 'ios'}
       >
         <ScrollView
           className="flex-1"

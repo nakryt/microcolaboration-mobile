@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AuthHeader } from '@/features/auth/components/AuthHeader';
 import { LoginForm } from '@/features/auth/components/LoginForm';
@@ -18,7 +18,6 @@ export default function SignInScreen(): React.JSX.Element {
   const { mutateAsync: login, isPending } = useLoginMutation();
   const { signIn: googleSignIn, isLoading: isGoogleLoading } = useGoogleSignIn();
   const [apiError, setApiError] = useState<string | undefined>(undefined);
-  const insets = useSafeAreaInsets();
 
   const handleSubmit = async (data: LoginInput): Promise<void> => {
     setApiError(undefined);
@@ -35,11 +34,11 @@ export default function SignInScreen(): React.JSX.Element {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['top', 'bottom']}>
+    <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['bottom']}>
       <KeyboardAvoidingView
         className="flex-1"
-        behavior="padding"
-        keyboardVerticalOffset={insets.top}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        enabled={Platform.OS === 'ios'}
       >
         <ScrollView
           className="flex-1"
