@@ -5,6 +5,7 @@ import { clearTokens } from '@/shared/api/token';
 import type { AuthUser } from '@/shared/types/auth';
 import { notificationsApi } from '@/shared/api/notifications';
 import { getDeviceId } from '@/shared/services/pushNotifications';
+import { queryClient } from '@/shared/lib/query-client';
 
 export type { AuthUser };
 
@@ -35,6 +36,7 @@ export const useAuthStore = create<AuthState>()(
           // Silent fail — token will expire server-side automatically.
         }
         await clearTokens();
+        queryClient.clear();
         set({ user: null, isAuthenticated: false, isLoading: false });
       },
     }),

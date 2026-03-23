@@ -1,9 +1,9 @@
-# Implementation Plan: Push Notifications
+# Implementation Plan: MatchCard Avatar Size + Logo Cache Fix
 
 **Status:** In Progress
-**Started:** 2026-03-16
-**Task:** Implement native push notifications — permission request, token registration, notification tap handling, background handling (WEB_PARITY_PLAN section 6)
-**Branch:** main
+**Started:** 2026-03-23
+**Task:** Make MatchCard avatar 2× bigger; fix logo caching after upload and after account switch
+**Branch:** HEAD
 
 ---
 
@@ -16,64 +16,17 @@
 
 ---
 
-## Context
-
-- `expo-notifications` already installed and in `app.config.ts` plugins
-- SSE notifications already working (real-time via `useNotificationStore` + EventSource)
-- Backend has `GET /notifications`, `POST /notifications/read`, `GET /notifications/stream`
-- Backend does NOT have a push token registration endpoint — needs `POST /notifications/register-device`
-- Existing store: `useNotificationStore` with AppNotification type
-
 ## Phase 1: Implementation Tasks
 
-### Backend (NestJS — separate repo `api/`)
+### Screens/Components
+- [ ] `src/features/matches/components/MatchCard.tsx` — avatar 56×56 → 112×112 (borderRadius 28→56)
+- [ ] `src/features/business/components/LogoUploader.tsx` — add `key={currentLogoUrl ?? ''}` to `<Image>` to force re-mount on URL change
+- [ ] `src/stores/useAuthStore.ts` — call `queryClient.clear()` in `logout()` to purge stale cache on account switch
 
-- [ ] Create `push_tokens` table (device_id, push_token, platform, business_id, created_at, updated_at)
-- [ ] Add `POST /notifications/register-device` endpoint — upsert push token by device_id
-- [ ] Add `DELETE /notifications/unregister-device` endpoint — remove token on logout
-- [ ] Integrate Expo Push API (`expo-server-sdk`) — send push when creating notification
-- [ ] Add push sending logic to existing notification creation flow (alongside SSE)
-
-### Mobile Setup & Permissions
-
-- [ ] Create `src/shared/services/pushNotifications.ts` — permission request, token retrieval, listeners
-- [ ] Request notification permission on first app launch (after auth)
-- [ ] Get Expo push token via `Notifications.getExpoPushTokenAsync()`
-- [ ] Register token with backend via `POST /notifications/register-device`
-- [ ] Re-register token on app foreground (token can rotate)
-
-### Notification Handling
-
-- [ ] Handle foreground notifications — show in-app (already handled by SSE, suppress duplicate)
-- [ ] Handle background/killed notification tap — deep link to relevant screen
-- [ ] Parse notification data payload for navigation: `{ type, entityId }` → route mapping
-- [ ] Route mapping: match → `/matches`, chat → `/chat/{id}`, collaboration → `/collaborations/{id}`
-
-### Lifecycle & Cleanup
-
-- [ ] Unregister push token on logout (`DELETE /notifications/unregister-device`)
-- [ ] Handle token refresh (Expo token can change)
-- [ ] Badge count management (set/clear)
-
-### Styling & Theme
-
-- [ ] No new UI components needed — push uses system notification tray
-- [ ] In-app notifications already styled via existing notification UI
-
-### Accessibility
-
-- [ ] Permission request uses clear explanatory text (i18n)
-- [ ] Deep-linked screens maintain existing accessibility
-
-### i18n
-
-- [ ] Add keys: `notifications.pushPermissionTitle`, `notifications.pushPermissionMessage` (6 locales)
-
-### Testing
-
-- [ ] Unit test: push token registration API call
-- [ ] Unit test: notification tap deep link routing logic
-- [ ] Manual test: receive push when app backgrounded
+### Root Causes
+1. MatchCard avatar: hardcoded width/height 56, borderRadius 28 — double all values
+2. Logo after upload: expo-image caches by URL; key prop forces remount
+3. Logo on account switch: TanStack Query holds previous user data with 5-min staleTime; logout() never clears it
 
 ---
 
@@ -89,23 +42,15 @@
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `api/src/notifications/notifications.controller.ts` | Modify — add register/unregister endpoints | — |
-| `api/src/notifications/notifications.service.ts` | Modify — add push sending logic | — |
-| `api/src/notifications/dto/register-device.dto.ts` | Create — DTO for push token registration | — |
-| `api/prisma/schema.prisma` (or equivalent) | Modify — add push_tokens table | — |
-| `src/shared/services/pushNotifications.ts` | Create — push notification service | — |
-| `src/shared/api/notifications.ts` | Modify — add registerDevice/unregisterDevice | — |
-| `src/shared/hooks/usePushNotifications.ts` | Create — hook for setup + listeners | — |
-| `app/_layout.tsx` | Modify — mount usePushNotifications | — |
-| `src/stores/useAuthStore.ts` | Modify — unregister on logout | — |
-| `src/i18n/locales/*.json` (x6) | Modify — add push permission keys | — |
-| `WEB_PARITY_PLAN.md` | Modify — mark section 6 done | — |
+| `src/features/matches/components/MatchCard.tsx` | Modify | [ ] |
+| `src/features/business/components/LogoUploader.tsx` | Modify | [ ] |
+| `src/stores/useAuthStore.ts` | Modify | [ ] |
 
 ---
 
 ## Completion Checklist
 
-- [ ] All push notification infrastructure implemented
+- [ ] All screens/components implemented
 - [ ] TypeScript compiles clean (`npx tsc --noEmit`)
 - [ ] No P0 issues
 - [ ] P1 issues resolved or accepted by user

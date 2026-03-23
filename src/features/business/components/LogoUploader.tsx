@@ -40,6 +40,7 @@ export function LogoUploader({ currentLogoUrl, businessName }: LogoUploaderProps
           <View className="h-24 w-24 overflow-hidden rounded-full bg-indigo-100 dark:bg-indigo-900">
             {safeUrl ? (
               <Image
+                key={safeUrl}
                 source={{ uri: safeUrl }}
                 style={{ width: 96, height: 96 }}
                 contentFit="cover"

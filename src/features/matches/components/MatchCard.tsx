@@ -59,7 +59,7 @@ function MatchCardInner({ match, locked = false, onLockedPress }: MatchCardProps
         <Image
           source={logoSrc}
           placeholder={DEFAULT_BLURHASH}
-          style={{ width: 56, height: 56, borderRadius: 28 }}
+          style={{ width: 112, height: 112, borderRadius: 56 }}
           contentFit="cover"
           transition={200}
           accessibilityLabel={locked ? t('matches.lockedAvatar') : t('matches.partnerAvatar', { name: match.partnerName })}
