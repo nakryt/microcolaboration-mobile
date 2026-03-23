@@ -22,17 +22,23 @@ export const chatApi = {
   getRooms: (): Promise<ChatRoom[]> =>
     apiCallUnwrap<ChatRoom[]>('/chat/rooms'),
 
-  getMessages: (
+  // Backend returns a plain ChatMessage[] ordered DESC (newest first).
+  // We wrap it into { messages, hasMore } for the infinite-query layer.
+  // Pagination uses a `before` cursor (ISO timestamp of the oldest fetched message),
+  // not a page number — the `before` param is derived from the last item in the batch.
+  getMessages: async (
     roomId: string,
     params?: GetMessagesParams,
-  ): Promise<{ messages: ChatMessage[]; hasMore: boolean }> =>
-    apiCallUnwrap<{ messages: ChatMessage[]; hasMore: boolean }>(
+  ): Promise<{ messages: ChatMessage[]; hasMore: boolean }> => {
+    const limit = params?.limit ?? 20;
+    const query: QueryParams = { limit };
+    if (params?.before) query.before = params.before;
+    const raw = await apiCallUnwrap<ChatMessage[]>(
       `/chat/rooms/${roomId}/messages`,
-      // GetMessagesParams values (number | string | undefined) are all assignable to
-      // QueryParams at runtime; `as` widens the typed interface to the index-signature
-      // type that buildUrl requires — this cast is intentional and safe.
-      { query: params as QueryParams },
-    ),
+      { query },
+    );
+    return { messages: raw, hasMore: raw.length === limit };
+  },
 
   sendMessage: (roomId: string, payload: SendMessagePayload): Promise<ChatMessage> => {
     const validated = sendMessageSchema.parse(payload);

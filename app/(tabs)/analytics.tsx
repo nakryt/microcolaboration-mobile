@@ -1,8 +1,6 @@
 import { useState, useCallback } from 'react';
-import { View, Text, ScrollView, RefreshControl, StyleSheet, Pressable } from 'react-native';
+import { View, Text, ScrollView, RefreshControl, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { tabColors } from '@/shared/constants/colors';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -17,7 +15,6 @@ type Period = 30 | 90;
 
 export default function AnalyticsScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
   const [days, setDays] = useState<Period>(30);
 
   const { data, isLoading, isError, refetch, isRefetching } = useAnalytics(days);
@@ -33,19 +30,10 @@ export default function AnalyticsScreen() {
   return (
     <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-950">
       {/* Header */}
-      <View className="flex-row items-center justify-between px-4 pb-2 pt-6">
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel={t('common.back')}
-          className="h-12 w-12 items-center justify-center rounded-full bg-white dark:bg-gray-900"
-        >
-          <Ionicons name="chevron-back" size={24} color="#374151" />
-        </Pressable>
+      <View className="px-4 pb-2 pt-6">
         <Text className="text-xl font-bold text-gray-900 dark:text-white">
           {t('analytics.title')}
         </Text>
-        <View className="w-12" />
       </View>
 
       {/* Period selector — always visible */}
