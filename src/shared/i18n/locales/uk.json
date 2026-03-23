@@ -246,7 +246,22 @@
     "upgradeModalDesc": "Оновіть план для необмежених свайпів та пошуку нових бізнесів.",
     "upgradeNow": "Оновити зараз",
     "maybeLater": "Можливо пізніше",
-    "errorRateLimit": "Забагато свайпів. Спробуйте пізніше."
+    "errorRateLimit": "Забагато свайпів. Спробуйте пізніше.",
+    "card": {
+      "audience": "Аудиторія",
+      "resources": "Ресурси",
+      "reasons": "Причини",
+      "orgLocations": "локацій"
+    },
+    "reasons": {
+      "veryNear": "Менше 1 км",
+      "nearby": "{{km}} км",
+      "collabMatch": "Сумісні типи колаборацій",
+      "verified": "Верифікований бізнес",
+      "audienceMatch_one": "{{count}} спільна аудиторія",
+      "audienceMatch_other": "{{count}} спільних аудиторій"
+    },
+    "lessThan1km": "<1 км"
   },
   "matches": {
     "header": "Матчі",
@@ -647,7 +662,17 @@
   },
   "notifications": {
     "pushPermissionTitle": "Увімкнути сповіщення",
-    "pushPermissionMessage": "Отримуйте сповіщення про нові матчі, повідомлення та співпраці"
+    "pushPermissionMessage": "Отримуйте сповіщення про нові матчі, повідомлення та співпраці",
+    "title": "Сповіщення",
+    "empty": "Поки немає сповіщень",
+    "emptySubtitle": "Тут з'являться матчі, повідомлення та колаборації",
+    "markAllRead": "Позначити всі як прочитані",
+    "loadError": "Не вдалося завантажити сповіщення",
+    "retry": "Спробувати знову",
+    "justNow": "Щойно",
+    "minutesAgo": "{{num}} хв тому",
+    "hoursAgo": "{{num}} год тому",
+    "daysAgo": "{{num}} д тому"
   },
   "collaborationTypes": {
     "co_marketing": "Ко-маркетинг",

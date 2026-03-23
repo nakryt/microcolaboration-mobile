@@ -220,6 +220,7 @@
     "score": "{{score}}% match",
     "distance": "{{km}} km",
     "cityDistance": "{{city}} · {{km}} km",
+    "lessThan1km": "<1 km",
     "actions": {
       "skip": "Salta",
       "superLike": "Super like",
@@ -246,7 +247,21 @@
     "upgradeModalDesc": "Aggiorna il tuo piano per swipe illimitati e scoprire nuove aziende.",
     "upgradeNow": "Aggiorna ora",
     "maybeLater": "Forse dopo",
-    "errorRateLimit": "Troppi swipe. Riprova più tardi."
+    "errorRateLimit": "Troppi swipe. Riprova più tardi.",
+    "card": {
+      "audience": "Pubblico",
+      "resources": "Risorse",
+      "reasons": "Ragioni",
+      "orgLocations": "sedi"
+    },
+    "reasons": {
+      "veryNear": "Meno di 1 km",
+      "nearby": "{{km}} km",
+      "collabMatch": "Tipi di collaborazione compatibili",
+      "verified": "Attività verificata",
+      "audienceMatch_one": "{{count}} pubblico condiviso",
+      "audienceMatch_other": "{{count}} pubblici condivisi"
+    }
   },
   "matches": {
     "header": "Match",
@@ -647,7 +662,17 @@
   },
   "notifications": {
     "pushPermissionTitle": "Attiva le notifiche",
-    "pushPermissionMessage": "Ricevi notifiche su nuovi match, messaggi e collaborazioni"
+    "pushPermissionMessage": "Ricevi notifiche su nuovi match, messaggi e collaborazioni",
+    "title": "Notifiche",
+    "empty": "Nessuna notifica ancora",
+    "emptySubtitle": "Match, messaggi e collaborazioni appariranno qui",
+    "markAllRead": "Segna tutto come letto",
+    "loadError": "Impossibile caricare le notifiche",
+    "retry": "Riprova",
+    "justNow": "Adesso",
+    "minutesAgo": "{{num}} min fa",
+    "hoursAgo": "{{num}} ore fa",
+    "daysAgo": "{{num}} giorni fa"
   },
   "collaborationTypes": {
     "co_marketing": "Co-Marketing",

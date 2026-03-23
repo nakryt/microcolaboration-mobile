@@ -246,7 +246,22 @@
     "upgradeModalDesc": "Надградете плана си за неограничени свайпове и намирайте нови бизнеси.",
     "upgradeNow": "Надградете сега",
     "maybeLater": "Може би по-късно",
-    "errorRateLimit": "Прекалено много свайпове. Опитайте по-късно."
+    "errorRateLimit": "Прекалено много свайпове. Опитайте по-късно.",
+    "card": {
+      "audience": "Аудитория",
+      "resources": "Ресурси",
+      "reasons": "Причини",
+      "orgLocations": "локации"
+    },
+    "reasons": {
+      "veryNear": "По-малко от 1 км",
+      "nearby": "{{km}} км",
+      "collabMatch": "Съвместими типове колаборации",
+      "verified": "Верифициран бизнес",
+      "audienceMatch_one": "{{count}} обща аудитория",
+      "audienceMatch_other": "{{count}} общи аудитории"
+    },
+    "lessThan1km": "<1 км"
   },
   "matches": {
     "header": "Съвпадения",
@@ -647,7 +662,17 @@
   },
   "notifications": {
     "pushPermissionTitle": "Включване на известия",
-    "pushPermissionMessage": "Получавайте известия за нови съвпадения, съобщения и сътрудничества"
+    "pushPermissionMessage": "Получавайте известия за нови съвпадения, съобщения и сътрудничества",
+    "title": "Известия",
+    "empty": "Все още няма известия",
+    "emptySubtitle": "Съвпадения, съобщения и сътрудничества ще се появят тук",
+    "markAllRead": "Маркирай всички като прочетени",
+    "loadError": "Неуспешно зареждане на известия",
+    "retry": "Опитайте отново",
+    "justNow": "Точно сега",
+    "minutesAgo": "Преди {{num}} мин",
+    "hoursAgo": "Преди {{num}} ч",
+    "daysAgo": "Преди {{num}} д"
   },
   "collaborationTypes": {
     "co_marketing": "Ко-маркетинг",

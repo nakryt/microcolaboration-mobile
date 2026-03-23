@@ -9,6 +9,7 @@ import { RecentMatchesSection } from '@/features/dashboard/components/RecentMatc
 import { ActiveCollabsSection } from '@/features/dashboard/components/ActiveCollabsSection';
 import { QuickAccessButtons } from '@/features/dashboard/components/QuickAccessButtons';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { useNotificationSSE } from '@/shared/hooks/useNotificationSSE';
 
 function ErrorState({ onRetry }: { onRetry: () => void }) {
   const { t } = useTranslation();
@@ -31,6 +32,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
 }
 
 export default function DashboardScreen() {
+  useNotificationSSE();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { data, isLoading, isError, refetch } = useDashboardSummary();
 

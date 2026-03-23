@@ -1,16 +1,16 @@
 import { View, Text, Pressable, useColorScheme } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { useNotificationStore } from '@/stores/useNotificationStore';
-import { useToast } from '@/stores/useToastStore';
 import { iconColors } from '@/shared/constants/colors';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 
 export function DashboardHeader() {
   const { t } = useTranslation();
+  const router = useRouter();
   const unreadCount = useNotificationStore((s) => s.unreadCount);
   const colorScheme = useColorScheme();
   const iconColor = colorScheme === 'dark' ? iconColors.primaryDark : iconColors.primaryLight;
-  const { show: showToast } = useToast();
 
   return (
     <View testID="dashboard-header" className="flex-row items-center justify-between px-4 pt-2">
@@ -22,7 +22,7 @@ export function DashboardHeader() {
         accessibilityLabel={t('dashboard.header.notifications')}
         className="relative items-center justify-center"
         style={{ minWidth: 48, minHeight: 48 }}
-        onPress={() => showToast(t('dashboard.header.notificationsSoon'), 'info')}
+        onPress={() => router.push('/(tabs)/notifications' as never)}
       >
         <Ionicons name="notifications-outline" size={26} color={iconColor} />
         {unreadCount > 0 && (

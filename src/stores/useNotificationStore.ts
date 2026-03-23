@@ -4,6 +4,7 @@ export interface AppNotification {
   id: string;
   type: string;
   title: string;
+  body: string | null;
   metadata: Record<string, unknown>;
   isRead: boolean;
   createdAt: string;

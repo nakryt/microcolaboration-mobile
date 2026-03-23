@@ -220,6 +220,7 @@
     "score": "{{score}}% match",
     "distance": "{{km}} km",
     "cityDistance": "{{city}} · {{km}} km",
+    "lessThan1km": "<1 km",
     "actions": {
       "skip": "Passer",
       "superLike": "Super like",
@@ -246,7 +247,21 @@
     "upgradeModalDesc": "Mettez à niveau votre forfait pour des swipes illimités et découvrez plus d'entreprises.",
     "upgradeNow": "Mettre à niveau",
     "maybeLater": "Plus tard",
-    "errorRateLimit": "Trop de swipes. Réessayez plus tard."
+    "errorRateLimit": "Trop de swipes. Réessayez plus tard.",
+    "card": {
+      "audience": "Audience",
+      "resources": "Ressources",
+      "reasons": "Raisons",
+      "orgLocations": "emplacements"
+    },
+    "reasons": {
+      "veryNear": "Moins de 1 km",
+      "nearby": "{{km}} km",
+      "collabMatch": "Types de collaboration compatibles",
+      "verified": "Entreprise vérifiée",
+      "audienceMatch_one": "{{count}} audience commune",
+      "audienceMatch_other": "{{count}} audiences communes"
+    }
   },
   "matches": {
     "header": "Correspondances",
@@ -647,7 +662,17 @@
   },
   "notifications": {
     "pushPermissionTitle": "Activer les notifications",
-    "pushPermissionMessage": "Recevez des notifications pour les nouveaux matchs, messages et collaborations"
+    "pushPermissionMessage": "Recevez des notifications pour les nouveaux matchs, messages et collaborations",
+    "title": "Notifications",
+    "empty": "Aucune notification",
+    "emptySubtitle": "Les matchs, messages et collaborations apparaîtront ici",
+    "markAllRead": "Tout marquer comme lu",
+    "loadError": "Impossible de charger les notifications",
+    "retry": "Réessayer",
+    "justNow": "À l'instant",
+    "minutesAgo": "Il y a {{num}} min",
+    "hoursAgo": "Il y a {{num}} h",
+    "daysAgo": "Il y a {{num}} j"
   },
   "collaborationTypes": {
     "co_marketing": "Co-Marketing",

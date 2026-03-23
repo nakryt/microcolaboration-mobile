@@ -220,6 +220,7 @@
     "score": "{{score}}% match",
     "distance": "{{km}} km",
     "cityDistance": "{{city}} · {{km}} km",
+    "lessThan1km": "<1 km",
     "actions": {
       "skip": "Skip",
       "superLike": "Super like",
@@ -246,7 +247,21 @@
     "upgradeModalDesc": "Upgrade your plan to get unlimited swipes and discover more businesses.",
     "upgradeNow": "Upgrade Now",
     "maybeLater": "Maybe Later",
-    "errorRateLimit": "Too many swipes. Try again later."
+    "errorRateLimit": "Too many swipes. Try again later.",
+    "card": {
+      "audience": "Audience",
+      "resources": "Resources",
+      "reasons": "Reasons",
+      "orgLocations": "locations"
+    },
+    "reasons": {
+      "veryNear": "Less than 1 km",
+      "nearby": "{{km}} km away",
+      "collabMatch": "Compatible collab types",
+      "verified": "Verified business",
+      "audienceMatch_one": "{{count}} shared audience",
+      "audienceMatch_other": "{{count}} shared audiences"
+    }
   },
   "matches": {
     "header": "Matches",
@@ -647,7 +662,17 @@
   },
   "notifications": {
     "pushPermissionTitle": "Enable Notifications",
-    "pushPermissionMessage": "Get notified about new matches, messages, and collaborations"
+    "pushPermissionMessage": "Get notified about new matches, messages, and collaborations",
+    "title": "Notifications",
+    "empty": "No notifications yet",
+    "emptySubtitle": "Matches, messages and collaborations will appear here",
+    "markAllRead": "Mark all read",
+    "loadError": "Failed to load notifications",
+    "retry": "Try again",
+    "justNow": "Just now",
+    "minutesAgo": "{{num}}m ago",
+    "hoursAgo": "{{num}}h ago",
+    "daysAgo": "{{num}}d ago"
   },
   "collaborationTypes": {
     "co_marketing": "Co-Marketing",

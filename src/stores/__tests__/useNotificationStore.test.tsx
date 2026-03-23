@@ -3,7 +3,7 @@ import { useNotificationStore } from '../useNotificationStore';
 import type { AppNotification } from '../useNotificationStore';
 
 function makeNotification(id: string, isRead = false): AppNotification {
-  return { id, type: 'test', title: 'Test', metadata: {}, isRead, createdAt: new Date().toISOString() };
+  return { id, type: 'test', title: 'Test', body: null, metadata: {}, isRead, createdAt: new Date().toISOString() };
 }
 
 describe('useNotificationStore', () => {

@@ -67,6 +67,13 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => <MoreHorizontal color={color} size={size} />,
         }}
       />
+      <Tabs.Screen
+        name="notifications"
+        options={{
+          href: null,
+          title: '',
+        }}
+      />
     </Tabs>
   );
 }
