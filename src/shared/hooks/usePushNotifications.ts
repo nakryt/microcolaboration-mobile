@@ -19,12 +19,7 @@ function navigateFromNotification(
   switch (data.type) {
     case 'new_match':
     case 'match':
-      // entityId carries the chatRoomId — navigate directly to chat when available
-      if (data.entityId) {
-        router.push(`/chat/${data.entityId}` as never);
-      } else {
-        router.push('/(tabs)/matches' as never);
-      }
+      router.push('/(tabs)/matches' as never);
       break;
     case 'new_message':
     case 'chat':
