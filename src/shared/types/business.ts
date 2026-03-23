@@ -16,6 +16,7 @@ export interface Business {
   categoryId: string | null;
   location: string | null;
   city: string | null;
+  country?: string | null;
   latitude: number | null;
   longitude: number | null;
   priceRange: PriceRange | null;
@@ -67,6 +68,7 @@ export interface UpdateBusinessPayload {
   categoryId?: string;
   location?: string;
   city?: string;
+  country?: string;
   latitude?: number;
   longitude?: number;
   priceRange?: string;

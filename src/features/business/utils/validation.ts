@@ -22,6 +22,8 @@ export function createBusinessProfileSchema(t: TFn) {
 
     categoryId: z.string().optional().or(z.literal('')),
 
+    country: z.string().max(100).optional().or(z.literal('')),
+
     location: z.string().max(300).optional().or(z.literal('')),
 
     city: z.string().max(100).optional().or(z.literal('')),

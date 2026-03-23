@@ -1,9 +1,7 @@
-import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   View,
   Text,
-  TextInput,
-  Pressable,
   ActivityIndicator,
 } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
@@ -14,17 +12,85 @@ import { Select } from '@/components/ui/Select';
 import type { SelectOption } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { cn } from '@/shared/lib/cn';
-import { placeholderColor, iconColors } from '@/shared/constants/colors';
+import { iconColors } from '@/shared/constants/colors';
 import { useTranslation } from '@/shared/i18n/useTranslation';
-import { useDebounce } from '@/shared/hooks/useDebounce';
-import { geocodeApi } from '@/shared/api/geocode';
-import type { PlaceSuggestion } from '@/shared/api/geocode';
 import { useToast } from '@/stores/useToastStore';
 import { createBusinessProfileSchema, type BusinessProfileFormData } from '../utils/validation';
 import { useUpdateBusiness } from '../queries/useUpdateBusiness';
 import { useCategories } from '@/features/onboarding/queries/useCategories';
 import type { Business, PriceRange, AudienceSize } from '@/shared/types/business';
+
+// ─── Nominatim geocoding ───────────────────────────────────────────────────
+
+const NOMINATIM_HEADERS = {
+  'User-Agent': 'MicroCollab/1.0 (contact@microcollaborations.com)',
+  'Accept-Language': 'uk,en',
+};
+
+interface NominatimAddress {
+  road?: string;
+  house_number?: string;
+  suburb?: string;
+  neighbourhood?: string;
+  hamlet?: string;
+  city?: string;
+  town?: string;
+  village?: string;
+  county?: string;
+  municipality?: string;
+  country?: string;
+}
+
+interface NominatimSearchResult {
+  lat: string;
+  lon: string;
+  address?: NominatimAddress;
+}
+
+async function forwardGeocode(
+  query: string,
+): Promise<{ latitude: number; longitude: number; address: string; city: string; country: string } | null> {
+  const params = new URLSearchParams({ q: query, format: 'json', addressdetails: '1', limit: '1', countrycodes: 'ua' });
+  const res = await fetch(
+    `https://nominatim.openstreetmap.org/search?${params.toString()}`,
+    { headers: NOMINATIM_HEADERS },
+  );
+  if (!res.ok) return null;
+  const results = (await res.json()) as NominatimSearchResult[];
+  if (!results.length) {
+    // retry without country filter
+    const params2 = new URLSearchParams({ q: query, format: 'json', addressdetails: '1', limit: '1' });
+    const res2 = await fetch(
+      `https://nominatim.openstreetmap.org/search?${params2.toString()}`,
+      { headers: NOMINATIM_HEADERS },
+    );
+    if (!res2.ok) return null;
+    const results2 = (await res2.json()) as NominatimSearchResult[];
+    if (!results2.length) return null;
+    const r = results2[0];
+    if (!r) return null;
+    const a = r.address ?? {};
+    return {
+      latitude: parseFloat(r.lat),
+      longitude: parseFloat(r.lon),
+      address: [a.road, a.house_number].filter(Boolean).join(' '),
+      city: a.city ?? a.town ?? a.village ?? a.county ?? '',
+      country: a.country ?? '',
+    };
+  }
+  const r = results[0];
+  if (!r) return null;
+  const a = r.address ?? {};
+  return {
+    latitude: parseFloat(r.lat),
+    longitude: parseFloat(r.lon),
+    address: [a.road, a.house_number].filter(Boolean).join(' '),
+    city: a.city ?? a.town ?? a.village ?? a.county ?? '',
+    country: a.country ?? '',
+  };
+}
+
+// ─── Component ────────────────────────────────────────────────────────────
 
 interface BusinessProfileFormProps {
   business: Business;
@@ -46,6 +112,7 @@ function toFormDefaults(business: Business): BusinessProfileFormData {
     name: business.name ?? '',
     description: business.description ?? '',
     categoryId: business.categoryId ?? '',
+    country: business.country ?? '',
     location: business.location ?? '',
     city: business.city ?? '',
     latitude: business.latitude ?? undefined,
@@ -79,92 +146,85 @@ export function BusinessProfileForm({
   // CR-B01: schema factory with i18n
   const schema = useMemo(() => createBusinessProfileSchema(t), [t]);
 
-  const [locationQuery, setLocationQuery] = useState(business.location ?? '');
-  const [locationSuggestions, setLocationSuggestions] = useState<PlaceSuggestion[]>([]);
-  const [showSuggestions, setShowSuggestions] = useState(false);
-  const [isSearchingLocation, setIsSearchingLocation] = useState(false);
-  const [locationInputFocused, setLocationInputFocused] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const addressGeocodingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cityGeocodingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // CR-B05: store timeout ID so it can be cleared on unmount
-  const hideSuggestionsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // CR-B05: clear pending timeout on unmount to prevent state updates on unmounted component
   useEffect(() => {
     return () => {
-      if (hideSuggestionsTimerRef.current !== null) {
-        clearTimeout(hideSuggestionsTimerRef.current);
-      }
+      if (addressGeocodingTimer.current) clearTimeout(addressGeocodingTimer.current);
+      if (cityGeocodingTimer.current) clearTimeout(cityGeocodingTimer.current);
     };
   }, []);
-
-  const debouncedLocationQuery = useDebounce(locationQuery, 350);
 
   const {
     control,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors },
   } = useForm<BusinessProfileFormData>({
     resolver: zodResolver(schema),
     defaultValues: toFormDefaults(business),
   });
 
-  // Geocode search effect
-  useEffect(() => {
-    if (
-      !locationInputFocused ||
-      debouncedLocationQuery.length < 2 ||
-      debouncedLocationQuery === business.location
-    ) {
-      setLocationSuggestions([]);
-      setShowSuggestions(false);
-      return;
-    }
-
-    let cancelled = false;
-    setIsSearchingLocation(true);
-
-    geocodeApi
-      .search(debouncedLocationQuery)
-      .then((results) => {
-        if (!cancelled) {
-          setLocationSuggestions(results);
-          setShowSuggestions(results.length > 0);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setLocationSuggestions([]);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setIsSearchingLocation(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [debouncedLocationQuery, locationInputFocused, business.location]);
-
-  const handleSelectLocation = useCallback(
-    async (suggestion: PlaceSuggestion) => {
-      setShowSuggestions(false);
-      setLocationQuery(suggestion.description);
-
-      try {
-        const details = await geocodeApi.getDetails(suggestion.placeId);
-        setValue('location', details.formattedAddress);
-        setValue('city', details.city ?? '');
-        setValue('latitude', details.latitude);
-        setValue('longitude', details.longitude);
-        setLocationQuery(details.formattedAddress);
-      } catch {
-        setValue('location', suggestion.description);
-        setLocationQuery(suggestion.description);
+  const handleAddressSearch = async () => {
+    const address = watch('location');
+    const city = watch('city');
+    if (!address?.trim()) return;
+    setSearching(true);
+    try {
+      const query = city ? `${address.trim()}, ${city.trim()}` : address.trim();
+      const result = await forwardGeocode(query);
+      if (result) {
+        setValue('latitude', result.latitude);
+        setValue('longitude', result.longitude);
+        if (result.city && !city) setValue('city', result.city);
       }
-    },
-    [setValue],
-  );
+    } catch {
+      // Silently ignore
+    } finally {
+      setSearching(false);
+    }
+  };
+
+  const handleAddressChange = (text: string, formOnChange: (v: string) => void) => {
+    formOnChange(text);
+    if (addressGeocodingTimer.current) clearTimeout(addressGeocodingTimer.current);
+    if (!text.trim()) return;
+    addressGeocodingTimer.current = setTimeout(() => {
+      const city = watch('city');
+      const query = city ? `${text.trim()}, ${city.trim()}` : text.trim();
+      setSearching(true);
+      void forwardGeocode(query)
+        .then((result) => {
+          if (result) {
+            setValue('latitude', result.latitude);
+            setValue('longitude', result.longitude);
+            if (result.city && !city) setValue('city', result.city);
+          }
+        })
+        .catch(() => { /* ignore */ })
+        .finally(() => setSearching(false));
+    }, 900);
+  };
+
+  const handleCityChange = (text: string, formOnChange: (v: string) => void) => {
+    formOnChange(text);
+    if (cityGeocodingTimer.current) clearTimeout(cityGeocodingTimer.current);
+    if (!text.trim()) return;
+    cityGeocodingTimer.current = setTimeout(() => {
+      void (async () => {
+        try {
+          const result = await forwardGeocode(text);
+          if (result) {
+            setValue('latitude', result.latitude);
+            setValue('longitude', result.longitude);
+          }
+        } catch { /* ignore */ }
+      })();
+    }, 600);
+  };
 
   // CR-B06: wrap option arrays in useMemo to avoid re-creation on every render
   const priceRangeOptions = useMemo<SelectOption[]>(
@@ -199,6 +259,7 @@ export function BusinessProfileForm({
       name: data.name,
       description: data.description || undefined,
       categoryId: data.categoryId || undefined,
+      country: data.country || undefined,
       location: data.location || undefined,
       city: data.city || undefined,
       latitude: data.latitude,
@@ -290,80 +351,62 @@ export function BusinessProfileForm({
         )}
       </View>
 
-      {/* Location
-          TODO: Extract this autocomplete input to a LocationSearchInput component in the future.
-          It intentionally uses a raw TextInput (not the shared Input) to support the
-          suggestions overlay, but should be encapsulated to avoid form complexity. */}
-      <View className="gap-1.5">
-        <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          {t('businessProfile.locationLabel')} ({t('common.optional')})
-        </Text>
-        <View
-          className={cn(
-            'h-12 flex-row items-center rounded-xl border px-4',
-            errors.location
-              ? 'border-red-400 bg-gray-50 dark:border-red-500 dark:bg-gray-900'
-              : 'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-900',
-          )}
-        >
-          <TextInput
-            value={locationQuery}
-            onChangeText={(text) => {
-              setLocationQuery(text);
-              setValue('location', text);
-            }}
-            onFocus={() => setLocationInputFocused(true)}
-            onBlur={() => {
-              setLocationInputFocused(false);
-              // CR-B05: store timer ref so we can clear it on unmount
-              if (hideSuggestionsTimerRef.current !== null) {
-                clearTimeout(hideSuggestionsTimerRef.current);
-              }
-              hideSuggestionsTimerRef.current = setTimeout(() => {
-                setShowSuggestions(false);
-                hideSuggestionsTimerRef.current = null;
-              }, 200);
-            }}
-            placeholder={t('businessProfile.locationPlaceholder')}
-            placeholderTextColor={placeholderColor}
-            accessibilityLabel={t('businessProfile.locationLabel')}
-            className="flex-1 text-base text-gray-900 dark:text-white"
+      {/* Country */}
+      <Controller
+        control={control}
+        name="country"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <Input
+            testID="input-business-country"
+            label={`${t('businessProfile.countryLabel')} (${t('common.optional')})`}
+            value={value ?? ''}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            error={errors.country?.message}
+            placeholder={t('businessProfile.countryPlaceholder')}
+            accessibilityLabel={t('businessProfile.countryLabel')}
           />
-          {isSearchingLocation && (
-            <ActivityIndicator color={iconColors.primaryLight} size="small" />
-          )}
-        </View>
-
-        {/* CR-B15: show error message to match the shared Input component style */}
-        {errors.location?.message != null && (
-          <Text className="text-xs text-red-500">{errors.location.message}</Text>
         )}
+      />
 
-        {showSuggestions && locationSuggestions.length > 0 && (
-          <View className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">
-            {locationSuggestions.map((item, index) => (
-              <Pressable
-                key={item.placeId}
-                onPress={() => void handleSelectLocation(item)}
-                accessibilityRole="button"
-                accessibilityLabel={item.description}
-                className={cn(
-                  'px-4 py-3 active:bg-gray-50 dark:active:bg-gray-800',
-                  index < locationSuggestions.length - 1 &&
-                    'border-b border-gray-100 dark:border-gray-800',
-                )}
-              >
-                <Text className="text-sm font-semibold text-gray-900 dark:text-white">
-                  {item.mainText}
-                </Text>
-                <Text className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                  {item.secondaryText}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
+      {/* City */}
+      <Controller
+        control={control}
+        name="city"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <Input
+            testID="input-business-city"
+            label={`${t('businessProfile.cityLabel')} (${t('common.optional')})`}
+            value={value ?? ''}
+            onChangeText={(text) => handleCityChange(text, onChange)}
+            onBlur={onBlur}
+            error={errors.city?.message}
+            placeholder={t('businessProfile.cityPlaceholder')}
+            accessibilityLabel={t('businessProfile.cityLabel')}
+          />
         )}
-      </View>
+      />
+
+      {/* Address */}
+      <Controller
+        control={control}
+        name="location"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <Input
+            testID="input-business-location"
+            label={`${t('businessProfile.locationLabel')} (${t('common.optional')})`}
+            value={value ?? ''}
+            onChangeText={(text) => handleAddressChange(text, onChange)}
+            onBlur={() => { onBlur(); void handleAddressSearch(); }}
+            error={errors.location?.message}
+            placeholder={t('businessProfile.locationPlaceholder')}
+            accessibilityLabel={t('businessProfile.locationLabel')}
+            rightElement={
+              searching ? <ActivityIndicator size="small" color={iconColors.primaryLight} /> : undefined
+            }
+          />
+        )}
+      />
 
       {/* Price Range */}
       <Controller
