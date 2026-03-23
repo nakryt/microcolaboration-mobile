@@ -68,7 +68,9 @@
       "checkingStatus": "Controllo in corso...",
       "alreadyVerified": "Email già verificata",
       "tokenInvalid": "Il link non è valido o è scaduto",
-      "updateStatus": "Aggiorna stato"
+      "updateStatus": "Aggiorna stato",
+      "backToLoginPrompt": "Email sbagliata?",
+      "backToLogin": "Torna al login"
     },
     "validation": {
       "emailRequired": "L'email è obbligatoria",

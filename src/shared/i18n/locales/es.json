@@ -68,7 +68,9 @@
       "checkingStatus": "Verificando...",
       "alreadyVerified": "Correo ya verificado",
       "tokenInvalid": "El enlace no es válido o ha expirado",
-      "updateStatus": "Actualizar estado"
+      "updateStatus": "Actualizar estado",
+      "backToLoginPrompt": "¿Email incorrecto?",
+      "backToLogin": "Volver al inicio de sesión"
     },
     "validation": {
       "emailRequired": "El correo es obligatorio",

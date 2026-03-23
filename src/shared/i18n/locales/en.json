@@ -68,7 +68,9 @@
       "checkingStatus": "Checking...",
       "alreadyVerified": "Email already verified",
       "tokenInvalid": "Link is invalid or expired",
-      "updateStatus": "Update status"
+      "updateStatus": "Update status",
+      "backToLoginPrompt": "Wrong email?",
+      "backToLogin": "Back to login"
     },
     "validation": {
       "emailRequired": "Email is required",

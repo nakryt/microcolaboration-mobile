@@ -68,7 +68,9 @@
       "checkingStatus": "Перевіряємо...",
       "alreadyVerified": "Email вже підтверджено",
       "tokenInvalid": "Посилання недійсне або застаріле",
-      "updateStatus": "Оновити статус"
+      "updateStatus": "Оновити статус",
+      "backToLoginPrompt": "Неправильний email?",
+      "backToLogin": "Повернутись до входу"
     },
     "validation": {
       "emailRequired": "Email обов'язковий",

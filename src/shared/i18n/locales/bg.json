@@ -68,7 +68,9 @@
       "checkingStatus": "Проверяване...",
       "alreadyVerified": "Имейлът вече е потвърден",
       "tokenInvalid": "Линкът е невалиден или изтекъл",
-      "updateStatus": "Обнови статуса"
+      "updateStatus": "Обнови статуса",
+      "backToLoginPrompt": "Грешен имейл?",
+      "backToLogin": "Обратно към вход"
     },
     "validation": {
       "emailRequired": "Имейлът е задължителен",

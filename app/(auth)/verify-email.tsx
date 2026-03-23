@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { View, Text, Alert } from 'react-native';
+import { View, Text, Alert, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { z } from 'zod';
@@ -151,6 +151,22 @@ export default function VerifyEmailScreen(): React.JSX.Element {
             {resendLabel}
           </Button>
         </View>
+
+        <Pressable
+          onPress={() => router.replace('/(auth)/sign-in')}
+          accessibilityRole="link"
+          accessibilityLabel={t('auth.verifyEmail.backToLogin')}
+          testID="link-back-to-login"
+          className="mt-6"
+          hitSlop={12}
+        >
+          <Text className="text-center text-sm text-gray-500 dark:text-gray-400">
+            {t('auth.verifyEmail.backToLoginPrompt')}{' '}
+            <Text className="font-semibold text-indigo-600 dark:text-indigo-400">
+              {t('auth.verifyEmail.backToLogin')}
+            </Text>
+          </Text>
+        </Pressable>
       </View>
     </SafeAreaView>
   );
