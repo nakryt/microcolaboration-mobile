@@ -10,11 +10,11 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "biz.collaborations",
+      "bundleIdentifier": "com.microcollab.app",
       "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
-      "package": "biz.collaborations",
+      "package": "com.microcollab.app",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",

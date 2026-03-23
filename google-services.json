@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:627173175813:android:92cff3f5a4f82a7dcae26c",
         "android_client_info": {
-          "package_name": "biz.collaborations"
+          "package_name": "com.microcollab.app"
         }
       },
       "oauth_client": [
