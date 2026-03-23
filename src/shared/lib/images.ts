@@ -22,6 +22,8 @@ const ALLOWED_S3_HOST_PATTERNS: RegExp[] = [
   /^s3\.[a-z0-9-]+\.amazonaws\.com$/,
   // Legacy virtual-hosted: <bucket>.s3.amazonaws.com
   /^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]\.s3\.amazonaws\.com$/,
+  // Backblaze B2 public buckets: f00N.backblazeb2.com (cluster 0-9)
+  /^f\d{3}\.backblazeb2\.com$/,
 ];
 
 export function isSafeImageUrl(url: string | null | undefined): url is string {
