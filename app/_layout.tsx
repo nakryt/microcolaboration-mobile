@@ -45,6 +45,9 @@ export default function RootLayout() {
               <Stack.Screen name="(auth)" />
               <Stack.Screen name="(onboarding)" />
               <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="business" />
+              <Stack.Screen name="analytics" />
+              <Stack.Screen name="vouchers" />
               <Stack.Screen name="campaigns" />
               <Stack.Screen name="matches/[partnerId]" />
               <Stack.Screen name="chat" />

@@ -67,8 +67,6 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => <MoreHorizontal color={color} size={size} />,
         }}
       />
-      <Tabs.Screen name="business" options={{ href: null }} />
-      <Tabs.Screen name="vouchers" options={{ href: null }} />
     </Tabs>
   );
 }
