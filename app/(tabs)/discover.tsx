@@ -9,7 +9,7 @@ import { useSwipe } from '@/features/discover/queries/useSwipe';
 import { DiscoverEmptyState } from '@/features/discover/components/DiscoverEmptyState';
 import { MatchModal } from '@/features/discover/components/MatchModal';
 import { SwipeActionButtons } from '@/features/discover/components/SwipeActionButtons';
-import { SwipeStack } from '@/features/discover/components/SwipeStack';
+import { SwipeStack, type SwipeStackHandle } from '@/features/discover/components/SwipeStack';
 import { useSubscriptionStore } from '@/stores/useSubscriptionStore';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { ApiCallError } from '@/shared/api/client';
@@ -41,9 +41,17 @@ export default function DiscoverScreen() {
   const [rateLimitError, setRateLimitError] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
+  // Ref to the SwipeStack — used to trigger programmatic card animations from action buttons
+  const stackRef = useRef<SwipeStackHandle>(null);
+
   // Tracks the card currently on top of the SwipeStack — kept in a ref so
   // action-button handlers always read the latest value without stale closure issues.
   const topCandidateRef = useRef<DiscoverCandidate | null>(null);
+
+  // True once at least one card has appeared; lets us distinguish "not loaded yet"
+  // from "all cards swiped".
+  const hasEverHadTopCard = useRef(false);
+  const [stackEmpty, setStackEmpty] = useState(false);
 
   // Rate-limit ref — prevents API spam from rapid swipes
   const lastSwipeAt = useRef<number>(0);
@@ -61,7 +69,7 @@ export default function DiscoverScreen() {
   }, [hasNextPage, fetchNextPage]);
 
   const handleSwipe = useCallback(
-    (candidate: DiscoverCandidate, direction: SwipeDirection) => {
+    (candidate: DiscoverCandidate, direction: SwipeDirection, restore: () => void = () => {}) => {
       // Swipe quota guard — show upgrade modal if no swipes remain
       if (swipesRemaining === 0) {
         setShowUpgradeModal(true);
@@ -80,7 +88,7 @@ export default function DiscoverScreen() {
       if (!BUSINESS_ID_REGEX.test(candidate.id)) return;
 
       swipeMutate(
-        { targetBusinessId: candidate.id, direction },
+        { targetBusinessId: candidate.id, interested: direction !== 'LEFT' },
         {
           onSuccess: (result) => {
             if (result.matched) {
@@ -88,12 +96,13 @@ export default function DiscoverScreen() {
             }
           },
           onError: (error) => {
+            // Put the card back so the user can retry
+            restore();
             const status = error instanceof ApiCallError ? error.status : 0;
             if (status === 429) {
               setRateLimitError(true);
               setTimeout(() => setRateLimitError(false), 4000);
             } else {
-              // Card was already removed from the queue — show a brief error banner
               setSwipeError(true);
               setTimeout(() => setSwipeError(false), 3000);
             }
@@ -106,6 +115,8 @@ export default function DiscoverScreen() {
 
   const handleTopCandidateChange = useCallback((candidate: DiscoverCandidate | null) => {
     topCandidateRef.current = candidate;
+    if (candidate !== null) hasEverHadTopCard.current = true;
+    setStackEmpty(hasEverHadTopCard.current && candidate === null);
   }, []);
 
   const handleActionSwipe = useCallback(
@@ -123,16 +134,20 @@ export default function DiscoverScreen() {
       // Pending guard
       if (isSwipePending) return;
 
-      // Use the ref so we always read the current top card, not a stale allCandidates[0]
+      // No top card — nothing to swipe
       const top = topCandidateRef.current;
       if (!top) return;
 
-      // Validate candidate ID before delegating to handleSwipe
+      // Validate candidate ID
       if (!BUSINESS_ID_REGEX.test(top.id)) return;
 
-      handleSwipe(top, direction);
+      // Record rate-limit timestamp before triggering animation
+      lastSwipeAt.current = now;
+
+      // Delegate to SwipeStack — animates the card and then calls handleSwipe via the normal chain
+      stackRef.current?.triggerSwipe(direction);
     },
-    [handleSwipe, isSwipePending, swipesRemaining],
+    [isSwipePending, swipesRemaining],
   );
 
   const handleModalChat = useCallback(() => {
@@ -171,14 +186,23 @@ export default function DiscoverScreen() {
       );
     }
 
-    if (allCandidates.length === 0) {
-      return <DiscoverEmptyState onRefresh={() => void refetch()} />;
+    if (allCandidates.length === 0 || stackEmpty) {
+      return (
+        <DiscoverEmptyState
+          onRefresh={() => {
+            hasEverHadTopCard.current = false;
+            setStackEmpty(false);
+            void refetch();
+          }}
+        />
+      );
     }
 
     return (
       <>
         <View className="flex-1 px-4">
           <SwipeStack
+            ref={stackRef}
             candidates={allCandidates}
             onSwipe={handleSwipe}
             onNeedMore={handleNeedMore}

@@ -1,3 +1,4 @@
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { useWindowDimensions, ViewStyle } from 'react-native';
 import { GestureDetector, Gesture } from 'react-native-gesture-handler';
 import Animated, {
@@ -12,6 +13,10 @@ import { BusinessCard } from './BusinessCard';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { DiscoverCandidate, SwipeDirection } from '../types/discover.types';
 
+export interface SwipeCardHandle {
+  programmaticSwipe: (direction: SwipeDirection) => void;
+}
+
 const SWIPE_X_THRESHOLD = 100;
 const SWIPE_Y_THRESHOLD = -100;
 const EXIT_DURATION = 250;
@@ -23,9 +28,16 @@ interface SwipeCardProps {
   style?: ViewStyle;
 }
 
-export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) {
+export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function SwipeCard(
+  { candidate, onSwipe, isTop, style },
+  ref,
+) {
   const { width: SCREEN_WIDTH } = useWindowDimensions();
   const { t } = useTranslation();
+
+  // Always use the latest onSwipe to avoid stale closures in programmaticSwipe
+  const onSwipeRef = useRef(onSwipe);
+  useEffect(() => { onSwipeRef.current = onSwipe; }, [onSwipe]);
 
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
@@ -53,7 +65,30 @@ export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) 
     opacity: interpolate(translateY.value, [-80, 0], [1, 0], 'clamp'),
   }));
 
+  useImperativeHandle(ref, () => ({
+    programmaticSwipe: (direction: SwipeDirection) => {
+      const cb = onSwipeRef.current;
+      if (direction === 'RIGHT') {
+        translateX.value = withTiming(SCREEN_WIDTH * 1.5, { duration: EXIT_DURATION }, (finished) => {
+          'worklet';
+          if (finished) runOnJS(cb)('RIGHT');
+        });
+      } else if (direction === 'LEFT') {
+        translateX.value = withTiming(-SCREEN_WIDTH * 1.5, { duration: EXIT_DURATION }, (finished) => {
+          'worklet';
+          if (finished) runOnJS(cb)('LEFT');
+        });
+      } else {
+        translateY.value = withTiming(-SCREEN_WIDTH * 1.5, { duration: EXIT_DURATION }, (finished) => {
+          'worklet';
+          if (finished) runOnJS(cb)('SUPER');
+        });
+      }
+    },
+  }));
+
   const panGesture = Gesture.Pan()
+    .activeOffsetX([-10, 10])
     .onUpdate((event) => {
       translateX.value = event.translationX;
       translateY.value = event.translationY;
@@ -137,4 +172,4 @@ export function SwipeCard({ candidate, onSwipe, isTop, style }: SwipeCardProps) 
   }
 
   return <GestureDetector gesture={panGesture}>{card}</GestureDetector>;
-}
+});

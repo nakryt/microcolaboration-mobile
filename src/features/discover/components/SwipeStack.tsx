@@ -1,14 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useWindowDimensions, View } from 'react-native';
-import { SwipeCard } from './SwipeCard';
+import { SwipeCard, type SwipeCardHandle } from './SwipeCard';
 import type { DiscoverCandidate, SwipeDirection } from '../types/discover.types';
+
+export interface SwipeStackHandle {
+  triggerSwipe: (direction: SwipeDirection) => void;
+}
 
 const STACK_VISIBLE = 3;
 const NEED_MORE_THRESHOLD = 5;
 
 interface SwipeStackProps {
   candidates: DiscoverCandidate[];
-  onSwipe: (candidate: DiscoverCandidate, direction: SwipeDirection) => void;
+  onSwipe: (candidate: DiscoverCandidate, direction: SwipeDirection, restore: () => void) => void;
   onNeedMore: () => void;
   onTopCandidateChange?: (candidate: DiscoverCandidate | null) => void;
 }
@@ -25,9 +29,21 @@ const BEHIND_TRANSFORMS: [
 
 const DEFAULT_BEHIND_TRANSFORM = BEHIND_TRANSFORMS[2];
 
-export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChange }: SwipeStackProps) {
+export const SwipeStack = forwardRef<SwipeStackHandle, SwipeStackProps>(function SwipeStack(
+  { candidates, onSwipe, onNeedMore, onTopCandidateChange },
+  ref,
+) {
   const { height } = useWindowDimensions();
-  const CARD_HEIGHT = height * 0.6;
+  const CARD_HEIGHT = height * 0.63;
+
+  // Ref to the top card — used for programmatic swipes triggered by action buttons
+  const topCardRef = useRef<SwipeCardHandle>(null);
+
+  useImperativeHandle(ref, () => ({
+    triggerSwipe: (direction: SwipeDirection) => {
+      topCardRef.current?.programmaticSwipe(direction);
+    },
+  }));
 
   // Tracks IDs that have already been swiped so they never re-enter the queue
   const swipedIds = useRef<Set<string>>(new Set());
@@ -79,7 +95,13 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
         return next;
       });
 
-      onSwipe(top, direction);
+      // Restore puts the card back at the top of the queue (used when the API fails)
+      const restore = () => {
+        swipedIds.current.delete(top.id);
+        setQueue((prev) => [top, ...prev.slice(0, STACK_VISIBLE - 1)]);
+      };
+
+      onSwipe(top, direction, restore);
     },
     [queue, candidates, onSwipe],
   );
@@ -111,6 +133,7 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
               }}
             >
               <SwipeCard
+                ref={isTop ? topCardRef : undefined}
                 candidate={candidate}
                 onSwipe={handleSwipe}
                 isTop={isTop}
@@ -120,4 +143,4 @@ export function SwipeStack({ candidates, onSwipe, onNeedMore, onTopCandidateChan
         })}
     </View>
   );
-}
+});
