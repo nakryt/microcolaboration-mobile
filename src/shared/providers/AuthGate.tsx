@@ -1,18 +1,19 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
+import type { ReactElement } from 'react';
 import { useRouter, useSegments, useRootNavigationState } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useAuthStore } from '@/stores/useAuthStore';
 
-export function AuthGate(): null {
+// Inner component — only mounts when the navigator is ready.
+// Calling useRouter() / useSegments() before the Stack navigator mounts
+// throws "Attempted to navigate before mounting the Root Layout".
+function AuthGateInner(): null {
   const { user, isAuthenticated, isLoading } = useAuthStore();
   const router = useRouter();
   const segments = useSegments();
-  const rootNavState = useRootNavigationState();
 
   useEffect(() => {
     if (isLoading) return;
-    // Wait until the root navigator is mounted and ready
-    if (!rootNavState?.key) return;
 
     void SplashScreen.hideAsync();
 
@@ -22,8 +23,7 @@ export function AuthGate(): null {
 
     if (inPublicGroup) return;
 
-    const inTabsGroup = segments[0] === '(tabs)';
-    const atRootIndex = segments.length === 0;
+    const atRootIndex = (segments as string[]).length === 0;
 
     if (!isAuthenticated && !inAuthGroup) {
       router.replace('/(auth)/sign-in');
@@ -34,7 +34,6 @@ export function AuthGate(): null {
         router.replace('/(onboarding)');
       }
     } else if (isAuthenticated && atRootIndex) {
-      // Only redirect from blank root index screen
       if (user?.hasCompletedOnboarding) {
         router.replace('/(tabs)/dashboard');
       } else {
@@ -48,7 +47,15 @@ export function AuthGate(): null {
     ) {
       router.replace('/(onboarding)');
     }
-  }, [isAuthenticated, isLoading, segments, router, user, rootNavState?.key]);
+  }, [isAuthenticated, isLoading, segments, router, user]);
 
   return null;
+}
+
+// Outer shell — safe to render before the navigator mounts.
+// Defers AuthGateInner (and its router hooks) until rootNavState.key is set.
+export function AuthGate(): ReactElement | null {
+  const rootNavState = useRootNavigationState();
+  if (!rootNavState?.key) return null;
+  return <AuthGateInner />;
 }
