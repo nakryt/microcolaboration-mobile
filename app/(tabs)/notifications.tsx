@@ -149,9 +149,18 @@ export default function NotificationsScreen() {
 
     switch (notification.type) {
       case 'new_match':
-      case 'match':
-        router.push('/(tabs)/matches' as never);
+      case 'match': {
+        // Prefer navigating directly to the chat room if chatRoomId is present
+        const rawRoomId = notification.metadata?.chatRoomId;
+        const roomId =
+          typeof rawRoomId === 'string' && ENTITY_ID_REGEX.test(rawRoomId) ? rawRoomId : undefined;
+        if (roomId) {
+          router.push(`/chat/${roomId}` as never);
+        } else {
+          router.push('/(tabs)/matches' as never);
+        }
         break;
+      }
       case 'new_message':
       case 'chat':
         if (entityId) router.push(`/chat/${entityId}` as never);

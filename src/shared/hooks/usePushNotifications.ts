@@ -7,9 +7,9 @@ import { notificationsApi } from '@/shared/api/notifications';
 import { getDeviceId, registerForPushNotifications } from '@/shared/services/pushNotifications';
 
 type NotificationData =
-  | { type: 'match'; entityId?: string }
-  | { type: 'chat'; entityId: string }
-  | { type: 'collaboration'; entityId: string }
+  | { type: 'new_match' | 'match'; entityId?: string }
+  | { type: 'new_message' | 'chat'; entityId: string }
+  | { type: 'new_collaboration' | 'collaboration'; entityId: string }
   | { type: string; entityId?: string };
 
 function navigateFromNotification(
@@ -17,12 +17,20 @@ function navigateFromNotification(
   data: NotificationData,
 ): void {
   switch (data.type) {
+    case 'new_match':
     case 'match':
-      router.push('/matches' as never);
+      // entityId carries the chatRoomId — navigate directly to chat when available
+      if (data.entityId) {
+        router.push(`/chat/${data.entityId}` as never);
+      } else {
+        router.push('/(tabs)/matches' as never);
+      }
       break;
+    case 'new_message':
     case 'chat':
       if (data.entityId) router.push(`/chat/${data.entityId}` as never);
       break;
+    case 'new_collaboration':
     case 'collaboration':
       if (data.entityId) router.push(`/collaborations/${data.entityId}` as never);
       break;

@@ -9,7 +9,7 @@ import { notificationsApi } from '@/shared/api/notifications';
 // shouldShowAlert is false because SSE handles foreground in-app display.
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: false,
+    shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: true,
     priority: Notifications.AndroidNotificationPriority.HIGH,
