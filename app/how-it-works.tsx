@@ -1,4 +1,4 @@
-import { View, Text, ScrollView } from 'react-native';
+import { View, Text, ScrollView, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -36,6 +36,8 @@ function StepCard({ number, icon, title, description }: StepCardProps) {
 
 export default function HowItWorksScreen() {
   const { t } = useTranslation();
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
 
   return (
     <SafeAreaView edges={['bottom']} className="flex-1 bg-gray-50 dark:bg-gray-950">
@@ -43,6 +45,8 @@ export default function HowItWorksScreen() {
         options={{
           title: t('howItWorks.label'),
           headerShown: true,
+          headerStyle: { backgroundColor: isDark ? '#030712' : '#f9fafb' },
+          headerTintColor: isDark ? '#ffffff' : '#111827',
         }}
       />
       <ScrollView
