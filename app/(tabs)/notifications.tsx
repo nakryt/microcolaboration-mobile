@@ -17,9 +17,16 @@ const ENTITY_ID_REGEX = /^[0-9a-zA-Z_-]{1,64}$/;
 
 function getNotificationIcon(type: string): keyof typeof Ionicons.glyphMap {
   switch (type) {
-    case 'match': return 'heart-outline';
-    case 'chat': return 'chatbubble-outline';
-    case 'collaboration': return 'briefcase-outline';
+    case 'new_match':
+    case 'match':
+      return 'heart-outline';
+    case 'new_message':
+    case 'chat':
+      return 'chatbubble-outline';
+    case 'new_collaboration':
+    case 'collaboration_status_changed':
+    case 'collaboration':
+      return 'briefcase-outline';
     default: return 'notifications-outline';
   }
 }
@@ -112,9 +119,11 @@ export default function NotificationsScreen() {
   }, [setNotifications]);
 
   const handleMarkAllRead = useCallback(async () => {
+    const ids = notifications.filter((n) => !n.isRead).map((n) => n.id);
+    if (ids.length === 0) return;
     try {
-      await notificationsApi.markAllRead();
-      markAsRead(notifications.map((n) => n.id));
+      await notificationsApi.markAllRead(ids);
+      markAsRead(ids);
     } catch {
       Alert.alert(t('notifications.loadError'));
     }
@@ -139,12 +148,16 @@ export default function NotificationsScreen() {
         : undefined;
 
     switch (notification.type) {
+      case 'new_match':
       case 'match':
         router.push('/(tabs)/matches' as never);
         break;
+      case 'new_message':
       case 'chat':
         if (entityId) router.push(`/chat/${entityId}` as never);
         break;
+      case 'new_collaboration':
+      case 'collaboration_status_changed':
       case 'collaboration':
         if (entityId) router.push(`/collaborations/${entityId}` as never);
         break;
