@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AuthHeader } from '@/features/auth/components/AuthHeader';
@@ -8,7 +8,6 @@ import { GoogleSignInButton } from '@/features/auth/components/GoogleSignInButto
 import { AuthDivider } from '@/features/auth/components/AuthDivider';
 import { AuthFooter } from '@/features/auth/components/AuthFooter';
 import { useLoginMutation } from '@/features/auth/queries/useLoginMutation';
-import { useGoogleSignIn } from '@/features/auth/hooks/useGoogleSignIn';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import type { LoginInput } from '@/features/auth/utils/validation';
 
@@ -16,7 +15,6 @@ export default function SignInScreen(): React.JSX.Element {
   const router = useRouter();
   const { t } = useTranslation();
   const { mutateAsync: login, isPending } = useLoginMutation();
-  const { signIn: googleSignIn, isLoading: isGoogleLoading } = useGoogleSignIn();
   const [apiError, setApiError] = useState<string | undefined>(undefined);
 
   const handleSubmit = async (data: LoginInput): Promise<void> => {
@@ -31,6 +29,10 @@ export default function SignInScreen(): React.JSX.Element {
     } catch {
       setApiError(t('auth.signIn.error'));
     }
+  };
+
+  const handleGooglePress = (): void => {
+    Alert.alert('Незабаром', 'Google автентифікація буде доступна в наступному оновленні.');
   };
 
   return (
@@ -60,7 +62,7 @@ export default function SignInScreen(): React.JSX.Element {
 
             <AuthDivider label={t('auth.signIn.orDivider')} />
 
-            <GoogleSignInButton onPress={() => void googleSignIn()} loading={isGoogleLoading} />
+            <GoogleSignInButton onPress={handleGooglePress} />
 
             <AuthFooter
               prompt={t('auth.signIn.noAccount')}
