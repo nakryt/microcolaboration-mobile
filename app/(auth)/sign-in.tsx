@@ -41,11 +41,11 @@ export default function SignInScreen(): React.JSX.Element {
       >
         <ScrollView
           className="flex-1"
-          contentContainerClassName="flex-grow px-6 py-8"
+          contentContainerClassName="flex-grow justify-center px-6 py-8"
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View className="flex-1 justify-center">
+          <View>
             <AuthHeader
               title="Увійдіть до MicroCollab"
               subtitle="Продовжте роботу зі своїми колаборами"
