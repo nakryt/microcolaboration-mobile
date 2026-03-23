@@ -37,8 +37,7 @@ export default function SignUpScreen(): React.JSX.Element {
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['bottom']}>
       <KeyboardAvoidingView
         className="flex-1"
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 24}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
           className="flex-1"
