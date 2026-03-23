@@ -100,11 +100,12 @@ interface BusinessProfileFormProps {
 
 const VALID_PRICE_RANGES: readonly PriceRange[] = ['budget', 'mid', 'premium', 'luxury'];
 const VALID_AUDIENCE_SIZES: readonly AudienceSize[] = [
-  'micro',
-  'small',
-  'medium',
-  'large',
-  'enterprise',
+  '1-10',
+  '10-50',
+  '50-100',
+  '100-500',
+  '500-1000',
+  '1000+',
 ];
 
 function toFormDefaults(business: Business): BusinessProfileFormData {
@@ -239,11 +240,12 @@ export function BusinessProfileForm({
 
   const audienceSizeOptions = useMemo<SelectOption[]>(
     () => [
-      { value: 'micro', label: t('businessProfile.audienceSize.micro') },
-      { value: 'small', label: t('businessProfile.audienceSize.small') },
-      { value: 'medium', label: t('businessProfile.audienceSize.medium') },
-      { value: 'large', label: t('businessProfile.audienceSize.large') },
-      { value: 'enterprise', label: t('businessProfile.audienceSize.enterprise') },
+      { value: '1-10', label: t('businessProfile.audienceSize.1-10') },
+      { value: '10-50', label: t('businessProfile.audienceSize.10-50') },
+      { value: '50-100', label: t('businessProfile.audienceSize.50-100') },
+      { value: '100-500', label: t('businessProfile.audienceSize.100-500') },
+      { value: '500-1000', label: t('businessProfile.audienceSize.500-1000') },
+      { value: '1000+', label: t('businessProfile.audienceSize.1000+') },
     ],
     [t],
   );

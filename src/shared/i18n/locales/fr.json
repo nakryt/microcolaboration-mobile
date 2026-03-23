@@ -610,11 +610,12 @@
       "luxury": "Luxe"
     },
     "audienceSize": {
-      "micro": "Micro (< 1K)",
-      "small": "Petit (1K-10K)",
-      "medium": "Moyen (10K-100K)",
-      "large": "Grand (100K-1M)",
-      "enterprise": "Entreprise (1M+)"
+      "1-10": "Micro (1–10)",
+      "10-50": "Petit (10–50)",
+      "50-100": "Moyen (50–100)",
+      "100-500": "Grand (100–500)",
+      "500-1000": "Très grand (500–1K)",
+      "1000+": "Entreprise (1K+)"
     },
     "validation": {
       "nameRequired": "Le nom de entreprise est obligatoire",

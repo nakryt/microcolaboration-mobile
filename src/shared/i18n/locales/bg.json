@@ -610,11 +610,12 @@
       "luxury": "Luksоzen"
     },
     "audienceSize": {
-      "micro": "Mikro (< 1K)",
-      "small": "Malak (1K-10K)",
-      "medium": "Sreden (10K-100K)",
-      "large": "Golyam (100K-1M)",
-      "enterprise": "Entarpraiz (1M+)"
+      "1-10": "Микро (1–10)",
+      "10-50": "Малък (10–50)",
+      "50-100": "Среден (50–100)",
+      "100-500": "Голям (100–500)",
+      "500-1000": "Много голям (500–1K)",
+      "1000+": "Корпорация (1K+)"
     },
     "validation": {
       "nameRequired": "Nazvanieto na biznesa e zadulzhitelno",

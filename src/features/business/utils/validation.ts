@@ -38,7 +38,7 @@ export function createBusinessProfileSchema(t: TFn) {
       .or(z.literal('')),
 
     audienceSize: z
-      .enum(['micro', 'small', 'medium', 'large', 'enterprise'])
+      .enum(['1-10', '10-50', '50-100', '100-500', '500-1000', '1000+'])
       .optional()
       .or(z.literal('')),
 
