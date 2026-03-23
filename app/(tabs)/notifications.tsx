@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { memo, useCallback, useEffect } from 'react';
 import { View, Text, Pressable, Alert, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
@@ -9,22 +9,11 @@ import { useNotificationStore } from '@/stores/useNotificationStore';
 import { notificationsApi } from '@/shared/api/notifications';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { iconColors } from '@/shared/constants/colors';
+import { formatNotificationTime } from '@/shared/utils/formatNotificationTime';
 import type { AppNotification } from '@/stores/useNotificationStore';
 
 /** Strict alphanumeric+hyphen check for entityId before constructing routes. */
 const ENTITY_ID_REGEX = /^[0-9a-zA-Z_-]{1,64}$/;
-
-function formatRelativeTime(dateStr: string, t: ReturnType<typeof useTranslation>['t']): string {
-  const parsed = new Date(dateStr);
-  if (isNaN(parsed.getTime())) return t('notifications.justNow');
-  const diff = Date.now() - parsed.getTime();
-  const minutes = Math.floor(diff / 60_000);
-  if (minutes < 1) return t('notifications.justNow');
-  if (minutes < 60) return t('notifications.minutesAgo', { num: minutes });
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return t('notifications.hoursAgo', { num: hours });
-  return t('notifications.daysAgo', { num: Math.floor(hours / 24) });
-}
 
 function getNotificationIcon(type: string): keyof typeof Ionicons.glyphMap {
   switch (type) {
@@ -42,7 +31,7 @@ interface NotificationRowProps {
   iconColor: string;
 }
 
-function NotificationRow({ notification, onPress, t, iconColor }: NotificationRowProps) {
+const NotificationRow = memo(function NotificationRow({ notification, onPress, t, iconColor }: NotificationRowProps) {
   return (
     <Pressable
       onPress={() => onPress(notification)}
@@ -75,12 +64,12 @@ function NotificationRow({ notification, onPress, t, iconColor }: NotificationRo
           {notification.title}
         </Text>
         <Text className="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
-          {formatRelativeTime(notification.createdAt, t)}
+          {formatNotificationTime(notification.createdAt, t)}
         </Text>
       </View>
     </Pressable>
   );
-}
+});
 
 interface EmptyStateProps {
   t: ReturnType<typeof useTranslation>['t'];
@@ -203,7 +192,7 @@ export default function NotificationsScreen() {
         data={notifications}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
-ListEmptyComponent={<EmptyState t={t} emptyIconColor={emptyIconColor} />}
+        ListEmptyComponent={<EmptyState t={t} emptyIconColor={emptyIconColor} />}
         contentContainerStyle={{ paddingBottom: 24 }}
       />
     </SafeAreaView>
