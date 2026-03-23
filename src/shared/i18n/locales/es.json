@@ -110,7 +110,11 @@
       "searchError": "Error al buscar la dirección",
       "confirmLocation": "Confirmar ubicación",
       "mapUnavailable": "Mapa no disponible — requiere una versión de desarrollo",
-      "dragToAdjust": "Arrastra el marcador para ajustar la posición"
+      "dragToAdjust": "Arrastra el marcador para ajustar la posición",
+      "countryLabel": "País",
+      "countryPlaceholder": "Ucrania",
+      "cityLabel": "Ciudad *",
+      "cityPlaceholder": "Kiev"
     },
     "step3": {
       "title": "Detalles del negocio",

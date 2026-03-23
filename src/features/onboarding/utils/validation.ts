@@ -12,6 +12,7 @@ export const Step1Schema = z.object({
 export const Step2Schema = z.object({
   location: z.string().min(1, "Адреса обовʼязкова").max(300, 'Максимум 300 символів'),
   city: z.string().min(1, "Місто обовʼязкове").max(100, 'Максимум 100 символів'),
+  country: z.string().max(100, 'Максимум 100 символів').optional(),
   latitude: z.number().min(-90, 'Невалідна широта').max(90, 'Невалідна широта'),
   longitude: z.number().min(-180, 'Невалідний меридіан').max(180, 'Невалідний меридіан'),
 });

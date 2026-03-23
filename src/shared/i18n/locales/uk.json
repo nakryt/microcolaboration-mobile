@@ -110,7 +110,11 @@
       "searchError": "Помилка пошуку адреси",
       "confirmLocation": "Підтвердити місцезнаходження",
       "mapUnavailable": "Карта недоступна — потрібна версія для розробника",
-      "dragToAdjust": "Перетягніть маркер для точного налаштування"
+      "dragToAdjust": "Перетягніть маркер для точного налаштування",
+      "countryLabel": "Країна",
+      "countryPlaceholder": "Україна",
+      "cityLabel": "Місто *",
+      "cityPlaceholder": "Київ"
     },
     "step3": {
       "title": "Деталі бізнесу",

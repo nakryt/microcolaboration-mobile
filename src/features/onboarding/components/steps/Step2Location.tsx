@@ -32,6 +32,7 @@ interface NominatimAddress {
   village?: string;
   county?: string;
   municipality?: string;
+  country?: string;
 }
 
 interface NominatimReverseResult {
@@ -64,7 +65,8 @@ async function reverseGeocode(latitude: number, longitude: number): Promise<{ ad
     ? roadParts.join(' ')
     : (a.suburb ?? a.neighbourhood ?? a.hamlet ?? '');
   const city = a.city ?? a.town ?? a.village ?? a.municipality ?? a.county ?? '';
-  return { address: street, city };
+  const country = a.country ?? '';
+  return { address: street, city, country };
 }
 
 async function forwardGeocode(query: string): Promise<{ latitude: number; longitude: number; address: string; city: string } | null> {
@@ -92,6 +94,7 @@ async function forwardGeocode(query: string): Promise<{ latitude: number; longit
       longitude: parseFloat(r.lon),
       address: [a.road, a.house_number].filter(Boolean).join(' '),
       city: a.city ?? a.town ?? a.village ?? a.county ?? '',
+      country: a.country ?? '',
     };
   }
   const r = results[0];
@@ -101,6 +104,7 @@ async function forwardGeocode(query: string): Promise<{ latitude: number; longit
     longitude: parseFloat(r.lon),
     address: [a.road, a.house_number].filter(Boolean).join(' '),
     city: a.city ?? a.town ?? a.village ?? a.county ?? '',
+    country: a.country ?? '',
   };
 }
 
@@ -124,6 +128,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
       defaultValues: defaultValues ?? {
         location: '',
         city: '',
+        country: '',
         latitude: DEFAULT_REGION.latitude,
         longitude: DEFAULT_REGION.longitude,
       },
@@ -146,6 +151,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
           const geo = await reverseGeocode(latitude, longitude);
           if (geo.address) setValue('location', geo.address);
           if (geo.city) setValue('city', geo.city);
+          if (geo.country) setValue('country', geo.country);
         } catch { /* ignore */ }
       })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -177,6 +183,7 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
         const result = await reverseGeocode(latitude, longitude);
         setValue('location', result.address);
         if (result.city) setValue('city', result.city);
+        if (result.country) setValue('country', result.country);
       } catch {
         Alert.alert('Помилка', 'Не вдалося визначити геолокацію');
       } finally {
@@ -305,16 +312,33 @@ export const Step2Location = forwardRef<StepRef, Step2LocationProps>(
 
         <Controller
           control={control}
+          name="country"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <Input
+              label={t('onboarding.step2.countryLabel')}
+              value={value ?? ''}
+              onChangeText={onChange}
+              onBlur={onBlur}
+              error={errors.country?.message}
+              placeholder={t('onboarding.step2.countryPlaceholder')}
+              accessibilityLabel={t('onboarding.step2.countryLabel')}
+              testID="input-country"
+            />
+          )}
+        />
+
+        <Controller
+          control={control}
           name="city"
           render={({ field: { onChange, onBlur, value } }) => (
             <Input
-              label="Місто *"
+              label={t('onboarding.step2.cityLabel')}
               value={value}
               onChangeText={(text) => handleCityChange(text, onChange)}
               onBlur={onBlur}
               error={errors.city?.message}
-              placeholder="Київ"
-              accessibilityLabel="Місто"
+              placeholder={t('onboarding.step2.cityPlaceholder')}
+              accessibilityLabel={t('onboarding.step2.cityLabel')}
               testID="input-city"
             />
           )}

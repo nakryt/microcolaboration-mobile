@@ -110,7 +110,11 @@
       "searchError": "Errore nella ricerca dell'indirizzo",
       "confirmLocation": "Conferma posizione",
       "mapUnavailable": "Mappa non disponibile — richiede una build di sviluppo",
-      "dragToAdjust": "Trascina il marker per regolare la posizione"
+      "dragToAdjust": "Trascina il marker per regolare la posizione",
+      "countryLabel": "Paese",
+      "countryPlaceholder": "Ucraina",
+      "cityLabel": "Città *",
+      "cityPlaceholder": "Kiev"
     },
     "step3": {
       "title": "Dettagli attività",

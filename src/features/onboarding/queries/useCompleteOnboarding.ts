@@ -34,6 +34,7 @@ async function completeOnboarding(input: CompleteOnboardingInput): Promise<AuthU
   if (input.step2) {
     payload.location = input.step2.location;
     payload.city = input.step2.city;
+    if (input.step2.country) payload.country = input.step2.country;
     payload.latitude = input.step2.latitude;
     payload.longitude = input.step2.longitude;
   }

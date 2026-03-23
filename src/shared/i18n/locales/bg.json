@@ -110,7 +110,11 @@
       "searchError": "Грешка при търсене на адрес",
       "confirmLocation": "Потвърди местоположението",
       "mapUnavailable": "Картата не е налична — изисква версия за разработчици",
-      "dragToAdjust": "Плъзнете маркера за прецизна настройка"
+      "dragToAdjust": "Плъзнете маркера за прецизна настройка",
+      "countryLabel": "Държава",
+      "countryPlaceholder": "Украйна",
+      "cityLabel": "Град *",
+      "cityPlaceholder": "Киев"
     },
     "step3": {
       "title": "Детайли за бизнеса",

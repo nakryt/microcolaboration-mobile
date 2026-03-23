@@ -110,7 +110,11 @@
       "searchError": "Erreur lors de la recherche d'adresse",
       "confirmLocation": "Confirmer la localisation",
       "mapUnavailable": "Carte indisponible — nécessite une version de développement",
-      "dragToAdjust": "Faites glisser le marqueur pour ajuster la position"
+      "dragToAdjust": "Faites glisser le marqueur pour ajuster la position",
+      "countryLabel": "Pays",
+      "countryPlaceholder": "Ukraine",
+      "cityLabel": "Ville *",
+      "cityPlaceholder": "Kyiv"
     },
     "step3": {
       "title": "Détails de l'entreprise",

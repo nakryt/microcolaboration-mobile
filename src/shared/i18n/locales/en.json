@@ -110,7 +110,11 @@
       "searchError": "Address search error",
       "confirmLocation": "Confirm location",
       "mapUnavailable": "Map unavailable — requires a development build",
-      "dragToAdjust": "Drag marker to adjust position"
+      "dragToAdjust": "Drag marker to adjust position",
+      "countryLabel": "Country",
+      "countryPlaceholder": "Ukraine",
+      "cityLabel": "City *",
+      "cityPlaceholder": "Kyiv"
     },
     "step3": {
       "title": "Business Details",
