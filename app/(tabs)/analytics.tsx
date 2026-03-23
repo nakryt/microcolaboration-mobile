@@ -10,6 +10,7 @@ import { StatsGrid } from '@/features/analytics/components/StatsGrid';
 import { DailyChart } from '@/features/analytics/components/DailyChart';
 import { TopPartnersList } from '@/features/analytics/components/TopPartnersList';
 import { AnalyticsSkeleton } from '@/features/analytics/components/AnalyticsSkeleton';
+import { NotificationBell } from '@/components/ui/NotificationBell';
 
 type Period = 30 | 90;
 
@@ -30,10 +31,11 @@ export default function AnalyticsScreen() {
   return (
     <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-950">
       {/* Header */}
-      <View className="px-4 pb-2 pt-6">
+      <View className="flex-row items-center justify-between px-4 pb-2 pt-6">
         <Text className="text-xl font-bold text-gray-900 dark:text-white">
           {t('analytics.title')}
         </Text>
+        <NotificationBell />
       </View>
 
       {/* Period selector — always visible */}

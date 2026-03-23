@@ -9,6 +9,7 @@ import { useMatches } from '@/features/matches/queries/useMatches';
 import { MatchCard } from '@/features/matches/components/MatchCard';
 import { useSubscriptionStore } from '@/stores/useSubscriptionStore';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { NotificationBell } from '@/components/ui/NotificationBell';
 import type { Match } from '@/features/matches/types/match.types';
 
 function EmptyState() {
@@ -55,10 +56,11 @@ export default function MatchesScreen() {
   if (isLoading) {
     return (
       <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
-        <View className="px-4 py-3">
+        <View className="flex-row items-center justify-between px-4 py-3">
           <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
             {t('matches.header')}
           </Text>
+          <NotificationBell />
         </View>
         <View className="px-4">
           <SkeletonList count={3} />
@@ -70,10 +72,11 @@ export default function MatchesScreen() {
   if (isError) {
     return (
       <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
-        <View className="px-4 py-3">
+        <View className="flex-row items-center justify-between px-4 py-3">
           <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
             {t('matches.header')}
           </Text>
+          <NotificationBell />
         </View>
         <View className="flex-1 items-center justify-center gap-4">
           <Text className="text-base text-gray-600 dark:text-gray-400">
@@ -95,10 +98,11 @@ export default function MatchesScreen() {
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
-      <View className="px-4 py-3">
+      <View className="flex-row items-center justify-between px-4 py-3">
         <Text className="text-2xl font-bold text-gray-900 dark:text-white">
           {t('matches.header')}
         </Text>
+        <NotificationBell />
       </View>
 
       {/* Free plan upgrade banner */}

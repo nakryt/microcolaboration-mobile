@@ -8,6 +8,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { ChatRoomItem } from '@/features/chat/components/ChatRoomItem';
+import { NotificationBell } from '@/components/ui/NotificationBell';
 import { useChatRooms } from '@/features/chat/hooks/useChatRooms';
 import type { ChatRoom } from '@/shared/types/chat';
 
@@ -46,10 +47,11 @@ export default function ChatScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-950" edges={['top']}>
       {/* Header */}
-      <View className="border-b border-gray-100 px-4 py-4 dark:border-gray-800">
+      <View className="flex-row items-center justify-between border-b border-gray-100 px-4 py-4 dark:border-gray-800">
         <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
           {t('chat.title')}
         </Text>
+        <NotificationBell />
       </View>
 
       {/* Loading skeleton */}

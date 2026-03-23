@@ -12,6 +12,7 @@ import { SwipeActionButtons } from '@/features/discover/components/SwipeActionBu
 import { SwipeStack, type SwipeStackHandle } from '@/features/discover/components/SwipeStack';
 import { useSubscriptionStore } from '@/stores/useSubscriptionStore';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { NotificationBell } from '@/components/ui/NotificationBell';
 import { ApiCallError } from '@/shared/api/client';
 import type { DiscoverCandidate, SwipeDirection, SwipeResult } from '@/features/discover/types/discover.types';
 
@@ -217,10 +218,11 @@ export default function DiscoverScreen() {
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-white dark:bg-gray-950">
       {/* Header */}
-      <View className="px-4 py-3">
+      <View className="flex-row items-center justify-between px-4 py-3">
         <Text className="text-2xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
           {t('discover.header')}
         </Text>
+        <NotificationBell />
       </View>
 
       {/* Swipe counter pill — only visible when a quota is in effect */}
