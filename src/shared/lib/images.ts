@@ -33,8 +33,6 @@ export function isSafeImageUrl(url: string | null | undefined): url is string {
     if (parsed.protocol !== 'https:') return false;
     const hostname = parsed.hostname.toLowerCase();
     if (ALLOWED_IMAGE_HOSTS.includes(hostname)) return true;
-    // Check S3 patterns (global path-style plus regex patterns)
-    if (hostname === 's3.amazonaws.com') return true;
     return ALLOWED_S3_HOST_PATTERNS.some((re) => re.test(hostname));
   } catch {
     return false;

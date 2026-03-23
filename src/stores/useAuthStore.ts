@@ -29,6 +29,11 @@ export const useAuthStore = create<AuthState>()(
       clearUser: () => set({ user: null, isAuthenticated: false, isLoading: false }),
       setLoading: (loading) => set({ isLoading: loading }),
       logout: async () => {
+        // Clear auth state and query cache synchronously first so that
+        // even an abrupt process kill leaves a clean persisted state.
+        set({ user: null, isAuthenticated: false, isLoading: false });
+        await queryClient.cancelQueries();
+        queryClient.clear();
         try {
           const deviceId = await getDeviceId();
           await notificationsApi.unregisterDevice(deviceId);
@@ -36,8 +41,6 @@ export const useAuthStore = create<AuthState>()(
           // Silent fail — token will expire server-side automatically.
         }
         await clearTokens();
-        queryClient.clear();
-        set({ user: null, isAuthenticated: false, isLoading: false });
       },
     }),
     {
