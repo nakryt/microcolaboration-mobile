@@ -341,7 +341,12 @@
     "avatarUploading": "Качване...",
     "avatarUpdated": "Аватарът е актуализиран",
     "avatarError": "Неуспешно обновяване на аватара. Опитайте отново.",
-    "changePasswordSection": "Промяна на парола"
+    "changePasswordSection": "Промяна на парола",
+    "avatarInvalidMimeType": "Поддържат се само изображения JPEG, PNG и WebP.",
+    "avatarFileTooLarge": "Изображението трябва да е под 5 МБ.",
+    "userAvatar": "Потребителски аватар",
+    "saveProfile": "Запазване на профила",
+    "savePassword": "Запазване на паролата"
   },
   "status": {
     "active": "Активна",

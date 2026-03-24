@@ -174,7 +174,8 @@ describe('usePickAndUploadAvatar', () => {
 
     const { pickAndUpload } = getHook();
 
-    await expect(pickAndUpload()).rejects.toThrow('Only JPEG, PNG, and WebP images are allowed.');
+    // Hook now sets validationError state instead of throwing — promise resolves
+    await expect(pickAndUpload()).resolves.toBeUndefined();
     expect(uploadApi.uploadAvatar).not.toHaveBeenCalled();
   });
 
@@ -184,7 +185,19 @@ describe('usePickAndUploadAvatar', () => {
 
     const { pickAndUpload } = getHook();
 
-    await expect(pickAndUpload()).rejects.toThrow('Image must be between 1 byte and 5 MB.');
+    // Hook now sets validationError state instead of throwing — promise resolves
+    await expect(pickAndUpload()).resolves.toBeUndefined();
+    expect(uploadApi.uploadAvatar).not.toHaveBeenCalled();
+  });
+
+  it('does not call upload when fileSize is undefined', async () => {
+    mockFileSize = undefined;
+    const { uploadApi } = jest.requireMock<typeof import('@/shared/api/upload')>('@/shared/api/upload');
+
+    const { pickAndUpload } = getHook();
+
+    // Undefined fileSize is treated as invalid — resolves without uploading
+    await expect(pickAndUpload()).resolves.toBeUndefined();
     expect(uploadApi.uploadAvatar).not.toHaveBeenCalled();
   });
 });

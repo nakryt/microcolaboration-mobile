@@ -341,7 +341,12 @@
     "avatarUploading": "Caricamento...",
     "avatarUpdated": "Avatar aggiornato",
     "avatarError": "Impossibile aggiornare l'avatar. Riprova.",
-    "changePasswordSection": "Cambia password"
+    "changePasswordSection": "Cambia password",
+    "avatarInvalidMimeType": "Sono supportati solo i formati JPEG, PNG e WebP.",
+    "avatarFileTooLarge": "L'immagine deve essere inferiore a 5 MB.",
+    "userAvatar": "Avatar utente",
+    "saveProfile": "Salva profilo",
+    "savePassword": "Salva password"
   },
   "status": {
     "active": "Attiva",

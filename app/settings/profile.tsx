@@ -27,7 +27,14 @@ type ProfileFormValues = z.infer<typeof ProfileSchema>;
 const PasswordSchema = z
   .object({
     currentPassword: z.string().min(1),
-    newPassword: z.string().min(12).max(128),
+    newPassword: z
+      .string()
+      .min(12)
+      .max(128)
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])/,
+        'password_complexity',
+      ),
     confirmPassword: z.string().min(1),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
@@ -47,7 +54,7 @@ export default function EditProfileScreen(): React.JSX.Element {
   const [profileServerError, setProfileServerError] = useState<string | null>(null);
   const [passwordServerError, setPasswordServerError] = useState<string | null>(null);
 
-  const { pickAndUpload, isUploading, isError: isAvatarError } = usePickAndUploadAvatar();
+  const { pickAndUpload, isUploading, isError: isAvatarError, validationError: avatarValidationError } = usePickAndUploadAvatar();
 
   // ── Profile form ────────────────────────────────────────────────────────────
   const {
@@ -125,7 +132,9 @@ export default function EditProfileScreen(): React.JSX.Element {
 
   const handleAvatarPress = () => {
     if (isUploading) return;
-    void pickAndUpload();
+    void pickAndUpload().catch(() => {
+      // validation errors surface via validationError state
+    });
   };
 
   return (
@@ -149,7 +158,7 @@ export default function EditProfileScreen(): React.JSX.Element {
                   style={{ width: 96, height: 96 }}
                   contentFit="cover"
                   placeholder={DEFAULT_BLURHASH}
-                  accessibilityLabel={user?.name ?? 'User avatar'}
+                  accessibilityLabel={user?.name ?? t('settings.userAvatar')}
                 />
               ) : (
                 <View className="h-24 w-24 items-center justify-center">
@@ -175,8 +184,10 @@ export default function EditProfileScreen(): React.JSX.Element {
           </Text>
         </Pressable>
 
-        {isAvatarError && (
-          <Text className="mt-1 text-xs text-red-500">{t('settings.avatarError')}</Text>
+        {(isAvatarError || avatarValidationError !== null) && (
+          <Text className="mt-1 text-xs text-red-500">
+            {avatarValidationError !== null ? t(avatarValidationError) : t('settings.avatarError')}
+          </Text>
         )}
       </View>
 
@@ -239,7 +250,7 @@ export default function EditProfileScreen(): React.JSX.Element {
           onPress={onProfileSubmit}
           disabled={isProfileSubmitting}
           accessibilityRole="button"
-          accessibilityLabel={t('settings.save')}
+          accessibilityLabel={t('settings.saveProfile')}
           accessibilityState={{ disabled: isProfileSubmitting, busy: isProfileSubmitting }}
           className="h-14 items-center justify-center rounded-xl bg-purple-600 active:bg-purple-700 disabled:opacity-50"
         >
@@ -366,7 +377,7 @@ export default function EditProfileScreen(): React.JSX.Element {
           onPress={onPasswordSubmit}
           disabled={isPasswordSubmitting}
           accessibilityRole="button"
-          accessibilityLabel={t('settings.save')}
+          accessibilityLabel={t('settings.savePassword')}
           accessibilityState={{ disabled: isPasswordSubmitting, busy: isPasswordSubmitting }}
           className="h-14 items-center justify-center rounded-xl bg-purple-600 active:bg-purple-700 disabled:opacity-50"
         >

@@ -341,7 +341,12 @@
     "avatarUploading": "Завантаження...",
     "avatarUpdated": "Аватар успішно оновлено",
     "avatarError": "Не вдалося оновити аватар. Спробуйте ще раз.",
-    "changePasswordSection": "Змінити пароль"
+    "changePasswordSection": "Змінити пароль",
+    "avatarInvalidMimeType": "Підтримуються лише зображення JPEG, PNG та WebP.",
+    "avatarFileTooLarge": "Зображення має бути менше 5 МБ.",
+    "userAvatar": "Аватар користувача",
+    "saveProfile": "Зберегти профіль",
+    "savePassword": "Зберегти пароль"
   },
   "status": {
     "active": "Активна",
