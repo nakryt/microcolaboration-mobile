@@ -20,8 +20,12 @@ jest.mock('@/shared/constants/images', () => ({
   DEFAULT_BLURHASH: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj',
 }));
 
-jest.mock('lucide-react-native', () => ({
-  ChevronLeft: 'ChevronLeft',
+jest.mock('@/components/ui/BackButton', () => ({
+  BackButton: ({ onPress, testID }: { onPress: () => void; testID?: string }) => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { Pressable } = require('react-native');
+    return <Pressable onPress={onPress} testID={testID} />;
+  },
 }));
 
 // ─── Tests ────────────────────────────────────────────────────────────────────
