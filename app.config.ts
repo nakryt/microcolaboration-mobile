@@ -12,7 +12,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   newArchEnabled: true,
   ios: {
     supportsTablet: true,
-    bundleIdentifier: 'com.microcollab.app',
+    bundleIdentifier: 'biz.collaborations',
     config: {
       googleMapsApiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY,
     },
@@ -36,9 +36,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     edgeToEdgeEnabled: true,
-    softwareKeyboardLayoutMode: 'pan',
+    softwareKeyboardLayoutMode: 'resize',
     predictiveBackGestureEnabled: false,
-    package: 'com.microcollab.app',
+    package: 'biz.collaborations',
+    googleServicesFile: './google-services.json',
     // Allow plain HTTP in dev builds so the emulator can reach the local API.
     // @ts-expect-error usesCleartextTraffic is valid in Expo but missing from typedefs
     usesCleartextTraffic: true,
@@ -58,7 +59,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     apiUrl: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3002',
-    eas: { projectId: process.env.EAS_PROJECT_ID },
+    eas: { projectId: '0bd452f3-f3f3-4ad3-b9cf-f187399907d4' },
   },
   plugins: [
     'expo-router',

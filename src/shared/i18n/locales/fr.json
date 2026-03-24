@@ -691,5 +691,18 @@
     "content_collaboration": "Collaboration de Contenu",
     "event_partnership": "Partenariat Événementiel",
     "referral_program": "Programme de Parrainage"
+  },
+  "pushPrompt": {
+    "title": "Restez informé !",
+    "body": "Recevez des notifications sur les nouveaux matchs, messages et opportunités de collaboration. Ne manquez aucune connexion !",
+    "accept": "Activer les notifications",
+    "decline": "Pas maintenant",
+    "miuiTitle": "Activez les notifications manuellement",
+    "miuiBody": "Votre appareil a bloqué les notifications. Suivez ces étapes pour les activer.",
+    "miuiStep1": "Ouvrez les Paramètres",
+    "miuiStep2": "Trouvez MicroCollab",
+    "miuiStep3": "Activez les notifications",
+    "miuiOpenSettings": "Ouvrir les Paramètres",
+    "miuiDone": "Terminé"
   }
 }

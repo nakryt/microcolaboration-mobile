@@ -1,6 +1,8 @@
 import * as Application from 'expo-application';
+import * as Crypto from 'expo-crypto';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
+import * as SecureStore from 'expo-secure-store';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { notificationsApi } from '@/shared/api/notifications';
@@ -17,46 +19,64 @@ Notifications.setNotificationHandler({
 });
 
 /**
- * Requests push notification permissions and returns the Expo push token,
- * or null if the device is a simulator, permissions are denied, or the
- * EAS project ID is missing.
+ * Creates Android notification channels for matches, messages, and default
+ * notifications. Safe to call on iOS — it is a no-op on non-Android platforms.
  */
-export async function registerForPushNotifications(): Promise<string | null> {
-  // Push notifications do not work on simulators / emulators.
-  if (!Device.isDevice) return null;
+export async function setupNotificationChannels(): Promise<void> {
+  if (Platform.OS !== 'android') return;
 
-  const { status: existingStatus } = await Notifications.getPermissionsAsync();
-  let finalStatus = existingStatus;
-
-  if (existingStatus !== 'granted') {
-    const { status } = await Notifications.requestPermissionsAsync();
-    finalStatus = status;
-  }
-
-  if (finalStatus !== 'granted') return null;
-
-  // Android requires a notification channel before tokens can be obtained.
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('default', {
-      name: 'Default',
+  await Promise.all([
+    Notifications.setNotificationChannelAsync('matches', {
+      name: 'Matches',
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 250, 250, 250],
       lightColor: '#2563EB',
-    });
+    }),
+    Notifications.setNotificationChannelAsync('messages', {
+      name: 'Messages',
+      importance: Notifications.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: '#2563EB',
+    }),
+    Notifications.setNotificationChannelAsync('default', {
+      name: 'Other',
+      importance: Notifications.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: '#2563EB',
+    }),
+  ]);
+}
+
+/**
+ * Registers for push notifications and returns the Expo push token,
+ * assuming permissions have already been granted. Does NOT request
+ * permissions — call requestPermissionsAsync() before this.
+ * Returns null if the device is a simulator or the EAS project ID is missing.
+ */
+export async function registerPushToken(): Promise<string | null> {
+  if (!Device.isDevice) {
+    if (__DEV__) console.log('[Push] Not a physical device, skipping');
+    return null;
   }
 
+  await setupNotificationChannels();
+
   const projectId = Constants.expoConfig?.extra?.eas?.projectId as string | undefined;
+  if (__DEV__) console.log('[Push] EAS projectId:', projectId ?? 'MISSING');
   if (!projectId) return null;
 
   const pushToken = await Notifications.getExpoPushTokenAsync({ projectId });
+  if (__DEV__) console.log('[Push] Token obtained:', pushToken.data?.substring(0, 30));
   return pushToken.data;
 }
 
 /**
  * Returns a stable device identifier. Uses Application.androidId on Android
  * and Application.getIosIdForVendorAsync on iOS (cached after first call).
- * Falls back to a deterministic string if unavailable.
+ * SA-P1-1: Falls back to a cryptographic UUID persisted in SecureStore
+ * instead of a predictable "unknown" string that would cause collisions.
  */
+const DEVICE_ID_KEY = 'device_id_fallback';
 let cachedDeviceId: string | null = null;
 
 export async function getDeviceId(): Promise<string> {
@@ -69,7 +89,16 @@ export async function getDeviceId(): Promise<string> {
     installId = await Application.getIosIdForVendorAsync();
   }
 
-  cachedDeviceId = `${Platform.OS}-${installId ?? 'unknown'}`;
+  if (!installId) {
+    // Generate and persist a random UUID so each device has a unique, stable ID.
+    installId = await SecureStore.getItemAsync(DEVICE_ID_KEY);
+    if (!installId) {
+      installId = Crypto.randomUUID();
+      await SecureStore.setItemAsync(DEVICE_ID_KEY, installId);
+    }
+  }
+
+  cachedDeviceId = `${Platform.OS}-${installId}`;
   return cachedDeviceId;
 }
 

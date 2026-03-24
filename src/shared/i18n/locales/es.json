@@ -691,5 +691,18 @@
     "content_collaboration": "Colaboración de Contenido",
     "event_partnership": "Asociación de Eventos",
     "referral_program": "Programa de Referidos"
+  },
+  "pushPrompt": {
+    "title": "¡No te pierdas nada!",
+    "body": "Recibe notificaciones sobre nuevas coincidencias, mensajes y oportunidades de colaboración. ¡No te pierdas ninguna conexión!",
+    "accept": "Activar notificaciones",
+    "decline": "Ahora no",
+    "miuiTitle": "Activa las notificaciones manualmente",
+    "miuiBody": "Tu dispositivo bloqueó las notificaciones. Sigue estos pasos para activarlas.",
+    "miuiStep1": "Abre Ajustes",
+    "miuiStep2": "Busca MicroCollab",
+    "miuiStep3": "Activa las notificaciones",
+    "miuiOpenSettings": "Abrir Ajustes",
+    "miuiDone": "Listo"
   }
 }

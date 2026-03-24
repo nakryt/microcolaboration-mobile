@@ -691,5 +691,18 @@
     "content_collaboration": "Content Collaboration",
     "event_partnership": "Event Partnership",
     "referral_program": "Referral Program"
+  },
+  "pushPrompt": {
+    "title": "Stay in the loop!",
+    "body": "Get notified about new matches, messages, and collaboration opportunities. Never miss a connection!",
+    "accept": "Enable Notifications",
+    "decline": "Not now",
+    "miuiTitle": "Enable Notifications Manually",
+    "miuiBody": "Your device blocked notifications. Follow these steps to enable them.",
+    "miuiStep1": "Open Settings",
+    "miuiStep2": "Find MicroCollab",
+    "miuiStep3": "Enable Notifications",
+    "miuiOpenSettings": "Open Settings",
+    "miuiDone": "Done"
   }
 }

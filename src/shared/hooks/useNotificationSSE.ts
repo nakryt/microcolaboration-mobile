@@ -12,7 +12,11 @@ export function useNotificationSSE(): void {
 
   const { isConnected } = useSSE<AppNotification>(
     '/notifications/stream',
-    prependNotification,
+    (data) => {
+      // Filter out SSE handshake message — it's not a real notification
+      if ((data as { type?: string }).type === 'connected') return;
+      prependNotification(data);
+    },
     {
       enabled: isAuthenticated && Platform.OS !== 'web',
     },
