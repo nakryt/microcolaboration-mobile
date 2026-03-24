@@ -2,8 +2,8 @@ import { useState, useCallback } from 'react';
 import { View, Text, RefreshControl, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { FlashList } from '@shopify/flash-list';
+import { BackButton } from '@/components/ui/BackButton';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { tabColors } from '@/shared/constants/colors';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
@@ -79,14 +79,7 @@ export default function VouchersScreen() {
     <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-950">
       {/* Header */}
       <View className="flex-row items-center justify-between px-4 pb-2 pt-6">
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel={t('common.back')}
-          className="h-12 w-12 items-center justify-center rounded-full bg-white dark:bg-gray-900"
-        >
-          <Ionicons name="chevron-back" size={24} color="#374151" />
-        </Pressable>
+        <BackButton />
 
         <Text className="text-xl font-bold text-gray-900 dark:text-white">
           {t('vouchers.title')}

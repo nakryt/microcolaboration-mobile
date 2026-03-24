@@ -1,8 +1,9 @@
-import { View, Text, ScrollView, useColorScheme } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { BackButton } from '@/components/ui/BackButton';
 
 interface StepCardProps {
   number: number;
@@ -36,30 +37,23 @@ function StepCard({ number, icon, title, description }: StepCardProps) {
 
 export default function HowItWorksScreen() {
   const { t } = useTranslation();
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
 
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-gray-50 dark:bg-gray-950">
-      <Stack.Screen
-        options={{
-          title: t('howItWorks.label'),
-          headerShown: true,
-          headerStyle: { backgroundColor: isDark ? '#030712' : '#f9fafb' },
-          headerTintColor: isDark ? '#ffffff' : '#111827',
-        }}
-      />
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-gray-50 dark:bg-gray-950">
+      <Stack.Screen options={{ headerShown: false }} />
+
+      <View className="flex-row items-center justify-between px-4 pb-2 pt-6">
+        <BackButton />
+        <Text className="text-xl font-bold text-gray-900 dark:text-white">
+          {t('howItWorks.label')}
+        </Text>
+        <View className="w-12" />
+      </View>
+
       <ScrollView
         contentContainerClassName="px-4 py-6"
         showsVerticalScrollIndicator={false}
       >
-        <Text
-          className="mb-6 text-2xl font-bold text-gray-900 dark:text-white"
-          accessibilityRole="header"
-        >
-          {t('howItWorks.title')}
-        </Text>
-
         <StepCard
           number={1}
           icon="storefront-outline"

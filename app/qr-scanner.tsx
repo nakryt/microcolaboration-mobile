@@ -1,5 +1,5 @@
 import React, { useRef, useState, useCallback } from 'react';
-import { View, Text, Pressable, Linking, Vibration, StatusBar } from 'react-native';
+import { View, Text, Pressable, Linking, Vibration, StatusBar, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack, useRouter } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
@@ -8,6 +8,7 @@ import type { BarcodeScanningResult } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { ScannerOverlay } from '@/features/qr/components/ScannerOverlay';
+import { BackButton } from '@/components/ui/BackButton';
 import { SAFE_CODE_REGEX } from '@/shared/lib/validation';
 
 /**
@@ -87,50 +88,42 @@ export default function QrScannerScreen() {
   // Permission loading
   if (!permission) {
     return (
-      <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-black" />
+      <View style={{ flex: 1, backgroundColor: 'black' }}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <StatusBar barStyle="light-content" />
+      </View>
     );
   }
 
   // Permission denied
   if (!permission.granted) {
     return (
-      <SafeAreaView edges={['top', 'bottom']} className="flex-1 items-center justify-center bg-gray-950 px-8">
-        <Stack.Screen
-          options={{
-            title: t('qr.scanner.title'),
-            headerShown: true,
-            headerStyle: { backgroundColor: '#000' },
-            headerTintColor: '#fff',
-          }}
-        />
+      <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, backgroundColor: '#030712' }}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <StatusBar barStyle="light-content" />
 
-        <Text className="mb-3 text-center text-xl font-bold text-white">
-          {t('qr.scanner.permissionTitle')}
-        </Text>
-        <Text className="mb-8 text-center text-base text-gray-400">
-          {t('qr.scanner.permissionMessage')}
-        </Text>
+        <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
+          <BackButton color="white" />
+        </View>
 
-        <Pressable
-          onPress={
-            permission.canAskAgain
-              ? () => void requestPermission()
-              : handleOpenSettings
-          }
-          accessibilityRole="button"
-          accessibilityLabel={
-            permission.canAskAgain
-              ? t('qr.scanner.permissionMessage')
-              : t('qr.scanner.openSettings')
-          }
-          className="rounded-xl bg-indigo-500 px-8 py-4 active:bg-indigo-600"
-        >
-          <Text className="text-base font-semibold text-white">
-            {permission.canAskAgain
-              ? t('common.confirm')
-              : t('qr.scanner.openSettings')}
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
+          <Text style={{ color: 'white', fontSize: 20, fontWeight: 'bold', textAlign: 'center', marginBottom: 12 }}>
+            {t('qr.scanner.permissionTitle')}
           </Text>
-        </Pressable>
+          <Text style={{ color: '#9ca3af', fontSize: 16, textAlign: 'center', marginBottom: 32 }}>
+            {t('qr.scanner.permissionMessage')}
+          </Text>
+          <Pressable
+            onPress={permission.canAskAgain ? () => void requestPermission() : handleOpenSettings}
+            accessibilityRole="button"
+            accessibilityLabel={permission.canAskAgain ? t('qr.scanner.permissionMessage') : t('qr.scanner.openSettings')}
+            style={{ backgroundColor: '#6366f1', paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12 }}
+          >
+            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>
+              {permission.canAskAgain ? t('common.confirm') : t('qr.scanner.openSettings')}
+            </Text>
+          </Pressable>
+        </View>
       </SafeAreaView>
     );
   }
@@ -145,9 +138,9 @@ export default function QrScannerScreen() {
         }}
       />
 
-      {/* Full-screen camera */}
+      {/* Full-screen camera — absolute fill extends behind status bar */}
       <CameraView
-        style={{ flex: 1 }}
+        style={StyleSheet.absoluteFillObject}
         facing="back"
         enableTorch={flashEnabled}
         barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
@@ -169,14 +162,7 @@ export default function QrScannerScreen() {
           pointerEvents="box-none"
         >
           {/* Back button */}
-          <Pressable
-            onPress={() => router.back()}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.back')}
-            className="h-12 w-12 items-center justify-center rounded-full bg-black/50 active:bg-black/70"
-          >
-            <Ionicons name="chevron-back" size={24} color="white" />
-          </Pressable>
+          <BackButton color="white" />
 
           {/* Flash toggle */}
           <Pressable
@@ -192,3 +178,4 @@ export default function QrScannerScreen() {
     </View>
   );
 }
+

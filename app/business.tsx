@@ -7,9 +7,8 @@ import {
   Pressable,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { BackButton } from '@/components/ui/BackButton';
 import { tabColors } from '@/shared/constants/colors';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { useMyBusiness } from '@/features/business/queries/useMyBusiness';
@@ -22,7 +21,6 @@ import { VerificationSection } from '@/features/business/components/Verification
 
 export default function BusinessProfileScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
   const [isEditMode, setIsEditMode] = useState(false);
 
   const {
@@ -55,17 +53,8 @@ export default function BusinessProfileScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-950">
-      {/* Header */}
       <View className="flex-row items-center justify-between px-4 pb-2 pt-6">
-        {/* CR-B13/CR-B14: replaced Unicode ‹ with Ionicons chevron-back; enlarged to 48×48 touch target */}
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel={t('common.back')}
-          className="h-12 w-12 items-center justify-center rounded-full bg-white dark:bg-gray-900"
-        >
-          <Ionicons name="chevron-back" size={24} color="#374151" />
-        </Pressable>
+        <BackButton />
 
         <Text className="text-xl font-bold text-gray-900 dark:text-white">
           {t('businessProfile.title')}
@@ -101,6 +90,7 @@ export default function BusinessProfileScreen() {
         <ScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
           refreshControl={
             !isEditMode ? (
               <RefreshControl
@@ -111,7 +101,6 @@ export default function BusinessProfileScreen() {
             ) : undefined
           }
         >
-          {/* Profile header with logo */}
           <BusinessProfileHeader
             business={business}
             category={category}
@@ -119,7 +108,6 @@ export default function BusinessProfileScreen() {
           />
 
           {isEditMode ? (
-            /* Edit form */
             <View className="mx-4 mb-8">
               <BusinessProfileForm
                 business={business}
@@ -128,11 +116,9 @@ export default function BusinessProfileScreen() {
               />
             </View>
           ) : (
-            /* View mode */
             <View className="mb-8 gap-4">
               <BusinessInfoSection business={business} category={category} />
 
-              {/* Verification section */}
               <View className="mx-4 rounded-xl bg-white px-4 py-4 dark:bg-gray-900">
                 <VerificationSection isVerified={business.isVerified} />
               </View>
