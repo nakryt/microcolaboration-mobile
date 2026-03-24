@@ -4,6 +4,7 @@ export interface AuthUser {
   name: string | null;
   businessId: string | null;
   hasCompletedOnboarding: boolean;
+  avatarUrl?: string | null;
 }
 
 export interface LoginPayload {

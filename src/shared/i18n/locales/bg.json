@@ -336,7 +336,12 @@
     "wrongCurrentPassword": "Текущата парола е грешна",
     "name": "Име",
     "email": "Имейл",
-    "save": "Запази"
+    "save": "Запази",
+    "changeAvatar": "Промяна на аватар",
+    "avatarUploading": "Качване...",
+    "avatarUpdated": "Аватарът е актуализиран",
+    "avatarError": "Неуспешно обновяване на аватара. Опитайте отново.",
+    "changePasswordSection": "Промяна на парола"
   },
   "status": {
     "active": "Активна",

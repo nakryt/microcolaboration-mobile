@@ -1,8 +1,8 @@
-# Implementation Plan: Push Notifications Screen & SSE Integration
+# Implementation Plan: Profile + Password + Avatar
 
 **Status:** In Progress
-**Started:** 2026-03-23
-**Task:** Implement push notifications on mobile device — connect SSE real-time stream, build notifications list screen, wire up DashboardHeader navigation
+**Started:** 2026-03-24
+**Task:** Move password change into profile edit screen; add avatar upload capability
 **Branch:** main
 
 ---
@@ -10,71 +10,79 @@
 ## Progress
 
 - Phase 0: Planning [x]
-- Phase 1: Implementation [x]
-- Phase 2: Code Review + Security Audit (parallel) [x]
-- Phase 3: Fixes [x] (P0 all fixed)
-
----
-
-## What already exists (do NOT rebuild)
-
-| File | Status |
-|------|--------|
-| `src/shared/services/pushNotifications.ts` | ✅ Complete — permission request, Expo token, Android channel, deviceId |
-| `src/shared/hooks/usePushNotifications.ts` | ✅ Complete — token registration, AppState re-register, badge clear, tap handler, killed-state |
-| `src/shared/api/notifications.ts` | ✅ Complete — list, markRead, markAllRead, registerDevice, unregisterDevice |
-| `src/stores/useNotificationStore.ts` | ✅ Complete — notifications[], unreadCount, prependNotification, markAsRead, setConnected |
-| `src/shared/hooks/useSSE.ts` | ✅ Complete — fetch-based SSE, auth headers, exponential backoff, Last-Event-ID |
-| `app/_layout.tsx` | ✅ Already calls `usePushNotifications()` |
-| `app/(tabs)/_layout.tsx` | ✅ Already shows badge on chat tab from store |
-| `app.config.ts` | ✅ expo-notifications plugin, EAS projectId from env |
-| `src/features/dashboard/components/DashboardHeader.tsx` | ⚠️ Has bell icon + badge but `onPress` shows "coming soon" toast |
+- Phase 1: Implementation [ ]
+- Phase 2: Code Review + Security Audit (parallel) [ ]
+- Phase 3: Fixes [ ]
 
 ---
 
 ## Phase 1: Implementation Tasks
 
-### 1. `useNotificationSSE` hook
-**File:** `src/shared/hooks/useNotificationSSE.ts`
+### Analysis
+- [x] Read existing `app/settings/profile.tsx` — name edit + SettingsLayout
+- [x] Read existing `app/settings/password.tsx` — 3-field password form + SettingsLayout
+- [x] Read `src/features/business/components/LogoUploader.tsx` — pattern for avatar upload
+- [x] Read `src/features/business/queries/useUploadLogo.ts` — image picker + upload hook pattern
+- [x] Read `src/shared/api/upload.ts` — FormData multipart upload via `/upload/logo`
+- [x] Read `src/shared/types/auth.ts` — `AuthUser` missing `avatarUrl`; `UserProfileResponse` has it
+- [x] Read `app/(tabs)/more.tsx` — has two separate nav items: profile + password
 
-- Wraps `useSSE('/notifications/stream')` with `enabled: isAuthenticated`
-- On each SSE message: calls `prependNotification(notification)` on the store
-- Syncs `setConnected(isConnected)` to the store
-- Skips on web (`Platform.OS !== 'ios' && Platform.OS !== 'android'`)
+### Screens/Components
+- [ ] **`app/settings/profile.tsx`** — Full rework into 3 sections:
+  1. Avatar section: circle avatar/initials, tap-to-upload badge, loading overlay
+  2. Profile section: name (editable), email (read-only), Save button
+  3. Change Password section: current/new/confirm password, Save button
+  All inside existing `SettingsLayout` → `ScrollView`
+- [ ] **`app/(tabs)/more.tsx`** — Remove "Change Password" `MenuRow` item
+- [ ] **`app/settings/password.tsx`** — DELETE (functionality moved to profile)
 
-### 2. Mount `useNotificationSSE` in dashboard screen
-**File:** `app/(tabs)/dashboard.tsx`
+### Types
+- [ ] **`src/shared/types/auth.ts`** — Add `avatarUrl?: string | null` to `AuthUser` interface
 
-- Add `useNotificationSSE()` call
+### API Layer
+- [ ] **`src/shared/api/upload.ts`** — Add `uploadAvatar(uri, fileName, contentType)` function
+  - Endpoint: `POST /upload/avatar`
+  - Same FormData pattern as `uploadLogo`
+  - Returns `{ publicUrl: string }`
 
-### 3. Notifications screen
-**File:** `app/(tabs)/notifications.tsx` (hidden tab — not shown in tab bar)
+### Hooks
+- [ ] **`src/features/settings/queries/useUploadAvatar.ts`** (NEW)
+  - `usePickAndUploadAvatar()` hook
+  - Opens image picker (1:1 aspect, quality 0.85)
+  - Validates MIME (jpeg/png/webp) and size (max 5MB)
+  - Calls `uploadApi.uploadAvatar`
+  - On success: calls `setUser({ ...user, avatarUrl: publicUrl })`
+  - Returns `{ pickAndUpload, isUploading, isError, reset }`
 
-- `SafeAreaView` with header "Notifications" + "Mark all read" button (only visible when unread > 0)
-- `FlashList` of notification rows:
-  - Unread: white bg + left blue border accent
-  - Read: gray-50 bg
-  - `title`, relative timestamp (e.g. "2h ago"), type icon
-  - Tap → `markRead(id)` → navigate based on `type` (match, chat, collaboration)
-- Empty state: bell icon + "No notifications yet" text
-- `notificationsApi.list()` on mount to hydrate initial data, store for local state
+### i18n (6 locale files)
+- [ ] Add to `settings` namespace:
+  - `changeAvatar` — "Change Avatar" / "Змінити аватар" / ...
+  - `avatarUploading` — "Uploading..." / "Завантаження..." / ...
+  - `avatarUpdated` — "Avatar updated successfully" / ...
+  - `avatarError` — "Failed to update avatar. Please try again." / ...
+  - `changePasswordSection` — "Change Password" / "Змінити пароль" / ... (section header)
 
-### 4. Update DashboardHeader navigation
-**File:** `src/features/dashboard/components/DashboardHeader.tsx`
+### Styling & Theme
+- [ ] NativeWind classes throughout (no inline styles)
+- [ ] Dark/light mode on all new elements
+- [ ] Safe area via existing `SettingsLayout`
+- [ ] Avatar circle: `h-24 w-24 rounded-full` with `+` badge overlay (indigo-500)
+- [ ] Section headers: `text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400`
 
-- Change `onPress` from "coming soon" toast to `router.push('/(tabs)/notifications')`
+### Accessibility
+- [ ] Avatar Pressable: `accessibilityRole="button"`, `accessibilityLabel={t('settings.changeAvatar')}`, `accessibilityState={{ busy: isUploading }}`
+- [ ] All TextInputs: `accessibilityLabel` present
+- [ ] All submit Pressables: `accessibilityRole="button"`, `accessibilityState={{ disabled, busy }}`
 
-### 5. Register notifications tab in `(tabs)/_layout.tsx`
-**File:** `app/(tabs)/_layout.tsx`
-
-- Add `<Tabs.Screen name="notifications" options={{ href: null }} />` — hidden from tab bar but accessible via push navigation
-
-### 6. i18n keys (all 6 locales)
-Add to `notifications` namespace: `title`, `empty`, `emptySubtitle`, `markAllRead`, `loadError`, `retry`, `justNow`, `minutesAgo`, `hoursAgo`, `daysAgo`
-
-### 7. Tests
-- `src/shared/hooks/__tests__/useNotificationSSE.test.ts`
-- `src/features/notifications/__tests__/NotificationsScreen.test.tsx`
+### Testing
+- [ ] **`src/features/settings/__tests__/useUploadAvatar.test.ts`** — hook unit test:
+  - Calls `ImagePicker.requestMediaLibraryPermissionsAsync` — granted
+  - Calls `ImagePicker.launchImageLibraryAsync`
+  - On valid image: calls `uploadApi.uploadAvatar` and updates auth store
+  - Permission denied: returns early without upload
+  - Picker canceled: returns early
+  - Invalid MIME type: throws / does not call upload
+  - File too large: throws / does not call upload
 
 ---
 
@@ -82,23 +90,7 @@ Add to `notifications` namespace: `title`, `empty`, `emptySubtitle`, `markAllRea
 
 | Priority | Issue | File:Line | Status |
 | -------- | ----- | --------- | ------ |
-| P0 | Duplicate `AppNotification` type — `body` field missing in store vs API | `useNotificationStore.ts:3` vs `notifications.ts:3` | Pending |
-| P0 | `handleMarkAllRead` has no error handling — silent failure, no user feedback | `notifications.tsx:107-111` | Pending |
-| P0 | `handleNotificationPress` no error handling — API failure blocks navigation | `notifications.tsx:113-133` | Pending |
-| P0 (security) | Open redirect via unvalidated `entityId` in `router.push` | `notifications.tsx:125,128` | Pending |
-| P1 | `metadata` cast to `{entityId?:string}` without runtime type check | `notifications.tsx:119` | Pending |
-| P1 | `count` is reserved in i18next — triggers pluralization; missing plural keys | `notifications.tsx:17-20` | Pending |
-| P1 | Zustand store destructured without selector — unnecessary re-renders | `notifications.tsx:96` | Pending |
-| P1 | Inline `renderItem` creates new closure on every render — all rows re-render | `notifications.tsx:164` | Pending |
-| P1 | FlashList v2 missing `overrideItemLayout` — visual glitches on fast scroll | `notifications.tsx:161` | Pending |
-| P1 | `useTranslation()` called per FlashList row | `notifications.tsx:38` | Pending |
-| P1 | Hardcoded colors `#2563EB`, `#9ca3af` bypass theme system | `notifications.tsx:56,82` | Pending |
-| P1 | Test coverage minimal — missing `isAuthenticated=false`, `Platform=web`, cleanup | `useNotificationSSE.test.ts` | Pending |
-| P1 (security) | `handleMarkAllRead`: store mutated before API success — state diverges on failure | `notifications.tsx:107-111` | (covered by P0 fix) |
-| P1 (security) | SSE `eventId` not sanitized before use as `Last-Event-ID` header | `useSSE.ts:173` | Pre-existing |
-| P2 | `formatRelativeTime` duplicated (3rd copy in codebase) | `notifications.tsx:13-21` | Pending |
-| P2 | `NotificationRow` not wrapped with `React.memo` | `notifications.tsx:37` | Pending |
-| P2 | `as never` casts on `router.push` hide type errors | `notifications.tsx:122,125,127` | Pending |
+| —        | —     | —         | —      |
 
 ---
 
@@ -106,13 +98,14 @@ Add to `notifications` namespace: `title`, `empty`, `emptySubtitle`, `markAllRea
 
 | File | Action | Status |
 | ---- | ------ | ------ |
-| `src/shared/hooks/useNotificationSSE.ts` | Create | [ ] |
-| `src/shared/hooks/__tests__/useNotificationSSE.test.ts` | Create | [ ] |
-| `app/(tabs)/notifications.tsx` | Create | [ ] |
-| `app/(tabs)/_layout.tsx` | Modify — add hidden notifications tab | [ ] |
-| `app/(tabs)/dashboard.tsx` | Modify — mount useNotificationSSE | [ ] |
-| `src/features/dashboard/components/DashboardHeader.tsx` | Modify — onPress navigates | [ ] |
-| `src/shared/i18n/locales/*.json` | Modify — add notifications keys (6 files) | [ ] |
+| `src/shared/types/auth.ts` | Modify — add `avatarUrl?` to `AuthUser` | [ ] |
+| `src/shared/api/upload.ts` | Modify — add `uploadAvatar` | [ ] |
+| `src/features/settings/queries/useUploadAvatar.ts` | Create | [ ] |
+| `app/settings/profile.tsx` | Modify — merge avatar + password sections | [ ] |
+| `app/settings/password.tsx` | Delete | [ ] |
+| `app/(tabs)/more.tsx` | Modify — remove Change Password row | [ ] |
+| `src/shared/i18n/locales/*.json` | Modify — add 5 keys (6 files) | [ ] |
+| `src/features/settings/__tests__/useUploadAvatar.test.ts` | Create | [ ] |
 
 ---
 

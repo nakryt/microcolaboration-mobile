@@ -336,7 +336,12 @@
     "wrongCurrentPassword": "Поточний пароль невірний",
     "name": "Ім'я",
     "email": "Електронна пошта",
-    "save": "Зберегти"
+    "save": "Зберегти",
+    "changeAvatar": "Змінити аватар",
+    "avatarUploading": "Завантаження...",
+    "avatarUpdated": "Аватар успішно оновлено",
+    "avatarError": "Не вдалося оновити аватар. Спробуйте ще раз.",
+    "changePasswordSection": "Змінити пароль"
   },
   "status": {
     "active": "Активна",

@@ -336,7 +336,12 @@
     "wrongCurrentPassword": "Le mot de passe actuel est incorrect",
     "name": "Nom",
     "email": "E-mail",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "changeAvatar": "Changer l'avatar",
+    "avatarUploading": "Envoi en cours...",
+    "avatarUpdated": "Avatar mis à jour",
+    "avatarError": "Échec de la mise à jour de l'avatar. Réessayez.",
+    "changePasswordSection": "Changer le mot de passe"
   },
   "status": {
     "active": "Active",

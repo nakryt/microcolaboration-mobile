@@ -122,11 +122,6 @@ export default function MoreScreen() {
               label={t('howItWorks.label')}
             />
             <MenuRow
-              onPress={() => router.push('/settings/password')}
-              accessibilityLabel={t('settings.changePassword')}
-              label={t('settings.changePassword')}
-            />
-            <MenuRow
               onPress={() => router.push('/settings/profile')}
               accessibilityLabel={t('settings.editProfile')}
               label={t('settings.editProfile')}

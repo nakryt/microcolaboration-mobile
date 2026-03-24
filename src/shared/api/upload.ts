@@ -6,6 +6,10 @@ export interface UploadLogoResponse {
   thumbnailUrl: string;
 }
 
+export interface UploadAvatarResponse {
+  publicUrl: string;
+}
+
 export const uploadApi = {
   /**
    * Upload a logo image to the server.
@@ -43,6 +47,46 @@ export const uploadApi = {
       }
 
       return await res.json() as UploadLogoResponse;
+    } finally {
+      clearTimeout(timeout);
+    }
+  },
+
+  /**
+   * Upload a user avatar image to the server.
+   * The server handles AVIF conversion and B2 upload.
+   * Uses direct fetch (not apiCall) because FormData needs multipart encoding.
+   */
+  uploadAvatar: async (uri: string, fileName: string, contentType: string): Promise<UploadAvatarResponse> => {
+    const token = await getToken();
+    if (!token) throw new Error('Not authenticated');
+
+    const formData = new FormData();
+    formData.append('file', {
+      uri,
+      name: fileName,
+      type: contentType,
+    } as unknown as Blob);
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60_000);
+
+    try {
+      const res = await fetch(`${ENV.API_URL}/upload/avatar`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+        signal: controller.signal,
+      });
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({ message: 'Upload failed' }));
+        throw new Error((body as { message?: string }).message ?? 'Upload failed');
+      }
+
+      return await res.json() as UploadAvatarResponse;
     } finally {
       clearTimeout(timeout);
     }

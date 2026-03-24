@@ -336,7 +336,12 @@
     "wrongCurrentPassword": "La password attuale non è corretta",
     "name": "Nome",
     "email": "Email",
-    "save": "Salva"
+    "save": "Salva",
+    "changeAvatar": "Cambia avatar",
+    "avatarUploading": "Caricamento...",
+    "avatarUpdated": "Avatar aggiornato",
+    "avatarError": "Impossibile aggiornare l'avatar. Riprova.",
+    "changePasswordSection": "Cambia password"
   },
   "status": {
     "active": "Attiva",
