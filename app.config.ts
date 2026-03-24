@@ -36,6 +36,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     edgeToEdgeEnabled: true,
+    softwareKeyboardLayoutMode: 'pan',
     predictiveBackGestureEnabled: false,
     package: 'com.microcollab.app',
     // Allow plain HTTP in dev builds so the emulator can reach the local API.

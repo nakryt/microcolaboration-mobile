@@ -14,6 +14,7 @@ import { Step1Schema, type Step1Data } from '../../utils/validation';
 import { useCategories } from '../../queries/useCategories';
 import { placeholderColor } from '@/shared/constants/colors';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { localiseCategoryName } from '@/shared/lib/category-translations';
 
 export interface StepRef {
   submit: () => Promise<boolean>;
@@ -26,7 +27,7 @@ interface Step1BasicInfoProps {
 
 export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
   ({ onValidSubmit, defaultValues }, ref) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [showCategories, setShowCategories] = useState(false);
     const { data: categories, isLoading: categoriesLoading, isError: categoriesError, refetch: refetchCategories } = useCategories();
 
@@ -151,7 +152,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                   : 'text-gray-400',
               )}
             >
-              {selectedCategory ? selectedCategory.name : t('onboarding.step1.categoryPlaceholder')}
+              {selectedCategory ? localiseCategoryName(selectedCategory.name, i18n.language) : t('onboarding.step1.categoryPlaceholder')}
             </Text>
             <Text className="text-gray-400">›</Text>
           </Pressable>
@@ -208,7 +209,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                       setShowCategories(false);
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel={cat.name}
+                    accessibilityLabel={localiseCategoryName(cat.name, i18n.language)}
                     accessibilityState={{ selected: categoryId === cat.id }}
                     className={cn(
                       'border-b border-gray-100 px-4 py-4 dark:border-gray-800',
@@ -223,7 +224,7 @@ export const Step1BasicInfo = forwardRef<StepRef, Step1BasicInfoProps>(
                           : 'text-gray-900 dark:text-white',
                       )}
                     >
-                      {cat.name}
+                      {localiseCategoryName(cat.name, i18n.language)}
                     </Text>
                   </Pressable>
                 ))

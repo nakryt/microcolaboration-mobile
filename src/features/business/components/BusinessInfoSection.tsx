@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 // CR-B18: removed redundant `type PriceRangeKey = PriceRange` alias — use the types directly
 import type { Business, PriceRange, AudienceSize, Category } from '@/shared/types/business';
+import { localiseCategoryName } from '@/shared/lib/category-translations';
 
 interface InfoRowProps {
   label: string;
@@ -79,7 +80,7 @@ export function BusinessInfoSection({ business, category }: BusinessInfoSectionP
     },
     {
       label: t('businessProfile.categoryLabel'),
-      value: category?.name ?? null,
+      value: category ? localiseCategoryName(category.name, i18n.language) : null,
       fallback: t('businessProfile.categoryPlaceholder'),
       testID: 'row-info-category',
     },

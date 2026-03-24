@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { iconColors } from '@/shared/constants/colors';
 import { useTranslation } from '@/shared/i18n/useTranslation';
+import { localiseCategoryName } from '@/shared/lib/category-translations';
 import { useToast } from '@/stores/useToastStore';
 import { createBusinessProfileSchema, type BusinessProfileFormData } from '../utils/validation';
 import { useUpdateBusiness } from '../queries/useUpdateBusiness';
@@ -139,7 +140,7 @@ export function BusinessProfileForm({
   onSuccess,
   onCancel,
 }: BusinessProfileFormProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const updateMutation = useUpdateBusiness();
   const { data: categories, isLoading: categoriesLoading } = useCategories();
   const { show: showToast } = useToast();
@@ -251,8 +252,8 @@ export function BusinessProfileForm({
   );
 
   const categoryOptions = useMemo<SelectOption[]>(
-    () => categories?.map((c) => ({ value: c.id, label: c.name })) ?? [],
-    [categories],
+    () => categories?.map((c) => ({ value: c.id, label: localiseCategoryName(c.name, i18n.language) })) ?? [],
+    [categories, i18n.language],
   );
 
   // CR-B08: remove redundant `as` casts — Zod already narrows the types

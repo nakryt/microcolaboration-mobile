@@ -1,3 +1,4 @@
+import i18n from '@/shared/i18n';
 import { ENV } from '@/shared/config/env';
 import { clearTokens, getRefreshToken, getToken, setToken } from '@/shared/api/token';
 import type { ApiResult } from '@/shared/types/api';
@@ -110,6 +111,7 @@ export async function apiCall<T = unknown>(
   const headers: Record<string, string> = {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+    'Accept-Language': i18n.language ?? 'en',
     ...extraHeaders,
   };
 

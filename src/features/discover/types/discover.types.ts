@@ -12,10 +12,20 @@ export interface DiscoverCandidate {
   logo: string | null;
   category: DiscoverCandidateCategory | null;
   city: string | null;
+  country: string | null;
+  location: string | null;
   distanceKm: number | null;
   matchScore: number;
   matchReasons: string[] | null;
   collabTypes: string[] | null;
+  description: string | null;
+  website: string | null;
+  instagram: string | null;
+  instagramFollowers: number | null;
+  audienceTypes: string[];
+  resources: string[];
+  orgName: string | null;
+  orgLocationCount: number | null;
 }
 
 export interface SwipeResult {
@@ -29,5 +39,5 @@ export interface SwipeResult {
 
 export interface SwipePayload {
   targetBusinessId: string;
-  direction: SwipeDirection;
+  interested: boolean;
 }
