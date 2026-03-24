@@ -1,4 +1,4 @@
-# Code Review Tasks -- Settings Screens + P1 Fixes -- 2026-03-16
+# Code Review Tasks -- Notifications Feature (Mobile) -- 2026-03-23
 
 ## Legend
 - [ ] Pending
@@ -7,56 +7,89 @@
 
 ---
 
-## Resolved by P1 Fixes (previously open)
+## P0 Critical
+- [ ] **[CR-N01]** Fix duplicate `AppNotification` type -- store version missing `body` field (`src/stores/useNotificationStore.ts:3` vs `src/shared/api/notifications.ts:3`)
+  - Risk: type drift, `body` silently absent from store-typed consumers
+  - Assignee: --
+  - Due: before merge
 
-- [x] **[FG-01]** Open redirect via unvalidated billing URL -- FIXED in `UpgradeModal.tsx:29-36` (hostname validation added)
-- [x] **[FG-02]** Hardcoded hex colors -- FIXED, `upgradeColors` extracted to `src/shared/constants/colors.ts`
-- [x] **[FG-10]** Partner name leaks via opacity-0 -- FIXED in `MatchCard.tsx:76-79`, now shows `'--------'` placeholder
-- [x] **[FG-16]** Service imports Zustand store -- FIXED, `discover.service.ts` is now pure; store update moved to `useSwipe.ts:11`
+- [ ] **[CR-N02]** Add error handling to `handleMarkAllRead` -- API failure is silently swallowed (`app/(tabs)/notifications.tsx:107-111`)
+  - Risk: user presses button, nothing happens, no feedback
+  - Assignee: --
+  - Due: before merge
 
-## P1 Important -- New Findings
+- [ ] **[CR-N03]** Add error handling to `handleNotificationPress` -- API failure blocks navigation (`app/(tabs)/notifications.tsx:113-133`)
+  - Risk: user taps notification, mark-read fails, navigation never fires
+  - Assignee: --
+  - Due: before merge
 
-- [ ] **[CR-M01]** Hardcoded Ukrainian in MatchCard accessibility label (`src/features/matches/components/MatchCard.tsx:64`)
-  - `accessibilityLabel={\`${match.partnerName} аватар\`}` -- "аватар" is hardcoded Ukrainian
-  - **Note:** This was previously flagged as FG-09 and remains unfixed
-  - Fix: use `t('matches.partnerAvatar', { name: match.partnerName })` and add key to all 6 locale files
+## P1 Warning
+- [ ] **[CR-N04]** Type `notification.type` as union instead of `string` (`src/stores/useNotificationStore.ts:4`)
+  - Risk: no exhaustive type checking on switch statements
 
-- [ ] **[CR-M02]** Hardcoded `placeholderTextColor="#9ca3af"` in settings screens (`app/settings/password.tsx:108,139,170`, `app/settings/profile.tsx:100`)
-  - Violates styleguide: "all colors must be in global variables, not hardcoded"
-  - Fix: import `placeholderColor` from `@/shared/constants/colors` (already defined as `#9ca3af`)
+- [ ] **[CR-N05]** Add runtime validation for `metadata.entityId` cast (`app/(tabs)/notifications.tsx:119`)
+  - Risk: non-string entityId could break router.push
 
-- [ ] **[CR-M03]** `fetchStatus` in useSubscriptionStore has no error handling (`src/stores/useSubscriptionStore.ts:44-53`)
-  - **Note:** Previously flagged as FG-06 and remains unfixed
-  - If `fetchSubscriptionStatus()` throws, `isLoaded` stays `false` forever, blocking gated UI
-  - Fix: wrap in try/catch, set `isLoaded: true` in catch (free tier fallback)
+- [ ] **[CR-N06]** Extract shared `formatRelativeTime` -- duplicated 3rd time (`app/(tabs)/notifications.tsx:13-21`)
+  - Risk: DRY violation, existing copy at `src/features/chat/utils/formatRelativeTime.ts`
 
-- [ ] **[CR-M04]** API error messages shown to user are always English (`app/settings/password.tsx:54`)
-  - `setServerError(result.error)` displays `toSafeErrorMessage()` output which is hardcoded English
-  - Fix: map `result.status` to i18n keys in the screen rather than forwarding raw error string
+- [ ] **[CR-N07]** Rename `count` interpolation variable in i18n calls to avoid i18next reserved word (`app/(tabs)/notifications.tsx:17-20`)
+  - Risk: pluralization logic triggered unexpectedly
 
-## P2 Suggestions
+- [ ] **[CR-N08]** Pass `t` function as prop to `NotificationRow` instead of calling `useTranslation()` per row (`app/(tabs)/notifications.tsx:38`)
+  - Risk: performance overhead in FlashList
 
+- [ ] **[CR-N09]** Add `overrideItemLayout` to FlashList per v2 convention (`app/(tabs)/notifications.tsx:161`)
+  - Risk: visual glitches during fast scroll
+
+- [ ] **[CR-N10]** Extract `renderItem` to `useCallback` to prevent FlashList re-renders (`app/(tabs)/notifications.tsx:164`)
+  - Risk: unnecessary re-renders of all visible items
+
+- [ ] **[CR-N11]** Use individual Zustand selectors instead of destructuring full store (`app/(tabs)/notifications.tsx:96`)
+  - Risk: unnecessary re-renders on unrelated store changes (e.g., isConnected)
+
+- [ ] **[CR-N12]** Verify `BackButton` has accessibility props (`app/(tabs)/notifications.tsx:139`)
+  - Risk: inaccessible navigation
+
+- [ ] **[CR-N13]** Expand test coverage -- missing `isAuthenticated=false`, `Platform.OS='web'`, cleanup scenarios (`src/shared/hooks/__tests__/useNotificationSSE.test.ts`)
+  - Risk: untested edge cases
+
+- [ ] **[CR-N14]** Replace hardcoded colors `#2563EB` and `#9ca3af` with theme constants (`app/(tabs)/notifications.tsx:56,82`)
+  - Risk: colors don't adapt to dark/light mode for icon elements
+
+## P2 Suggestion
+- [ ] **[CR-N15]** Wrap `NotificationRow` in `React.memo` for FlashList optimization (`app/(tabs)/notifications.tsx:37`)
+
+- [ ] **[CR-N16]** Extract inline components to `src/features/notifications/components/` (`app/(tabs)/notifications.tsx`)
+  - 5 definitions in one file violates one-component-per-file rule
+
+- [ ] **[CR-N17]** Clarify badge intent -- `unreadCount` badge is on chat tab but notifications are a hidden tab (`app/(tabs)/_layout.tsx:52`)
+
+- [ ] **[CR-N18]** Replace `as never` casts on `router.push` with typed routes (`app/(tabs)/notifications.tsx:122,125,127`)
+
+---
+
+## Previously Open (from prior reviews)
+
+- [ ] **[CR-M10]** Avatar 112dp too large for list card
+- [ ] **[CR-M11]** Redundant opacity (NativeWind + inline style)
+- [ ] **[CR-M12]** Hardcoded English fallback `'Business logo'` in accessibilityLabel
+- [ ] **[CR-M13]** Reorder logout: clear cache before clearing tokens
+- [ ] **[CR-M02]** Hardcoded `placeholderTextColor="#9ca3af"` in settings screens
+- [ ] **[CR-M03]** `fetchStatus` in useSubscriptionStore has no error handling
+- [ ] **[CR-M04]** API error messages shown to user are always English
 - [ ] **[CR-M05]** Settings screens share ~40 lines of identical layout boilerplate
-  - Suggestion: extract `SettingsScreenLayout` component
-
-- [ ] **[CR-M06]** MenuRow touch target may be under 48px (`app/(tabs)/more.tsx:22`)
-  - `py-4` without explicit min-height. Suggestion: add `min-h-[48px]`
-
-- [ ] **[CR-M07]** Magic number `10_000` in bounds check (`src/stores/useSubscriptionStore.ts:40`)
-  - Suggestion: extract to `MAX_SWIPE_LIMIT` constant
-
-- [ ] **[CR-M08]** `discoverService.swipe` monkey-patches Error with `status` (`src/features/discover/services/discover.service.ts:23`)
-  - Suggestion: use existing `ApiCallError` class from `@/shared/api/client`
+- [ ] **[CR-M06]** MenuRow touch target may be under 48px
+- [ ] **[CR-M07]** Magic number `10_000` in bounds check
+- [ ] **[CR-M08]** `discoverService.swipe` monkey-patches Error with `status`
 
 ## Good Practices Observed
 
-- [x] All 6 locale files have identical `settings.*` keys -- i18n is complete for new settings screens
-- [x] Password fields use `secureTextEntry` + `autoComplete` hints -- secure and autofill-friendly
-- [x] UpgradeModal now validates URL hostname before `Linking.openURL` -- open redirect prevented
-- [x] `upgradeColors` centralized in `src/shared/constants/colors.ts` -- clean color architecture
-- [x] MatchCard uses `React.memo` + `useCallback` appropriately
-- [x] Subscription API validates with Zod + graceful free-tier fallback
-- [x] Store update moved from service to `useSwipe` onSuccess -- proper separation of concerns
-- [x] Settings screens use `SafeAreaView`, `keyboardShouldPersistTaps`, proper `accessibilityRole/Label/State`
-- [x] MenuRow extraction in `more.tsx` eliminates DRY violation (per CR-B25)
-- [x] Subscription store bounds-checks `setSwipesRemaining` -- prevents corrupt state from API
+- [x] Zustand store uses O(1) delta-based unreadCount tracking
+- [x] SSE hook handles auth refresh, exponential backoff, Last-Event-ID reconnection
+- [x] `accessibilityRole` and `accessibilityLabel` consistently applied on interactive elements
+- [x] Dark mode NativeWind classes used throughout
+- [x] Unread badge caps at 99+ in DashboardHeader
+- [x] `useCallback` properly applied on async handlers in NotificationsScreen
+- [x] `testID` attributes present on DashboardHeader for E2E testing
+- [x] `prependNotification` deduplicates by ID to prevent SSE duplicate events
