@@ -78,14 +78,14 @@ describe('discoverService', () => {
 
       const result = await discoverService.swipe({
         targetBusinessId: 'biz-001',
-        direction: 'RIGHT',
+        interested: true,
       });
 
       expect(result).toEqual(swipeResult);
       expect(result.matched).toBe(true);
       expect(mockApiCall).toHaveBeenCalledWith('/matches/swipe', {
         method: 'POST',
-        body: { targetBusinessId: 'biz-001', direction: 'RIGHT' },
+        body: { targetBusinessId: 'biz-001', interested: true },
       });
     });
 
@@ -95,7 +95,7 @@ describe('discoverService', () => {
 
       const result = await discoverService.swipe({
         targetBusinessId: 'biz-001',
-        direction: 'LEFT',
+        interested: false,
       });
 
       expect(result.matched).toBe(false);
@@ -109,7 +109,7 @@ describe('discoverService', () => {
       });
 
       await expect(
-        discoverService.swipe({ targetBusinessId: 'biz-001', direction: 'RIGHT' }),
+        discoverService.swipe({ targetBusinessId: 'biz-001', interested: true }),
       ).rejects.toThrow('Ресурс не знайдено');
     });
   });

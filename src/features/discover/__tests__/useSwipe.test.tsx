@@ -33,13 +33,13 @@ describe('useSwipe', () => {
       wrapper: makeWrapper(queryClient),
     });
 
-    result.current.mutate({ targetBusinessId: 'biz-1', direction: 'RIGHT' });
+    result.current.mutate({ targetBusinessId: 'biz-1', interested: true });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     expect(mockSwipe).toHaveBeenCalledWith({
       targetBusinessId: 'biz-1',
-      direction: 'RIGHT',
+      interested: true,
     });
   });
 
@@ -51,7 +51,7 @@ describe('useSwipe', () => {
       wrapper: makeWrapper(queryClient),
     });
 
-    result.current.mutate({ targetBusinessId: 'biz-2', direction: 'LEFT' });
+    result.current.mutate({ targetBusinessId: 'biz-2', interested: false });
 
     await waitFor(() => expect(result.current.isError).toBe(true));
 
@@ -66,7 +66,7 @@ describe('useSwipe', () => {
       wrapper: makeWrapper(queryClient),
     });
 
-    result.current.mutate({ targetBusinessId: 'biz-3', direction: 'SUPER' });
+    result.current.mutate({ targetBusinessId: 'biz-3', interested: true });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data).toMatchObject({ matched: true, matchId: 'match-abc' });
