@@ -704,5 +704,83 @@
     "miuiStep3": "Enable Notifications",
     "miuiOpenSettings": "Open Settings",
     "miuiDone": "Done"
+  },
+  "network": {
+    "upgradeNeeded": "Network Plan Required",
+    "analytics": {
+      "title": "Network Analytics",
+      "description": "Analytics across all your organization's branches",
+      "totalCollaborations": "Total Collaborations",
+      "activeCollaborations": "Active Collaborations",
+      "vouchersIssued": "Vouchers Issued",
+      "vouchersRedeemed": "Vouchers Redeemed",
+      "revenue": "Revenue",
+      "avgRoi": "Avg ROI",
+      "byBranch": "By Branch",
+      "byMember": "By Member",
+      "export": "Export",
+      "noData": "No analytics data yet",
+      "loadError": "Failed to load analytics",
+      "noOrg": "No organization found",
+      "noOrgDescription": "Create an organization to access network analytics",
+      "createOrg": "Create Organization"
+    },
+    "team": {
+      "title": "Team Management",
+      "description": "Manage your organization's team members",
+      "members": "Members",
+      "inviteMember": "Invite Member",
+      "removeMember": "Remove Member",
+      "roleOwner": "Owner",
+      "roleAdmin": "Admin",
+      "roleMember": "Member",
+      "inviteTitle": "Invite a New Member",
+      "emailPlaceholder": "Email address",
+      "selectRole": "Select Role",
+      "sendInvite": "Send Invite",
+      "empty": "No team members yet",
+      "removeConfirm": "Remove {{name}} from the organization?",
+      "maxReached": "Team member limit reached. Upgrade your plan to add more."
+    },
+    "branding": {
+      "title": "White-Label Branding",
+      "description": "Customize the look and feel of your network",
+      "logo": "Logo",
+      "uploadLogo": "Upload Logo",
+      "removeLogo": "Remove Logo",
+      "primaryColor": "Primary Color",
+      "accentColor": "Accent Color",
+      "subdomain": "Custom Subdomain",
+      "removePoweredBy": "Remove «Powered by MicroCollab»",
+      "emailBranding": "Custom Email Branding",
+      "voucherBranding": "Custom Voucher Branding",
+      "save": "Save Branding",
+      "saved": "Branding saved successfully"
+    },
+    "api": {
+      "title": "API & Integrations",
+      "description": "Manage API keys and webhooks",
+      "apiKeys": "API Keys",
+      "createKey": "Create API Key",
+      "keyName": "Key name",
+      "revokeKey": "Revoke",
+      "revokeConfirm": "Revoke the API key «{{name}}»? This cannot be undone.",
+      "webhooks": "Webhooks",
+      "createWebhook": "Add Webhook",
+      "webhookUrl": "Webhook URL",
+      "events": "Events",
+      "deleteWebhook": "Delete Webhook",
+      "deleteConfirm": "Delete webhook for {{url}}?",
+      "noKeys": "No API keys yet",
+      "noWebhooks": "No webhooks configured"
+    },
+    "auditLog": {
+      "title": "Audit Log",
+      "description": "Track all actions performed in your organization",
+      "action": "Action",
+      "actor": "Actor",
+      "timestamp": "Timestamp",
+      "noEntries": "No audit log entries yet"
+    }
   }
 }

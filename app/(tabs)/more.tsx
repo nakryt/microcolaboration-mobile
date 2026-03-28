@@ -1,8 +1,10 @@
 import { View, Text, Pressable, Alert, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import type { Href } from 'expo-router';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useSubscriptionStore } from '@/stores/useSubscriptionStore';
 import { LanguageSwitcher } from '@/features/settings/components/LanguageSwitcher';
 
 // CR-B25: extracted repeated Pressable menu item pattern into a MenuRow component
@@ -33,10 +35,12 @@ function MenuRow({
   );
 }
 
-export default function MoreScreen() {
+export default function MoreScreen(): React.JSX.Element {
   const { t } = useTranslation();
   const router = useRouter();
   const { user, logout } = useAuthStore();
+  const planTier = useSubscriptionStore((s) => s.planTier);
+  const isNetworkPlan = planTier === 'network';
 
   const handleLogout = () => {
     Alert.alert(
@@ -82,14 +86,6 @@ export default function MoreScreen() {
           </View>
         )}
 
-        {/* Language section */}
-        <View className="mx-4 mb-6">
-          <Text className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            {t('settings.language')}
-          </Text>
-          <LanguageSwitcher />
-        </View>
-
         {/* Account section */}
         <View className="mx-4">
           <Text className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
@@ -134,6 +130,51 @@ export default function MoreScreen() {
               className="min-h-[48px] flex-row items-center gap-3 bg-white px-4 py-4 active:bg-gray-50 dark:bg-gray-900 dark:active:bg-gray-800"
             />
           </View>
+        </View>
+
+        {/* Network section — visible only on network plan */}
+        {isNetworkPlan && (
+          <View className="mx-4 mt-6">
+            <Text className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+              {t('network.analytics.title')}
+            </Text>
+            <View className="overflow-hidden rounded-xl">
+              <MenuRow
+                onPress={() => router.push('/settings/team' as Href)}
+                accessibilityLabel={t('network.team.title')}
+                label={t('network.team.title')}
+              />
+              <MenuRow
+                onPress={() => router.push('/settings/branding' as Href)}
+                accessibilityLabel={t('network.branding.title')}
+                label={t('network.branding.title')}
+              />
+              <MenuRow
+                onPress={() => router.push('/settings/api' as Href)}
+                accessibilityLabel={t('network.api.title')}
+                label={t('network.api.title')}
+              />
+              <MenuRow
+                onPress={() => router.push('/settings/audit-log' as Href)}
+                accessibilityLabel={t('network.auditLog.title')}
+                label={t('network.auditLog.title')}
+              />
+              <MenuRow
+                onPress={() => router.push('/settings/network-analytics' as Href)}
+                accessibilityLabel={t('network.analytics.title')}
+                label={t('network.analytics.title')}
+                className="min-h-[48px] flex-row items-center gap-3 bg-white px-4 py-4 active:bg-gray-50 dark:bg-gray-900 dark:active:bg-gray-800"
+              />
+            </View>
+          </View>
+        )}
+
+        {/* Language section */}
+        <View className="mx-4 mt-6">
+          <Text className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+            {t('settings.language')}
+          </Text>
+          <LanguageSwitcher />
         </View>
       </ScrollView>
     </SafeAreaView>

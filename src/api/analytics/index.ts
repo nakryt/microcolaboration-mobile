@@ -1,4 +1,29 @@
-import { apiCall, type ApiResult } from '../_core';
+import { apiCall, apiCallUnwrap, type ApiResult } from '@/shared/api/client';
+
+export interface NetworkAnalytics {
+  overview: {
+    totalCollaborations: number;
+    activeCollaborations: number;
+    totalVouchersIssued: number;
+    totalVouchersRedeemed: number;
+    totalRevenueCents: number;
+    avgRoiPercent: number;
+  };
+  byBranch: Array<{
+    businessId: string;
+    businessName: string;
+    collaborations: number;
+    vouchersIssued: number;
+    revenueCents: number;
+    roiPercent: number;
+  }>;
+  byMember: Array<{
+    memberId: string;
+    memberName: string;
+    collaborationsCreated: number;
+    vouchersIssued: number;
+  }>;
+}
 
 export interface DashboardStats {
   [key: string]: unknown;
@@ -26,5 +51,15 @@ export async function triggerAnalyticsAggregate(apiKey: string): Promise<ApiResu
   return apiCall<unknown>('/analytics/aggregate', {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}` },
+  });
+}
+
+export async function getNetworkAnalytics(
+  orgId: string,
+  from?: string,
+  to?: string,
+): Promise<NetworkAnalytics> {
+  return apiCallUnwrap<NetworkAnalytics>(`/organizations/${encodeURIComponent(orgId)}/analytics`, {
+    query: { from, to },
   });
 }

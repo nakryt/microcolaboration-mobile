@@ -704,5 +704,83 @@
     "miuiStep3": "Activa las notificaciones",
     "miuiOpenSettings": "Abrir Ajustes",
     "miuiDone": "Listo"
+  },
+  "network": {
+    "upgradeNeeded": "Se requiere el plan Network",
+    "analytics": {
+      "title": "Analíticas de red",
+      "description": "Analíticas de todas las sucursales de la organización",
+      "totalCollaborations": "Total colaboraciones",
+      "activeCollaborations": "Colaboraciones activas",
+      "vouchersIssued": "Vouchers emitidos",
+      "vouchersRedeemed": "Vouchers canjeados",
+      "revenue": "Ingresos",
+      "avgRoi": "ROI promedio",
+      "byBranch": "Por sucursal",
+      "byMember": "Por miembro",
+      "export": "Exportar",
+      "noData": "Aún no hay datos de analíticas",
+      "loadError": "No se pudieron cargar las analíticas",
+      "noOrg": "No se encontró organización",
+      "noOrgDescription": "Crea una organización para acceder a las analíticas de red",
+      "createOrg": "Crear organización"
+    },
+    "team": {
+      "title": "Gestión del equipo",
+      "description": "Gestiona los miembros del equipo",
+      "members": "Miembros",
+      "inviteMember": "Invitar miembro",
+      "removeMember": "Eliminar miembro",
+      "roleOwner": "Propietario",
+      "roleAdmin": "Administrador",
+      "roleMember": "Miembro",
+      "inviteTitle": "Invitar a un nuevo miembro",
+      "emailPlaceholder": "Correo electrónico",
+      "selectRole": "Seleccionar rol",
+      "sendInvite": "Enviar invitación",
+      "empty": "Aún no hay miembros en el equipo",
+      "removeConfirm": "¿Eliminar a {{name}} de la organización?",
+      "maxReached": "Límite de miembros alcanzado. Actualiza tu plan para agregar más."
+    },
+    "branding": {
+      "title": "Marca blanca",
+      "description": "Personaliza el aspecto de tu red",
+      "logo": "Logotipo",
+      "uploadLogo": "Subir logotipo",
+      "removeLogo": "Eliminar logotipo",
+      "primaryColor": "Color primario",
+      "accentColor": "Color de acento",
+      "subdomain": "Subdominio personalizado",
+      "removePoweredBy": "Eliminar «Powered by MicroCollab»",
+      "emailBranding": "Marca personalizada en emails",
+      "voucherBranding": "Marca personalizada en vouchers",
+      "save": "Guardar marca",
+      "saved": "Marca guardada con éxito"
+    },
+    "api": {
+      "title": "API e integraciones",
+      "description": "Gestiona claves API y webhooks",
+      "apiKeys": "Claves API",
+      "createKey": "Crear clave API",
+      "keyName": "Nombre de la clave",
+      "revokeKey": "Revocar",
+      "revokeConfirm": "¿Revocar la clave API «{{name}}»? Esta acción es irreversible.",
+      "webhooks": "Webhooks",
+      "createWebhook": "Agregar webhook",
+      "webhookUrl": "URL del webhook",
+      "events": "Eventos",
+      "deleteWebhook": "Eliminar webhook",
+      "deleteConfirm": "¿Eliminar el webhook para {{url}}?",
+      "noKeys": "Aún no hay claves API",
+      "noWebhooks": "No hay webhooks configurados"
+    },
+    "auditLog": {
+      "title": "Registro de auditoría",
+      "description": "Rastrea todas las acciones en tu organización",
+      "action": "Acción",
+      "actor": "Actor",
+      "timestamp": "Fecha/hora",
+      "noEntries": "Aún no hay entradas en el registro"
+    }
   }
 }

@@ -3,7 +3,7 @@ import { apiCall } from '@/shared/api/client';
 import type { SubscriptionStatus } from './types';
 
 const subscriptionStatusSchema = z.object({
-  planTier: z.enum(['free', 'pro', 'business']),
+  planTier: z.enum(['free', 'business', 'network']),
   status: z.enum(['trialing', 'active', 'past_due', 'canceled', 'unpaid', 'incomplete']),
   trialEndsAt: z.string().nullable(),
   currentPeriodEnd: z.string().nullable(),

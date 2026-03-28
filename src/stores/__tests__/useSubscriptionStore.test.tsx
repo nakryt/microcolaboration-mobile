@@ -26,7 +26,7 @@ const INITIAL_STATE = {
 
 function makeSubscriptionStatus(overrides: Partial<SubscriptionStatus> = {}): SubscriptionStatus {
   return {
-    planTier: 'pro',
+    planTier: 'business',
     status: 'active',
     trialEndsAt: null,
     currentPeriodEnd: '2026-04-22T00:00:00.000Z',
@@ -80,13 +80,13 @@ describe('useSubscriptionStore', () => {
   describe('setStatus', () => {
     it('sets planTier from status', () => {
       const { result } = renderHook(() => useSubscriptionStore());
-      act(() => { result.current.setStatus(makeSubscriptionStatus({ planTier: 'pro' })); });
-      expect(result.current.planTier).toBe('pro');
+      act(() => { result.current.setStatus(makeSubscriptionStatus({ planTier: 'business' })); });
+      expect(result.current.planTier).toBe('business');
     });
 
-    it('sets isFreePlan to false for pro plan', () => {
+    it('sets isFreePlan to false for business plan', () => {
       const { result } = renderHook(() => useSubscriptionStore());
-      act(() => { result.current.setStatus(makeSubscriptionStatus({ planTier: 'pro' })); });
+      act(() => { result.current.setStatus(makeSubscriptionStatus({ planTier: 'business' })); });
       expect(result.current.isFreePlan).toBe(false);
     });
 
@@ -98,7 +98,7 @@ describe('useSubscriptionStore', () => {
 
     it('sets isFreePlan to true for free plan', () => {
       const { result } = renderHook(() => useSubscriptionStore());
-      act(() => { result.current.setStatus(makeSubscriptionStatus({ planTier: 'pro' })); });
+      act(() => { result.current.setStatus(makeSubscriptionStatus({ planTier: 'business' })); });
       act(() => { result.current.setStatus(makeSubscriptionStatus({ planTier: 'free' })); });
       expect(result.current.isFreePlan).toBe(true);
     });
@@ -164,11 +164,11 @@ describe('useSubscriptionStore', () => {
 
   describe('fetchStatus', () => {
     it('sets all fields from API response on success', async () => {
-      const status = makeSubscriptionStatus({ planTier: 'pro', swipesRemaining: 300, swipesLimit: 500 });
+      const status = makeSubscriptionStatus({ planTier: 'business', swipesRemaining: 300, swipesLimit: 500 });
       mockFetchSubscriptionStatus.mockResolvedValueOnce(status);
       const { result } = renderHook(() => useSubscriptionStore());
       await act(async () => { await result.current.fetchStatus(); });
-      expect(result.current.planTier).toBe('pro');
+      expect(result.current.planTier).toBe('business');
       expect(result.current.swipesRemaining).toBe(300);
       expect(result.current.swipesLimit).toBe(500);
       expect(result.current.isFreePlan).toBe(false);
@@ -199,9 +199,9 @@ describe('useSubscriptionStore', () => {
     it('preserves planTier on API failure', async () => {
       mockFetchSubscriptionStatus.mockRejectedValueOnce(new Error('network error'));
       const { result } = renderHook(() => useSubscriptionStore());
-      act(() => { useSubscriptionStore.setState({ planTier: 'pro', isFreePlan: false }); });
+      act(() => { useSubscriptionStore.setState({ planTier: 'business', isFreePlan: false }); });
       await act(async () => { await result.current.fetchStatus(); });
-      expect(result.current.planTier).toBe('pro');
+      expect(result.current.planTier).toBe('business');
     });
 
     it('sets isFreePlan correctly for business plan from API', async () => {
@@ -216,7 +216,7 @@ describe('useSubscriptionStore', () => {
         makeSubscriptionStatus({ planTier: 'free', swipesRemaining: null, swipesLimit: null }),
       );
       const { result } = renderHook(() => useSubscriptionStore());
-      act(() => { useSubscriptionStore.setState({ planTier: 'pro', isFreePlan: false }); });
+      act(() => { useSubscriptionStore.setState({ planTier: 'business', isFreePlan: false }); });
       await act(async () => { await result.current.fetchStatus(); });
       expect(result.current.isFreePlan).toBe(true);
     });

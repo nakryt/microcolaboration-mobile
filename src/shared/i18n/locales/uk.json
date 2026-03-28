@@ -704,5 +704,83 @@
     "miuiStep3": "Увімкніть сповіщення",
     "miuiOpenSettings": "Відкрити налаштування",
     "miuiDone": "Готово"
+  },
+  "network": {
+    "upgradeNeeded": "Потрібен план Network",
+    "analytics": {
+      "title": "Мережева аналітика",
+      "description": "Аналітика по всіх філіях організації",
+      "totalCollaborations": "Всього колаборацій",
+      "activeCollaborations": "Активні колаборації",
+      "vouchersIssued": "Видано ваучерів",
+      "vouchersRedeemed": "Використано ваучерів",
+      "revenue": "Дохід",
+      "avgRoi": "Середній ROI",
+      "byBranch": "По філіях",
+      "byMember": "По учасниках",
+      "export": "Експорт",
+      "noData": "Немає даних аналітики",
+      "loadError": "Не вдалося завантажити аналітику",
+      "noOrg": "Організацію не знайдено",
+      "noOrgDescription": "Створіть організацію для доступу до мережевої аналітики",
+      "createOrg": "Створити організацію"
+    },
+    "team": {
+      "title": "Управління командою",
+      "description": "Управляйте учасниками організації",
+      "members": "Учасники",
+      "inviteMember": "Запросити учасника",
+      "removeMember": "Видалити учасника",
+      "roleOwner": "Власник",
+      "roleAdmin": "Адміністратор",
+      "roleMember": "Учасник",
+      "inviteTitle": "Запросити нового учасника",
+      "emailPlaceholder": "Електронна пошта",
+      "selectRole": "Оберіть роль",
+      "sendInvite": "Надіслати запрошення",
+      "empty": "Учасників поки немає",
+      "removeConfirm": "Видалити {{name}} з організації?",
+      "maxReached": "Досягнуто ліміту учасників. Оновіть план для додавання більше."
+    },
+    "branding": {
+      "title": "Брендинг",
+      "description": "Налаштуйте вигляд вашої мережі",
+      "logo": "Логотип",
+      "uploadLogo": "Завантажити логотип",
+      "removeLogo": "Видалити логотип",
+      "primaryColor": "Основний колір",
+      "accentColor": "Акцентний колір",
+      "subdomain": "Субдомен",
+      "removePoweredBy": "Прибрати «Powered by MicroCollab»",
+      "emailBranding": "Брендинг листів",
+      "voucherBranding": "Брендинг ваучерів",
+      "save": "Зберегти брендинг",
+      "saved": "Брендинг збережено"
+    },
+    "api": {
+      "title": "API та інтеграції",
+      "description": "Управляйте API-ключами та вебхуками",
+      "apiKeys": "API-ключі",
+      "createKey": "Створити API-ключ",
+      "keyName": "Назва ключа",
+      "revokeKey": "Відкликати",
+      "revokeConfirm": "Відкликати API-ключ «{{name}}»? Це незворотньо.",
+      "webhooks": "Вебхуки",
+      "createWebhook": "Додати вебхук",
+      "webhookUrl": "URL вебхука",
+      "events": "Події",
+      "deleteWebhook": "Видалити вебхук",
+      "deleteConfirm": "Видалити вебхук для {{url}}?",
+      "noKeys": "API-ключів поки немає",
+      "noWebhooks": "Вебхуки не налаштовано"
+    },
+    "auditLog": {
+      "title": "Журнал аудиту",
+      "description": "Відстежуйте всі дії в організації",
+      "action": "Дія",
+      "actor": "Виконавець",
+      "timestamp": "Час",
+      "noEntries": "Записів журналу поки немає"
+    }
   }
 }

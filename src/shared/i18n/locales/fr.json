@@ -704,5 +704,83 @@
     "miuiStep3": "Activez les notifications",
     "miuiOpenSettings": "Ouvrir les Paramètres",
     "miuiDone": "Terminé"
+  },
+  "network": {
+    "upgradeNeeded": "Forfait Network requis",
+    "analytics": {
+      "title": "Analytiques réseau",
+      "description": "Analytiques de toutes les filiales de l'organisation",
+      "totalCollaborations": "Total des collaborations",
+      "activeCollaborations": "Collaborations actives",
+      "vouchersIssued": "Bons émis",
+      "vouchersRedeemed": "Bons utilisés",
+      "revenue": "Revenus",
+      "avgRoi": "ROI moyen",
+      "byBranch": "Par filiale",
+      "byMember": "Par membre",
+      "export": "Exporter",
+      "noData": "Pas encore de données analytiques",
+      "loadError": "Impossible de charger les analytiques",
+      "noOrg": "Aucune organisation trouvée",
+      "noOrgDescription": "Créez une organisation pour accéder aux analytiques réseau",
+      "createOrg": "Créer une organisation"
+    },
+    "team": {
+      "title": "Gestion de l'équipe",
+      "description": "Gérez les membres de votre organisation",
+      "members": "Membres",
+      "inviteMember": "Inviter un membre",
+      "removeMember": "Supprimer un membre",
+      "roleOwner": "Propriétaire",
+      "roleAdmin": "Administrateur",
+      "roleMember": "Membre",
+      "inviteTitle": "Inviter un nouveau membre",
+      "emailPlaceholder": "Adresse e-mail",
+      "selectRole": "Sélectionner le rôle",
+      "sendInvite": "Envoyer l'invitation",
+      "empty": "Aucun membre pour l'instant",
+      "removeConfirm": "Supprimer {{name}} de l'organisation ?",
+      "maxReached": "Limite de membres atteinte. Mettez à niveau votre forfait pour en ajouter plus."
+    },
+    "branding": {
+      "title": "Marque blanche",
+      "description": "Personnalisez l'apparence de votre réseau",
+      "logo": "Logo",
+      "uploadLogo": "Télécharger le logo",
+      "removeLogo": "Supprimer le logo",
+      "primaryColor": "Couleur principale",
+      "accentColor": "Couleur d'accentuation",
+      "subdomain": "Sous-domaine personnalisé",
+      "removePoweredBy": "Supprimer «Powered by MicroCollab»",
+      "emailBranding": "Marque personnalisée dans les e-mails",
+      "voucherBranding": "Marque personnalisée sur les bons",
+      "save": "Enregistrer la marque",
+      "saved": "Marque enregistrée avec succès"
+    },
+    "api": {
+      "title": "API et intégrations",
+      "description": "Gérez les clés API et les webhooks",
+      "apiKeys": "Clés API",
+      "createKey": "Créer une clé API",
+      "keyName": "Nom de la clé",
+      "revokeKey": "Révoquer",
+      "revokeConfirm": "Révoquer la clé API «{{name}}» ? Cette action est irréversible.",
+      "webhooks": "Webhooks",
+      "createWebhook": "Ajouter un webhook",
+      "webhookUrl": "URL du webhook",
+      "events": "Événements",
+      "deleteWebhook": "Supprimer le webhook",
+      "deleteConfirm": "Supprimer le webhook pour {{url}} ?",
+      "noKeys": "Aucune clé API pour l'instant",
+      "noWebhooks": "Aucun webhook configuré"
+    },
+    "auditLog": {
+      "title": "Journal d'audit",
+      "description": "Suivez toutes les actions de votre organisation",
+      "action": "Action",
+      "actor": "Acteur",
+      "timestamp": "Horodatage",
+      "noEntries": "Aucune entrée dans le journal d'audit"
+    }
   }
 }

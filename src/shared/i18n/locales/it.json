@@ -704,5 +704,83 @@
     "miuiStep3": "Attiva le notifiche",
     "miuiOpenSettings": "Apri Impostazioni",
     "miuiDone": "Fatto"
+  },
+  "network": {
+    "upgradeNeeded": "Piano Network richiesto",
+    "analytics": {
+      "title": "Analytics di rete",
+      "description": "Analytics per tutte le sedi dell'organizzazione",
+      "totalCollaborations": "Collaborazioni totali",
+      "activeCollaborations": "Collaborazioni attive",
+      "vouchersIssued": "Voucher emessi",
+      "vouchersRedeemed": "Voucher riscattati",
+      "revenue": "Ricavi",
+      "avgRoi": "ROI medio",
+      "byBranch": "Per sede",
+      "byMember": "Per membro",
+      "export": "Esporta",
+      "noData": "Nessun dato analytics disponibile",
+      "loadError": "Impossibile caricare analytics",
+      "noOrg": "Nessuna organizzazione trovata",
+      "noOrgDescription": "Crea un'organizzazione per accedere agli analytics di rete",
+      "createOrg": "Crea organizzazione"
+    },
+    "team": {
+      "title": "Gestione team",
+      "description": "Gestisci i membri del team",
+      "members": "Membri",
+      "inviteMember": "Invita membro",
+      "removeMember": "Rimuovi membro",
+      "roleOwner": "Proprietario",
+      "roleAdmin": "Amministratore",
+      "roleMember": "Membro",
+      "inviteTitle": "Invita un nuovo membro",
+      "emailPlaceholder": "Indirizzo email",
+      "selectRole": "Seleziona ruolo",
+      "sendInvite": "Invia invito",
+      "empty": "Nessun membro nel team",
+      "removeConfirm": "Rimuovere {{name}} dall'organizzazione?",
+      "maxReached": "Limite membri raggiunto. Aggiorna il piano per aggiungerne altri."
+    },
+    "branding": {
+      "title": "Branding white-label",
+      "description": "Personalizza l'aspetto della tua rete",
+      "logo": "Logo",
+      "uploadLogo": "Carica logo",
+      "removeLogo": "Rimuovi logo",
+      "primaryColor": "Colore primario",
+      "accentColor": "Colore accento",
+      "subdomain": "Sottodominio personalizzato",
+      "removePoweredBy": "Rimuovi «Powered by MicroCollab»",
+      "emailBranding": "Branding email personalizzato",
+      "voucherBranding": "Branding voucher personalizzato",
+      "save": "Salva branding",
+      "saved": "Branding salvato con successo"
+    },
+    "api": {
+      "title": "API e integrazioni",
+      "description": "Gestisci chiavi API e webhook",
+      "apiKeys": "Chiavi API",
+      "createKey": "Crea chiave API",
+      "keyName": "Nome chiave",
+      "revokeKey": "Revoca",
+      "revokeConfirm": "Revocare la chiave API «{{name}}»? Questa azione è irreversibile.",
+      "webhooks": "Webhook",
+      "createWebhook": "Aggiungi webhook",
+      "webhookUrl": "URL webhook",
+      "events": "Eventi",
+      "deleteWebhook": "Elimina webhook",
+      "deleteConfirm": "Eliminare il webhook per {{url}}?",
+      "noKeys": "Nessuna chiave API ancora",
+      "noWebhooks": "Nessun webhook configurato"
+    },
+    "auditLog": {
+      "title": "Log di audit",
+      "description": "Tieni traccia di tutte le azioni nell'organizzazione",
+      "action": "Azione",
+      "actor": "Esecutore",
+      "timestamp": "Timestamp",
+      "noEntries": "Nessuna voce nel log di audit"
+    }
   }
 }

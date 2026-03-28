@@ -1,4 +1,4 @@
-export type PlanTier = 'free' | 'pro' | 'business';
+export type PlanTier = 'free' | 'business' | 'network';
 
 export interface SubscriptionStatus {
   planTier: PlanTier;

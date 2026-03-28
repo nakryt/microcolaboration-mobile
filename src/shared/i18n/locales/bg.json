@@ -704,5 +704,83 @@
     "miuiStep3": "Активирайте известията",
     "miuiOpenSettings": "Отвори Настройки",
     "miuiDone": "Готово"
+  },
+  "network": {
+    "upgradeNeeded": "Необходим е план Network",
+    "analytics": {
+      "title": "Мрежова аналитика",
+      "description": "Аналитика за всички клонове на организацията",
+      "totalCollaborations": "Общо сътрудничества",
+      "activeCollaborations": "Активни сътрудничества",
+      "vouchersIssued": "Издадени ваучери",
+      "vouchersRedeemed": "Използвани ваучери",
+      "revenue": "Приходи",
+      "avgRoi": "Средна ROI",
+      "byBranch": "По клон",
+      "byMember": "По член",
+      "export": "Експорт",
+      "noData": "Няма данни за аналитика",
+      "loadError": "Неуспешно зареждане на аналитика",
+      "noOrg": "Организацията не е намерена",
+      "noOrgDescription": "Създайте организация за достъп до мрежовата аналитика",
+      "createOrg": "Създай организация"
+    },
+    "team": {
+      "title": "Управление на екипа",
+      "description": "Управлявайте членовете на организацията",
+      "members": "Членове",
+      "inviteMember": "Покани член",
+      "removeMember": "Премахни член",
+      "roleOwner": "Собственик",
+      "roleAdmin": "Администратор",
+      "roleMember": "Член",
+      "inviteTitle": "Покани нов член",
+      "emailPlaceholder": "Имейл адрес",
+      "selectRole": "Изберете роля",
+      "sendInvite": "Изпрати покана",
+      "empty": "Все още няма членове в екипа",
+      "removeConfirm": "Да се премахне ли {{name}} от организацията?",
+      "maxReached": "Достигнат е лимитът на членовете. Надградете плана за повече."
+    },
+    "branding": {
+      "title": "Брандиране",
+      "description": "Персонализирайте облика на вашата мрежа",
+      "logo": "Лого",
+      "uploadLogo": "Качи лого",
+      "removeLogo": "Премахни лого",
+      "primaryColor": "Основен цвят",
+      "accentColor": "Акцентен цвят",
+      "subdomain": "Персонализиран поддомейн",
+      "removePoweredBy": "Премахни «Powered by MicroCollab»",
+      "emailBranding": "Персонализирано брандиране в имейли",
+      "voucherBranding": "Персонализирано брандиране в ваучери",
+      "save": "Запази брандирането",
+      "saved": "Брандирането е запазено успешно"
+    },
+    "api": {
+      "title": "API и интеграции",
+      "description": "Управлявайте API ключове и уебхукове",
+      "apiKeys": "API ключове",
+      "createKey": "Създай API ключ",
+      "keyName": "Име на ключа",
+      "revokeKey": "Отмени",
+      "revokeConfirm": "Да се отмени ли API ключ «{{name}}»? Това е необратимо.",
+      "webhooks": "Уебхукове",
+      "createWebhook": "Добави уебхук",
+      "webhookUrl": "URL на уебхука",
+      "events": "Събития",
+      "deleteWebhook": "Изтрий уебхук",
+      "deleteConfirm": "Изтриване на уебхук за {{url}}?",
+      "noKeys": "Все още няма API ключове",
+      "noWebhooks": "Няма конфигурирани уебхукове"
+    },
+    "auditLog": {
+      "title": "Одитен журнал",
+      "description": "Проследявайте всички действия в организацията",
+      "action": "Действие",
+      "actor": "Изпълнител",
+      "timestamp": "Дата/час",
+      "noEntries": "Все още няма записи в одитния журнал"
+    }
   }
 }
