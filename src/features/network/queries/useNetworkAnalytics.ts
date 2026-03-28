@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { getNetworkAnalytics } from '@/api/analytics';
 import type { NetworkAnalytics } from '@/api/analytics';
-import { useAuthStore } from '@/stores/useAuthStore';
+import { useOrgId } from './useOrgId';
 
 export { type NetworkAnalytics };
 
@@ -12,12 +12,13 @@ export const networkAnalyticsKeys = {
 };
 
 export function useNetworkAnalytics(from?: string, to?: string) {
-  const businessId = useAuthStore((s) => s.user?.businessId ?? null);
+  // CR-NT05: resolve the actual orgId from the org query, not businessId from auth store
+  const orgId = useOrgId();
 
   return useQuery({
-    queryKey: networkAnalyticsKeys.detail(businessId ?? '', from, to),
-    queryFn: () => getNetworkAnalytics(businessId!, from, to),
-    enabled: businessId !== null,
+    queryKey: networkAnalyticsKeys.detail(orgId ?? '', from, to),
+    queryFn: () => getNetworkAnalytics(orgId!, from, to),
+    enabled: orgId !== null,
     staleTime: 5 * 60_000,
   });
 }

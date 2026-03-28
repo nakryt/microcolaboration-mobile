@@ -723,7 +723,9 @@
       "loadError": "No se pudieron cargar las analíticas",
       "noOrg": "No se encontró organización",
       "noOrgDescription": "Crea una organización para acceder a las analíticas de red",
-      "createOrg": "Crear organización"
+      "createOrg": "Crear organización",
+      "branchStats": "{{collaborations}} colab · {{vouchers}} cupones · {{roi}}% ROI",
+      "memberStats": "{{collaborations}} colab · {{vouchers}} cupones"
     },
     "team": {
       "title": "Gestión del equipo",
@@ -755,7 +757,9 @@
       "emailBranding": "Marca personalizada en emails",
       "voucherBranding": "Marca personalizada en vouchers",
       "save": "Guardar marca",
-      "saved": "Marca guardada con éxito"
+      "saved": "Marca guardada con éxito",
+      "invalidHex": "Color hex no válido (ej. #7c3aed)",
+      "invalidSubdomain": "Subdominio no válido (solo letras, números, guiones)"
     },
     "api": {
       "title": "API e integraciones",
@@ -772,7 +776,12 @@
       "deleteWebhook": "Eliminar webhook",
       "deleteConfirm": "¿Eliminar el webhook para {{url}}?",
       "noKeys": "Aún no hay claves API",
-      "noWebhooks": "No hay webhooks configurados"
+      "noWebhooks": "No hay webhooks configurados",
+      "keyNameInvalid": "El nombre solo puede contener letras, números, espacios, guiones o guiones bajos (máx. 64)",
+      "webhookUrlInvalid": "La URL debe ser una dirección HTTPS válida y no puede apuntar a una red privada",
+      "copyKey": "Copiar clave",
+      "keyCopied": "¡Copiado!",
+      "keyExpires": "Clave oculta en {{seconds}}s"
     },
     "auditLog": {
       "title": "Registro de auditoría",
@@ -780,7 +789,9 @@
       "action": "Acción",
       "actor": "Actor",
       "timestamp": "Fecha/hora",
-      "noEntries": "Aún no hay entradas en el registro"
+      "noEntries": "Aún no hay entradas en el registro",
+      "unknownAction": "Acción desconocida",
+      "loadMore": "Cargar más"
     }
   }
 }

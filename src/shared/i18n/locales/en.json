@@ -723,7 +723,9 @@
       "loadError": "Failed to load analytics",
       "noOrg": "No organization found",
       "noOrgDescription": "Create an organization to access network analytics",
-      "createOrg": "Create Organization"
+      "createOrg": "Create Organization",
+      "branchStats": "{{collaborations}} collabs · {{vouchers}} vouchers · {{roi}}% ROI",
+      "memberStats": "{{collaborations}} collabs · {{vouchers}} vouchers"
     },
     "team": {
       "title": "Team Management",
@@ -755,7 +757,9 @@
       "emailBranding": "Custom Email Branding",
       "voucherBranding": "Custom Voucher Branding",
       "save": "Save Branding",
-      "saved": "Branding saved successfully"
+      "saved": "Branding saved successfully",
+      "invalidHex": "Invalid hex color (e.g. #7c3aed)",
+      "invalidSubdomain": "Invalid subdomain (letters, numbers, hyphens only)"
     },
     "api": {
       "title": "API & Integrations",
@@ -772,7 +776,12 @@
       "deleteWebhook": "Delete Webhook",
       "deleteConfirm": "Delete webhook for {{url}}?",
       "noKeys": "No API keys yet",
-      "noWebhooks": "No webhooks configured"
+      "noWebhooks": "No webhooks configured",
+      "keyNameInvalid": "Name may only contain letters, numbers, spaces, hyphens, or underscores (max 64)",
+      "webhookUrlInvalid": "URL must be a valid HTTPS address and cannot point to a private network",
+      "copyKey": "Copy key",
+      "keyCopied": "Copied!",
+      "keyExpires": "Key hidden in {{seconds}}s"
     },
     "auditLog": {
       "title": "Audit Log",
@@ -780,7 +789,9 @@
       "action": "Action",
       "actor": "Actor",
       "timestamp": "Timestamp",
-      "noEntries": "No audit log entries yet"
+      "noEntries": "No audit log entries yet",
+      "unknownAction": "Unknown action",
+      "loadMore": "Load more"
     }
   }
 }

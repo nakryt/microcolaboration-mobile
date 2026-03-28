@@ -723,7 +723,9 @@
       "loadError": "Impossible de charger les analytiques",
       "noOrg": "Aucune organisation trouvée",
       "noOrgDescription": "Créez une organisation pour accéder aux analytiques réseau",
-      "createOrg": "Créer une organisation"
+      "createOrg": "Créer une organisation",
+      "branchStats": "{{collaborations}} collabs · {{vouchers}} bons · {{roi}}% ROI",
+      "memberStats": "{{collaborations}} collabs · {{vouchers}} bons"
     },
     "team": {
       "title": "Gestion de l'équipe",
@@ -755,7 +757,9 @@
       "emailBranding": "Marque personnalisée dans les e-mails",
       "voucherBranding": "Marque personnalisée sur les bons",
       "save": "Enregistrer la marque",
-      "saved": "Marque enregistrée avec succès"
+      "saved": "Marque enregistrée avec succès",
+      "invalidHex": "Couleur hex invalide (ex. #7c3aed)",
+      "invalidSubdomain": "Sous-domaine invalide (lettres, chiffres, tirets uniquement)"
     },
     "api": {
       "title": "API et intégrations",
@@ -772,7 +776,12 @@
       "deleteWebhook": "Supprimer le webhook",
       "deleteConfirm": "Supprimer le webhook pour {{url}} ?",
       "noKeys": "Aucune clé API pour l'instant",
-      "noWebhooks": "Aucun webhook configuré"
+      "noWebhooks": "Aucun webhook configuré",
+      "keyNameInvalid": "Le nom ne peut contenir que des lettres, chiffres, espaces, tirets ou underscores (max 64)",
+      "webhookUrlInvalid": "L'URL doit être une adresse HTTPS valide et ne peut pas pointer vers un réseau privé",
+      "copyKey": "Copier la clé",
+      "keyCopied": "Copié !",
+      "keyExpires": "Clé masquée dans {{seconds}}s"
     },
     "auditLog": {
       "title": "Journal d'audit",
@@ -780,7 +789,9 @@
       "action": "Action",
       "actor": "Acteur",
       "timestamp": "Horodatage",
-      "noEntries": "Aucune entrée dans le journal d'audit"
+      "noEntries": "Aucune entrée dans le journal d'audit",
+      "unknownAction": "Action inconnue",
+      "loadMore": "Charger plus"
     }
   }
 }

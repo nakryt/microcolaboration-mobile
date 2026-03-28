@@ -139,6 +139,11 @@ export default function MoreScreen(): React.JSX.Element {
               {t('network.analytics.title')}
             </Text>
             <View className="overflow-hidden rounded-xl">
+              {/*
+               * CR-NT13: `as Href` casts are intentional — Expo Router's typed routes does not
+               * auto-discover routes under `app/settings/` when the settings directory is a
+               * group-less flat layout. The routes exist at runtime; the cast is safe here.
+               */}
               <MenuRow
                 onPress={() => router.push('/settings/team' as Href)}
                 accessibilityLabel={t('network.team.title')}

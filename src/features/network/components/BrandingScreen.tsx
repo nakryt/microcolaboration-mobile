@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { View, Text, Pressable, TextInput, ActivityIndicator, Switch, Alert } from 'react-native';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
@@ -5,8 +6,9 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from '@/shared/i18n/useTranslation';
-import { useBranding, useUpdateBranding } from '../queries/useBranding';
+import { useBranding, useUpdateBranding, brandingKeys } from '../queries/useBranding';
 import { isSafeImageUrl } from '@/shared/lib/images';
 import { DEFAULT_BLURHASH } from '@/shared/constants/images';
 import { apiCallUnwrap } from '@/shared/api/client';
@@ -14,7 +16,8 @@ import { placeholderColor } from '@/shared/constants/colors';
 
 // Hex color with optional alpha: #RGB, #RRGGBB, #RRGGBBAA
 const HEX_REGEX = /^#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?$/;
-const SUBDOMAIN_REGEX = /^[a-z0-9-]{2,63}$/;
+// Valid subdomain: no leading/trailing hyphens, 2-63 chars
+const SUBDOMAIN_REGEX = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/;
 
 const BrandingSchema = z.object({
   primaryColor: z
@@ -43,6 +46,8 @@ export function BrandingScreen(): React.JSX.Element {
   const { t } = useTranslation();
   const { data: branding, isLoading, isError } = useBranding();
   const { mutate: updateBranding, isPending: isSaving } = useUpdateBranding();
+  const queryClient = useQueryClient();
+  const [isUploading, setIsUploading] = useState(false);
 
   const {
     control,
@@ -94,20 +99,26 @@ export function BrandingScreen(): React.JSX.Element {
 
     const asset = result.assets[0];
     const formData = new FormData();
+    // RN FormData accepts this non-standard object format for file uploads
     formData.append('file', {
       uri: asset.uri,
       name: asset.fileName ?? 'logo.jpg',
       type: asset.mimeType ?? 'image/jpeg',
-    } as unknown as Blob);
+    } as any);
 
+    setIsUploading(true);
     try {
+      // Do NOT set Content-Type manually — let fetch auto-generate it with the multipart boundary
       await apiCallUnwrap('/upload/logo', {
         method: 'POST',
         body: formData,
-        headers: { 'Content-Type': 'multipart/form-data' },
       });
+      // Invalidate branding query so the new logo URL is reflected
+      void queryClient.invalidateQueries({ queryKey: brandingKeys.all });
     } catch {
       Alert.alert('', t('common.genericError'));
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -151,13 +162,20 @@ export function BrandingScreen(): React.JSX.Element {
         </View>
         <Pressable
           onPress={() => void handleLogoUpload()}
+          disabled={isUploading}
           accessibilityRole="button"
           accessibilityLabel={t('network.branding.uploadLogo')}
-          className="rounded-xl border border-purple-500 px-4 py-2 active:bg-purple-50 dark:active:bg-purple-900/20"
+          accessibilityState={{ busy: isUploading, disabled: isUploading }}
+          testID="network-branding-upload-logo-btn"
+          className="rounded-xl border border-purple-500 px-4 py-2 active:bg-purple-50 disabled:opacity-50 dark:active:bg-purple-900/20"
         >
-          <Text className="text-sm font-medium text-purple-600 dark:text-purple-400">
-            {t('network.branding.uploadLogo')}
-          </Text>
+          {isUploading ? (
+            <ActivityIndicator size="small" color="#7c3aed" />
+          ) : (
+            <Text className="text-sm font-medium text-purple-600 dark:text-purple-400">
+              {t('network.branding.uploadLogo')}
+            </Text>
+          )}
         </Pressable>
       </View>
 
@@ -191,7 +209,11 @@ export function BrandingScreen(): React.JSX.Element {
                 />
               </View>
               {errors.primaryColor && (
-                <Text className="mt-1 text-xs text-red-500">{t('common.required')}</Text>
+                <Text className="mt-1 text-xs text-red-500">
+                  {errors.primaryColor.message === 'invalid_hex'
+                    ? t('network.branding.invalidHex')
+                    : t('common.required')}
+                </Text>
               )}
             </View>
           )}
@@ -225,7 +247,11 @@ export function BrandingScreen(): React.JSX.Element {
                 />
               </View>
               {errors.accentColor && (
-                <Text className="mt-1 text-xs text-red-500">{t('common.required')}</Text>
+                <Text className="mt-1 text-xs text-red-500">
+                  {errors.accentColor.message === 'invalid_hex'
+                    ? t('network.branding.invalidHex')
+                    : t('common.required')}
+                </Text>
               )}
             </View>
           )}
@@ -254,7 +280,11 @@ export function BrandingScreen(): React.JSX.Element {
                 className="min-h-[40px] text-base text-gray-900 dark:text-white"
               />
               {errors.customSubdomain && (
-                <Text className="mt-1 text-xs text-red-500">{t('common.required')}</Text>
+                <Text className="mt-1 text-xs text-red-500">
+                  {errors.customSubdomain.message === 'invalid_subdomain'
+                    ? t('network.branding.invalidSubdomain')
+                    : t('common.required')}
+                </Text>
               )}
             </View>
           )}
@@ -305,6 +335,7 @@ export function BrandingScreen(): React.JSX.Element {
           accessibilityRole="button"
           accessibilityLabel={t('network.branding.save')}
           accessibilityState={{ busy: isSaving, disabled: isSaving || !isDirty }}
+          testID="network-branding-save-btn"
           className="h-14 items-center justify-center rounded-xl bg-purple-600 active:bg-purple-700 disabled:opacity-50"
         >
           {isSaving ? (

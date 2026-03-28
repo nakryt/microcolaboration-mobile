@@ -16,9 +16,9 @@ const ROLE_COLORS: Record<string, string> = {
   member: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
 };
 
+// orgId prop removed — MemberRow does not use it (CR-NT08)
 interface MemberRowProps {
   item: OrganizationMember;
-  orgId: string;
   onRemove: (memberId: string, name: string) => void;
 }
 
@@ -35,7 +35,10 @@ function MemberRow({ item, onRemove }: MemberRowProps): React.JSX.Element {
   const roleLabel = roleLabels[item.role] ?? item.role;
 
   return (
-    <View className="flex-row items-center border-b border-gray-100 px-4 py-4 dark:border-gray-800">
+    <View
+      className="flex-row items-center border-b border-gray-100 px-4 py-4 dark:border-gray-800"
+      testID={`network-team-member-row-${item.id}`}
+    >
       {/* Avatar */}
       <View className="mr-3 h-10 w-10 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900/30">
         <Text className="text-base font-bold text-purple-600 dark:text-purple-400">
@@ -66,6 +69,7 @@ function MemberRow({ item, onRemove }: MemberRowProps): React.JSX.Element {
           onPress={() => onRemove(item.id, displayName)}
           accessibilityRole="button"
           accessibilityLabel={`${t('network.team.removeMember')} ${displayName}`}
+          testID={`network-team-remove-member-btn-${item.id}`}
           className="p-1 active:opacity-60"
         >
           <Ionicons name="person-remove-outline" size={18} color="#ef4444" />
@@ -78,11 +82,16 @@ function MemberRow({ item, onRemove }: MemberRowProps): React.JSX.Element {
 export function TeamScreen(): React.JSX.Element {
   const { t } = useTranslation();
   const { data: org, isLoading, isError, refetch } = useOrganization();
-  const { mutate: removeMember } = useRemoveMember(org?.id ?? '');
+
+  // Guard: only call useRemoveMember when orgId is available (CR-NT27)
+  const orgId = org?.id ?? '';
+  const { mutate: removeMember } = useRemoveMember(orgId);
   const sheetRef = useRef<BottomSheet>(null);
 
   const handleRemove = useCallback(
     (memberId: string, name: string) => {
+      // Do not call removeMember if orgId is not yet loaded
+      if (!orgId) return;
       Alert.alert(
         t('network.team.removeMember'),
         t('network.team.removeConfirm', { name }),
@@ -96,14 +105,14 @@ export function TeamScreen(): React.JSX.Element {
         ],
       );
     },
-    [t, removeMember],
+    [t, removeMember, orgId],
   );
 
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<OrganizationMember>) => (
-      <MemberRow item={item} orgId={org?.id ?? ''} onRemove={handleRemove} />
+      <MemberRow item={item} onRemove={handleRemove} />
     ),
-    [org?.id, handleRemove],
+    [handleRemove],
   );
 
   if (isLoading) {
@@ -120,13 +129,17 @@ export function TeamScreen(): React.JSX.Element {
         <Text className="mb-4 text-center text-base text-gray-500 dark:text-gray-400">
           {t('common.loadError')}
         </Text>
-        <Text
+        <Pressable
           onPress={() => void refetch()}
-          className="text-base font-semibold text-purple-600"
           accessibilityRole="button"
+          accessibilityLabel={t('common.retry')}
+          testID="network-team-retry-btn"
+          className="min-h-[48px] items-center justify-center px-6"
         >
-          {t('common.retry')}
-        </Text>
+          <Text className="text-base font-semibold text-purple-600">
+            {t('common.retry')}
+          </Text>
+        </Pressable>
       </View>
     );
   }
@@ -161,6 +174,7 @@ export function TeamScreen(): React.JSX.Element {
                 onPress={() => sheetRef.current?.expand()}
                 accessibilityRole="button"
                 accessibilityLabel={t('network.team.inviteMember')}
+                testID="network-team-invite-btn"
                 className="h-14 items-center justify-center rounded-xl bg-purple-600 active:bg-purple-700"
               >
                 <Text className="text-base font-semibold text-white">

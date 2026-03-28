@@ -25,12 +25,56 @@ export interface NetworkAnalytics {
   }>;
 }
 
+export interface DailyDataPoint {
+  date: string;
+  incoming: number;
+  outgoing: number;
+  conversions: number;
+  revenue: number;
+}
+
+export interface TopPartner {
+  businessId: string;
+  businessName: string;
+  sentToYou: number;
+  youSent: number;
+  conversionRate: number;
+}
+
 export interface DashboardStats {
-  [key: string]: unknown;
+  totalCollaborations: number;
+  activeCollaborations: number;
+  totalPartners: number;
+  incomingReferrals: number;
+  outgoingReferrals: number;
+  conversions: number;
+  conversionRate: number;
+  estimatedRevenue: number;
+  dailyStats: DailyDataPoint[];
+  topPartners: TopPartner[];
 }
 
 export interface DashboardSummary {
-  [key: string]: unknown;
+  activeCollaborations: Array<{
+    id: string;
+    title: string | null;
+    type: string | null;
+    status: string;
+    partner: { id: string; name: string; logo: string | null } | null;
+    totalScansA: number;
+    totalScansB: number;
+  }>;
+  recentMatches: Array<{
+    id: string;
+    partnerId: string;
+    matchScore: number | null;
+    createdAt: string;
+    partner: { id: string; name: string; logo: string | null; city: string } | null;
+  }>;
+  stats: {
+    activeCollaborationsCount: number;
+    newMatchesThisWeek: number;
+  };
 }
 
 export async function getAnalytics(
